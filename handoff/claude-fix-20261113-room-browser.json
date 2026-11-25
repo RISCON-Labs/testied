@@ -1,0 +1,170 @@
+{
+ "what": "Button label changes recorded in a real browser (ego-browser, Chromium) on /room/?room=ward&lang=<lang>, by a MutationObserver on #detail-btn started just before the click. The local server returned HTTP 500 to the first request for ward-room-full.1.spz and delivered ward-room-full.0.spz (14,658,973 bytes) at 10% every 0.6 s. Observation lasted 9 s after the click.",
+ "expected": "After the failure the label stays 'Did not load. Try again' / '받지 못했습니다. 다시 시도' with the button enabled until it is pressed again; the other request is closed by the browser.",
+ "before_fix": {
+  "ko": {
+   "viewport": [
+    2304,
+    1128
+   ],
+   "label_changes_first_4": [
+    "0ms enabled: 최고 화질로 보기",
+    "331ms disabled: 내려받는 중… 0%",
+    "472ms enabled: 받지 못했습니다. 다시 시도",
+    "977ms enabled: 내려받는 중… 5%"
+   ],
+   "label_changes_omitted": 24,
+   "label_changes_last_3": [
+    "6381ms enabled: 내려받는 중… 47%",
+    "6382ms enabled: 내려받는 중… 49%",
+    "6383ms enabled: 내려받는 중… 50%"
+   ],
+   "final": {
+    "ms": 6383,
+    "text": "내려받는 중… 50%",
+    "disabled": false
+   },
+   "server_log": [
+    "1909ms ward-room-full.0.spz: slow delivery starts (14658973 bytes)",
+    "1910ms ward-room-full.1.spz: HTTP 500 (injected, first request only)",
+    "7919ms ward-room-full.0.spz: delivered in full"
+   ]
+  },
+  "en": {
+   "viewport": [
+    2304,
+    1128
+   ],
+   "label_changes_first_4": [
+    "0ms enabled: Load highest detail",
+    "69ms disabled: Downloading… 0%",
+    "111ms enabled: Did not load. Try again",
+    "714ms enabled: Downloading… 2%"
+   ],
+   "label_changes_omitted": 30,
+   "label_changes_last_3": [
+    "6129ms enabled: Downloading… 46%",
+    "6129ms enabled: Downloading… 48%",
+    "6130ms enabled: Downloading… 50%"
+   ],
+   "final": {
+    "ms": 6130,
+    "text": "Downloading… 50%",
+    "disabled": false
+   },
+   "server_log": [
+    "1166ms ward-room-full.0.spz: slow delivery starts (14658973 bytes)",
+    "1166ms ward-room-full.1.spz: HTTP 500 (injected, first request only)",
+    "7185ms ward-room-full.0.spz: delivered in full"
+   ]
+  }
+ },
+ "after_fix": {
+  "ko": {
+   "all_label_changes": [
+    "0ms enabled: 최고 화질로 보기",
+    "486ms disabled: 내려받는 중… 0%",
+    "599ms enabled: 받지 못했습니다. 다시 시도"
+   ],
+   "final": {
+    "ms": 599,
+    "text": "받지 못했습니다. 다시 시도",
+    "disabled": false
+   },
+   "room_still_shown": "500k",
+   "server_log_first_attempt": [
+    "1820ms ward-room-full.0.spz: slow delivery starts (14658973 bytes)",
+    "1820ms ward-room-full.1.spz: HTTP 500 (injected, first request only)",
+    "1914ms ward-room-full.0.spz: connection closed by the browser at 0%"
+   ],
+   "pressed_again": {
+    "reached_full_detail": true,
+    "end": {
+     "detail": "full",
+     "text": "최고 화질",
+     "disabled": true,
+     "note": ""
+    },
+    "labels": [
+     "내려받는 중… 0%",
+     "… 42 progress labels …",
+     "구성하는 중…",
+     "최고 화질"
+    ],
+    "progress_never_went_back": true,
+    "server_log": [
+     "11460ms ward-room-full.0.spz: slow delivery starts (14658973 bytes)",
+     "11496ms ward-room-full.1.spz: served normally",
+     "17494ms ward-room-full.0.spz: delivered in full"
+    ]
+   }
+  },
+  "en": {
+   "all_label_changes": [
+    "0ms enabled: Load highest detail",
+    "80ms disabled: Downloading… 0%",
+    "126ms enabled: Did not load. Try again"
+   ],
+   "final": {
+    "ms": 126,
+    "text": "Did not load. Try again",
+    "disabled": false
+   },
+   "room_still_shown": "500k",
+   "server_log_first_attempt": [
+    "1522ms ward-room-full.0.spz: slow delivery starts (14658973 bytes)",
+    "1522ms ward-room-full.1.spz: HTTP 500 (injected, first request only)",
+    "1530ms ward-room-full.0.spz: connection closed by the browser at 0%"
+   ],
+   "pressed_again": {
+    "reached_full_detail": true,
+    "end": {
+     "detail": "full",
+     "text": "Highest detail",
+     "disabled": true,
+     "note": ""
+    },
+    "labels": [
+     "Downloading… 0%",
+     "… 49 progress labels …",
+     "Building…",
+     "Highest detail"
+    ],
+    "progress_never_went_back": true,
+    "server_log": [
+     "11156ms ward-room-full.0.spz: slow delivery starts (14658973 bytes)",
+     "11190ms ward-room-full.1.spz: served normally",
+     "17168ms ward-room-full.0.spz: delivered in full"
+    ]
+   }
+  }
+ },
+ "no_fault_through_the_main_page_dialog_on_wrangler_dev": [
+  {
+   "lang": "ko",
+   "main": {
+    "verdict": "ok",
+    "hero": "검증됨"
+   },
+   "offered": true,
+   "labelsSeen": [
+    "내려받는 중… N%",
+    "구성하는 중…"
+   ],
+   "finishedAsHighestDetail": true
+  },
+  {
+   "lang": "en",
+   "main": {
+    "verdict": "ok",
+    "hero": "VERIFIED"
+   },
+   "offered": true,
+   "labelsSeen": [
+    "Downloading… N%",
+    "Building…"
+   ],
+   "finishedAsHighestDetail": true
+  }
+ ]
+}

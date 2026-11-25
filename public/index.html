@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testied — sealed evidence ledger for medical records</title>
+  <meta name="description" content="Testied seals the medical records of a fall, a restraint or a delivery as they are made, so anyone can later prove the record was never altered.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ko" href="/ko/">
+  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+  <meta property="og:title" content="Testied — prove your medical records were never altered">
+  <meta property="og:description" content="Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.">
+  <meta property="og:image" content="/scene/ward-room.webp">
+<!-- group-switcher:assets --><link rel="stylesheet" href="assets/group-switcher.40bc00c522e9.css"><script src="assets/group-switcher.d40cf9207b86.js" defer></script><!-- group-switcher:assets:end -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap group-switcher-header group-switcher-header--testied">
+      <a class="brand" href="/" aria-label="Testied home">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="6.5" fill="#222f30" stroke="#4d5757"/><path d="M10.6 15.6 8.4 23.6l3.1-1.4 1.6 2.7 1.4-8.1z" fill="#cef79e"/><path d="M17.4 15.6l2.2 8-3.1-1.4-1.6 2.7-1.4-8.1z" fill="#cef79e"/><circle cx="14" cy="11.4" r="6.6" fill="#fff"/><circle cx="14" cy="11.4" r="5.2" fill="none" stroke="#222f30" stroke-width=".9" stroke-dasharray="1.2 1.05"/><path d="M11.4 9.3h5.2M14 9.3v5" stroke="#222f30" stroke-width="1.9" stroke-linecap="round"/></svg>
+        Testied
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#tamper">Tamper test</a>
+        <a href="#scope">What it seals</a>
+        <a href="#status">Measured and planned</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="header-right group-switcher-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="/" hreflang="en" lang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/ko/" hreflang="ko" lang="ko">KR</a>
+        </div>
+        <!-- group-switcher:start --><details class="group-switcher group-switcher--testied" data-group-switcher data-group-site="testied" data-notr><summary class="group-switcher__summary"><span data-group-label>Group</span><svg class="group-switcher__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></summary><nav class="group-switcher__panel" data-group-navigation aria-label="Medical research family sites"><ul class="group-switcher__list"><li class="group-switcher__item"><a class="group-switcher__link" href="https://galenos.risconlabs.com/" data-group-href-en="https://galenos.risconlabs.com/" data-group-href-ko="https://galenos.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="GALENOS" aria-label="GALENOS — opens in a new tab"><span>GALENOS</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://iatheon.risconlabs.com/?lang=en" data-group-href-en="https://iatheon.risconlabs.com/?lang=en" data-group-href-ko="https://iatheon.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="IATHEON" aria-label="IATHEON — opens in a new tab"><span>IATHEON</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://noematheon.risconlabs.com/" data-group-href-en="https://noematheon.risconlabs.com/" data-group-href-ko="https://noematheon.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="NOEMATHEON" aria-label="NOEMATHEON — opens in a new tab"><span>NOEMATHEON</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://hebe.risconlabs.com/?lang=en" data-group-href-en="https://hebe.risconlabs.com/?lang=en" data-group-href-ko="https://hebe.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="HEBE" aria-label="HEBE — opens in a new tab"><span>HEBE</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://apostolus.risconlabs.com/" data-group-href-en="https://apostolus.risconlabs.com/" data-group-href-ko="https://apostolus.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="APOSTOLUS" aria-label="APOSTOLUS — opens in a new tab"><span>APOSTOLUS</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="/" data-group-href-en="/" data-group-href-ko="/ko/" aria-current="page"><span>Testied</span><span class="group-switcher__current" data-group-current>Current</span></a></li></ul><a class="group-switcher__directory" href="https://galenos.risconlabs.com/about/#group-map" data-group-href-en="https://galenos.risconlabs.com/about/#group-map" data-group-href-ko="https://galenos.risconlabs.com/kr/about/#group-map" target="_blank" rel="noopener noreferrer" data-group-new-tab aria-label="Group directory — opens in a new tab"><span data-group-directory>Group directory</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></nav></details><!-- group-switcher:end --><details class="menu">
+          <summary>Menu</summary>
+          <nav class="menu-panel" aria-label="Menu">
+            <a href="#how">How it works</a>
+        <a href="#tamper">Tamper test</a>
+        <a href="#scope">What it seals</a>
+        <a href="#status">Measured and planned</a>
+        <a href="#proves">What it proves</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+          </nav>
+        </details>
+        <a class="btn btn-primary btn-small header-cta" href="#tamper">Try the tamper test</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"><img src="/scene/hero-ward-1280.webp" srcset="/scene/hero-ward-1280.webp 1280w, /scene/hero-ward-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high"></div>
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title">Prove your medical records were never altered.</h1>
+          <p class="lede">Testied seals the medical record of a fall, a restraint or a delivery as each entry is made, the unfavourable entries included. That is why a court can rely on the favourable ones, and why a fetal monitoring gap stands as exactly 6 minutes, not the worst a court might assume. Years later, any change still shows.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tamper">Try to alter a sealed record</a>
+            <a class="btn btn-secondary" href="#how">How sealing works</a>
+          </div>
+          <p class="hero-note">The sample incident on this page is synthetic, and the time between its steps was shortened for the demo: it was sealed in real time over 60.8 seconds. Its hashes, signatures and FreeTSA time stamps are real. Your browser re-checks every hash and signature, and that each time stamp names its record; the time-stamp authority's own signature is checked offline, as shown at the end of the page.</p>
+        </div>
+
+        <article class="incident" aria-labelledby="incident-title">
+          <div class="incident-head">
+            <div>
+              <h2 class="incident-title" id="incident-title">Incident INC-SAMPLE-0001</h2>
+              <p class="incident-sub">Ward 3 · Bed 302B · synthetic</p>
+            </div>
+            <span class="ledger-actions">
+              <span class="status" id="hero-status" role="status" tabindex="-1">Checking…</span>
+              <span hidden><button class="btn btn-secondary btn-small" id="ward-retry" type="button" aria-describedby="hero-status">Retry</button></span>
+            </span>
+          </div>
+          <figure class="scene">
+            <img src="/scene/ward-room.webp" width="1600" height="582" alt="Generated image of an empty single-bed hospital room at night with a lamp on the bedside cabinet.">
+            <button class="scene-enter" type="button" data-open-room="ward">Walk into the room <span>3D · about 2.6 MB, then 7.7 MB sharper <span class="pc-only">(highest detail, 29.3 MB, only if you ask)</span></span></button>
+            <figcaption>Synthetic room · generated with World Labs</figcaption>
+          </figure>
+          <ol class="timeline" id="hero-timeline">
+            <li><span class="t">21:34:52<small>+0.0 s</small></span><span class="what">Bed-exit alarm<small>Radar sensor output, as sent</small></span><span class="seal" data-state="pending">Checking…</span></li>
+            <li><span class="t">21:35:12<small>+19.4 s</small></span><span class="what">Nurse at bedside<small>Registered nurse · 19.4 s after the alarm</small></span><span class="seal" data-state="pending">Checking…</span></li>
+            <li><span class="t">21:35:38<small>+45.4 s</small></span><span class="what">Restraint decision<small>Not used; alternatives documented</small></span><span class="seal" data-state="pending">Checking…</span></li>
+            <li><span class="t">21:35:53<small>+60.8 s</small></span><span class="what">Guardian notified<small>Message receipt sealed</small></span><span class="seal" data-state="pending">Checking…</span></li>
+          </ol>
+          <div class="incident-foot" id="hero-foot"><span>Re-checking hashes and signatures in your browser…</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="measured" aria-labelledby="measured-title">
+      <div class="wrap">
+        <h2 id="measured-title">Measured<span>9 November 2026</span></h2>
+        <p class="fact"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>27 of 27</strong> integrity tests pass, including an insider re-signing the ledger with a stolen key.</span></p>
+        <p class="fact"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>A time stamp from an independent authority</strong> on every record, checked against the authority's own root certificate.</span></p>
+        <p class="fact"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>A signature kept apart from the records</strong>: the ledger will not open if the signing-key file sits in its own folder.</span></p>
+        <p class="fact"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Restraint documentation</strong> follows Article 39-7 and Annex 7 of the Enforcement Rule of Korea's Medical Service Act; missing required items are sealed as gaps.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="why-title">The medical record is examined years after it was written.</h2>
+          <p class="intro">When a patient's family files a claim or an auditor asks, the question is rarely what happened in general. It is what was documented, when, and whether anyone altered it since. Courts weigh the gaps and the times of entry.</p>
+        </div>
+        <div>
+          <ul class="cases">
+            <li>
+              <span class="court"><strong>Seoul High Court</strong>Reported December 2016</span>
+              <p><span class="gap">105 minutes</span> with no fetal heart rate monitoring or nursing documentation in the delivery room weighed against the hospital. <a href="https://medicaltimes.com/Main/News/NewsView.html?ID=1108835" target="_blank" rel="noopener noreferrer">Report</a></p>
+            </li>
+            <li>
+              <span class="court"><strong>Busan District Court</strong>Reported December 2022</span>
+              <p>After an inpatient fall, the court limited the hospital director’s liability to <span class="gap">60%</span>. <a href="https://www.newsis.com/view/NISX20221230_0002142929" target="_blank" rel="noopener noreferrer">Report</a></p>
+            </li>
+            <li>
+              <span class="court"><strong>Seoul Central District Court</strong>Reported November 2025</span>
+              <p>A caesarean performed <span class="kept">25 minutes</span> after documented bradycardia was held appropriate, and a claim of about $1.1 million was dismissed. The times were on record. <a href="https://www.medicaltimes.com/Users/News/NewsView.html?ID=1166122" target="_blank" rel="noopener noreferrer">Report</a></p>
+            </li>
+          </ul>
+          <p class="hero-note">The caesarean claim is shown as an approximate U.S. dollar equivalent using the <a href="https://www.federalreserve.gov/releases/h10/hist/dat00_ko.htm" target="_blank" rel="noopener noreferrer">Federal Reserve exchange rate for 6 November 2026</a>.</p>
+          <p class="hero-note">As reported in Korean medical and legal press. In the first case the missing record weighed against the hospital; in the last, the times were on record. Sealing puts every chart where the last one stood: each entry on record with its time, and provably unchanged since. Testied does not make a record complete. It makes a record provable, including what is missing from it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">Sealed when it happens. Proven from outside the hospital.</h2>
+        <p class="intro">Testied makes no sensors and interprets no clinical data. It takes events from the systems already at the bedside and seals them in the order they occurred. The values below are from the sample incident.</p>
+        <ol class="pipeline">
+          <li>
+            <div class="step-mark"><span class="dot">1</span><span class="rail"></span></div>
+            <h3>Capture</h3>
+            <p>Bed-exit radar, nurse call, badge readers and the EMR send events as they happen. Each is kept exactly as the vendor sent it.</p>
+            <pre class="snippet"><span class="k">event</span>  <span class="v">BED_EXIT_DETECTED</span>
+<span class="k">source</span> bed-exit radar
+<span class="k">time</span>   <span class="v">21:34:52</span></pre>
+          </li>
+          <li>
+            <div class="step-mark"><span class="dot">2</span><span class="rail"></span></div>
+            <h3>Seal</h3>
+            <p>Each record is hashed into a chain with the one before it and signed with an Ed25519 key kept apart from the ledger.</p>
+            <pre class="snippet"><span class="k">prev</span> cdc44d…
+<span class="k">hash</span> <span class="v">7b451a…</span>
+<span class="k">sig</span>  ed25519 715e85f8…</pre>
+          </li>
+          <li>
+            <div class="step-mark"><span class="dot">3</span><span class="rail"></span></div>
+            <h3>Stamp</h3>
+            <p>An independent RFC 3161 authority signs each record's hash. A record altered later gets a late stamp, and verification reports it.</p>
+            <pre class="snippet"><span class="k">tsa</span>     FreeTSA
+<span class="k">genTime</span> <span class="v">21:35:13</span>
+<span class="k">lag</span>     +0.3 s</pre>
+          </li>
+          <li>
+            <div class="step-mark"><span class="dot">4</span><span class="rail"></span></div>
+            <h3>Checkpoint</h3>
+            <p>The head of the chain, signed and stamped, goes to parties outside the hospital. Any alteration before a checkpoint fails verification, even with the key.</p>
+            <pre class="snippet"><span class="k">head</span> seq 4 · <span class="v">baf6e0…</span>
+<span class="k">sent</span> guardian, insurer
+<span class="k">tsa</span>  21:35:54</pre>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="tamper" aria-labelledby="tamper-title">
+      <div class="wrap">
+        <h2 id="tamper-title">Try to alter a sealed record.</h2>
+        <p class="intro">This is the incident from the top of the page, with its real hashes, signatures and time stamps. Change anything below and your browser re-checks the whole chain, the way an expert witness would.</p>
+        <div class="tamper">
+          <div class="panel">
+            <div class="panel-head"><h3>Alter the record</h3></div>
+            <div class="edits">
+              <div class="edit">
+                <label for="edit-arrival">Nurse arrival, seconds after the alarm</label>
+                <span class="hint" id="hint-arrival">Record 2. Make the response look faster.</span>
+                <div class="field"><input id="edit-arrival" type="number" inputmode="decimal" step="0.1" min="0" aria-describedby="hint-arrival" disabled><span class="unit">s</span></div>
+              </div>
+              <div class="edit">
+                <span class="label" id="label-restraint">Restraint decision</span>
+                <span class="hint">Record 3. Change what was decided.</span>
+                <label class="switch"><input id="edit-restraint" type="checkbox" aria-describedby="label-restraint" disabled> A restraint was applied</label>
+              </div>
+              <div class="edit">
+                <label for="edit-message">Message sent to the guardian</label>
+                <span class="hint" id="hint-message">Record 4. Change what the family was told.</span>
+                <div class="field"><input id="edit-message" type="text" aria-describedby="hint-message" disabled></div>
+              </div>
+            </div>
+            <div class="edit-actions">
+              <button class="btn btn-secondary btn-small" id="btn-insider" type="button" disabled>Recompute hashes without the key</button>
+              <button class="btn btn-secondary btn-small" id="btn-keyholder" type="button" disabled>Rewrite with the real key</button>
+              <button class="btn btn-secondary btn-small" id="btn-restore" type="button" disabled>Restore the original</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>What your browser checked</h3></div>
+            <p class="verdict" id="verdict" aria-live="polite">Checking…</p>
+            <div class="table-scroll">
+              <table class="checks">
+                <thead><tr><th scope="col">#</th><th scope="col">Record</th><th scope="col">Content hash</th><th scope="col">Link to previous</th><th scope="col">Signature</th><th scope="col">Time stamp</th></tr></thead>
+                <tbody id="checks-body"></tbody>
+              </table>
+            </div>
+            <p class="panel-note">Your browser checks every hash, link and Ed25519 signature, that each FreeTSA token names its record, and when it was issued. The authority's own signature on a token is checked with OpenSSL: download one and follow the steps at the end of the page. The authority gives its time to the whole second, and its clock and the hospital's are not exactly in step, so a stamp can read a fraction of a second before its entry, as record 3 does (−0.2 s). The page shows the values exactly as recorded.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="scope" aria-labelledby="scope-title">
+      <div class="wrap">
+        <h2 id="scope-title">It records. It never interprets.</h2>
+        <p class="intro">Designed as record-sealing software. Its regulatory classification has not yet been confirmed by Korea's Ministry of Food and Drug Safety.</p>
+        <div class="two-lists">
+          <div>
+            <h3>What Testied seals</h3>
+            <p class="sub">From systems already in the room, in the order things happened.</p>
+            <ul class="ticks yes">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sensor events, exactly as the vendor sent them</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Staff arrival at the bedside, how it was verified, and actions taken<small>Badge reads and nurse-call cancels count as evidence; manually entered times are marked as entered.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Restraint orders, consent, observations and release, item by item under Annex 7 of the Enforcement Rule<small><span class="gap-chip">consent document: missing — sealed as a gap</span></small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guardian notifications with their message receipts</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shift handovers and who was on duty</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>What it never does</h3>
+            <p class="sub">So the record stays neutral, and courts can trust it.</p>
+            <ul class="ticks no">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Interpret sensor data, predict falls or detect delirium</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Raise clinical alerts or give treatment advice</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Fill a missing item with a default<small>A blank stays blank, and is sealed as blank.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trust its own clock, keys or storage<small>Time, keys and checkpoints come from outside the ledger.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keep video or audio from the room</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="scope-coverage">
+          <h3 id="scope-coverage-title">Hospital departments</h3>
+          <table class="ledger-table scope-table" aria-labelledby="scope-coverage-title" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Department</th><th scope="col" role="columnheader">Records</th><th scope="col" role="columnheader">Related Korean rules</th><th scope="col" role="columnheader">Status</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="#tamper">Ward fall response</a></th>
+                <td role="cell">Bed-exit alarm, nurse arrival and response</td>
+                <td role="cell"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1028698869" target="_blank" rel="noopener">Medical Service Act, Art. 22</a><small>Clinical chart entries</small></td>
+                <td role="cell" class="state-measured">Sealed sample available</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="#rooms-ltc-title">Long-term care ward</a></th>
+                <td role="cell">Shift handover, bed-exit alarm and bedside response</td>
+                <td role="cell"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1028698869" target="_blank" rel="noopener">Medical Service Act, Art. 22</a><small>Clinical chart entries</small></td>
+                <td role="cell" class="state-measured">Sealed sample available</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="#delivery">Delivery room</a></th>
+                <td role="cell">Fetal monitoring, caesarean decision, consent and delivery</td>
+                <td role="cell"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1028698869" target="_blank" rel="noopener">Medical Service Act, Art. 22</a></td>
+                <td role="cell" class="state-measured">Sealed sample available</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="#cctv-sample">Operating room · CCTV</a></th>
+                <td role="cell">Operative events, video file hash, capture and retention times</td>
+                <td role="cell"><a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=290667" target="_blank" rel="noopener">Medical Service Act, Art. 38-2</a><br><a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=286963" target="_blank" rel="noopener">Enforcement Rule, Art. 39-14</a></td>
+                <td role="cell" class="state-measured">Sealed sample available</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="#rooms-restraint-title">Observation room</a></th>
+                <td role="cell">Restraint order, consent, observations and release</td>
+                <td role="cell"><a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=286963" target="_blank" rel="noopener">Medical Service Act Enforcement Rule, Annex 7</a></td>
+                <td role="cell" class="state-measured">Sealed sample available</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="#rooms-seclusion-title">Psychiatric seclusion room</a></th>
+                <td role="cell">Seclusion order, start, observations and end</td>
+                <td role="cell"><a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=285743" target="_blank" rel="noopener">Mental Health Welfare Act Enforcement Rule, Art. 51</a></td>
+                <td role="cell" class="state-measured">Sealed sample available</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Emergency department</th>
+                <td role="cell">Times of arrival, triage and first examination</td>
+                <td role="cell"><a href="https://law.go.kr/admRulLsInfoP.do?admRulSeq=2100000234560" target="_blank" rel="noopener">Korean emergency patient triage notice, Art. 8</a><small>Triage register and reporting</small></td>
+                <td role="cell" class="state-planned">In design</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Controlled medication management</th>
+                <td role="cell">Administration, on-site disposal of residual doses and who witnessed it</td>
+                <td role="cell"><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031762395" target="_blank" rel="noopener">Narcotics Control Act, Art. 11</a><small>Statutory handling reports</small></td>
+                <td role="cell" class="state-planned">In design</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="delivery" aria-labelledby="delivery-title">
+      <div class="wrap">
+        <div class="ob-head">
+          <div>
+            <h2 id="delivery-title">One delivery, 27 records, sealed as they happened.</h2>
+            <p class="intro">A synthetic emergency caesarean, sealed in real time on 9 November 2026 with the production delivery module: 27 records over 33 minutes, each with a FreeTSA time stamp. Fourteen are one-minute CTG segments holding every 4 Hz sample; the rest are a monitoring gap sealed as its own record, the caesarean decision, consent, nine anaesthesia-depth EEG readings and the delivery. Your browser re-checks all 27 records here. From 27 May 2027, Article 56 of Korea's Medical Dispute Act (added by Act No. 21694) bars prosecution of clinicians for accidents in high-risk essential care, childbirth included, once full damages are paid. It does not apply where, among other things, medically necessary monitoring was omitted, risks were not explained or consent not obtained, or the accident was not explained to the patient or family afterwards. Each of those has to be shown from the record.</p>
+          </div>
+        </div>
+        <article class="incident ob-card" aria-labelledby="ob-card-title">
+          <div class="incident-head">
+            <div>
+              <h3 class="incident-title" id="ob-card-title">Delivery OB-SAMPLE-0001</h3>
+              <p class="incident-sub">LDR-2 · emergency caesarean · synthetic</p>
+            </div>
+            <span class="ledger-actions">
+              <span class="status" id="ob-status" role="status" tabindex="-1">Checking…</span>
+              <span hidden><button class="btn btn-secondary btn-small" id="ob-retry" type="button" aria-describedby="ob-status">Retry</button></span>
+            </span>
+          </div>
+          <figure class="scene">
+            <img src="/scene/delivery-room.webp" width="1600" height="582" loading="lazy" alt="Generated image of an empty labour and delivery room at night with a delivery bed and a fetal monitor cart.">
+            <button class="scene-enter" type="button" data-open-room="delivery">Walk into the delivery room <span>3D · about 2.5 MB, then 7.4 MB sharper <span class="pc-only">(highest detail, 28.3 MB, only if you ask)</span></span></button>
+            <figcaption>Synthetic room · generated with World Labs</figcaption>
+          </figure>
+          <figure class="ctg">
+            <div class="ctg-chart" id="ob-chart"></div>
+            <figcaption>Drawn from the sealed records only. A missing sample breaks the line; nothing is interpolated. Synthetic case.</figcaption>
+          </figure>
+          <div class="ob-facts">
+            <div class="ob-fact" id="ob-ddi" data-state="pending"><h4>Decision-to-delivery</h4><p class="v">…</p><p class="d"></p></div>
+            <div class="ob-fact" id="ob-gap" data-state="pending"><h4>Fetal monitoring gap</h4><p class="v">…</p><p class="d"></p></div>
+            <div class="ob-fact" id="ob-consent" data-state="pending"><h4>Consent signed</h4><p class="v">…</p><p class="d"></p></div>
+          </div>
+          <div class="ob-try">
+            <p><strong>Try it:</strong> move the decision five minutes earlier, as a late entry written afterwards could. The sealed hash no longer matches, and the decision-to-delivery interval can no longer be relied on.</p>
+            <div class="ledger-actions">
+              <button class="btn btn-secondary btn-small" id="ob-backdate" type="button" disabled>Backdate the decision by 5 minutes</button>
+              <button class="btn btn-secondary btn-small" id="ob-restore" type="button" disabled>Restore</button>
+              <a class="ob-download" href="/data/delivery-sample.json" download="testied-delivery-sample.json">Download the delivery ledger</a>
+            </div>
+          </div>
+        </article>
+        <details class="ob-eeg">
+          <summary>Anaesthesia-depth EEG output, as the device sent it (9 records)</summary>
+          <p><span id="ob-eeg-device"></span></p>
+          <table class="checks"><thead><tr><th scope="col">#</th><th scope="col">Time</th><th scope="col">Output as sent</th><th scope="col">Seal</th></tr></thead><tbody id="ob-eeg-body"></tbody></table>
+        </details>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="rooms" aria-labelledby="rooms-title">
+      <div class="wrap">
+        <h2 id="rooms-title">Four more rooms with sealed records.</h2>
+        <p class="intro">Explore a long-term care ward, an observation room, an operating room and a psychiatric seclusion room. The cases are synthetic. Your browser checks the sealed records and displays their status on each room's pins.</p>
+        <div class="rooms-grid">
+          <article class="incident room-card" aria-labelledby="rooms-ltc-title">
+            <div class="incident-head">
+              <div>
+                <h3 class="incident-title" id="rooms-ltc-title">Room 405, multi-bed ward</h3>
+                <p class="incident-sub">Long-term care · night · synthetic</p>
+              </div>
+              <span class="status" id="rooms-ltc-status" role="status">Checking…</span>
+            </div>
+            <figure class="scene">
+              <img src="/scene/ltc-room.webp" width="1600" height="582" loading="lazy" alt="Generated image of a long-term care hospital ward at night with several beds separated by curtains.">
+              <button class="scene-enter" type="button" data-open-room="ltc">Walk into the ward <span>3D · about 2.6 MB, then 7.5 MB sharper <span class="pc-only">(highest detail, 28.5 MB, only if you ask)</span></span></button>
+              <figcaption>Synthetic room · generated with World Labs</figcaption>
+            </figure>
+            <p class="room-note">Night-shift handover, a bed-exit alarm, the caregiver at the bedside in 38 s and the nurse in 1 min 42 s, then the guardian notified.</p>
+          </article>
+          <article class="incident room-card" aria-labelledby="rooms-restraint-title">
+            <div class="incident-head">
+              <div>
+                <h3 class="incident-title" id="rooms-restraint-title">Observation room OBS-1</h3>
+                <p class="incident-sub">Wrist restraint · 31 minutes · synthetic</p>
+              </div>
+              <span class="status" id="rooms-restraint-status" role="status">Checking…</span>
+            </div>
+            <figure class="scene">
+              <img src="/scene/restraint-room.webp" width="1600" height="582" loading="lazy" alt="Generated image of a small observation room at night with one hospital bed and soft wrist restraint straps on the sheet.">
+              <button class="scene-enter" type="button" data-open-room="restraint">Walk into the observation room <span>3D · about 2.6 MB, then 7.6 MB sharper <span class="pc-only">(highest detail, 28.9 MB, only if you ask)</span></span></button>
+              <figcaption>Synthetic room · generated with World Labs</figcaption>
+            </figure>
+            <p class="room-note">A restraint order with every item Annex 7 requires, the guardian’s consent, observations every 15 minutes, release, then the guardian notified.</p>
+          </article>
+          <article class="incident room-card" aria-labelledby="rooms-or-title">
+            <div class="incident-head">
+              <div>
+                <h3 class="incident-title" id="rooms-or-title">Operating room OR-1</h3>
+                <p class="incident-sub">Emergency caesarean · synthetic</p>
+              </div>
+              <span class="status" id="rooms-or-status" role="status">Checking…</span>
+            </div>
+            <figure class="scene">
+              <img src="/scene/or-room.webp" width="1600" height="582" loading="lazy" alt="Generated image of an empty operating room with an operating table, an anaesthesia machine and an infant warmer.">
+              <button class="scene-enter" type="button" data-open-room="or">Walk into the operating room <span>3D · about 2.6 MB, then 7.4 MB sharper <span class="pc-only">(highest detail, 28.3 MB, only if you ask)</span></span></button>
+              <figcaption>Synthetic room · generated with World Labs</figcaption>
+            </figure>
+            <p class="room-note">Anaesthesia-depth EEG output as the device sent it, and a decision-to-delivery interval of 12.8 minutes. <a href="#cctv-sample">Check the separate CCTV file seal.</a></p>
+          </article>
+          <article class="incident room-card" aria-labelledby="rooms-seclusion-title">
+            <div class="incident-head">
+              <div>
+                <h3 class="incident-title" id="rooms-seclusion-title">Psychiatric seclusion room</h3>
+                <p class="incident-sub">Seclusion record · synthetic</p>
+              </div>
+              <span class="status" id="rooms-seclusion-status" role="status">Checking…</span>
+            </div>
+            <figure class="scene">
+              <img src="/scene/seclusion-room.webp" width="1600" height="582" loading="lazy" alt="Generated image of an empty psychiatric seclusion room with a bed and a door.">
+              <button class="scene-enter" type="button" data-open-room="seclusion">Walk into the seclusion room <span>3D scene · about 1.1 MB, then 7.3 MB sharper <span class="pc-only">(highest detail, 27.7 MB, only if you ask)</span></span></button>
+              <figcaption>Synthetic room · generated with World Labs</figcaption>
+            </figure>
+            <p class="room-note">A psychiatrist's order, the start, observation and end of seclusion, and notification of the guardian. <a href="/data/seclusion-sample.json" download>Download the sealed sample (JSON).</a></p>
+          </article>
+        </div>
+        <div class="cctv-sample" id="cctv-sample">
+          <div>
+            <h3 id="cctv-sample-title">Operating room CCTV file seal</h3>
+            <p>This demo seals the start and end of a simulated recording, the synthetic MP4's SHA-256 and duration, and the start of its retention record. The file hash lets you check whether the video bytes still match.</p>
+            <p>The original video stays at the hospital in this design. The hash is supporting evidence for integrity. Hospitals remain responsible for statutory retention and safeguards. This demo works with a file export.</p>
+            <p>The browser checks record hashes and signatures and whether the time-stamp tokens point to those hashes. Use the <a href="#offline-verification">independent verifier</a> to check the time-stamping authority’s signature.</p>
+          </div>
+          <div class="cctv-verification">
+            <span class="status" id="rooms-cctv-status" role="status">Checking…</span>
+            <div class="cctv-actions">
+              <a href="/media/or-cctv-sample.mp4" download>Download the synthetic video (MP4)</a>
+              <a href="/data/cctv-sample.json" download>Download the sealed ledger (JSON)</a>
+              <button class="btn btn-secondary btn-small" id="cctv-check" type="button" hidden>Check the site's sample hash</button>
+            </div>
+            <code id="cctv-sha256"></code>
+            <p id="cctv-check-result" role="status"></p>
+            <div class="cctv-file-check" id="cctv-file-check" hidden>
+              <label for="cctv-file">Compare a downloaded sample video</label>
+              <input type="file" id="cctv-file" accept="video/mp4,.mp4" aria-describedby="cctv-file-note">
+              <p id="cctv-file-note">Select the downloaded synthetic MP4 to compare it with the sealed hash. The file stays on your device.</p>
+              <p id="cctv-file-result" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <h2 id="status-title">What is measured, and what is still a plan.</h2>
+        <p class="intro">Every figure on this site is either measured, with its date, or marked as planned. Nothing here is a customer, a certification or a clinical outcome, because none exist yet.</p>
+        <table class="ledger-table">
+          <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Integrity test suite</td><td class="state-measured">Measured</td><td>27 of 27 passing on 9 November 2026 (sealing core 21, delivery module 6)<small>Outside edits, insider re-signing, late re-stamping, rewrites after a checkpoint, deletions, forged checkpoints, concurrent writers, time-stamp outages.</small></td></tr>
+            <tr><td>Independent time stamps</td><td class="state-measured">Measured</td><td>Token from FreeTSA verified against its root, 9 November 2026</td></tr>
+            <tr><td>The sample on this page</td><td class="state-measured">Measured</td><td>4 records sealed with the production code and FreeTSA, re-checked in your browser</td></tr>
+            <tr><td>Batch stamping</td><td class="state-planned">Planned</td><td>One time stamp per minute of events through a Merkle tree, for hospitals with thousands of beds</td></tr>
+            <tr><td>Korean time-stamp authority</td><td class="state-review">Under review</td><td>A recognised Korean authority for hospital use; this site uses FreeTSA</td></tr>
+            <tr><td>More than one authority</td><td class="state-planned">Planned</td><td>Each record stamped by two or more independent authorities</td></tr>
+            <tr><td>Long-term re-stamping</td><td class="state-planned">Planned</td><td>Stamping the tokens again before an authority's certificate or algorithm ages, so records stay verifiable for as long as they must be kept</td></tr>
+            <tr><td>Remote signing via Testied-held key service (standard plans)</td><td class="state-planned">Planned</td><td>On Care Ledger and Delivery Ledger the ledger runs on the hospital's server and sends each record's hash to a Testied key management service, kept apart from the ledger, which signs it and keeps its own log of every hash it signed<small>This demo signs with a public demo key file.</small></td></tr>
+            <tr><td>Delivery-room records</td><td class="state-measured">Measured</td><td>A synthetic emergency caesarean: 27 records sealed in real time with FreeTSA on 9 November 2026, re-checked in your browser<small>14 one-minute CTG segments, a sealed monitoring gap, caesarean decision, consent, 9 anaesthesia-depth EEG readings as sent, delivery. Not yet connected to hospital devices.</small></td></tr>
+            <tr><td>CTG waveform files</td><td class="state-planned">Planned</td><td>Sealing the fetal monitor's own export file for each segment, with its hash in the ledger<small>Today each one-minute segment seals its 240 fetal heart rate and contraction samples at 4 Hz, as received.</small></td></tr>
+            <tr><td>Correction records</td><td class="state-planned">Planned</td><td>A record format that names the entry it corrects and why<small>Today a correction is added as a new record, and the original stays in the chain.</small></td></tr>
+            <tr><td>Security certification</td><td class="state-planned">Planned</td><td>ISMS-P in Korea, SOC 2 in the United States</td></tr>
+            <tr><td>Integrations</td><td class="state-planned">Planned</td><td>EMR, nurse call and bed-exit sensor vendors</td></tr>
+            <tr><td>United States rules</td><td class="state-planned">Planned</td><td>Restraint and seclusion records under 42 CFR 482.13</td></tr>
+            <tr><td>First hospitals</td><td class="state-target">Target</td><td>Pilots with Korean obstetric and long-term care hospitals</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="proves" aria-labelledby="proves-title">
+      <div class="wrap">
+        <h2 id="proves-title">What a seal proves, and what it doesn't.</h2>
+        <p class="intro">A seal answers two questions: has this entry changed since it was made, and when was it made? Here is what follows from that, and what does not.</p>
+        <div class="about faq">
+          <div>
+            <h3>Does a seal prove the chart is true?</h3>
+            <p>No. It proves the entry is unchanged since it was sealed, and when it was sealed. Whether the content was right is still for clinicians and the court to judge; Testied never interprets it.</p>
+          </div>
+          <div>
+            <h3>What if a device was wrong before sealing?</h3>
+            <p>Device data is sealed exactly as received, with a hash of what arrived, so a sensor error stays the device's error, and any later change by staff shows. A pause in fetal monitoring is sealed as its own gap record, a missing required item as a listed gap, and a late entry carries its real entry time.</p>
+          </div>
+          <div>
+            <h3>Could someone keep a second, cleaner ledger?</h3>
+            <p>They could start one, but it would not match. At the incident, the head of the chain is signed, time-stamped and handed to outside parties such as the guardian and the insurer, and those copies pin one history. Every record's time stamp also names that record's own hash, so a rebuilt ledger fails on both.</p>
+          </div>
+          <div>
+            <h3>What about a note written late in an emergency?</h3>
+            <p>The time of the event and the time of entry are both sealed. An honest late note is provable as “written at 23:10 and unchanged since”, and verification lists it as a late entry instead of hiding it. A correction is added as a new record and the original stays in the chain; a dedicated correction format is planned.</p>
+          </div>
+          <div>
+            <h3>Isn't the EMR's audit trail enough?</h3>
+            <p>The EMR's change history is controlled by the hospital and the EMR vendor it pays. A Testied record can be checked without either: the file, a public key and standard tools are enough. It also puts sensor, nurse-call, badge and EMR events on one timeline; the connections to those systems are planned.</p>
+          </div>
+          <div>
+            <h3>Who holds the signing key?</h3>
+            <p>On Care Ledger and Delivery Ledger the ledger runs on the hospital's own server, so the full records never leave the hospital. A planned remote signing service is designed to keep the signing key separate from the ledger and enforce authenticated chain-head progression with its own audit log. Once an outside party such as a guardian or insurer retains an independent checkpoint, even a party holding the signing key cannot silently rewrite records covered by that checkpoint. On Enterprise the key can sit in the hospital's own HSM or cloud KMS, kept apart from the ledger. A verified TSA token proves that a digest existed by the token's issuance time, not when an event occurred. This demo signs with a public demo key file; remote signing is planned.</p>
+          </div>
+          <div>
+            <h3>What does sealing send outside?</h3>
+            <p>Only hashes. On Care Ledger and Delivery Ledger the ledger runs on the hospital's server, so the records themselves stay there. A time-stamp request carries the record's hash and nothing else, as does a request to Testied's key service for a signature, and a checkpoint is a signed hash of the chain head. “Anyone can verify” means anyone the hospital gives the records to. ISMS-P certification is planned and not yet held.</p>
+          </div>
+          <div>
+            <h3>Which time-stamp authority is used?</h3>
+            <p>This demo uses FreeTSA, a free public authority, so anyone can check its tokens. For hospitals, a recognised Korean authority is under review, and more than one authority per record and re-stamping over the years a record must be kept are planned, as the table above shows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 id="pricing-title">Priced per bed and per delivery room.</h2>
+        <p class="intro">Annual contracts. The first ward runs free for 90 days. Prices exclude VAT and were set on 9 November 2026. They cover sealing, verification and, on Care Ledger and Delivery Ledger, Testied's signing-key service; connecting your EMR, nurse call or sensors, and the other items still marked planned above, are scoped and quoted separately.</p>
+        <div class="plans">
+          <article class="plan" aria-labelledby="plan-care">
+            <h3 id="plan-care">Care Ledger</h3>
+            <p class="plan-for">Wards and long-term care hospitals</p>
+            <p class="price"><span class="amount">$9</span><span class="per">per bed per month</span></p>
+            <p class="price-local">USD list price outside Korea</p>
+            <ul class="ticks yes">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bed-exit, nurse-call, badge and EMR events, sealed as sent<small>Connecting each system is quoted separately.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Restraint orders, consent, observations and release under Annex 7</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guardian notifications with message receipts</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledger on your hospital server; signing key held by Testied in a separate key service, kept apart from the ledger<small>Only record hashes go out to be signed. Remote signing is planned; the demo signs with a public demo key file.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Checkpoints handed to outside parties</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Record bundles for litigation and audits <small>Periodic re-stamping for multi-year archival is planned.</small></span></li>
+            </ul>
+            <a class="btn btn-primary" href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">Start a 90-day pilot</a>
+          </article>
+          <article class="plan" aria-labelledby="plan-ob">
+            <h3 id="plan-ob">Delivery Ledger</h3>
+            <p class="plan-for">Labour and delivery rooms and caesarean ORs</p>
+            <p class="price"><span class="amount">$290</span><span class="per">per delivery room per month</span></p>
+            <p class="price-local">USD list price outside Korea</p>
+            <ul class="ticks yes">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CTG segments, sealed as they are recorded</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fetal monitoring gaps sealed as their own records</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Decision-to-delivery interval from the systems that recorded it</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disclosure and informed consent, with missing items sealed as gaps</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anaesthesia-depth EEG output, sealed exactly as the device sent it</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledger on your hospital server; signing key held by Testied in a separate key service, kept apart from the ledger<small>Only record hashes go out to be signed. Remote signing is planned; the demo signs with a public demo key file.</small></span></li>
+            </ul>
+            <a class="btn btn-primary" href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">Start a 90-day pilot</a>
+          </article>
+          <article class="plan" aria-labelledby="plan-ent">
+            <h3 id="plan-ent">Enterprise</h3>
+            <p class="plan-for">1,000 beds or more</p>
+            <p class="price"><span class="amount">Quote</span><span class="per">per contract</span></p>
+            <p class="price-local">Priced with you</p>
+            <ul class="ticks yes">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Signing key in your own HSM or cloud KMS, kept apart from the ledger (planned)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One time stamp per minute of events, for thousands of beds (planned, not in this demo)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rules for your country, starting with the United States (planned, not in this demo)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your EMR, nurse call and sensor vendors (planned, not in this demo)</span></li>
+            </ul>
+            <a class="btn btn-secondary" href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">Talk to RISCON Labs</a>
+          </article>
+        </div>
+        <p class="hero-note">A 200-bed hospital on Care Ledger pays $21,600 a year at $9 per bed per month, excluding VAT.</p>
+        <p class="hero-note">Contracting party: RISCON Co., Ltd. (주식회사 리스콘 · Business Registration No. 578-88-03643 · CEO Yoon Jeong (Claire) Kang · Busan, Republic of Korea). The contract, the data-processing terms and custody of any signing key Testied holds are its responsibility, and checking a record needs no company at all.</p>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">About Testied</h2>
+        <div class="about">
+          <div>
+            <h3>A company built by SIMUL</h3>
+            <div class="about-copy" data-galenos-copy>
+              <p>Testied is edition 22 of <a href="https://simul.risconlabs.com" target="_blank" rel="noopener noreferrer">SIMUL</a>, a fully orchestrated company built by simul.risconlabs.com. Its people and its office are synthetic. Its product code, its tests and the ledger on this page are real. Checking a Testied record needs neither Testied nor any other company: the files and standard tools are enough, as the <a href="/verify/testied_verify.py" download>standalone verifier</a> described at the end of this page shows.</p>
+              <p data-galenos-affiliation>Testied is a medical-record evidence company in the RISCON Labs family. The affiliated <a href="https://galenos.risconlabs.com/" target="_blank" rel="noopener noreferrer">GALENOS Medical Research</a> group develops disease research and computational tools. Testied remains a separate company focused on sealing and verifying records.</p>
+            </div>
+          </div>
+          <div>
+            <h3>What the room images are</h3>
+            <p>The hospital rooms on this page were generated with the World Labs API from text prompts. They are illustrations. No generated image is used in any check, and no real patient or hospital appears on this site.</p>
+          </div>
+          <div>
+            <h3>Who it is for</h3>
+            <p>Quality and patient-safety directors, nursing leadership, health-information, legal and risk-management staff, and heads of obstetrics who need records that hold up years later, without adding a single click for the nurses who write them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-title">
+      <div class="wrap">
+        <h2 id="close-title">Take the sample home and check it yourself.</h2>
+        <p>The sample ledger contains the records, their signatures and the time-stamp tokens. For an independent check, use a trusted signing public key and the time-stamping authority’s root certificate.</p>
+        <div class="hero-actions">
+          <a class="btn btn-on-dark" href="/data/sample-ledger.json" download="testied-sample-ledger.json">Download the sample ledger</a>
+          <a class="btn btn-ghost-dark" href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">Talk to RISCON Labs about a pilot</a>
+        </div>
+        <details id="offline-verification">
+          <summary>How to verify it without this website</summary>
+          <p>Download the verifier to check the ledger independently, or follow the steps by hand.</p>
+          <ol>
+            <li>Download <a href="/verify/testied_verify.py" download>testied_verify.py</a> (SHA-256 <code class="wrap-anywhere">224bcb7dbb6b888657dda078fd22aaab7b5e7b69a7d76a208e920aef27af0a86</code>) and FreeTSA's root certificate from <a href="https://freetsa.org/files/cacert.pem" target="_blank" rel="noopener noreferrer">freetsa.org</a> (SHA-256 fingerprint <code class="wrap-anywhere">A6:37:9E:7C:EC:C0:5F:AA:3C:BF:07:60:13:D7:45:E3:27:BB:BA:A3:8C:0B:9A:F2:24:69:D4:70:1D:18:AA:BC</code>). It needs Python, the <code>cryptography</code> package and <code>openssl</code>.</li>
+            <li>Run <code class="wrap-anywhere">python3 testied_verify.py testied-sample-ledger.json --key 8245cf25328591adac95b7cdda76e7d856eada030dab2e9883e3c6e285c34b41 --tsa-ca cacert.pem</code>. The key is passed on the command line; the script never trusts the key written in the file. Key fingerprint: <code class="wrap-anywhere">00793eba869f8b5941c3e39582419b53ddc98fa42ea99628cf13bd28b647e844</code>.</li>
+            <li>By hand: for each record, write the header fields <code>event_time_ms, prev_hash, record_type, recorded_time_ms, seq, signer_pubkey_hex, stream_id, subject_id</code> as JSON with sorted keys and no spaces. SHA-256 of <code>RISCON-EVIDENCE-V3</code>, a newline, that header, a newline and <code>payload_json</code> must equal <code>record_hash</code>; <code>prev_hash</code> must equal the hash before it; <code>signature_hex</code> must verify over that hash with Ed25519 and the key above; and <code>openssl ts -verify -digest &lt;record_hash&gt; -token_in -in record.tst -CAfile cacert.pem</code> must say OK for the record's <code>tsa_token_b64</code> saved as a file.</li>
+          </ol>
+          <p>If you already hold a separate signed checkpoint, add <code>--checkpoint checkpoint.json</code>. The verifier reports how far that copy anchors the ledger. An incomplete check is reported separately from a failed check.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Testied · SIMUL edition 22 · built by simul.risconlabs.com · sample data is synthetic</span>
+      <span><a href="/" hreflang="en" lang="en">EN</a> / <a href="/ko/" hreflang="ko" lang="ko">KR</a> · <a href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">RISCON Labs</a></span>
+    </div>
+  </footer>
+
+  <script type="application/json" id="tw-strings">
+{
+ "types": {
+  "T1_SENSOR_EVENT": "Bed-exit alarm",
+  "T2_STAFF_RESPONSE": "Nurse at bedside",
+  "T3_RESTRAINT_DECISION": "Restraint decision",
+  "T4_GUARDIAN_NOTIFICATION": "Guardian notified"
+ },
+ "sub": {
+  "T1_SENSOR_EVENT": "Radar sensor output, as sent",
+  "T2_STAFF_RESPONSE": "{role} · {s} s after the alarm",
+  "restraintUsed": "Applied",
+  "restraintNotUsed": "Not used; alternatives documented",
+  "restraintNotUsedNoAlt": "Not used; no alternatives documented",
+  "deliveredYes": "Message receipt sealed",
+  "deliveredNo": "No message receipt"
+ },
+ "statusOk": "Record signatures checked (TSA offline)",
+ "statusFail": "Changed after sealing",
+ "statusDelayed": "Intact · delayed entry/stamp",
+ "statusWarn": "Partly checked",
+ "sealBroken": "Fails check",
+ "checking": "Checking…",
+ "footOk": "Checked in browser: {n} hashes, {n} links, {s} signatures, embedded checkpoint (verify TSA offline)",
+ "footFail": "This record no longer matches what was sealed. Restore it in the tamper test below.",
+ "keyLabel": "key",
+ "verdictOk": "All {n} records checked in browser: content hashes, chain links, Ed25519 signatures, token imprints, and embedded demo checkpoint. Verify TSA CMS signatures and CA chain offline with testied_verify.py.",
+ "verdictNoEd25519": "Hashes and chain links verified. This browser cannot check Ed25519 signatures; try a current browser.",
+ "verdictPartial": "The browser could not complete all signature, time-stamp or checkpoint checks. Use the independent verifier below.",
+ "verdictEdited": "Record {seq} ({what}) was changed after it was sealed: its content no longer matches its hash, and its time stamp still names the original.",
+ "verdictInsider": "The hashes were recomputed without the signing key: the signatures no longer verify, the time stamps still name the original records, and the checkpoint already handed to the guardian no longer matches.",
+ "pass": "Pass",
+ "fail": "Fails",
+ "notChecked": "Not checked",
+ "whyHash": "Content differs from what was sealed.",
+ "whyLink": "Does not follow the previous record.",
+ "whySig": "The signature does not match this content.",
+ "whyKey": "Signed by an unknown key.",
+ "whyCpSig": "Checkpoint signature invalid.",
+ "whyCpMatch": "The chain no longer ends where the checkpoint says it did.",
+ "tokenCell": "FreeTSA {time} ({lag} s)",
+ "downloadToken": "Download token",
+ "checkpoint": "Checkpoint",
+ "cpOk": "Signed by the published key, time-stamped, and matches record 4",
+ "cpHanded": "Embedded demo checkpoint (external delivery not verified)",
+ "sampleLoading": "Loading the sample…",
+ "loadFailed": "Sample unavailable",
+ "noCrypto": "Browser cannot verify",
+ "verdictKeyholder": "Someone holding the real signing key rewrote record 2 and re-signed everything, so every hash, link and signature passes. It still shows: the new time stamps were issued {m} minutes after the records claim to have been written, and the checkpoint handed out on the night no longer matches.",
+ "whyTokenOther": "Names a different record.",
+ "whyTokenNonce": "Names this record, but its one-time number (nonce) differs from the one stored in the ledger.",
+ "whyTokenUnreadable": "The time stamp cannot be read.",
+ "whyCpTokenOther": "Its time stamp names a different checkpoint.",
+ "whyCpTokenNonce": "Its time stamp names this checkpoint, but the one-time number (nonce) differs from the one stored in the ledger.",
+ "whyTokenLate": "Stamped {m} min after it was written.",
+ "noToken": "No time stamp",
+ "tokenLate": "FreeTSA {time}",
+ "keyMismatch": "The key on this page does not match its fingerprint.",
+ "keyholderLoading": "Loading the rewritten ledger…"
+}
+  </script>
+  <script type="application/json" id="tw-trust">
+  {"keyHex": "8245cf25328591adac95b7cdda76e7d856eada030dab2e9883e3c6e285c34b41", "fingerprint": "00793eba869f8b5941c3e39582419b53ddc98fa42ea99628cf13bd28b647e844"}
+  </script>
+  <script type="application/json" id="ob-strings">
+{
+ "chartTitle": "Fetal heart rate, uterine contractions and anaesthesia-depth EEG output, as sealed",
+ "chartDesc": "Synthetic case. Fetal heart rate and uterine contractions from 14 sealed one-minute CTG segments, a monitoring gap sealed as its own record, the caesarean decision, consent, anaesthesia-depth EEG output from the operating room as the device sent it, and the delivery.",
+ "trackFhr": "Fetal heart rate, bpm",
+ "trackUc": "Uterine contractions, mmHg",
+ "trackEeg": "Anaesthesia-depth EEG, as sent (OR-1)",
+ "gapLabel": "No monitoring · {m} min",
+ "gapSealed": "sealed as a gap",
+ "changed": "changed after sealing",
+ "markDecision": "Caesarean decided",
+ "markConsent": "Consent signed",
+ "markDelivery": "Delivery",
+ "minutes": "{m} min",
+ "ddiAgrees": "Recomputed in your browser from the sealed decision ({a}) and delivery ({b}) times. It matches the value sealed in the delivery record.",
+ "ddiDiffers": "Does not match the {m} min sealed in the delivery record.",
+ "ddiBroken": "A record behind this number fails verification, so the number cannot be relied on.",
+ "gapDetail": "No CTG trace from {a} to {b}. Sealed as its own record, so the gap cannot be filled in later.",
+ "notSigned": "No signature time",
+ "consentDetail": "Disclosed by {who}, {n} items; consent form hash {hash}….",
+ "consentGapsNone": "Nothing missing.",
+ "consentGapsSome": "Missing: {list}.",
+ "consentGaps": {
+  "서명 시각 누락": "signature time",
+  "동의서 해시 누락": "form hash",
+  "보호자 서명 사유 누락": "reason a guardian signed"
+ },
+ "eegDevice": "{vendor}. Values exactly as the device sent them; Testied does not interpret them.",
+ "sealed": "Sealed",
+ "partial": "Not verified",
+ "statusOk": "Verified · {n} records",
+ "statusFail": "Verification failed · {n} records",
+ "statusInvalid": "Ledger verification failed",
+ "statusWarn": "Partly checked",
+ "loading": "Loading ledger…",
+ "loadFailed": "Ledger unavailable"
+}
+  </script>
+  <script type="module" src="/scripts/verifier.js"></script>
+  <script type="module" src="/scripts/delivery.js"></script>
+  <script type="application/json" id="rooms-strings">
+{
+ "statusChecking": "Checking…",
+ "statusOk": "Verified · {n} records",
+ "statusFail": "Verification failed · {n} records",
+ "statusWarn": "Partly checked",
+ "statusInvalid": "Ledger verification failed",
+ "metadataInvalid": "The ledger contains invalid video file information.",
+ "loadFailed": "Sample unavailable",
+ "mediaChecking": "Checking the site’s sample video…",
+ "mediaMatch": "The site’s sample video matches the sealed SHA-256.",
+ "mediaMismatch": "The site’s sample video differs from the sealed file.",
+ "mediaFailed": "Could not check the site’s sample video. Try again.",
+ "fileChecking": "Checking the selected file…",
+ "fileMatch": "The selected file matches the sealed SHA-256.",
+ "fileMismatch": "The selected file differs from the sealed sample video.",
+ "fileFailed": "Could not check the selected file. Select the file again."
+}
+  </script>
+  <script type="module" src="/scripts/rooms.js"></script>
+  <dialog class="room" id="room-dialog" aria-labelledby="room-title">
+    <div class="room-head">
+      <div>
+        <h2 class="room-title" id="room-title"></h2>
+        <p class="room-sub" id="room-status" role="status"></p>
+        <div class="room-progress" id="room-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="room-status" hidden><span class="room-progress-bar"></span></div>
+      </div>
+      <div class="room-actions">
+        <button class="btn btn-secondary btn-small" id="room-fullscreen" type="button" aria-pressed="false">Full screen</button>
+        <button class="btn btn-secondary btn-small" id="room-close" type="button">Close</button>
+      </div>
+    </div>
+    <div class="room-stage">
+      <iframe class="room-frame" id="room-frame" sandbox="allow-scripts" title=""></iframe>
+    </div>
+    <div class="room-foot">
+      <p id="room-help"></p>
+      <p class="room-offroom-wrap" id="room-offroom-wrap"><span class="room-offroom-title">Outside the room:</span> <span id="room-offroom"></span></p>
+      <p id="room-evidence" class="room-evidence" hidden><span id="room-evidence-text" role="status"></span> <a id="room-evidence-link" download>Download the published sample (JSON)</a></p>
+    </div>
+  </dialog>
+  <script type="application/json" id="room-config">
+{
+ "strings": {
+  "checking": "Checking…",
+  "sealed": "Sealed",
+  "changed": "Changed after sealing",
+  "nSealed": "{n} sealed",
+  "nChanged": "{k} of {n} changed",
+  "pinEvidence": "{pin} · {ledger} · Records {seqs}",
+  "ledgerInvalid": "Ledger verification failed",
+  "ledgerPartial": "Ledger partly checked",
+  "ledgerUnavailable": "Ledger unavailable",
+  "recordUnavailable": "Record unavailable",
+  "fullscreen": "Full screen",
+  "exitFullscreen": "Exit full screen",
+  "fullscreenBlocked": "Full screen was blocked by the browser."
+ },
+ "ledgerNames": {
+  "ward": "Ward ledger",
+  "delivery": "Delivery ledger",
+  "ltc": "Long-term care ledger",
+  "restraint": "Restraint ledger",
+  "seclusion": "Seclusion ledger",
+  "cctv": "CCTV ledger"
+ },
+ "rooms": {
+  "ward": {
+   "ledger": "ward",
+   "title": "Ward 3 · Bed 302B, in 3D",
+   "help": "Walk around the room and press a pin to go to it. Each pin marks where a sealed record happened. Change a record in the tamper test and its pin turns red here.",
+   "offRoom": [
+    {
+     "seqs": [
+      4
+     ],
+     "label": "Guardian notified"
+    }
+   ]
+  },
+  "delivery": {
+   "ledger": "delivery",
+   "title": "Delivery room LDR-2, in 3D",
+   "help": "Walk around the room and press a pin to go to it. Each pin marks where sealed delivery records happened. Backdate the decision in the delivery demo and its pin turns red here.",
+   "offRoom": [
+    {
+     "seqs": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+     ],
+     "label": "Anaesthesia-depth EEG, OR-1"
+    },
+    {
+     "seqs": [
+      27
+     ],
+     "label": "Delivery, OR-1"
+    }
+   ]
+  },
+  "ltc": {
+   "ledger": "ltc",
+   "title": "Long-term care Room 405, in 3D",
+   "help": "Walk around the room and press a pin to go to it. Each pin marks where a sealed record happened.",
+   "offRoom": [
+    {
+     "seqs": [
+      5
+     ],
+     "label": "Guardian notified"
+    }
+   ]
+  },
+  "restraint": {
+   "ledger": "restraint",
+   "title": "Observation room OBS-1, in 3D",
+   "help": "Walk around the room and press a pin to go to it. Each pin marks where a sealed restraint record happened.",
+   "offRoom": [
+    {
+     "seqs": [
+      5
+     ],
+     "label": "Guardian notified"
+    }
+   ]
+  },
+  "seclusion": {
+   "ledger": "seclusion",
+   "title": "Psychiatric seclusion room, in 3D",
+   "help": "Select a pin to go to it and see its ledger and record numbers below.",
+   "offRoom": [
+    {
+     "seqs": [
+      5
+     ],
+     "label": "Guardian notified"
+    }
+   ]
+  },
+  "or": {
+   "ledger": "delivery",
+   "additionalLedgers": ["cctv"],
+   "title": "Operating room OR-1, in 3D",
+   "help": "Select a pin to see its ledger and record numbers below. The CCTV pin links to the separate ledger for the synthetic video.",
+   "offRoom": [
+    {
+     "seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "label": "Fetal monitoring, LDR-2"
+    },
+    {
+     "seqs": [
+      16,
+      17
+     ],
+     "label": "Caesarean decision and consent, LDR-2"
+    }
+   ]
+  }
+ }
+}
+  </script>
+  <script type="module" src="/scripts/room-dialog.js"></script>
+
+</body>
+</html>

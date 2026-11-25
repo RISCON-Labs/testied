@@ -1,0 +1,67 @@
+{
+ "frame": "display (raw splat rotated 180° about X)",
+ "glb_transform": "GLB vertices are already in the raw splat frame (identity): median splat-to-mesh distance 0.0154 units vs 0.0888 for the next candidate (mirrorY (x,-y,z)); display = (x, -y, -z) of the GLB vertices, the same 180-degree turn about X as the splats",
+ "units_to_m": 0.6881,
+ "floor_y": -2.3247,
+ "eye_y": 0,
+ "eye_height_m": 1.5996,
+ "grid": {
+  "x0": -4.0684,
+  "z0": -5.9573,
+  "cell": 0.1453,
+  "w": 47,
+  "h": 58,
+  "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAgAMAMAAAwA8AHAAA8D8ABgAA+H+AAwAA/v+BAQDw//9hAAD8//85AAD+//8PAAD4//8HAADw//8DAADA//8AAAAA/38AAAAA/wcAAACA/wEAAADAfwAAAADgPwAAAADwDwAAAAD8BwAAAAD+AwAAAID/AAAAAIB/AAAAAAAeAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+ },
+ "pins": [
+  {
+   "id": "ward-1",
+   "u": 0.406,
+   "v": 0.68,
+   "hit": [
+    -1.1749,
+    -1.3389,
+    -1.7524
+   ],
+   "dist": 2.4988
+  },
+  {
+   "id": "ward-2",
+   "u": 0.103,
+   "v": 0.56,
+   "hit": [
+    -1.3842,
+    -0.438,
+    1.8316
+   ],
+   "dist": 2.3373
+  },
+  {
+   "id": "ward-3",
+   "u": 0.531,
+   "v": 0.61,
+   "hit": [
+    0.3751,
+    -0.6978,
+    -1.9015
+   ],
+   "dist": 2.06
+  }
+ ],
+ "start": {
+  "u": 0.45,
+  "v": 0.6
+ },
+ "bounds": {
+  "min": [
+   -3.8726,
+   -2.3397,
+   -5.6953
+  ],
+  "max": [
+   2.4914,
+   1.6,
+   2.2281
+  ]
+ }
+}

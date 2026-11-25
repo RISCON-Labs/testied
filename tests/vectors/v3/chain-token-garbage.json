@@ -1,0 +1,317 @@
+{
+ "vector_format": "riscon-ledger-core-golden-v1",
+ "record_domain": "RISCON-EVIDENCE-V3",
+ "name": "token-garbage",
+ "description": "Record 2's token replaced by 320 bytes of garbage, record 4's cut in half.",
+ "notes": [],
+ "pinned_key_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1",
+ "pinned_fingerprint": "7b39046d9bcb6d6834893b77ffd5553664d240e38d06d7c698aadd018ae5caf6",
+ "limits": {
+  "maxStampLagMs": 300000,
+  "maxIngestLagMs": 120000,
+  "clockSkewMs": 120000
+ },
+ "ledger": {
+  "format": "riscon-evidence-v3-export",
+  "record_domain": "RISCON-EVIDENCE-V3",
+  "trusted_public_key_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1",
+  "trusted_key_fingerprint": "7b39046d9bcb6d6834893b77ffd5553664d240e38d06d7c698aadd018ae5caf6",
+  "checkpoint": {
+   "schema": "RISCON-CHECKPOINT-V1",
+   "head_seq": 5,
+   "head_hash": "663ccc49b6c1898e66aae9be4472e798d1b193f98a22ca505dcd97daf0fa4bfb",
+   "created_ms": 1794232976213,
+   "signer_pubkey_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1",
+   "signature_hex": "28413f51ee2434989389b1ea532fc5521c1c608abeba435fc5bfe7b2e975aae707a71306dc7790cce683dd6a22273dfe70fd960926c53a65ed646ce9d30b3b0f",
+   "tsa_nonce": 5989915187306479311,
+   "tsa_token_b64": "MIIE1QYJKoZIhvcNAQcCoIIExjCCBMICAQMxDzANBglghkgBZQMEAgEFADB8BgsqhkiG9w0BCRABBKBtBGswaQIBAQYEKgMEATAxMA0GCWCGSAFlAwQCAQUABCBY0kqTnpEldDRG+mSmaWL3/RK5HeeIE/YvFIlOxapvIgIBBxgWMjAyNjExMDkxNDAyNTYuMjI5OTA0WjADAgEBAQH/AghTIHQgfh6+z6CCAt4wggFzMIIBGaADAgECAhRPxYaVJLxyuHgXOHKAutJ8VBPrpzAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMBoxGDAWBgNVBAMMD1JJU0NPTiBUZXN0IFRTQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABI8/+xcYpJ7esadDfRnndTf1sWU2/6x1O/69JNpNDSBlrfkjBxre3rdwLUwJi/Dz9PWgz5lY5Q4NEL8/+ee/AyOjODA2MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbAMBYGA1UdJQEB/wQMMAoGCCsGAQUFBwMIMAoGCCqGSM49BAMCA0gAMEUCIQCEf2RGQCBAClwSCsiDG1YUOCbNtSiRRdWn6TUZzUUjFwIgJZi0ueouRBZtXOuTQzr9CVoYaBmhasxVOf7n1aduh34wggFjMIIBCaADAgECAhR96GF+90Gdsg/YbvmFJUpMImjr6zAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMB8xHTAbBgNVBAMMFFJJU0NPTiBUZXN0IFRTQSBSb290MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEf7MfF0nEvlzwkyfww6imFuRiYYPVIGeMjT+aUONHP8+hQpClm2TBkw/Bxa3cxRnVdLjTEDhfPRCf5UqzWQPjy6MjMCEwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwCgYIKoZIzj0EAwIDSAAwRQIgcHRQkwgjnSRXOcvcBv+FjDLyjFoSY6t6jSNWj/ioHtMCIQCOlm4nzYIEusT0PnWUL55CsFFmp7hINxrS9rkCSnVwtDGCAUowggFGAgEBMDcwHzEdMBsGA1UEAwwUUklTQ09OIFRlc3QgVFNBIFJvb3QCFE/FhpUkvHK4eBc4coC60nxUE+unMA0GCWCGSAFlAwQCAQUAoIGkMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAcBgkqhkiG9w0BCQUxDxcNMjYxMTA5MTQwMjU2WjAvBgkqhkiG9w0BCQQxIgQgjXddRXq2zManC3gVjW2+GGfg4PHRZiNNywX3gagPapkwNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQg5KJaTUQyrxrnZy+GBf/bYGy/1drtTFfOj407XL9aJacwCgYIKoZIzj0EAwIERjBEAiA3y4Xot5ZpCMSWN0fHkGB9ei1q+i5WuhSV9XYQFVYPvwIgLpZ5GHcn+1kLFeWH6rba/VUaeAzllhzx3lR8/an5ND0=",
+   "tsa_gen_time_ms": 1794232976229
+  },
+  "records": [
+   {
+    "seq": 1,
+    "stream_id": "GV-WARD-3",
+    "record_type": "T1_SENSOR_EVENT",
+    "subject_id": "병상-302B",
+    "event_time_ms": 1794232975925,
+    "recorded_time_ms": 1794232975931,
+    "payload_json": "{\"distance_m\":0.11,\"vendor_confidence\":0.96,\"zone\":\"BED_EDGE_LEFT\"}",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "record_hash": "b71f787647633c8bd880255182ed59e45dcd8913f5277d58747c056326710269",
+    "signer_pubkey_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1",
+    "signature_hex": "91252784a3589e8bac3769a4a637cde8e7fecf8a810b1f3c29ff9f6d9995ed3430a5202dd03a5122e391763c184d61238a19682e85b99dbd35318dabfe0a3301",
+    "tsa_nonce": 2569471319507754443,
+    "tsa_gen_time_ms": 1794232975967,
+    "tsa_token_b64": "MIIE1wYJKoZIhvcNAQcCoIIEyDCCBMQCAQMxDzANBglghkgBZQMEAgEFADB8BgsqhkiG9w0BCRABBKBtBGswaQIBAQYEKgMEATAxMA0GCWCGSAFlAwQCAQUABCC3H3h2R2M8i9iAJVGC7VnkXc2JE/UnfVh0fAVjJnECaQIBAhgWMjAyNjExMDkxNDAyNTUuOTY3MTg5WjADAgEBAQH/AggjqJiNK9Bdy6CCAt4wggFzMIIBGaADAgECAhRPxYaVJLxyuHgXOHKAutJ8VBPrpzAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMBoxGDAWBgNVBAMMD1JJU0NPTiBUZXN0IFRTQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABI8/+xcYpJ7esadDfRnndTf1sWU2/6x1O/69JNpNDSBlrfkjBxre3rdwLUwJi/Dz9PWgz5lY5Q4NEL8/+ee/AyOjODA2MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbAMBYGA1UdJQEB/wQMMAoGCCsGAQUFBwMIMAoGCCqGSM49BAMCA0gAMEUCIQCEf2RGQCBAClwSCsiDG1YUOCbNtSiRRdWn6TUZzUUjFwIgJZi0ueouRBZtXOuTQzr9CVoYaBmhasxVOf7n1aduh34wggFjMIIBCaADAgECAhR96GF+90Gdsg/YbvmFJUpMImjr6zAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMB8xHTAbBgNVBAMMFFJJU0NPTiBUZXN0IFRTQSBSb290MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEf7MfF0nEvlzwkyfww6imFuRiYYPVIGeMjT+aUONHP8+hQpClm2TBkw/Bxa3cxRnVdLjTEDhfPRCf5UqzWQPjy6MjMCEwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwCgYIKoZIzj0EAwIDSAAwRQIgcHRQkwgjnSRXOcvcBv+FjDLyjFoSY6t6jSNWj/ioHtMCIQCOlm4nzYIEusT0PnWUL55CsFFmp7hINxrS9rkCSnVwtDGCAUwwggFIAgEBMDcwHzEdMBsGA1UEAwwUUklTQ09OIFRlc3QgVFNBIFJvb3QCFE/FhpUkvHK4eBc4coC60nxUE+unMA0GCWCGSAFlAwQCAQUAoIGkMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAcBgkqhkiG9w0BCQUxDxcNMjYxMTA5MTQwMjU1WjAvBgkqhkiG9w0BCQQxIgQg4cWhQEDUMMAFpdJghJQt1dlOVT0CJ0K9mU9S6pAJzogwNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQg5KJaTUQyrxrnZy+GBf/bYGy/1drtTFfOj407XL9aJacwCgYIKoZIzj0EAwIESDBGAiEAwUs05xkBbiE/O5LYEsdA303DdWC/9+xd1+moazS3264CIQD1w0fB9aQrR0WzvB9lGXVZGpGIEBvtUYu+pRwrGaC1wg=="
+   },
+   {
+    "seq": 2,
+    "stream_id": "GV-WARD-3",
+    "record_type": "T2_STAFF_RESPONSE",
+    "subject_id": "병상-302B",
+    "event_time_ms": 1794232975994,
+    "recorded_time_ms": 1794232976000,
+    "payload_json": "{\"actions\":[\"침상 높이 낮춤\",\"화장실 동행\"],\"note\":\"quote\\\" backslash\\\\ newline\\n tab\\t\",\"response_latency_sec\":19.4,\"staff_role\":\"간호사 RN\"}",
+    "prev_hash": "b71f787647633c8bd880255182ed59e45dcd8913f5277d58747c056326710269",
+    "record_hash": "b6f659dc6ac29acadfdf59af0db52213e1b05e70ab67d2da0b787ab2cc51385d",
+    "signer_pubkey_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1",
+    "signature_hex": "8c2c6b7edff95344ffa34fc8de7c6d6b39cf442aa3f4ddfb84c8b34ff0e1810a1dedc4ccca2721637cf106d6b3d6059a2fb71989a40600ce8ef5fb622aa05205",
+    "tsa_nonce": 1937762169505900583,
+    "tsa_gen_time_ms": 1794232976027,
+    "tsa_token_b64": "bjQLnP+zepicpUTmu3gKLHiQHT+zNzh2hRGjBhevoB1L9RIvNEVUxTveLruM0rfj0WAK1jHDhaXXzOI8d4VFmtvBtMkA/+SNV1tdpcY4BAEl9l2w/j4kSUt26phkV9mGCE/tCLl4r019GWp0RqhrWACeY2thHbFiEbZamq3/KcXlLZxQjFAjRzRNjAetkcvWBor8df9ikvBioJyjgcieced7mprp4wsNvbb1EKJk753ngVAde2uSronrBZxat0PbZ1humPrSfaC5lovAOaHvNMk5ubjlI6i++J1HhgjF7PbKNYdY9tJ+bPRScpN5d6dI/Yg5HbZ5ztp9x78fAF7oeb7q13mUz1czQewXtYu/frNNJxHJk8HZdrEosxiNwYKaK0w0L1Qz6+WRodp34BPRtyR1Vi1IV43Ki4S6xmUcPLk="
+   },
+   {
+    "seq": 3,
+    "stream_id": "GV-WARD-3",
+    "record_type": "T3_RESTRAINT_DECISION",
+    "subject_id": "병상-302B",
+    "event_time_ms": 1794232976053,
+    "recorded_time_ms": 1794232976059,
+    "payload_json": "{\"alternatives\":[\"Bed lowered\",\"Rounding\"],\"nested\":{\"a\":-3,\"z\":[1,{\"y\":null}]},\"restraint_applied\":false}",
+    "prev_hash": "b6f659dc6ac29acadfdf59af0db52213e1b05e70ab67d2da0b787ab2cc51385d",
+    "record_hash": "0ecafbf614d27ce4d089ecbd76afedc00702411a5af7841fd09f716ffd8b93e9",
+    "signer_pubkey_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1",
+    "signature_hex": "551b0b977b7276c9a78c21e60d8fe29421d1337cffa512590dc3f6d179e8889597c314e24e99166c1772ac42cf062bf6d427b2fd6f259c5f2af5b62587f9df04",
+    "tsa_nonce": 2461802683979290384,
+    "tsa_gen_time_ms": 1794232976079,
+    "tsa_token_b64": "MIIE1wYJKoZIhvcNAQcCoIIEyDCCBMQCAQMxDzANBglghkgBZQMEAgEFADB8BgsqhkiG9w0BCRABBKBtBGswaQIBAQYEKgMEATAxMA0GCWCGSAFlAwQCAQUABCAOyvv2FNJ85NCJ7L12r+3ABwJBGlr3hB/Qn3Fv/YuT6QIBBBgWMjAyNjExMDkxNDAyNTYuMDc5NDg0WjADAgEBAQH/AggiKhR/dbBXEKCCAt4wggFzMIIBGaADAgECAhRPxYaVJLxyuHgXOHKAutJ8VBPrpzAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMBoxGDAWBgNVBAMMD1JJU0NPTiBUZXN0IFRTQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABI8/+xcYpJ7esadDfRnndTf1sWU2/6x1O/69JNpNDSBlrfkjBxre3rdwLUwJi/Dz9PWgz5lY5Q4NEL8/+ee/AyOjODA2MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbAMBYGA1UdJQEB/wQMMAoGCCsGAQUFBwMIMAoGCCqGSM49BAMCA0gAMEUCIQCEf2RGQCBAClwSCsiDG1YUOCbNtSiRRdWn6TUZzUUjFwIgJZi0ueouRBZtXOuTQzr9CVoYaBmhasxVOf7n1aduh34wggFjMIIBCaADAgECAhR96GF+90Gdsg/YbvmFJUpMImjr6zAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMB8xHTAbBgNVBAMMFFJJU0NPTiBUZXN0IFRTQSBSb290MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEf7MfF0nEvlzwkyfww6imFuRiYYPVIGeMjT+aUONHP8+hQpClm2TBkw/Bxa3cxRnVdLjTEDhfPRCf5UqzWQPjy6MjMCEwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwCgYIKoZIzj0EAwIDSAAwRQIgcHRQkwgjnSRXOcvcBv+FjDLyjFoSY6t6jSNWj/ioHtMCIQCOlm4nzYIEusT0PnWUL55CsFFmp7hINxrS9rkCSnVwtDGCAUwwggFIAgEBMDcwHzEdMBsGA1UEAwwUUklTQ09OIFRlc3QgVFNBIFJvb3QCFE/FhpUkvHK4eBc4coC60nxUE+unMA0GCWCGSAFlAwQCAQUAoIGkMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAcBgkqhkiG9w0BCQUxDxcNMjYxMTA5MTQwMjU2WjAvBgkqhkiG9w0BCQQxIgQgW/BrJC0WpCy30VpUaVxhMxi9Lrp1bthhpU7tKVw/4ZowNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQg5KJaTUQyrxrnZy+GBf/bYGy/1drtTFfOj407XL9aJacwCgYIKoZIzj0EAwIESDBGAiEAxCDEJANAxUkmx7U8uA+jNAonYxZl06ywHyXEeofK/esCIQDgQ8KejBskt4LeUNKZdPuGML723dffuXoDtNZ4NIHuag=="
+   },
+   {
+    "seq": 4,
+    "stream_id": "GV-WARD-3",
+    "record_type": "T4_GUARDIAN_NOTIFICATION",
+    "subject_id": "병상-302B",
+    "event_time_ms": 1794232976104,
+    "recorded_time_ms": 1794232976111,
+    "payload_json": "{\"channel\":\"메신저 😀\",\"delivery_confirmed\":true}",
+    "prev_hash": "0ecafbf614d27ce4d089ecbd76afedc00702411a5af7841fd09f716ffd8b93e9",
+    "record_hash": "1c3ec33c01053480c1f1fc6f07c02dd67c82fe039eb314e8569d6e899b9867e0",
+    "signer_pubkey_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1",
+    "signature_hex": "b1050b0909b0472ba0685e2c491285c8041f37b420c16c7fb6052cd730741fc146d4be23c83eaae1fb600b656f1cc82466b23d5a7066cccb035b113d2c1bd303",
+    "tsa_nonce": 859018827173256649,
+    "tsa_gen_time_ms": 1794232976128,
+    "tsa_token_b64": "MIIE1gYJKoZIhvcNAQcCoIIExzCCBMMCAQMxDzANBglghkgBZQMEAgEFADB8BgsqhkiG9w0BCRABBKBtBGswaQIBAQYEKgMEATAxMA0GCWCGSAFlAwQCAQUABCAcPsM8AQU0gMHx/G8HwC3WfIL+A56zFOhWnW6Jm5hn4AIBBRgWMjAyNjExMDkxNDAyNTYuMTI4NDQ0WjADAgEBAQH/AggL69kScQjdyaCCAt4wggFzMIIBGaADAgECAhRPxYaVJLxyuHgXOHKAutJ8VBPrpzAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMBoxGDAWBgNVBAMMD1JJU0NPTiBUZXN0IFRTQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABI8/+xcYpJ7esadDfRnndTf1sWU2/6x1O/69JNpNDSBlrfkjBxre3rdwLUwJi/Dz9PWgz5lY5Q4NEL8/+ee/AyOjODA2MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbAMBYGA1UdJQEB/wQMMAoGCCsGAQUFBwMIMAoGCCqGSM49BAMCA0gAMEUCIQCEf2RGQCBAClwSCsiDG1YUOCbNtSiRRdWn6TUZzUUjFwIgJZi0ueouRBZtXOuTQzr9CVoYaBmhasxVOf7n1aduh34wggFjMIIBCaADAgECAhR96GF+90Gdsg/YbvmFJUpMImjr6zAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBU"
+   },
+   {
+    "seq": 5,
+    "stream_id": "GV-스트림-😀",
+    "record_type": "T5_HEADER_EDGE",
+    "subject_id": "subject \"quoted\" \\ tab\t end",
+    "event_time_ms": 1794232976155,
+    "recorded_time_ms": 1794232976161,
+    "payload_json": "{\"k\":\"header strings with escapes\"}",
+    "prev_hash": "1c3ec33c01053480c1f1fc6f07c02dd67c82fe039eb314e8569d6e899b9867e0",
+    "record_hash": "663ccc49b6c1898e66aae9be4472e798d1b193f98a22ca505dcd97daf0fa4bfb",
+    "signer_pubkey_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1",
+    "signature_hex": "d18d2eeec8973c59cae9511d088b03ead93545d13b4eda16b56a986c6011615e87faf83d8df90108e12c715010cb9fd8353ab99eafb627d3d98489644c857a08",
+    "tsa_nonce": 2643857966623316994,
+    "tsa_gen_time_ms": 1794232976182,
+    "tsa_token_b64": "MIIE1QYJKoZIhvcNAQcCoIIExjCCBMICAQMxDzANBglghkgBZQMEAgEFADB8BgsqhkiG9w0BCRABBKBtBGswaQIBAQYEKgMEATAxMA0GCWCGSAFlAwQCAQUABCBmPMxJtsGJjmaq6b5EcueY0bGT+YoiylBdzZfa8PpL+wIBBhgWMjAyNjExMDkxNDAyNTYuMTgyMTM2WjADAgEBAQH/AggksN7QGStcAqCCAt4wggFzMIIBGaADAgECAhRPxYaVJLxyuHgXOHKAutJ8VBPrpzAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMBoxGDAWBgNVBAMMD1JJU0NPTiBUZXN0IFRTQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABI8/+xcYpJ7esadDfRnndTf1sWU2/6x1O/69JNpNDSBlrfkjBxre3rdwLUwJi/Dz9PWgz5lY5Q4NEL8/+ee/AyOjODA2MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbAMBYGA1UdJQEB/wQMMAoGCCsGAQUFBwMIMAoGCCqGSM49BAMCA0gAMEUCIQCEf2RGQCBAClwSCsiDG1YUOCbNtSiRRdWn6TUZzUUjFwIgJZi0ueouRBZtXOuTQzr9CVoYaBmhasxVOf7n1aduh34wggFjMIIBCaADAgECAhR96GF+90Gdsg/YbvmFJUpMImjr6zAKBggqhkjOPQQDAjAfMR0wGwYDVQQDDBRSSVNDT04gVGVzdCBUU0EgUm9vdDAeFw0yNjExMDgxNDAyNTVaFw0yNjEyMDkxNDAyNTVaMB8xHTAbBgNVBAMMFFJJU0NPTiBUZXN0IFRTQSBSb290MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEf7MfF0nEvlzwkyfww6imFuRiYYPVIGeMjT+aUONHP8+hQpClm2TBkw/Bxa3cxRnVdLjTEDhfPRCf5UqzWQPjy6MjMCEwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwCgYIKoZIzj0EAwIDSAAwRQIgcHRQkwgjnSRXOcvcBv+FjDLyjFoSY6t6jSNWj/ioHtMCIQCOlm4nzYIEusT0PnWUL55CsFFmp7hINxrS9rkCSnVwtDGCAUowggFGAgEBMDcwHzEdMBsGA1UEAwwUUklTQ09OIFRlc3QgVFNBIFJvb3QCFE/FhpUkvHK4eBc4coC60nxUE+unMA0GCWCGSAFlAwQCAQUAoIGkMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAcBgkqhkiG9w0BCQUxDxcNMjYxMTA5MTQwMjU2WjAvBgkqhkiG9w0BCQQxIgQgiMmU5NwKp0S1xuM2FQc57FC281lBhvasfspa6jzkjoAwNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQg5KJaTUQyrxrnZy+GBf/bYGy/1drtTFfOj407XL9aJacwCgYIKoZIzj0EAwIERjBEAiB158VVP3F3Gr6T50piyq/QYlB5Zo8cU6M3afd2aJ7vpgIgBkh1Sd1bhdIqBNKF7BG+/55RrUpfPrS7dWZbbk7ECAs="
+   }
+  ]
+ },
+ "python_verify": {
+  "valid": false,
+  "errors": [
+   "seq 2: timestamp token invalid for this record (Malformed timestamp token: Error parsing asn1crypto.cms.ContentInfo - class should have been universal, but application was found)",
+   "seq 4: timestamp token invalid for this record (Malformed timestamp token: Insufficient data - 1238 bytes requested but only 617 available)"
+  ],
+  "records_checked": 5,
+  "checkpoints_checked": 1,
+  "fully_time_attested": false,
+  "contemporaneously_recorded": true,
+  "time_attestation": {
+   "stamped_in_time": 3,
+   "late_or_skewed": [],
+   "backdated_or_delayed_events": [],
+   "unstamped_seqs": [],
+   "tokens_not_checked_no_verifier": [],
+   "max_stamp_lag_sec": 300.0,
+   "max_ingest_lag_sec": 120.0
+  },
+  "trusted_key_fingerprints": [
+   "7b39046d9bcb6d6834893b77ffd5553664d240e38d06d7c698aadd018ae5caf6"
+  ]
+ },
+ "expected": {
+  "rows": [
+   {
+    "seq": 1,
+    "digestHex": "b71f787647633c8bd880255182ed59e45dcd8913f5277d58747c056326710269",
+    "hashOk": true,
+    "linkOk": true,
+    "seqOk": true,
+    "keyOk": true,
+    "sigOk": true,
+    "token": {
+     "present": true,
+     "parsed": true,
+     "bound": true,
+     "nonceOk": true,
+     "genTimeMs": 1794232975967,
+     "columnAgrees": true,
+     "stampLagMs": 36,
+     "stampLagOk": true
+    },
+    "ingestLagMs": 6,
+    "ingestOk": true,
+    "ok": true
+   },
+   {
+    "seq": 2,
+    "digestHex": "b6f659dc6ac29acadfdf59af0db52213e1b05e70ab67d2da0b787ab2cc51385d",
+    "hashOk": true,
+    "linkOk": true,
+    "seqOk": true,
+    "keyOk": true,
+    "sigOk": true,
+    "token": {
+     "present": true,
+     "parsed": false,
+     "bound": false,
+     "nonceOk": null,
+     "genTimeMs": null,
+     "columnAgrees": null,
+     "stampLagMs": null,
+     "stampLagOk": null
+    },
+    "ingestLagMs": 6,
+    "ingestOk": true,
+    "ok": false
+   },
+   {
+    "seq": 3,
+    "digestHex": "0ecafbf614d27ce4d089ecbd76afedc00702411a5af7841fd09f716ffd8b93e9",
+    "hashOk": true,
+    "linkOk": true,
+    "seqOk": true,
+    "keyOk": true,
+    "sigOk": true,
+    "token": {
+     "present": true,
+     "parsed": true,
+     "bound": true,
+     "nonceOk": true,
+     "genTimeMs": 1794232976079,
+     "columnAgrees": true,
+     "stampLagMs": 20,
+     "stampLagOk": true
+    },
+    "ingestLagMs": 6,
+    "ingestOk": true,
+    "ok": true
+   },
+   {
+    "seq": 4,
+    "digestHex": "1c3ec33c01053480c1f1fc6f07c02dd67c82fe039eb314e8569d6e899b9867e0",
+    "hashOk": true,
+    "linkOk": true,
+    "seqOk": true,
+    "keyOk": true,
+    "sigOk": true,
+    "token": {
+     "present": true,
+     "parsed": false,
+     "bound": false,
+     "nonceOk": null,
+     "genTimeMs": null,
+     "columnAgrees": null,
+     "stampLagMs": null,
+     "stampLagOk": null
+    },
+    "ingestLagMs": 7,
+    "ingestOk": true,
+    "ok": false
+   },
+   {
+    "seq": 5,
+    "digestHex": "663ccc49b6c1898e66aae9be4472e798d1b193f98a22ca505dcd97daf0fa4bfb",
+    "hashOk": true,
+    "linkOk": true,
+    "seqOk": true,
+    "keyOk": true,
+    "sigOk": true,
+    "token": {
+     "present": true,
+     "parsed": true,
+     "bound": true,
+     "nonceOk": true,
+     "genTimeMs": 1794232976182,
+     "columnAgrees": true,
+     "stampLagMs": 21,
+     "stampLagOk": true
+    },
+    "ingestLagMs": 6,
+    "ingestOk": true,
+    "ok": true
+   }
+  ],
+  "checkpoint": {
+   "present": true,
+   "keyOk": true,
+   "sigOk": true,
+   "match": true,
+   "token": {
+    "present": true,
+    "parsed": true,
+    "bound": true,
+    "nonceOk": true,
+    "genTimeMs": 1794232976229,
+    "columnAgrees": true
+   },
+   "ok": true
+  },
+  "summary": {
+   "valid": false,
+   "fullyTimeAttested": false,
+   "contemporaneouslyRecorded": true,
+   "late": [],
+   "backdated": [],
+   "unstamped": []
+  },
+  "fileKeyMatchesPinned": true,
+  "ok": false
+ },
+ "token_facts": {
+  "records": [
+   {
+    "hash_alg_oid": "2.16.840.1.101.3.4.2.1",
+    "imprint_hex": "b71f787647633c8bd880255182ed59e45dcd8913f5277d58747c056326710269",
+    "gen_time_text": "20261109140255.967189Z",
+    "serial_hex": "02",
+    "policy_oid": "1.2.3.4.1",
+    "nonce_decimal": "2569471319507754443",
+    "gen_time_ms": 1794232975967
+   },
+   null,
+   {
+    "hash_alg_oid": "2.16.840.1.101.3.4.2.1",
+    "imprint_hex": "0ecafbf614d27ce4d089ecbd76afedc00702411a5af7841fd09f716ffd8b93e9",
+    "gen_time_text": "20261109140256.079484Z",
+    "serial_hex": "04",
+    "policy_oid": "1.2.3.4.1",
+    "nonce_decimal": "2461802683979290384",
+    "gen_time_ms": 1794232976079
+   },
+   null,
+   {
+    "hash_alg_oid": "2.16.840.1.101.3.4.2.1",
+    "imprint_hex": "663ccc49b6c1898e66aae9be4472e798d1b193f98a22ca505dcd97daf0fa4bfb",
+    "gen_time_text": "20261109140256.182136Z",
+    "serial_hex": "06",
+    "policy_oid": "1.2.3.4.1",
+    "nonce_decimal": "2643857966623316994",
+    "gen_time_ms": 1794232976182
+   }
+  ],
+  "checkpoint": {
+   "hash_alg_oid": "2.16.840.1.101.3.4.2.1",
+   "imprint_hex": "58d24a939e9125743446fa64a66962f7fd12b91de78813f62f14894ec5aa6f22",
+   "gen_time_text": "20261109140256.229904Z",
+   "serial_hex": "07",
+   "policy_oid": "1.2.3.4.1",
+   "nonce_decimal": "5989915187306479311",
+   "gen_time_ms": 1794232976229
+  }
+ }
+}

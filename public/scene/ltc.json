@@ -1,0 +1,48 @@
+{
+ "id": "ltc",
+ "ledger": "ltc",
+ "spz": "/scene/ltc-room-100k.spz",
+ "spzBytes": 1207630,
+ "spzHd": "/scene/ltc-room-500k.spz",
+ "spzHdBytes": 7459943,
+ "spzFull": [
+  "/scene/ltc-room-full.0.spz",
+  "/scene/ltc-room-full.1.spz"
+ ],
+ "spzFullBytes": 28500467,
+ "spzFullSha256": "b11ebd6b8312f547e2d60cbc0929a8c97a3dcd15a2b345b8304ffd91e80034a1",
+ "pins": [
+  {
+   "id": "handover",
+   "seqs": [
+    1
+   ],
+   "label": {
+    "en": "Night shift handover",
+    "ko": "야간 근무 인계"
+   }
+  },
+  {
+   "id": "bedexit",
+   "seqs": [
+    2
+   ],
+   "label": {
+    "en": "Bed-exit alarm, sensor pad",
+    "ko": "침상 이탈 경보(센서 패드)"
+   }
+  },
+  {
+   "id": "response",
+   "seqs": [
+    3,
+    4
+   ],
+   "label": {
+    "en": "Caregiver and nurse at bedside",
+    "ko": "간병인·간호사 병상 도착"
+   }
+  }
+ ],
+ "maxWalkM": 3.0
+}

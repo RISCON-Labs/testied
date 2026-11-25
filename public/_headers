@@ -1,0 +1,35 @@
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'none'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Testied-Version: 0.1.1.2
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+
+# The 3D room needs WebAssembly and workers. It runs in a sandboxed frame (opaque origin) with
+# its own policy in a meta tag, so the site-wide policy is removed here. Anything the frame
+# loads is a cross-origin request from that opaque origin, hence the CORS headers below.
+/room/*
+  ! Content-Security-Policy
+  X-Frame-Options: SAMEORIGIN
+
+/scripts/room3d.js
+  Access-Control-Allow-Origin: *
+
+/scripts/room-ledger.js
+  Access-Control-Allow-Origin: *
+
+/scene/*
+  Access-Control-Allow-Origin: *
+
+/fonts/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+/vendor/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: no-cache

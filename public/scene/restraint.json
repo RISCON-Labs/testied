@@ -1,0 +1,39 @@
+{
+ "id": "restraint",
+ "ledger": "restraint",
+ "spz": "/scene/restraint-room-100k.spz",
+ "spzBytes": 1252410,
+ "spzHd": "/scene/restraint-room-500k.spz",
+ "spzHdBytes": 7568238,
+ "spzFull": [
+  "/scene/restraint-room-full.0.spz",
+  "/scene/restraint-room-full.1.spz"
+ ],
+ "spzFullBytes": 28863104,
+ "spzFullSha256": "11f77b8f58faccf51df01388c2cc0d099d281c269a732a359395b3408249a57a",
+ "pins": [
+  {
+   "id": "order",
+   "seqs": [
+    1,
+    4
+   ],
+   "label": {
+    "en": "Restraint order and release",
+    "ko": "신체보호대 사용 처방·해제"
+   }
+  },
+  {
+   "id": "observe",
+   "seqs": [
+    2,
+    3
+   ],
+   "label": {
+    "en": "Observed at 15-minute intervals",
+    "ko": "15분 간격 관찰"
+   }
+  }
+ ],
+ "maxWalkM": 2.0
+}

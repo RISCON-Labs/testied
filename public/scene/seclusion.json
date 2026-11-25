@@ -1,0 +1,48 @@
+{
+ "id": "seclusion",
+ "ledger": "seclusion",
+ "spz": "/scene/seclusion-room-100k.spz",
+ "spzBytes": 1069027,
+ "spzHd": "/scene/seclusion-room-500k.spz",
+ "spzHdBytes": 7280449,
+ "spzFull": [
+  "/scene/seclusion-room-full.0.spz",
+  "/scene/seclusion-room-full.1.spz"
+ ],
+ "spzFullBytes": 27681236,
+ "spzFullSha256": "b74cfbb40284d7ba8a3e86358fd6e82e446c3b610401918acea9ea684d73a4aa",
+ "pins": [
+  {
+   "id": "order",
+   "seqs": [
+    1,
+    2
+   ],
+   "label": {
+    "en": "Seclusion order and start",
+    "ko": "격리 지시·개시"
+   }
+  },
+  {
+   "id": "observe",
+   "seqs": [
+    3
+   ],
+   "label": {
+    "en": "Observation during seclusion",
+    "ko": "격리 중 관찰"
+   }
+  },
+  {
+   "id": "end",
+   "seqs": [
+    4
+   ],
+   "label": {
+    "en": "End of seclusion",
+    "ko": "격리 종료"
+   }
+  }
+ ],
+ "maxWalkM": 2.0
+}

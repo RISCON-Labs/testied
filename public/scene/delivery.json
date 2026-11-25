@@ -1,0 +1,61 @@
+{
+ "id": "delivery",
+ "ledger": "delivery",
+ "spz": "/scene/delivery-room-100k.spz",
+ "spzBytes": 1178453,
+ "spzHd": "/scene/delivery-room-500k.spz",
+ "spzHdBytes": 7431925,
+ "spzFull": [
+  "/scene/delivery-room-full.0.spz",
+  "/scene/delivery-room-full.1.spz"
+ ],
+ "spzFullBytes": 28342797,
+ "spzFullSha256": "3264fea3b26cbe5e83a9d9d7792036bcf436f4b327caad50e2b7b787d30e8249",
+ "pins": [
+  {
+   "id": "monitor",
+   "seqs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "label": {
+    "en": "Fetal heart rate monitoring (CTG), with the gap",
+    "ko": "태아심박동 감시(CTG, 공백 포함)"
+   }
+  },
+  {
+   "id": "door",
+   "seqs": [
+    16
+   ],
+   "label": {
+    "en": "Decision for caesarean",
+    "ko": "제왕절개 결정"
+   }
+  },
+  {
+   "id": "bed",
+   "seqs": [
+    17
+   ],
+   "label": {
+    "en": "Informed consent",
+    "ko": "설명 및 동의"
+   }
+  }
+ ],
+ "maxWalkM": 2.5
+}

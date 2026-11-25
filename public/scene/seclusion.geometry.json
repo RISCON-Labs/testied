@@ -1,0 +1,67 @@
+{
+ "frame": "display (raw splat rotated 180° about X)",
+ "glb_transform": "GLB vertices are already in the raw splat frame (identity): median splat-to-mesh distance 0.0077 units vs 0.0205 for the next candidate (mirrorX (-x,y,z)); display = (x, -y, -z) of the GLB vertices, the same 180-degree turn about X as the splats",
+ "units_to_m": 0.9829,
+ "floor_y": -1.7193,
+ "eye_y": 0,
+ "eye_height_m": 1.6899,
+ "grid": {
+  "x0": -1.3221,
+  "z0": -3.2544,
+  "cell": 0.1017,
+  "w": 25,
+  "h": 42,
+  "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wfw/w/g/x/A/z+A/38A//8A/v8B/P8D+P8H8P8P4P8fwP8/gP9/AP//AP7/Afz/A/j/B/D/D+D/H8D/P4D/fwD//wC+/wEAAAAAAAAAAAAAAAAA"
+ },
+ "pins": [
+  {
+   "id": "order",
+   "u": 0.105,
+   "v": 0.605,
+   "hit": [
+    -0.6464,
+    -0.3611,
+    0.8333
+   ],
+   "dist": 1.1147
+  },
+  {
+   "id": "observe",
+   "u": 0.5,
+   "v": 0.49,
+   "hit": [
+    0.0,
+    0.0974,
+    -3.1005
+   ],
+   "dist": 3.102
+  },
+  {
+   "id": "end",
+   "u": 0.903,
+   "v": 0.605,
+   "hit": [
+    0.5832,
+    -0.3488,
+    0.8353
+   ],
+   "dist": 1.0768
+  }
+ ],
+ "start": {
+  "u": 0.5,
+  "v": 0.548
+ },
+ "bounds": {
+  "min": [
+   -1.1557,
+   -1.7327,
+   -3.1463
+  ],
+  "max": [
+   1.0334,
+   0.7464,
+   0.8788
+  ]
+ }
+}

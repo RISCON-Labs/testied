@@ -1,0 +1,159 @@
+{
+ "vector_format": "riscon-ledger-core-golden-v1",
+ "record_domain": "RISCON-EVIDENCE-V3",
+ "description": "evidence_seal.canonical_json(value) and SHA-256 of its UTF-8 bytes.",
+ "cases": [
+  {
+   "name": "record header",
+   "value": {
+    "seq": 1,
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "stream_id": "GV-WARD-3",
+    "record_type": "T1_SENSOR_EVENT",
+    "subject_id": "병상-302B",
+    "event_time_ms": 1794232975925,
+    "recorded_time_ms": 1794232975931,
+    "signer_pubkey_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1"
+   },
+   "canonical": "{\"event_time_ms\":1794232975925,\"prev_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"record_type\":\"T1_SENSOR_EVENT\",\"recorded_time_ms\":1794232975931,\"seq\":1,\"signer_pubkey_hex\":\"e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1\",\"stream_id\":\"GV-WARD-3\",\"subject_id\":\"병상-302B\"}",
+   "sha256": "108464edf5067a05c0db0fb29b326528b02e9adc6fa20e9658f631049b3ff6cf"
+  },
+  {
+   "name": "checkpoint body",
+   "value": {
+    "schema": "RISCON-CHECKPOINT-V1",
+    "head_seq": 5,
+    "head_hash": "663ccc49b6c1898e66aae9be4472e798d1b193f98a22ca505dcd97daf0fa4bfb",
+    "created_ms": 1794232976213,
+    "signer_pubkey_hex": "e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1"
+   },
+   "canonical": "{\"created_ms\":1794232976213,\"head_hash\":\"663ccc49b6c1898e66aae9be4472e798d1b193f98a22ca505dcd97daf0fa4bfb\",\"head_seq\":5,\"schema\":\"RISCON-CHECKPOINT-V1\",\"signer_pubkey_hex\":\"e9430f63081b4fb04ba62094d42220309cd0ea3181aa92edcc4109501d2a7af1\"}",
+   "sha256": "58d24a939e9125743446fa64a66962f7fd12b91de78813f62f14894ec5aa6f22"
+  },
+  {
+   "name": "keys sorted by code point, not UTF-16 unit",
+   "value": {
+    "b": 1,
+    "a": 2,
+    "A": 3,
+    "é": 4,
+    "한": 5,
+    "Ａ": 6,
+    "😀": 7,
+    "": 8,
+    "": 9,
+    "aa": 10,
+    "a😀": 11,
+    "a￿": 12
+   },
+   "canonical": "{\"\":9,\"A\":3,\"a\":2,\"aa\":10,\"a￿\":12,\"a😀\":11,\"b\":1,\"é\":4,\"한\":5,\"\":8,\"Ａ\":6,\"😀\":7}",
+   "sha256": "e8478126840a48639452bccfdda7ab73b1ffeb73f16fa94539b721c10192c694"
+  },
+  {
+   "name": "nested objects and arrays",
+   "value": {
+    "z": [
+     1,
+     {
+      "y": null,
+      "x": [
+       true,
+       false,
+       []
+      ]
+     },
+     {}
+    ],
+    "m": {
+     "k": {
+      "j": [
+       [],
+       [
+        0
+       ]
+      ]
+     }
+    }
+   },
+   "canonical": "{\"m\":{\"k\":{\"j\":[[],[0]]}},\"z\":[1,{\"x\":[true,false,[]],\"y\":null},{}]}",
+   "sha256": "abbf8c195d7d0662a12b32453a57295848ce71626b1c280bee260124ada81866"
+  },
+  {
+   "name": "integers",
+   "value": [
+    0,
+    -1,
+    1,
+    -42,
+    1794227692786,
+    9007199254740991,
+    -9007199254740991
+   ],
+   "canonical": "[0,-1,1,-42,1794227692786,9007199254740991,-9007199254740991]",
+   "sha256": "ee7cf8a7891e80c3c183db6747597bda98147fd447e1ba0c222d74e63529ed01"
+  },
+  {
+   "name": "string escapes",
+   "value": "quote\" backslash\\ slash/ \b\f\n\r\t nul\u0000 us\u001f del ls  ps  é 한글 😀 �",
+   "canonical": "\"quote\\\" backslash\\\\ slash/ \\b\\f\\n\\r\\t nul\\u0000 us\\u001f del ls  ps  é 한글 😀 �\"",
+   "sha256": "957855e40ec7286d28301c7645142538c21fdb63a349570f4050b48ecb8e13c0"
+  },
+  {
+   "name": "all control characters",
+   "value": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f",
+   "canonical": "\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"",
+   "sha256": "f144bcffbdbaea0a670956fb0a3edd44ce6bc4dedc77c30cfc14f40034044739"
+  },
+  {
+   "name": "non-integer floats as Python repr writes them",
+   "value": [
+    19.4,
+    0.11,
+    -0.5,
+    1e-05,
+    0.0001,
+    0.00012,
+    1.25e-07,
+    123456.789,
+    0.30000000000000004,
+    5e-324,
+    2.5e-300,
+    1000000000000000.5,
+    4503599627370495.5,
+    3.141592653589793,
+    -2.718281828459045,
+    1234567890123.4568
+   ],
+   "canonical": "[19.4,0.11,-0.5,1e-05,0.0001,0.00012,1.25e-07,123456.789,0.30000000000000004,5e-324,2.5e-300,1000000000000000.5,4503599627370495.5,3.141592653589793,-2.718281828459045,1234567890123.4568]",
+   "sha256": "d78624d9ced5d90caca48d0a0aa67fe651e2394361c1f9db52eb49ad8b7fb105"
+  },
+  {
+   "name": "scalars",
+   "value": [
+    null,
+    true,
+    false,
+    "",
+    "0"
+   ],
+   "canonical": "[null,true,false,\"\",\"0\"]",
+   "sha256": "f07e3ae3250a91f0e1dace85f9ae9289cad9f23f955abce29d6e63292a160458"
+  },
+  {
+   "name": "non-ASCII keys and values",
+   "value": {
+    "보호자": {
+     "연락처": "010-****-0000",
+     "통지": true
+    },
+    "Ünïcödé": [
+     "ß",
+     "∑"
+    ],
+    "𝔘": "𝔫𝔦"
+   },
+   "canonical": "{\"Ünïcödé\":[\"ß\",\"∑\"],\"보호자\":{\"연락처\":\"010-****-0000\",\"통지\":true},\"𝔘\":\"𝔫𝔦\"}",
+   "sha256": "aa46a1590e644dae5e918776971d064fda6b83386e17c60d0742030e91eb36ea"
+  }
+ ]
+}

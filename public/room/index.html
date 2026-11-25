@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This page runs the 3D room only. It needs WebAssembly and workers, so it lives in its own
+       document with its own policy; the pages that verify the ledger allow neither. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-9sjgaa9GJ6Opm+D7UYi1rIGj2m1EGaqMqj1HxuGXQ6o='; worker-src 'self' blob: data:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Testied · 3D room</title>
+  <link rel="stylesheet" href="/styles/room.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three-0.187.0/build/three.module.js","three/addons/":"/vendor/three-0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <main class="stage" id="stage" tabindex="0">
+    <div class="pins" id="pins"></div>
+    <div class="overlay" id="overlay" hidden>
+      <p id="overlay-text"></p>
+      <button class="ctl ctl-text" id="retry" type="button" hidden></button>
+    </div>
+    <div class="controls" id="controls" hidden>
+      <div class="ctl-group" id="move-group">
+        <button class="ctl" type="button" data-hold="turnLeft"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5L3.5 9.5 8 14M4 9.5h7a5 5 0 015 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ctl" type="button" data-hold="forward"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ctl" type="button" data-hold="back"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ctl" type="button" data-hold="turnRight"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l4.5 4.5L12 14M16 9.5H9a5 5 0 00-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="ctl-group">
+        <button class="ctl" type="button" data-zoom="in"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="ctl" type="button" data-zoom="out"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="ctl" type="button" data-reset><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9.5a5.5 5.5 0 105.5-5.5H7M7 1.8L4.6 4 7 6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <p class="badge" id="badge"></p>
+    <div class="detail" id="detail" hidden>
+      <button class="detail-btn" id="detail-btn" type="button"></button>
+      <p class="detail-note" id="detail-note"></p>
+    </div>
+    <ul class="sr-only" id="pin-list"></ul>
+  </main>
+  <script type="application/json" id="room-strings">
+  {
+    "en": {
+      "stage": "3D room. W, A, S, D or the arrow keys walk and turn; plus and minus zoom; Escape closes.",
+      "checking": "Checking…",
+      "sealed": "Sealed",
+      "changed": "Changed after sealing",
+      "nSealed": "{n} records sealed",
+      "nChanged": "{k} of {n} changed after sealing",
+      "ledgerInvalid": "Ledger verification failed",
+      "ledgerPartial": "Ledger partly checked",
+      "ledgerUnavailable": "Ledger unavailable",
+      "recordUnavailable": "Record unavailable",
+      "records": "Records {seqs}",
+      "downloading": "Downloading the room… {p}%",
+      "building": "Building the 3D room…",
+      "ready": "Drag to look around. Walk with W A S D or the arrow keys, or click the floor to go there. Scroll to zoom.",
+      "readyTouch": "Drag to look around. Tap the floor to walk there. Pinch to zoom.",
+      "failedNetwork": "The room did not finish downloading.",
+      "failedCapability": "This browser cannot show the 3D room. It needs WebGL 2 and WebAssembly.",
+      "retry": "Try again",
+      "lookAt": "Go to",
+      "forward": "Step forward",
+      "back": "Step back",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Back to where you started",
+      "pinList": "Sealed records in this room",
+      "badge": "Generated room · illustration only, never used in verification",
+      "detailOffer": "Load highest detail",
+      "detailNote": "{mb} MB more. On a slow connection this can take a few minutes.",
+      "detailLoading": "Downloading… {p}%",
+      "detailBuilding": "Building…",
+      "detailDone": "Highest detail",
+      "detailRetry": "Did not load. Try again"
+    },
+    "ko": {
+      "stage": "3D 공간. W, A, S, D 또는 방향키로 이동·회전합니다. +, − 키로 확대·축소, Esc로 닫습니다.",
+      "checking": "확인 중…",
+      "sealed": "봉인됨",
+      "changed": "봉인 후 변경됨",
+      "nSealed": "기록 {n}건 봉인됨",
+      "nChanged": "{n}건 중 {k}건 봉인 후 변경됨",
+      "ledgerInvalid": "원장 검증 실패",
+      "ledgerPartial": "원장 일부만 검증",
+      "ledgerUnavailable": "원장을 불러오지 못함",
+      "recordUnavailable": "기록을 찾을 수 없음",
+      "records": "기록 {seqs}번",
+      "downloading": "공간 내려받는 중… {p}%",
+      "building": "3D 공간을 구성하는 중…",
+      "ready": "끌어서 둘러보세요. W A S D나 방향키로 이동하거나, 바닥을 누르면 그 위치로 갑니다. 스크롤로 확대합니다.",
+      "readyTouch": "끌어서 둘러보세요. 바닥을 누르면 그 위치로 이동합니다. 두 손가락으로 확대합니다.",
+      "failedNetwork": "공간을 끝까지 내려받지 못했습니다.",
+      "failedCapability": "이 브라우저는 3D 공간을 보여 줄 수 없습니다. WebGL 2와 WebAssembly가 필요합니다.",
+      "retry": "다시 시도",
+      "lookAt": "이동:",
+      "forward": "앞으로",
+      "back": "뒤로",
+      "turnLeft": "왼쪽으로 회전",
+      "turnRight": "오른쪽으로 회전",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "reset": "처음 위치로",
+      "pinList": "이 공간에서 봉인된 기록",
+      "badge": "생성 이미지 · 설명용이며 검증에 쓰지 않습니다",
+      "detailOffer": "최고 화질로 보기",
+      "detailNote": "{mb}MB를 더 받습니다. 연결이 느리면 몇 분 걸릴 수 있습니다.",
+      "detailLoading": "내려받는 중… {p}%",
+      "detailBuilding": "구성하는 중…",
+      "detailDone": "최고 화질",
+      "detailRetry": "받지 못했습니다. 다시 시도"
+    }
+  }
+  </script>
+  <script type="module" src="/scripts/room3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "id": "ward",
+ "ledger": "ward",
+ "spz": "/scene/ward-room-100k.spz",
+ "spzBytes": 1227417,
+ "spzHd": "/scene/ward-room-500k.spz",
+ "spzHdBytes": 7672677,
+ "spzFull": [
+  "/scene/ward-room-full.0.spz",
+  "/scene/ward-room-full.1.spz"
+ ],
+ "spzFullBytes": 29317946,
+ "spzFullSha256": "32441b441be9534a4ec8b130faa62586ba26f3fc57ecf2189316680a1a6aa363",
+ "pins": [
+  {
+   "id": "ward-1",
+   "seqs": [
+    1
+   ],
+   "label": {
+    "en": "Bed-exit alarm",
+    "ko": "침상 이탈 경보"
+   }
+  },
+  {
+   "id": "ward-2",
+   "seqs": [
+    2
+   ],
+   "label": {
+    "en": "Nurse at bedside",
+    "ko": "간호사 병상 도착"
+   }
+  },
+  {
+   "id": "ward-3",
+   "seqs": [
+    3
+   ],
+   "label": {
+    "en": "Restraint decision",
+    "ko": "신체보호대 사용 여부"
+   }
+  }
+ ],
+ "maxWalkM": 2.5
+}

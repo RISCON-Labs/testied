@@ -1,0 +1,258 @@
+// Pre-deploy check. Compares what the pages say with the files they describe, and runs the
+// verifier tests. It only reads and compares; it never writes HTML. Run before every deploy:
+//   node tools/check_site.mjs            (add --python to also run the Python sealing tests)
+import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
+import { createHash, X509Certificate } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { homedir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
+const PUB = join(SITE, "public");
+const CORE = "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine";
+const problems = [];
+const ok = [];
+const check = (cond, what) => (cond ? ok.push(what) : problems.push(what));
+const read = (p) => readFileSync(join(PUB, p), "utf8");
+const json = (p) => JSON.parse(read(p));
+const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
+const block = (html, id) => {
+  const m = html.match(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`));
+  return m ? JSON.parse(m[1]) : null;
+};
+
+const pages = { en: read("index.html"), ko: read("ko/index.html") };
+const version = readFileSync(join(SITE, "VERSION"), "utf8").trim();
+check(/^\d+\.\d+\.\d+\.\d+$/.test(version) && read("_headers").includes(`  X-Testied-Version: ${version}\n`),
+  `site version ${version} matches the public response header`);
+const ward = json("data/sample-ledger.json");
+const keyholder = json("data/sample-ledger-keyholder.json");
+const delivery = json("data/delivery-sample.json");
+const ltc = json("data/ltc-sample.json");
+const restraint = json("data/restraint-sample.json");
+const seclusion = json("data/seclusion-sample.json");
+const cctv = json("data/cctv-sample.json");
+const ledgers = { ward, delivery, ltc, restraint, seclusion, cctv };
+const key = ward.trusted_public_key_hex;
+const fingerprint = sha256(Buffer.from(key, "hex"));
+
+// 1. The pinned key on both pages is the demo key, and every sample is signed by it.
+for (const [lang, html] of Object.entries(pages)) {
+  const trust = block(html, "tw-trust");
+  check(trust && trust.keyHex === key, `${lang}: pinned key equals the sample's signing key`);
+  check(trust && trust.fingerprint === fingerprint, `${lang}: pinned fingerprint is SHA-256 of the pinned key`);
+  check(html.includes(key) && html.includes(fingerprint), `${lang}: full key and fingerprint printed for offline checks`);
+  for (const id of ["tw-strings", "room-config", "ob-strings", "rooms-strings"]) check(block(html, id) !== null, `${lang}: #${id} parses`);
+}
+for (const [name, l] of Object.entries({ keyholder, ...ledgers })) {
+  check(l.records.every((r) => r.signer_pubkey_hex === key), `${name} sample is signed by the demo key`);
+}
+
+// 2. The test count printed on the pages matches the test files.
+const countTests = (f) => (readFileSync(join(CORE, "tests", f), "utf8").match(/^\s+def test_/gm) || []).length;
+const sealN = countTests("test_evidence_seal.py");
+const obN = countTests("test_obstetric_evidence.py");
+const total = sealN + obN;
+check(pages.en.includes(`${total} of ${total} passing`) && pages.en.includes(`sealing core ${sealN}, delivery module ${obN}`), `en: test count ${total} (${sealN}+${obN}) matches the test files`);
+check(pages.ko.includes(`무결성 시험 <strong>${total}종 모두 통과`) && pages.ko.includes(`${total}종 모두 통과(봉인 코어 ${sealN}종, 분만 모듈 ${obN}종)`), `ko: test count ${total} (${sealN}+${obN}) matches the test files`);
+if (process.argv.includes("--python")) {
+  try {
+    execFileSync("uv", ["run", "--quiet", "--python", "3.11", "--with", "cryptography", "--with", "asn1crypto", "python", "-m", "unittest", "discover", "-s", "tests"], { cwd: CORE, stdio: "pipe" });
+    ok.push(`Python sealing tests pass (${total})`);
+  } catch (e) {
+    problems.push(`Python sealing tests fail:\n${e.stderr}`);
+  }
+}
+
+// 3. Sample record counts printed on the pages.
+check(pages.en.includes(`${ward.records.length} records sealed with the production code`), "en: ward sample record count");
+check(pages.en.includes(`${delivery.records.length} records`) && pages.ko.includes(`${delivery.records.length}건`), "delivery record count on both pages");
+// Durations quoted in the copy, recomputed from the sealed records.
+const wardSec = ((ward.records.at(-1).event_time_ms - ward.records[0].event_time_ms) / 1000).toFixed(1);
+check(pages.en.includes(`over ${wardSec} seconds`) && pages.ko.includes(`${wardSec}초 동안`), `ward sample span ${wardSec} s stated on both pages`);
+const obPayload = (t) => JSON.parse(delivery.records.find((r) => r.record_type === t).payload_json);
+const obMin = Math.round((delivery.records.at(-1).event_time_ms - obPayload("OB1_CTG_SEGMENT").segment_start_ms) / 60000);
+check(pages.en.includes(`${delivery.records.length} records over ${obMin} minutes`) && pages.ko.includes(`${obMin}분 동안 기록 ${delivery.records.length}건`), `delivery span ${obMin} min stated on both pages`);
+const gapMin = obPayload("OB0_MONITORING_GAP").gap_minutes;
+check(pages.en.includes(`exactly ${gapMin} minutes`) && pages.ko.includes(`정확히 ${gapMin}분`), `hero states the sealed ${gapMin}-minute monitoring gap`);
+
+// The English and Korean plan cards show the list prices in PRODUCT.md.
+const product = readFileSync(join(SITE, "PRODUCT.md"), "utf8");
+const won = (n) => (n % 10000 === 0 ? `${n / 10000}만 원` : `${n.toLocaleString("en-US")}원`);
+const planAmount = (html, id) => {
+  const card = html.split(`<article class="plan" aria-labelledby="${id}">`)[1]?.split("</article>")[0];
+  return card?.match(/<span class="amount">([^<]+)<\/span>/)?.[1];
+};
+for (const [plan, id] of [["Care Ledger", "plan-care"], ["Delivery Ledger", "plan-ob"]]) {
+  const m = product.match(new RegExp(`${plan} ₩([\\d,]+) / \\$(\\d+)`));
+  const krw = m ? Number(m[1].replace(/,/g, "")) : NaN;
+  check(m && planAmount(pages.en, id) === `$${m[2]}` && planAmount(pages.ko, id) === won(krw)
+    && pages.ko.includes(`국내 ${won(krw)} · 해외 $${m[2]} (해외 정가, 환율 환산가 아님)`),
+    `${plan}: English and Korean cards match the USD and KRW list prices`);
+}
+check(!/₩|\bKRW\b/.test(pages.en), "en: all monetary amounts are displayed in USD");
+const careUsd = Number(planAmount(pages.en, "plan-care")?.slice(1));
+const annualUsd = (careUsd * 200 * 12).toLocaleString("en-US");
+check(pages.en.includes(`A 200-bed hospital on Care Ledger pays $${annualUsd} a year at $${careUsd} per bed per month`),
+  "en: annual example matches the monthly Care Ledger price");
+check(
+  pages.en.includes("RISCON Co., Ltd. (주식회사 리스콘 · Business Registration No. 578-88-03643 · CEO Yoon Jeong (Claire) Kang") &&
+    pages.ko.includes("주식회사 리스콘 (RISCON Co., Ltd. · 사업자등록번호 578-88-03643 · 대표이사 강윤정 (Yoon Jeong (Claire) Kang)"),
+  "contracting party details (entity, registration no., CEO) match risconlabs.com/company on both pages"
+);
+
+// 4. Offline verifier and TSA root fingerprints printed on the pages.
+const verifierHash = sha256(readFileSync(join(PUB, "verify/testied_verify.py")));
+for (const [lang, html] of Object.entries(pages)) check(html.includes(verifierHash), `${lang}: testied_verify.py SHA-256 is current`);
+const ca = join(homedir(), ".riscon/testied/freetsa-cacert.pem");
+if (existsSync(ca)) {
+  const fp = new X509Certificate(readFileSync(ca)).fingerprint256;
+  for (const [lang, html] of Object.entries(pages)) check(html.includes(fp), `${lang}: FreeTSA root fingerprint ${fp.slice(0, 11)}… printed`);
+}
+
+// 5. Vendor files are exactly what the manifest says.
+const manifest = json("vendor/manifest.json");
+for (const pkg of manifest.packages) {
+  for (const f of pkg.files) {
+    const p = join(PUB, f.path);
+    const buf = existsSync(p) ? readFileSync(p) : null;
+    check(buf && buf.length === f.bytes && sha256(buf) === f.sha256, `vendor ${f.path} matches the manifest`);
+  }
+}
+const vendorFiles = [];
+const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(join(d, e.name)) : vendorFiles.push(join(d, e.name))));
+walk(join(PUB, "vendor"));
+const listed = new Set(manifest.packages.flatMap((p) => p.files.map((f) => join(PUB, f.path))));
+check(vendorFiles.every((f) => listed.has(f) || f.endsWith("manifest.json")), "no unlisted files in /vendor");
+
+// 6. The room page's import map hash is in its policy.
+const room = read("room/index.html");
+const map = room.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1];
+const mapHash = createHash("sha256").update(map).digest("base64");
+check(room.includes(`'sha256-${mapHash}'`), "room page policy allows exactly its import map");
+
+// 7. Rooms: sizes, geometry and pins agree.
+// Text of the button that opens the room (the first one when several do).
+const button = (lang, id) => (pages[lang].match(new RegExp(`data-open-room="${id}">([\\s\\S]*?)</button>`)) || [, ""])[1];
+const recordSeqs = Object.fromEntries(Object.entries(ledgers).map(([id, l]) => [id, new Set(l.records.map((r) => r.seq))]));
+const haveRecords = (pins, fallbackLedger) => pins.every((p) => {
+  const seqs = recordSeqs[p.ledger ?? fallbackLedger];
+  return seqs && p.seqs.length > 0 && p.seqs.every((s) => seqs.has(s));
+});
+for (const id of ["ward", "delivery", "ltc", "restraint", "or", "seclusion"]) {
+  const cfg = json(`scene/${id}.json`);
+  const spz = join(PUB, cfg.spz);
+  check(existsSync(spz) && statSync(spz).size === cfg.spzBytes, `${id} room: spzBytes matches ${cfg.spz}`);
+  if (cfg.spzHd) {
+    const hd = join(PUB, cfg.spzHd);
+    check(existsSync(hd) && statSync(hd).size === cfg.spzHdBytes && cfg.spzHdBytes < 25 * 2 ** 20, `${id} room: spzHdBytes matches ${cfg.spzHd} and fits the 25 MiB asset limit`);
+    const mb = (cfg.spzHdBytes / 1e6).toFixed(1);
+    check(button("en", id).includes(`then ${mb} MB sharper`) && button("ko", id).includes(`이어서 ${mb}MB 선명하게`), `${id} room: its buttons state the ${mb} MB sharper download`);
+  }
+  if (cfg.spzFull) {
+    const parts = cfg.spzFull.map((p) => join(PUB, p));
+    const partsOk = parts.length > 0 && parts.every((p) => existsSync(p) && statSync(p).size < 25 * 2 ** 20);
+    const whole = partsOk ? Buffer.concat(parts.map((p) => readFileSync(p))) : Buffer.alloc(0);
+    check(partsOk && whole.length === cfg.spzFullBytes && sha256(whole) === cfg.spzFullSha256, `${id} room: ${parts.length} full-resolution parts each fit 25 MiB and join to spzFullSha256`);
+    const fmb = (cfg.spzFullBytes / 1e6).toFixed(1);
+    check(button("en", id).includes(`(highest detail, ${fmb} MB, only if you ask)`) && button("ko", id).includes(`(최고 화질 ${fmb}MB는 원할 때만)`), `${id} room: its buttons state the ${fmb} MB full-resolution download is optional`);
+  }
+  const geoPath = join(PUB, `scene/${id}.geometry.json`);
+  if (!existsSync(geoPath)) {
+    problems.push(`${id} room: geometry file missing`);
+    continue;
+  }
+  const geo = JSON.parse(readFileSync(geoPath, "utf8"));
+  const anchors = new Set(geo.pins.map((p) => p.id));
+  check(cfg.pins.every((p) => anchors.has(p.id)), `${id} room: every pin has a 3D anchor`);
+  check(haveRecords(cfg.pins, cfg.ledger), `${id} room: each pin resolves to records in its ledger`);
+  for (const [lang, html] of Object.entries(pages)) {
+    const dialogConfig = block(html, "room-config");
+    const roomConfig = dialogConfig?.rooms[id];
+    check(roomConfig?.ledger === cfg.ledger && haveRecords(roomConfig.offRoom, cfg.ledger), `${lang}: ${id} dialog uses the correct ledger and off-room records`);
+    const additional = [...new Set(cfg.pins.map((pin) => pin.ledger).filter((ledger) => ledger && ledger !== cfg.ledger))].sort();
+    check(additional.join(",") === [...(roomConfig?.additionalLedgers || [])].sort().join(",") &&
+      [cfg.ledger, ...additional].every((ledger) => dialogConfig?.ledgerNames?.[ledger]),
+    `${lang}: ${id} pin sources have exactly the allowed ledger links and names`);
+  }
+}
+
+// The file claim comes from the signed CCTV record. Bind it to the exact downloadable bytes.
+const cctvVideo = "media/or-cctv-sample.mp4";
+const cctvFile = cctv.records.find((r) => r.record_type === "CCTV_FILE_SEALED");
+const cctvPayload = cctvFile && JSON.parse(cctvFile.payload_json);
+const video = readFileSync(join(PUB, cctvVideo));
+check(cctv.synthetic_incident === true && cctvPayload?.file_name === "or-cctv-sample.mp4" &&
+  cctvPayload.file_bytes === video.length && cctvPayload.file_sha256 === sha256(video),
+  "CCTV: the signed file record matches the downloadable sample's exact bytes and SHA-256");
+const cctvPin = json("scene/or.json").pins.find((p) => p.id === "cctv");
+check(cctvPin?.ledger === "cctv" && cctvPin.seqs.join(",") === cctv.records.map((r) => r.seq).join(","),
+  "OR-1: the CCTV pin points to all four CCTV records in its own ledger");
+for (const [lang, html] of Object.entries(pages)) {
+  check(html.includes(`href="/${cctvVideo}"`) && html.includes('href="/data/cctv-sample.json"') && html.includes('href="/data/seclusion-sample.json"'),
+    `${lang}: both samples and the CCTV video can be downloaded`);
+  check(html.includes('type="file" id="cctv-file"') && html.includes('id="cctv-file-result" role="status"') &&
+    html.includes('id="room-evidence-link" download'), `${lang}: local file verification and pin evidence are reachable`);
+}
+
+// 8. Every external link opens in a new tab.
+for (const [lang, html] of Object.entries(pages)) {
+  const links = html.match(/<a\s[^>]*href="https?:\/\/[^"]*"[^>]*>/g) || [];
+  check(links.every((a) => a.includes('target="_blank"') && a.includes("noopener")), `${lang}: ${links.length} external links open in a new tab`);
+}
+
+// 9. Both languages have the same element ids.
+const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+const [enIds, koIds] = [ids(pages.en), ids(pages.ko)];
+const diff = [...enIds].filter((i) => !koIds.has(i)).concat([...koIds].filter((i) => !enIds.has(i)));
+check(diff.length === 0, `en and ko pages have the same ids${diff.length ? ": " + diff.join(", ") : ""}`);
+
+// 10. The ward table has wording for every string it uses and for every failure reason, in both
+// languages. A missing key would print "undefined", and a reason without its own wording would
+// borrow another cause's (a nonce mismatch was once shown as "names a different record").
+const verifierSrc = read("scripts/verifier.js");
+const coreSrc = read("scripts/ledger-core.js");
+const wording = { en: block(pages.en, "tw-strings"), ko: block(pages.ko, "tw-strings") };
+const sameKeys = Object.keys(wording.en).sort().join() === Object.keys(wording.ko).sort().join();
+check(sameKeys, "en and ko define the same ward wording keys");
+const usedWording = [...new Set([...verifierSrc.matchAll(/\bS\.([A-Za-z_]\w*)/g)].map((m) => m[1]))];
+for (const lang of ["en", "ko"]) {
+  const missing = usedWording.filter((k) => !(k in wording[lang]) || wording[lang][k] === "");
+  check(missing.length === 0, `${lang}: every wording verifier.js uses is defined${missing.length ? ": missing " + missing.join(", ") : ""}`);
+}
+const reasonsOf = (fn) => {
+  const body = coreSrc.match(new RegExp(`export function ${fn}\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}`));
+  return body ? [...body[1].matchAll(/return "(\w+)"/g)].map((m) => m[1]) : [];
+};
+const wordedIn = (map) => {
+  const literal = verifierSrc.match(new RegExp(`const ${map} = \\{([^}]*)\\}`));
+  return literal ? [...literal[1].matchAll(/(\w+):\s*S\./g)].map((m) => m[1]) : [];
+};
+const stampReasons = reasonsOf("tokenFailure");
+const cpReasons = reasonsOf("checkpointFailure");
+// "late" has its own cell with the stamp time; a checkpoint is not checked for lateness.
+const unworded = (reasons, map) => reasons.filter((r) => r !== "late" && !wordedIn(map).includes(r));
+check(stampReasons.length === 4 && unworded(stampReasons, "whyToken").length === 0 && verifierSrc.includes('failure === "late"'),
+  `every time-stamp failure reason has its own wording (${stampReasons.join(", ")})`);
+check(cpReasons.length === 3 && unworded([...cpReasons, ...stampReasons], "whyCheckpoint").length === 0,
+  `every checkpoint failure reason has its own wording (${[...cpReasons, ...stampReasons.filter((r) => r !== "late")].join(", ")})`);
+const distinct = (lang) => new Set(["whyTokenOther", "whyTokenNonce", "whyTokenUnreadable", "whyCpTokenOther", "whyCpTokenNonce"].map((k) => wording[lang][k])).size === 5;
+check(distinct("en") && distinct("ko") && /nonce/.test(wording.en.whyTokenNonce) && /nonce/.test(wording.ko.whyTokenNonce) &&
+  /nonce/.test(wording.en.whyCpTokenNonce) && /nonce/.test(wording.ko.whyCpTokenNonce),
+  "nonce mismatches are worded apart from time stamps that name something else, in en and ko");
+
+// 11. The in-browser verifier passes its tests against the Python-generated vectors.
+if (existsSync(join(SITE, "tests/ledger-core.test.mjs"))) {
+  try {
+    execFileSync(process.execPath, ["--test", "tests/"], { cwd: SITE, stdio: "pipe" });
+    ok.push("ledger-core.js passes its golden-vector tests");
+  } catch (e) {
+    problems.push(`ledger-core.js tests fail:\n${String(e.stdout).slice(-1500)}`);
+  }
+}
+
+for (const line of ok) console.log("ok   ", line);
+for (const line of problems) console.log("FAIL ", line);
+console.log(problems.length ? `\n${problems.length} problem(s). Do not deploy.` : `\nAll ${ok.length} checks pass.`);
+process.exit(problems.length ? 1 : 0);

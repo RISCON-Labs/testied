@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+.wrangler/
+.impeccable/review/
+.venv/
+node_modules/
+.env
+.env.*
+*.pem
+!*public*.pem
+# Large World Labs illustrative 3D splat binaries kept locally for static asset deploy
+public/scene/*.spz
