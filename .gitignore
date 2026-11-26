@@ -9,5 +9,6 @@ node_modules/
 .env.*
 *.pem
 !*public*.pem
+!*.pub.pem
 # Large World Labs illustrative 3D splat binaries kept locally for static asset deploy
 public/scene/*.spz

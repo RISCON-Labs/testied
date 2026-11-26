@@ -1,0 +1,8 @@
+{
+  "algorithm": "Ed25519-RFC8032",
+  "key_id": "testied-release-ed25519-v1",
+  "keychain_account": "riscon-testied-release",
+  "keychain_service": "testied-release-ed25519-v1",
+  "public_key_hex": "b349ff6758b91daf4076c4fd4f3acff702b52c208c2b9eea81341b0afb4d36f5",
+  "schema": "testied.release-key-pin.v1"
+}

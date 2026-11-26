@@ -1,0 +1,46 @@
+{
+  "all_passed": true,
+  "fault_controls_caught": 4,
+  "provenance": {
+    "auto_executed": 0,
+    "clinical_trials": 0,
+    "composite_score": "none",
+    "field_tests": 0,
+    "human_auditor_decision": null,
+    "physician_signoff": null,
+    "regulatory_status": "NOT_CLEARED_DRY_LAB_ONLY"
+  },
+  "schema": "testied.phase13-z3-formal-report.v1",
+  "theorems": [
+    {
+      "fault_control_result": "sat",
+      "passed": true,
+      "proof_result": "unsat",
+      "proof_smt_sha256": "93750ff91428b0e72f1b9a8e9947ec26e716d2fd7fb071ff1bdffa2138be45ac",
+      "theorem": "T1_hash_chain_seq_monotonicity"
+    },
+    {
+      "fault_control_result": "sat",
+      "passed": true,
+      "proof_result": "unsat",
+      "proof_smt_sha256": "6ba69e234f5e00059ad95d72c336116a47f6ccc72cc64f9013b4948e1e5a2d72",
+      "theorem": "T2_stamp_and_ingest_lag_window_bounds"
+    },
+    {
+      "fault_control_result": "sat",
+      "passed": true,
+      "proof_result": "unsat",
+      "proof_smt_sha256": "38a5591778630efac56b75bf0e3f74929deca6c4d70b101ef478318b2f8fa9c3",
+      "theorem": "T3_post_checkpoint_keyholder_rewrite_detection"
+    },
+    {
+      "fault_control_result": "sat",
+      "passed": true,
+      "proof_result": "unsat",
+      "proof_smt_sha256": "9c16fc4a2dc57b9ffd4ea459bf5482dcee0a58aa02f51b8e66ade7b150269046",
+      "theorem": "T4_pinned_key_isolation_and_rotation_continuity"
+    }
+  ],
+  "theorems_proved": 4,
+  "z3_version": "Z3 version 5.3.3 - 64 bit"
+}

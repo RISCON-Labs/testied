@@ -1,0 +1,21 @@
+{
+  "all_passed": true,
+  "bundled_samples": 7,
+  "golden_vectors": 18,
+  "ledgers_checked": 41,
+  "negative_controls_caught": 4,
+  "openssl_freetsa_samples_verified": 6,
+  "provenance": {
+    "auto_executed": 0,
+    "clinical_trials": 0,
+    "composite_score": "none",
+    "field_tests": 0,
+    "human_auditor_decision": null,
+    "physician_signoff": null,
+    "regulatory_status": "NOT_CLEARED_DRY_LAB_ONLY"
+  },
+  "schema": "testied.phase13-js-py-parity-report.v1",
+  "synthetic_mutations": 16,
+  "transcript_sha256": "5da9a2aba5b91df804d3e90226110cb4179abc2ffd9789922d18596d4c944fed",
+  "verdict_mismatches": 0
+}

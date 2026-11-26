@@ -1,0 +1,71 @@
+{
+  "all_passed": true,
+  "benchmark_seed_id": "testied-ledger-tamper-512-v1",
+  "case_transcript_sha256": "739e6f12ca4008daf674d8815d2539e83a38eeeb4a8eb89075be21a41e220672",
+  "deterministic_suite_binomial_95_lower_not_iid_population": 0.992821,
+  "families": {
+    "F1_middle_tail_deletion_and_seq_gaps": {
+      "intercepted": 64,
+      "missed": 0,
+      "recall": 1.0,
+      "total": 64
+    },
+    "F2_insider_reseal_without_key": {
+      "intercepted": 64,
+      "missed": 0,
+      "recall": 1.0,
+      "total": 64
+    },
+    "F3_stolen_key_rewrite_and_lag_bounds": {
+      "intercepted": 64,
+      "missed": 0,
+      "recall": 1.0,
+      "total": 64
+    },
+    "F4_forged_and_mismatched_checkpoints": {
+      "intercepted": 64,
+      "missed": 0,
+      "recall": 1.0,
+      "total": 64
+    },
+    "F5_noncanonical_bool_and_newline_hex": {
+      "intercepted": 64,
+      "missed": 0,
+      "recall": 1.0,
+      "total": 64
+    },
+    "F6_foreign_and_mismatched_signer_keys": {
+      "intercepted": 64,
+      "missed": 0,
+      "recall": 1.0,
+      "total": 64
+    },
+    "F7_tsa_imprint_nonce_and_garbage_tokens": {
+      "intercepted": 64,
+      "missed": 0,
+      "recall": 1.0,
+      "total": 64
+    },
+    "F8_clinical_compliance_and_cctv_binding": {
+      "intercepted": 64,
+      "missed": 0,
+      "recall": 1.0,
+      "total": 64
+    }
+  },
+  "hazards_intercepted": 512,
+  "hazards_missed": 0,
+  "negative_controls_caught": 1,
+  "overall_recall": 1.0,
+  "provenance": {
+    "auto_executed": 0,
+    "clinical_trials": 0,
+    "composite_score": "none",
+    "field_tests": 0,
+    "human_auditor_decision": null,
+    "physician_signoff": null,
+    "regulatory_status": "NOT_CLEARED_DRY_LAB_ONLY"
+  },
+  "schema": "testied.phase13-redteam-512-report.v1",
+  "total_cases": 512
+}

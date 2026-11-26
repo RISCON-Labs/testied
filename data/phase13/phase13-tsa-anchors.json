@@ -1,0 +1,34 @@
+{
+  "all_verified": true,
+  "anchored_merkle_root_sha256": "39dbe821faa398a0195b9f7f9b6b65cdbcb5624787fe49d7fba134eb1de2abea",
+  "anchors": {
+    "digicert_rfc3161": {
+      "ca_cert_file": "data/keys/tsa/digicert_root_g4.pub.pem",
+      "policy_oid": "2.16.840.1.114412.7.1",
+      "tsa_gen_time_utc": "2026-11-26T05:25:07Z",
+      "tsr_file": "data/phase13/anchors/digicert-merkle-root.tsr",
+      "tsr_sha256": "7db25e4dafb8d033a6ccb2a9e9799fddebd182248691a074a66e6c40dbbceb5d",
+      "verified": true
+    },
+    "freetsa_rfc3161": {
+      "ca_cert_file": "data/keys/tsa/freetsa_cacert.pub.pem",
+      "policy_oid": "1.2.3.4.1",
+      "tsa_cert_file": "data/keys/tsa/freetsa_tsa.crt",
+      "tsa_gen_time_utc": "2026-11-26T05:25:06Z",
+      "tsr_file": "data/phase13/anchors/freetsa-merkle-root.tsr",
+      "tsr_sha256": "6963332a9b680d514bddc9513dc430a8eea05405dd8faf55762ca5a5a20af19a",
+      "verified": true
+    }
+  },
+  "provenance": {
+    "auto_executed": 0,
+    "clinical_trials": 0,
+    "composite_score": "none",
+    "field_tests": 0,
+    "human_auditor_decision": null,
+    "physician_signoff": null,
+    "regulatory_status": "NOT_CLEARED_DRY_LAB_ONLY"
+  },
+  "release_id": "testied-0.1.1.2+39dbe821fa",
+  "schema": "testied.phase13-tsa-anchors.v1"
+}
