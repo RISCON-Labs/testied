@@ -19,6 +19,7 @@ import datetime
 import hashlib
 import hmac
 import json
+import math
 import os
 import re
 import subprocess
@@ -55,8 +56,28 @@ def canonical_json(obj: Any) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
 
 
-def _is_strict_int(v: object) -> bool:
-    return type(v) is int
+def _is_js_safe_int(v: object) -> bool:
+    """Matches JS Number.isSafeInteger semantics (rejects bool, NaN, Inf, non-integers, > 2^53-1; accepts 1.0 == 1)."""
+    if type(v) is int:
+        return abs(v) <= 9007199254740991
+    if type(v) is float:
+        return math.isfinite(v) and v.is_integer() and abs(v) <= 9007199254740991
+    return False
+
+
+def _to_js_int(v: object) -> int:
+    return int(v)  # type: ignore[arg-type]
+
+
+def _normalize_js_json_ints(obj: Any) -> Any:
+    """Match JS JSON.parse + canon(v) where integer-valued finite floats like 1.0 serialize as '1'."""
+    if type(obj) is float and math.isfinite(obj) and obj.is_integer() and abs(obj) <= 9007199254740991:
+        return int(obj)
+    if isinstance(obj, dict):
+        return {k: _normalize_js_json_ints(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_normalize_js_json_ints(v) for v in obj]
+    return obj
 
 
 def _parse_stored_nonce(v: object) -> int | None:
@@ -169,28 +190,32 @@ def verify_chain_py(
         digest: bytes | None = None
         if isinstance(r.get("payload_json"), str) and all(k in r for k in HEADER_FIELDS):
             try:
-                hdr = {k: r[k] for k in HEADER_FIELDS}
                 if not any(type(r[k]) is bool for k in ("seq", "event_time_ms", "recorded_time_ms")):
+                    hdr = _normalize_js_json_ints({k: r[k] for k in HEADER_FIELDS})
                     digest = hashlib.sha256(f"{RECORD_DOMAIN}\n{canonical_json(hdr)}\n{r['payload_json']}".encode("utf-8")).digest()
             except Exception:
                 digest = None
         dhex = digest.hex() if digest else None
         hash_ok = dhex is not None and r.get("record_hash") == dhex
         link_ok = r.get("prev_hash") == expected_prev
-        seq_val = r.get("seq")
-        seq_ok = _is_strict_int(seq_val) and (prev_seq is None or seq_val == prev_seq + 1)
+        seq_raw = r.get("seq")
+        seq_is_int = _is_js_safe_int(seq_raw)
+        seq_val = _to_js_int(seq_raw) if seq_is_int else seq_raw
+        seq_ok = seq_is_int and (prev_seq is None or seq_val == prev_seq + 1)
         skey = r.get("signer_pubkey_hex")
         key_ok = isinstance(skey, str) and valid_pin and skey.lower() == pinned
         sig_ok = key_ok and _sig_ok(r.get("signature_hex"), digest)
         tok = parse_tsa_token_openssl(r.get("tsa_token_b64"), dhex, r.get("tsa_nonce"), r.get("tsa_gen_time_ms"))
-        rec_ms = r.get("recorded_time_ms")
-        evt_ms = r.get("event_time_ms")
-        if tok["gen_time_ms"] is not None and _is_strict_int(rec_ms):
+        rec_raw = r.get("recorded_time_ms")
+        evt_raw = r.get("event_time_ms")
+        rec_ms = _to_js_int(rec_raw) if _is_js_safe_int(rec_raw) else None
+        evt_ms = _to_js_int(evt_raw) if _is_js_safe_int(evt_raw) else None
+        if tok["gen_time_ms"] is not None and rec_ms is not None:
             slag = tok["gen_time_ms"] - rec_ms
             tok["stamp_lag_ok"] = _within(slag, lim_stamp, lim_skew)
         else:
             tok["stamp_lag_ok"] = None
-        if _is_strict_int(rec_ms) and _is_strict_int(evt_ms):
+        if rec_ms is not None and evt_ms is not None:
             ingest_ok = _within(rec_ms - evt_ms, lim_ingest, lim_skew)
         else:
             ingest_ok = False
@@ -198,7 +223,7 @@ def verify_chain_py(
         timing_ok = tok["stamp_lag_ok"] is not False and ingest_ok
         rows.append({"seq": seq_val, "hash_ok": hash_ok, "link_ok": link_ok, "seq_ok": seq_ok, "key_ok": key_ok, "sig_ok": sig_ok, "token": tok, "ingest_ok": ingest_ok, "ok": integrity_ok and timing_ok})
         expected_prev = str(r.get("record_hash", ""))
-        prev_seq = seq_val if _is_strict_int(seq_val) else None
+        prev_seq = seq_val if seq_is_int else None
 
     cp_present = isinstance(checkpoint, dict)
     cp_ok: bool | None = None
@@ -207,7 +232,7 @@ def verify_chain_py(
         cdigest: bytes | None = None
         if all(k in checkpoint for k in CHECKPOINT_FIELDS) and not any(type(checkpoint[k]) is bool for k in ("head_seq", "created_ms")):
             try:
-                cbody = {k: checkpoint[k] for k in CHECKPOINT_FIELDS}
+                cbody = _normalize_js_json_ints({k: checkpoint[k] for k in CHECKPOINT_FIELDS})
                 cdigest = hashlib.sha256(canonical_json(cbody).encode("utf-8")).digest()
             except Exception:
                 cdigest = None
@@ -215,7 +240,8 @@ def verify_chain_py(
         cp_key_ok = isinstance(ckey, str) and valid_pin and ckey.lower() == pinned
         cp_sig_ok = cp_key_ok and _sig_ok(checkpoint.get("signature_hex"), cdigest)
         cp_tok = parse_tsa_token_openssl(checkpoint.get("tsa_token_b64"), cdigest.hex() if cdigest else None, checkpoint.get("tsa_nonce"), checkpoint.get("tsa_gen_time_ms"))
-        head_r = next((x for x in records if isinstance(x, dict) and x.get("seq") == checkpoint.get("head_seq")), None)
+        cp_hseq = _to_js_int(checkpoint.get("head_seq")) if _is_js_safe_int(checkpoint.get("head_seq")) else None
+        head_r = next((x for x in records if isinstance(x, dict) and _is_js_safe_int(x.get("seq")) and _to_js_int(x.get("seq")) == cp_hseq), None)
         cp_match = bool(head_r and head_r.get("record_hash") == checkpoint.get("head_hash"))
         cp_ok = bool(cdigest and cp_key_ok and cp_sig_ok and cp_tok["bound"] is not False and cp_tok["nonce_ok"] is not False and cp_match)
 
@@ -227,7 +253,7 @@ def verify_chain_py(
     file_key_matches = all(isinstance(k, str) and valid_pin and k.lower() == pinned for k in signer_keys)
 
     hard_free = all(
-        _is_strict_int(x["seq"]) and x["seq"] == i + 1 and x["link_ok"] and x["hash_ok"] and x["key_ok"] and x["sig_ok"]
+        _is_js_safe_int(x["seq"]) and x["seq"] == i + 1 and x["link_ok"] and x["hash_ok"] and x["key_ok"] and x["sig_ok"]
         and (not x["token"]["present"] or _token_valid(x["token"]))
         for i, x in enumerate(rows)
     )
@@ -293,18 +319,36 @@ process.stdout.write(JSON.stringify(out));
     return json.loads(p.stdout.decode("utf-8"))
 
 
-def verify_openssl_freetsa_head(root: Path, ledger_path: Path, ca_path: Path) -> bool:
-    doc = json.loads(ledger_path.read_text(encoding="utf-8"))
-    rec = doc["records"][-1]
-    raw_tst = base64.b64decode(rec["tsa_token_b64"], validate=True)
+def verify_openssl_freetsa_token(token_b64: str, digest_hex: str, ca_path: Path) -> bool:
+    """Offline OpenSSL CMS signature & FreeTSA CA chain verification (browser ledger-core.js only parses DER)."""
+    try:
+        raw_tst = base64.b64decode(token_b64, validate=True)
+    except Exception:
+        return False
     env = {**os.environ, "OPENSSL_CONF": "/dev/null"}
     with tempfile.TemporaryDirectory(prefix="testied_ca_") as td_s:
         td = Path(td_s)
         tp, cp = td / "t.tst", td / "ca.pem"
         tp.write_bytes(raw_tst)
         cp.write_bytes(ca_path.read_bytes())
-        vp = subprocess.run(["openssl", "ts", "-verify", "-digest", rec["record_hash"], "-token_in", "-in", str(tp), "-CAfile", str(cp)], capture_output=True, text=True, env=env, check=False)
+        vp = subprocess.run(["openssl", "ts", "-verify", "-digest", digest_hex, "-token_in", "-in", str(tp), "-CAfile", str(cp)], capture_output=True, text=True, env=env, check=False)
         return vp.returncode == 0 and "Verification: OK" in (vp.stdout + vp.stderr)
+
+
+def verify_openssl_freetsa_entire_ledger(ledger_path: Path, ca_path: Path) -> tuple[int, int]:
+    """Verify EVERY record AND the checkpoint TSA CMS signature + CA chain in a sealed ledger."""
+    doc = json.loads(ledger_path.read_text(encoding="utf-8"))
+    rec_ok = 0
+    for r in doc["records"]:
+        if not verify_openssl_freetsa_token(r["tsa_token_b64"], r["record_hash"], ca_path):
+            raise SystemExit(f"OpenSSL FreeTSA CMS/CA verify failed on {ledger_path.name} seq={r.get('seq')}")
+        rec_ok += 1
+    cp = doc["checkpoint"]
+    cbody = {k: cp[k] for k in CHECKPOINT_FIELDS}
+    cp_digest = hashlib.sha256(canonical_json(cbody).encode("utf-8")).hexdigest()
+    if not verify_openssl_freetsa_token(cp["tsa_token_b64"], cp_digest, ca_path):
+        raise SystemExit(f"OpenSSL FreeTSA CMS/CA verify failed on {ledger_path.name} checkpoint")
+    return rec_ok, 1
 
 
 def main() -> int:
@@ -333,7 +377,7 @@ def main() -> int:
         payload_doc = {"records": ld["records"], "checkpoint": ld.get("checkpoint"), "trusted_public_key_hex": ld.get("trusted_public_key_hex")}
         cases.append({"name": f"vector:{vp.name}", "ledger_json": json.dumps(payload_doc), "pinned_key_hex": vdoc["pinned_key_hex"], "limits": vdoc.get("limits")})
 
-    # 3. 16 synthetic tamper mutations of real sample-ledger.json
+    # 3. 17 synthetic tamper & boundary mutations (incl. JSON float 1.0 parity probe!)
     for i in range(16):
         mut = copy.deepcopy(ward_doc)
         if i % 4 == 0:
@@ -345,6 +389,9 @@ def main() -> int:
         else:
             mut["records"][0]["signature_hex"] = "00" * 64
         cases.append({"name": f"mut:{i:02d}", "ledger_json": json.dumps(mut), "pinned_key_hex": demo_key})
+    float_seq = copy.deepcopy(ward_doc)
+    float_seq["records"][0]["seq"] = 1.0
+    cases.append({"name": "boundary:json_float_seq_1_0", "ledger_json": json.dumps(float_seq), "pinned_key_hex": demo_key})
 
     js_res = run_node_batch(ROOT, cases)
     mismatches: list[dict[str, Any]] = []
@@ -359,33 +406,43 @@ def main() -> int:
     if mismatches:
         raise SystemExit(f"TESTIED_JS_PY_PARITY FAIL: {len(mismatches)} mismatches, first={mismatches[0]}")
 
-    # Offline OpenSSL FreeTSA CA chain check on all 6 clean bundled sample ledgers
+    # Full offline OpenSSL FreeTSA CMS signature + CA chain check on EVERY record AND checkpoint of all 6 clean bundled samples!
     ca_p = ROOT / "data" / "keys" / "tsa" / "freetsa_cacert.pub.pem"
-    openssl_checked = 0
+    openssl_samples = 0
+    openssl_records = 0
+    openssl_checkpoints = 0
     for sn in sample_names[:-1]:
-        if not verify_openssl_freetsa_head(ROOT, ROOT / "public" / "data" / sn, ca_p):
-            raise SystemExit(f"OpenSSL FreeTSA CA verify failed on {sn}")
-        openssl_checked += 1
+        rc, cc = verify_openssl_freetsa_entire_ledger(ROOT / "public" / "data" / sn, ca_p)
+        openssl_samples += 1
+        openssl_records += rc
+        openssl_checkpoints += cc
 
     neg = 0
     if args.self_test:
-        # Clean ward passes, keyholder fails checkpoint, mutated fails valid
         by_name = {r["name"]: r for r in js_res}
         assert by_name["sample:sample-ledger.json"]["ok"] is True
         assert by_name["sample:sample-ledger-keyholder.json"]["ok"] is False
         assert by_name["sample:sample-ledger-keyholder.json"]["checkpointOk"] is False
         assert by_name["mut:00"]["valid"] is False
-        neg = 4
+        # 5. Flipping last byte of record 0 TSA CMS signature MUST be rejected by OpenSSL CA verify (Astra R1 M1)
+        raw_tok = bytearray(base64.b64decode(ward_doc["records"][0]["tsa_token_b64"]))
+        raw_tok[-1] ^= 0xFF
+        corrupt_b64 = base64.b64encode(bytes(raw_tok)).decode("ascii")
+        assert verify_openssl_freetsa_token(corrupt_b64, ward_doc["records"][0]["record_hash"], ca_p) is False
+        neg = 5
 
     rep = {
         "schema": "testied.phase13-js-py-parity-report.v1",
         "all_passed": True,
         "ledgers_checked": len(cases),
         "bundled_samples": len(sample_names),
-        "golden_vectors": len(cases) - len(sample_names) - 16,
-        "synthetic_mutations": 16,
+        "golden_vectors": len(cases) - len(sample_names) - 17,
+        "synthetic_mutations": 17,
         "verdict_mismatches": 0,
-        "openssl_freetsa_samples_verified": openssl_checked,
+        "browser_verifier_tsa_scope": "DER structure, SHA-256 imprint, nonce, and lag bounds only (CMS signature & CA chain verified offline via OpenSSL on every record & checkpoint)",
+        "openssl_freetsa_samples_verified": openssl_samples,
+        "openssl_freetsa_records_verified": openssl_records,
+        "openssl_freetsa_checkpoints_verified": openssl_checkpoints,
         "negative_controls_caught": neg,
         "transcript_sha256": hashlib.sha256(json.dumps(js_res, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest(),
         "provenance": {
@@ -396,7 +453,7 @@ def main() -> int:
     out_p = Path(args.json_out)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(json.dumps(rep, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"TESTIED_JS_PY_PARITY PASS: ledgers={len(cases)} mismatches=0 freetsa_ca_verified={openssl_checked}/6 neg_controls={neg}/4")
+    print(f"TESTIED_JS_PY_PARITY PASS: ledgers={len(cases)} mismatches=0 freetsa_cms_ca={openssl_samples}/6 ({openssl_records} recs + {openssl_checkpoints} cps) neg_controls={neg}/5")
     return 0
 
 

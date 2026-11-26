@@ -185,7 +185,7 @@
     }
   ],
   "ledger_count": 7,
-  "negative_controls_caught": 6,
+  "negative_controls_caught": 11,
   "prod_engine_modified": false,
   "provenance": {
     "auto_executed": 0,

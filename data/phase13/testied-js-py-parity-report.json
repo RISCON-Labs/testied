@@ -1,9 +1,12 @@
 {
   "all_passed": true,
+  "browser_verifier_tsa_scope": "DER structure, SHA-256 imprint, nonce, and lag bounds only (CMS signature & CA chain verified offline via OpenSSL on every record & checkpoint)",
   "bundled_samples": 7,
   "golden_vectors": 18,
-  "ledgers_checked": 41,
-  "negative_controls_caught": 4,
+  "ledgers_checked": 42,
+  "negative_controls_caught": 5,
+  "openssl_freetsa_checkpoints_verified": 6,
+  "openssl_freetsa_records_verified": 50,
   "openssl_freetsa_samples_verified": 6,
   "provenance": {
     "auto_executed": 0,
@@ -15,7 +18,7 @@
     "regulatory_status": "NOT_CLEARED_DRY_LAB_ONLY"
   },
   "schema": "testied.phase13-js-py-parity-report.v1",
-  "synthetic_mutations": 16,
-  "transcript_sha256": "5da9a2aba5b91df804d3e90226110cb4179abc2ffd9789922d18596d4c944fed",
+  "synthetic_mutations": 17,
+  "transcript_sha256": "e1065d11f92e45c2a39cefa8a76f6316a5d26586e5d693149518f57d864cc9f9",
   "verdict_mismatches": 0
 }

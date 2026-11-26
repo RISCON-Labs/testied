@@ -27,6 +27,7 @@ KEY_ID = "testied-release-ed25519-v1"
 FREETSA_URL = "https://freetsa.org/tsr"
 DIGICERT_URL = "http://timestamp.digicert.com"
 HEX64_RE = re.compile(r"\A[0-9a-f]{64}\Z")
+HEX128_RE = re.compile(r"\A[0-9a-f]{128}\Z")
 _TS_TIME_RE = re.compile(r"Time stamp:\s+([A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}\s+GMT)")
 _TS_POLICY_RE = re.compile(r"Policy OID:\s+([0-9A-Za-z._-]+)")
 _TS_ALGO_RE = re.compile(r"Hash Algorithm:\s+([A-Za-z0-9-]+)")
@@ -277,7 +278,11 @@ def verify_release(root: Path, manifest: dict[str, Any], pin: dict[str, Any], ch
     canon = _canon_bytes(payload)
     if hashlib.sha256(canon).hexdigest() != manifest.get("payload_sha256"):
         return False, "PAYLOAD_SHA256_MISMATCH"
-    if not ed25519_pure.verify(bytes.fromhex(pin["public_key_hex"]), canon, bytes.fromhex(str(manifest.get("signature_hex", "")))):
+    pub_hex = pin.get("public_key_hex")
+    sig_hex = manifest.get("signature_hex")
+    if not isinstance(pub_hex, str) or not HEX64_RE.fullmatch(pub_hex) or not isinstance(sig_hex, str) or not HEX128_RE.fullmatch(sig_hex):
+        return False, "SIGNATURE_OR_KEY_FORMAT_INVALID"
+    if not ed25519_pure.verify(bytes.fromhex(pub_hex), canon, bytes.fromhex(sig_hex)):
         return False, "ED25519_INVALID"
     if check_disk:
         fmap = payload.get("signed_files_sha256")
@@ -329,6 +334,11 @@ def run_tamper_self_test(root: Path, man: dict[str, Any], pin: dict[str, Any]) -
     bad_proof = copy.deepcopy(dossier["leaves"][0]["inclusion_proof"]); bad_proof[0]["side"] = "bogus"
     assert not verify_inclusion(dossier["leaves"][0]["path"], dossier["leaves"][0]["content_sha256"], bad_proof, dossier["merkle_root_sha256"]); caught += 1
     assert not verify_inclusion(dossier["leaves"][0]["path"], dossier["leaves"][0]["content_sha256"] + "\n", dossier["leaves"][0]["inclusion_proof"], dossier["merkle_root_sha256"]); caught += 1
+    # Strict signature hex format controls (trailing newline + malformed non-hex must return False without raising!)
+    m_nl = copy.deepcopy(man); m_nl["signature_hex"] += "\n"
+    assert verify_release(root, m_nl, pin, check_disk=False) == (False, "SIGNATURE_OR_KEY_FORMAT_INVALID"); caught += 1
+    m_zz = copy.deepcopy(man); m_zz["signature_hex"] = "zz"
+    assert verify_release(root, m_zz, pin, check_disk=False) == (False, "SIGNATURE_OR_KEY_FORMAT_INVALID"); caught += 1
     with tempfile.TemporaryDirectory() as td:
         raw = bytearray((root / "data/phase13/anchors/digicert-merkle-root.tsr").read_bytes()); raw[-8] ^= 1
         p = Path(td) / "b.tsr"; p.write_bytes(bytes(raw))
@@ -355,7 +365,7 @@ def main() -> int:
     if not ok:
         raise SystemExit(f"TESTIED_RELEASE_VERIFY FAIL: {st}")
     neg = run_tamper_self_test(ROOT, man, pin) if args.tamper_self_test else 0
-    print(f"TESTIED_RELEASE_VERIFY PASS: {st} (release={man['release_id']}, leaves={man['payload']['merkle_leaf_count']}, tamper_controls={neg}/9)")
+    print(f"TESTIED_RELEASE_VERIFY PASS: {st} (release={man['release_id']}, leaves={man['payload']['merkle_leaf_count']}, tamper_controls={neg}/11)")
     return 0
 
 

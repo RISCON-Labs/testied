@@ -179,7 +179,14 @@ def run_redteam(root: Path) -> dict[str, Any]:
                     res = vp.verify_chain_py(d["records"], pinned, None, pinned)
                     ok = (res["valid"] is False)
                 elif case == 2:
-                    ok = not bool(br.HEX64_RE.fullmatch(("a" * 64) + "\n"))
+                    # Trailing-newline digest/signature injection directly into verify_chain_py (no regex shortcut!)
+                    d = _fast_doc()
+                    if (idx // 4) % 2 == 0:
+                        d["records"][0]["record_hash"] = d["records"][0]["record_hash"] + "\n"
+                    else:
+                        d["records"][0]["signature_hex"] = d["records"][0]["signature_hex"] + "\n"
+                    res = vp.verify_chain_py(d["records"], pinned, None, pinned)
+                    ok = (res["valid"] is False)
                 else:
                     d = _fast_doc()
                     d["records"][0]["payload_json"] = None  # non-string payload
@@ -258,11 +265,15 @@ def run_redteam(root: Path) -> dict[str, Any]:
                     except br.BridgeValidationError:
                         ok = True
                 else:
-                    # Tampering CCTV file digest against real public/media/or-cctv-sample.mp4
-                    real_sha = hashlib.sha256((root / "public" / "media" / "or-cctv-sample.mp4").read_bytes()).hexdigest()
-                    sealed_rec = next(r for r in cctv_doc["records"] if r["record_type"] == "CCTV_FILE_SEALED")
-                    sealed_sha = json.loads(sealed_rec["payload_json"])["file_sha256"]
-                    ok = (sealed_sha == real_sha) and (f"{idx:064x}" != real_sha)
+                    # Submit tampered bridge envelope for CCTV sample directly to validate_bridge(..., check_disk=True)
+                    bdoc = br.build_bridge(root)
+                    cctv_env = next(e for e in bdoc["envelopes"] if e["source_file"] == "public/data/cctv-sample.json")
+                    cctv_env["head_record_hash"] = f"{idx:064x}"
+                    try:
+                        br.validate_bridge(root, bdoc, check_disk=True)
+                        ok = False
+                    except br.BridgeValidationError:
+                        ok = True
                 reason = "clinical-binding-blocked" if ok else "MISSED"
 
             total += 1

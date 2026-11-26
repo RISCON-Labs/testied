@@ -1,22 +1,22 @@
 {
   "all_verified": true,
-  "anchored_merkle_root_sha256": "39dbe821faa398a0195b9f7f9b6b65cdbcb5624787fe49d7fba134eb1de2abea",
+  "anchored_merkle_root_sha256": "6d5eb504e69ad18b6aa1380d1b710ac655e22b769b030f09772eada08db58dc4",
   "anchors": {
     "digicert_rfc3161": {
       "ca_cert_file": "data/keys/tsa/digicert_root_g4.pub.pem",
       "policy_oid": "2.16.840.1.114412.7.1",
-      "tsa_gen_time_utc": "2026-11-26T05:25:07Z",
+      "tsa_gen_time_utc": "2026-11-26T05:33:31Z",
       "tsr_file": "data/phase13/anchors/digicert-merkle-root.tsr",
-      "tsr_sha256": "7db25e4dafb8d033a6ccb2a9e9799fddebd182248691a074a66e6c40dbbceb5d",
+      "tsr_sha256": "ea1c5437e41d79f837c7975eaf20338543eea4efbca3b08ec4dbe95e67fbae7d",
       "verified": true
     },
     "freetsa_rfc3161": {
       "ca_cert_file": "data/keys/tsa/freetsa_cacert.pub.pem",
       "policy_oid": "1.2.3.4.1",
       "tsa_cert_file": "data/keys/tsa/freetsa_tsa.crt",
-      "tsa_gen_time_utc": "2026-11-26T05:25:06Z",
+      "tsa_gen_time_utc": "2026-11-26T05:33:31Z",
       "tsr_file": "data/phase13/anchors/freetsa-merkle-root.tsr",
-      "tsr_sha256": "6963332a9b680d514bddc9513dc430a8eea05405dd8faf55762ca5a5a20af19a",
+      "tsr_sha256": "e0d18fc79208c61344841f7f2091451bb5a2eb7ddeb97f5cfb434f8638e267ee",
       "verified": true
     }
   },
@@ -29,6 +29,6 @@
     "physician_signoff": null,
     "regulatory_status": "NOT_CLEARED_DRY_LAB_ONLY"
   },
-  "release_id": "testied-0.1.1.2+39dbe821fa",
+  "release_id": "testied-0.1.1.2+6d5eb504e6",
   "schema": "testied.phase13-tsa-anchors.v1"
 }
