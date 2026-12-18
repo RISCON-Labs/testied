@@ -14,18 +14,28 @@
     <integer>5</integer>
   </dict>
 
-  <!-- Reads TESTIED_LOOP_SECRET from macOS Keychain at runtime; no secret is stored in this plist. -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/byungchullee</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <!-- Runs internal-disk wrapper (avoids macOS TCC Removable-Volume spawn failure exit 78). -->
   <key>ProgramArguments</key>
   <array>
-    <string>/bin/zsh</string>
-    <string>-lc</string>
-    <string>export TESTIED_LOOP_SECRET="$(security find-generic-password -s testied-closed-loop -a TESTIED_LOOP_SECRET -w)"; exec /opt/homebrew/bin/python3 -I "/Volumes/Dionyas/RE/testied-site/tools/closed_loop_orchestrator.py" tick --base-url "https://testied.risconlabs.com" --state-dir "/Volumes/Dionyas/RE/testied-site/handoff/closed-loop" --allow-dispatch</string>
+    <string>/bin/bash</string>
+    <string>/Users/byungchullee/.local/share/testied-closed-loop/run-tick.sh</string>
   </array>
 
+  <key>WorkingDirectory</key>
+  <string>/Users/byungchullee/.local/share/testied-closed-loop</string>
+
   <key>StandardOutPath</key>
-  <string>/Volumes/Dionyas/RE/testied-site/handoff/closed-loop/launchd.stdout.log</string>
+  <string>/Users/byungchullee/Library/Logs/testied-closed-loop/launchd.stdout.log</string>
   <key>StandardErrorPath</key>
-  <string>/Volumes/Dionyas/RE/testied-site/handoff/closed-loop/launchd.stderr.log</string>
+  <string>/Users/byungchullee/Library/Logs/testied-closed-loop/launchd.stderr.log</string>
   <key>RunAtLoad</key>
   <false/>
 </dict>

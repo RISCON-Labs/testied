@@ -1,0 +1,305 @@
+{
+  "schema": "testied-ers-rfc4998/v1",
+  "standard": "IETF RFC 4998 (Evidence Record Syntax)",
+  "governance_model": {
+    "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+    "riscon_drylab_scope": "Neutral cryptographic preservation protocol, RFC 4998 ASN.1 DER engine, offline verifier, zero-private-dividend independent witnessing (0 wet-lab operations, 0 legal custody of raw hospital PHI).",
+    "partner_jurisdiction_scope": "Partner institution directly resolves local jurisdiction law (HIPAA/MHRA/GDPR/eIDAS/HCSA/domestic law), patient consent, legal retention schedules, enclave hosting, and regulatory filings."
+  },
+  "global_applicability": [
+    "US: Minn. Stat. §145.32 / Minn. R. 4642.1000 permanent retention & FRE 902(13)/(14)",
+    "EU: eIDAS 2.0 (Reg. (EU) 2024/1183) Qualified Electronic Archiving interoperability",
+    "JP: 3 Ministries 2 Guidelines (authenticity, readability, preservability)",
+    "SG: Healthcare Services Act (HCSA) lifetime + 6 years electronic retention",
+    "KR: Medical Service Act Art. 22/23 long-term clinical evidence integrity"
+  ],
+  "generated_at_utc": "2026-12-18T22:22:25Z",
+  "source_ledger": {
+    "path": "public/data/delivery-sample.json",
+    "bytes": 226146,
+    "sha256": "aa6a7b3d8cf43178e22613ac58e1c29683ced26180e0ef5305d3ae0998456a2d",
+    "sha384": "406ccf988f03cfa19c58b93e87df1c2358aa957a34d4dcfe27c473376f5ba1ff4ca0cb24ec2eb013057a8786c375018b",
+    "checkpoint_head_seq": 27,
+    "checkpoint_head_hash": "5866dec957e26e722c6ec891b13df2b2200e2b4735d24870b4339562ea8c0c4c",
+    "historical_freetsa_records_verified": 27
+  },
+  "ers_der_file": {
+    "path": "data/ers/delivery-sample-renewal.ers",
+    "bytes": 18178,
+    "sha256": "1faf838ff30ce9d28dc84513bf03de756440f26e66dddac49ee66f1928018fee",
+    "openssl_asn1parse_ok": true
+  },
+  "renewal_chains": [
+    {
+      "chain_index": 0,
+      "digest_algorithm": "sha256",
+      "renewal_type": "INITIAL_PLUS_TIMESTAMP_RENEWAL_RFC4998_S5_1",
+      "stamps": [
+        {
+          "ats_index": 0,
+          "role": "HISTORICAL_INITIAL_FREETSA_CHECKPOINT",
+          "authority": "FreeTSA (offline since 2026-12-07; verified via archived CA)",
+          "ca_file": "data/keys/tsa/freetsa_cacert.pub.pem",
+          "untrusted_tsa_cert": "data/keys/tsa/freetsa_tsa.crt",
+          "gen_time_utc": "2026-11-09T13:38:16Z",
+          "message_imprint_hex": "adb3938e31262b0be6fc09327de0c517b7d0d3e77bf50a2b393a38d2a473b880",
+          "token_sha256": "2ebbef323465960e500b42e9b7dbfe20936d5b5189818a0fc890c4a45f62b9e9"
+        },
+        {
+          "ats_index": 1,
+          "role": "TIMESTAMP_RENEWAL_RFC4998_S5_1",
+          "authority": "DigiCert RFC 3161 TSA",
+          "tsa_url": "http://timestamp.digicert.com",
+          "ca_file": "data/keys/tsa/digicert_root_g4.pub.pem",
+          "gen_time_utc": "2026-12-18T22:22:24Z",
+          "policy_oid": "2.16.840.1.114412.7.1",
+          "serial_hex": "51DF36D9B0477DBDD4BFB93C2651F076",
+          "nonce": 9216951255825620196,
+          "reduced_hashtree_leaf_count": 31,
+          "root_digest_hex": "7507d46b95fb6558c7f882426a9647c735db91b74eb7be26e9ed699934a05b3e",
+          "token_sha256": "051254851e0c8cbc446d3deb49df710fd8bed765e8fe30b7ecd7a456fc37b608"
+        }
+      ],
+      "chain_der_sha384": "da0e0e445f901aa78df8a237806f4dc3cca536bfb8fc266741ad9bac292f1fc4cf3bc200c910328c9ee1bfabe5f49bc3"
+    },
+    {
+      "chain_index": 1,
+      "digest_algorithm": "sha384",
+      "renewal_type": "HASH_TREE_RENEWAL_ALGO_UPGRADE_SHA256_TO_SHA384_RFC4998_S5_2",
+      "stamps": [
+        {
+          "ats_index": 0,
+          "role": "HASH_TREE_RENEWAL_RFC4998_S5_2",
+          "authority": "Certum RFC 3161 TSA",
+          "tsa_url": "http://time.certum.pl",
+          "ca_file": "data/keys/tsa/certum_trusted_network_ca.pub.pem",
+          "gen_time_utc": "2026-12-18T22:22:25Z",
+          "policy_oid": "1.2.616.1.113527.2.5.1.11",
+          "serial_hex": "0AA87C79D84F55",
+          "nonce": 4743268083176767309,
+          "reduced_hashtree_leaf_count": 4,
+          "root_digest_hex": "69eecf965311771174f4183d996fd5f3b408cab233f92827abb896bc94826955851499420603a9744e4d95d690143962",
+          "token_sha256": "bcb25f7b348ece07471aebb67190993b293bf34f121f7b2f3e99f87f19664eb2"
+        }
+      ]
+    }
+  ],
+  "historical_record_tokens": [
+    {
+      "seq": 1,
+      "record_hash": "44315047f261cc2de1bacb43e03613de9ff9e859512db79d18bba2e28079de6e",
+      "freetsa_gen_time_utc": "2026-11-09T13:06:16Z",
+      "token_sha256": "ac068bbf5418d6616297208d731c7cbff4ec526a0296453d2cd3d1ac5d747ad8",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 2,
+      "record_hash": "bf80d7920fa35b713ebf534cc226fdf069ee39e1aabae21198dfc4b1ded8cbbf",
+      "freetsa_gen_time_utc": "2026-11-09T13:07:16Z",
+      "token_sha256": "07779c2406cea1f258fe9ae1e1f034b0d491f94dd4c691584102d8b029657c94",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 3,
+      "record_hash": "23558fed5bad0f72ec40ca978e9393c69b6276241f36ee4651baf2979d0ce34e",
+      "freetsa_gen_time_utc": "2026-11-09T13:08:16Z",
+      "token_sha256": "012ab8dbc20151b20decffad9ebae25728cc3e2292a605477bd6604ea41f21de",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 4,
+      "record_hash": "cc1f29a4f8392ea5e4fcc25d756af3d24e3d109d3d6598f173b23de8a2bf4fef",
+      "freetsa_gen_time_utc": "2026-11-09T13:09:16Z",
+      "token_sha256": "d71a8fada89d7e470e35ce067a3c1441976b9744c95bd952791df5d4415d5bd6",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 5,
+      "record_hash": "8dae949abb82bed98e53fb5db2363ffa7d5e8e8dced11e1cf7b71592f999c5ad",
+      "freetsa_gen_time_utc": "2026-11-09T13:10:16Z",
+      "token_sha256": "fe513713b4585d74c160827dc94be2baf9d8692d2666ae374c86499cbd2955fa",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 6,
+      "record_hash": "f634cb81af87dd6c5677c3a19f2ccf0b2184a5f4facf049efb1b35706cdd1e34",
+      "freetsa_gen_time_utc": "2026-11-09T13:11:16Z",
+      "token_sha256": "eff783f4d683bf4f554b5e2c9bddc31c2bf7fc9a834181d266b98c88d22c004d",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 7,
+      "record_hash": "fcc13031ed936edb351995e9ffee09a8e97b0afbd7c30ecb94571dd5bb4823d4",
+      "freetsa_gen_time_utc": "2026-11-09T13:12:16Z",
+      "token_sha256": "6c0855accfe6677b867fcc6f1a7441cfb0059f6afe30b00462595f390ac1021b",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 8,
+      "record_hash": "648b64a28276baff7a198415644cf6a01490339b2e345dffb7a12eb9d3ed5e39",
+      "freetsa_gen_time_utc": "2026-11-09T13:13:16Z",
+      "token_sha256": "2401e5d707e27c30a54180d7f78b76e9022b1eeec7ee336721a69795454808c4",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 9,
+      "record_hash": "790e9abeea131f7eb94005bd6b7099743ae3b6b6e12d1f3432a9e5f07a27f53c",
+      "freetsa_gen_time_utc": "2026-11-09T13:14:16Z",
+      "token_sha256": "30c2cf6519f7b9f9cc464edc59799c4ab1fcb40f9fb5c6be8269000a729850bd",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 10,
+      "record_hash": "dd3fa34b2671d650a1acdfdf3ccd85a8665c65f023968e5e241b0dd33dd2eb67",
+      "freetsa_gen_time_utc": "2026-11-09T13:15:16Z",
+      "token_sha256": "68f1b8c61224b13d707d6b5deb2ee5cb674f34711782fb5599defc2a2b446c83",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 11,
+      "record_hash": "1eafb96b7a2655c1d0e8d76fa93560618aea8764bf4a33b450276acfd28053c2",
+      "freetsa_gen_time_utc": "2026-11-09T13:22:16Z",
+      "token_sha256": "5680863c3a5438d708c18e6404f04f754b0056dd44995bee461a0080b2c18339",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 12,
+      "record_hash": "45fb094f6b4cf10579a0d9bc64b7a3a3b2d1c21361397351b373b54d083537bb",
+      "freetsa_gen_time_utc": "2026-11-09T13:22:16Z",
+      "token_sha256": "fe68a7de35c12e89926aef9bf5c3118603b89215bf730977584b7689bd9426d4",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 13,
+      "record_hash": "a8740f9a64fac542abca28d1b5a22b3f11780615fb4bd34da204dc6e46094b9c",
+      "freetsa_gen_time_utc": "2026-11-09T13:23:16Z",
+      "token_sha256": "c9ea8aa61bbc4d7aa4ac58c28b12100f082947df1b056f21def693edddc4bdd1",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 14,
+      "record_hash": "d6870433492612d60a14d98c47a66560093818325c73925d037c590e9883cc82",
+      "freetsa_gen_time_utc": "2026-11-09T13:24:16Z",
+      "token_sha256": "c24116815341aa36db50d34f5c48c402adb2d97127b304863bc088c1f0faa313",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 15,
+      "record_hash": "4341013c8f65df032d1aec52bfad94ce227754599c1e7ddd7e8a14bc6b480279",
+      "freetsa_gen_time_utc": "2026-11-09T13:25:16Z",
+      "token_sha256": "d233193f7640193f0c604af3a4e2aa9a9ae406090c5e32947be532a1c34e9f19",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 16,
+      "record_hash": "5ba4ccd25b4230323cddb3549aa46f9a9f47fdbd6d12a7cd970efc9fe59ee444",
+      "freetsa_gen_time_utc": "2026-11-09T13:25:28Z",
+      "token_sha256": "e1524f71bd579f54b3c07a66cba760afd271fcf077faa8e5ae3e38426121cbff",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 17,
+      "record_hash": "aa8829e858d88546ebc0c749524368bb0eaff32b9c7aebf9a9feeefa9a027fcc",
+      "freetsa_gen_time_utc": "2026-11-09T13:26:34Z",
+      "token_sha256": "cfd7f26cb87b42678a3bd79b59cf7e90b2c20a3cb48508364f8901b6ce043dda",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 18,
+      "record_hash": "e4df27df8a255e0e78d350edb0ceaa8d6d396c7bcf546991e2eb12b60c91f35f",
+      "freetsa_gen_time_utc": "2026-11-09T13:29:16Z",
+      "token_sha256": "5e432a580d60baba04397c87f38f801c47b49739a8ab1d58039f7af1fc4416d7",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 19,
+      "record_hash": "3048c843eb08412bd4bb310b1217904678bd72ed68b16e2e2126ad4124f62c6b",
+      "freetsa_gen_time_utc": "2026-11-09T13:30:16Z",
+      "token_sha256": "46ddea2ef2a404734a3f247ccd6e1617f0a4712645ddcf17ef16819bb28060c7",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 20,
+      "record_hash": "71fdc13dc03aebda03d46a9ad074437717a9ab529a42941f59e4129b5d72f5fc",
+      "freetsa_gen_time_utc": "2026-11-09T13:31:16Z",
+      "token_sha256": "84b8957e00950d1d1103f1d1b9902ef1b9db7e5e6868e821b52f98ceca0bf7b1",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 21,
+      "record_hash": "1aa134baed4019d922d6a5eb7189bb407b7d419dca4dbc2b6cb1f331454f3e6e",
+      "freetsa_gen_time_utc": "2026-11-09T13:32:16Z",
+      "token_sha256": "cd2f36610a50c5063dff240d203f0411ef60c9eaa2122f1d74e8240c0c1f3e66",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 22,
+      "record_hash": "b3bd4e0bd9ba6a672a781a3386249759b1b067352ceca31b27e2cbb8401f504d",
+      "freetsa_gen_time_utc": "2026-11-09T13:33:16Z",
+      "token_sha256": "67b6ba9c99754b8324a817a30e7d6015a837099bafcdfd7ef19c6816d22c0278",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 23,
+      "record_hash": "f9321ddcf3508b167732608aadfabb2130879f95f53142fbb70bbe378254e359",
+      "freetsa_gen_time_utc": "2026-11-09T13:34:16Z",
+      "token_sha256": "9164173b8f0b0f6e8a0ae4c8583daab69d9c4ba2c727f5244c1174c610a9d145",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 24,
+      "record_hash": "2759e352a5a5240a8c017ff97007c223cca902ef060a0ddc1c738326222d132c",
+      "freetsa_gen_time_utc": "2026-11-09T13:35:16Z",
+      "token_sha256": "b420126cb9e1d3bc238eb6d69ea7d496ac30ec182fa9ad1132a19a5ba3097bd6",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 25,
+      "record_hash": "c7d1fee6a748bce0c2b69c5455af9e34926bb85bb497bec96b2cd32f440f1351",
+      "freetsa_gen_time_utc": "2026-11-09T13:36:16Z",
+      "token_sha256": "c667b0d611c0d3b4c64c2bb96e71810e061c595ed6d6580474374357489a2b73",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 26,
+      "record_hash": "50d2d8dfb82e7970f8c2055c8f76eacb77f1b5f71903e66f5505a876b8df6e05",
+      "freetsa_gen_time_utc": "2026-11-09T13:37:16Z",
+      "token_sha256": "8537f7a7b6bf184b73ae5ac4b1a6e50f3ffd7c8599f93d0d14a726db14295bbd",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 27,
+      "record_hash": "5866dec957e26e722c6ec891b13df2b2200e2b4735d24870b4339562ea8c0c4c",
+      "freetsa_gen_time_utc": "2026-11-09T13:38:16Z",
+      "token_sha256": "d081455ba6ecaf5b8ba4d8758c5417d7138702bac14ba54241a7b62ed7eb9079",
+      "openssl_verified_against_archived_freetsa_ca": true
+    }
+  ],
+  "validation_material_pins": {
+    "freetsa_cacert_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+    "freetsa_tsa_crt_sha256": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467",
+    "digicert_root_g4_sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee",
+    "certum_trusted_network_ca_sha256": "43f1bade6454349c258017cc99113f8b6a5712e3807e82ad9371348d52d60190"
+  },
+  "preservation_health": {
+    "freetsa_ca": {
+      "ok": true,
+      "not_after_utc": "2041-03-07T01:52:13Z",
+      "days_remaining": 5192,
+      "status": "HEALTHY"
+    },
+    "digicert_ca": {
+      "ok": true,
+      "not_after_utc": "2038-01-15T12:00:00Z",
+      "days_remaining": 4045,
+      "status": "HEALTHY"
+    },
+    "certum_ca": {
+      "ok": true,
+      "not_after_utc": "2029-12-31T12:07:37Z",
+      "days_remaining": 1108,
+      "status": "HEALTHY"
+    },
+    "overall_status": "HEALTHY"
+  }
+}

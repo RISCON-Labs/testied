@@ -1,0 +1,492 @@
+{
+  "schema": "galenos-dsi-assurance-evidence/v1",
+  "contains_phi": false,
+  "zero_raw_ids": true,
+  "p7_small_cell_suppression_passed": true,
+  "human_auditor_signature": null,
+  "is_human_approval": false,
+  "regulatory_clearances_count": 0,
+  "governance_model": {
+    "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+    "riscon_drylab_scope": "100% dry-lab mathematical & cryptographic assurance receipts (0 wet-lab operations, 0 patient PHI custody, 0 private dividend, 0 commercial billing). Provides open FAVES/EU-AI-Act machine-verified evidence bundles, BURNED holdout locks, fail-closed HOLD downgrade logic, and air-gapped offline verification.",
+    "partner_owned_jurisdiction_scope": "Partner medical centers (US/EU/UK/KR/JP/SG) directly own and resolve local jurisdiction law (HIPAA/MHRA/GDPR/eIDAS/HCSA/domestic statutes), IRB, clinical deployment, regulatory submissions (ONC/FDA/EU MDR/MFDS), and clinician sign-off.",
+    "cross_jurisdiction_alignment": [
+      "US ONC HTI-1 45 CFR §170.315(b)(11) Predictive DSI (FAVES)",
+      "EU AI Act (Reg. (EU) 2024/1689) Art. 12 & Art. 26(6) Automatic Logging",
+      "FDA PCCP / ICH E6(R3) / TRIPOD+AI 2024 5-State Evidence Grounding",
+      "KR Digital Medical Products Act / MFDS SaMD dry-lab V&V traceability"
+    ]
+  },
+  "source_artifact_pins": {
+    "galenos_clinical_utility_gate_verdicts": {
+      "source": "GALENOS/evidence/v2-governance/clinical-utility-gate-verdicts.json",
+      "sha256": "290cfe9f8a85dd7f10d295f2b998f184b50a1d28b1fd2ca435eeedd468ea86ed",
+      "output_hash": "5aa326fd15098c5a1eaa0065127f02edb5d539c595d0cfa1f67020d8c13a2617"
+    },
+    "galenos_burned_holdouts_registry": {
+      "source": "GALENOS/evidence/v2-governance/burned-holdouts-registry.json",
+      "sha256": "c9cf30337a78b9e9b1ed46f4e2ba0c214954a1c19d0aca33381bdd761742d35c",
+      "output_hash": "77fa092c6a175364728f2d9690531a021821af799c11f97522e68d70fb67f6c8"
+    },
+    "galenos_b03_ecg_attenuation_receipt": {
+      "source": "GALENOS/evidence/v2-governance/ecg-lead-attenuation-and-scope-audit-receipt.json",
+      "sha256": "66be3b8f546c33f645e536ed55a3e21c393f93785fc6882ece8660908025e728",
+      "output_hash": "6dceaf8dd3543aa6d7086638a1d014ff7c9fbef391dc2321185d771bb599e3b2"
+    },
+    "galenos_tripod_ai_b03": {
+      "source": "GALENOS/site-data/standards/tripod-ai-b03-ecg.json",
+      "sha256": "57368191854be295d1603ee7f908e791ed3ff7845c9c5df7b271a6939c9832cf"
+    },
+    "galenos_tripod_ai_b02": {
+      "source": "GALENOS/site-data/standards/tripod-ai-b02-eicu.json",
+      "sha256": "ad2f04f3e2261a95374d40f83dde1fe6a375026cd1a1497047306d39c36d4516"
+    },
+    "testied_clinical_sandbox_root": {
+      "source": "testied-site/public/data/clinical-sandbox-root.json",
+      "sha256": "d690a0d9a85208168da1591a5d5416b5bb7004d73e92ce721d402b472d68cd6f",
+      "tree_size": 8,
+      "root_hash": "4cef8c1e7d8afb5a614c2f12626bc0e98c0f9f86b34a57a0fd79ee823697a6f3",
+      "sillok_receipt_id": "S-20261218-5671"
+    },
+    "testied_rfc4998_ers_prototype": {
+      "source": "data/ers/sample-ledger-renewal.ers",
+      "sha256": "a26cb5344e8321d3aee12e0a07b5802f59d0905afd13a5ccffd802a04974a0bb",
+      "chains": 2
+    }
+  },
+  "tracks": [
+    {
+      "track_id": "B03",
+      "slug": "ecg-waveform",
+      "cohort": "MIMIC-IV-ECG ECG_SEALED_A (12,056 subjects, BURNED; 0 re-inferences)",
+      "headline_verdict": "HOLD",
+      "headline_label_en": "HOLD — Lead-I MI/LVH Collapse (FAIL) & Cart-Label / Pre-Lock Scope",
+      "verdict_counts": {
+        "PASS": 2,
+        "HOLD": 4,
+        "FAIL": 1,
+        "NOT_AUDITABLE": 0,
+        "INSUFFICIENT": 0
+      },
+      "vector_string": "HOLD · PASS 2 / HOLD 4 / FAIL 1",
+      "human_auditor_signature": null,
+      "is_human_approval": false,
+      "prelock_provenance": {
+        "hold_rule_prelocked_before_unblinding": false,
+        "hold_rule_source": "NOT_PRELOCKED_IN_PHASE2_EVAL_ECG (2026-12-16-galenos-3track-phase2-sealed/phase2_eval_ecg.py:337 allow_pred_cache=False)",
+        "threshold_provenance": "POST_UNBLINDING_RESTRICTIVE_ONLY",
+        "secondary_utility_audit_classification": "post_unblinding_zero_reinference_aggregate_scope_audit",
+        "note_en": "Unlike I03 and B02, phase2_eval_ecg.py did not pre-lock a selective HOLD rule or save patient-level probabilities before ECG_SEALED_A unblinding (S-20261216-5355). Under the monotonic restrictive ratchet (POST_UNBLINDING_RESTRICTIVE_ONLY), post-unblinding gates derive aggregate lead-attenuation and scope limits without re-inferencing BURNED ECG_SEALED_A and can only restrict claims (PASS -> HOLD/FAIL), never upgrade them.",
+        "note_ko": "I03, B02와 달리 phase2_eval_ecg.py는 ECG_SEALED_A 개봉(S-20261216-5355) 전에 선택적 HOLD 규칙을 사전 잠그거나 환자별 확률을 저장하지 않았습니다. 개봉 후 단방향 제한 원칙(POST_UNBLINDING_RESTRICTIVE_ONLY)에 따라 소진(BURNED) 분할 재추론 없이 집계 영수증만으로 유도 감쇠와 적용 한계를 도출하며, 주장을 제한(PASS -> HOLD/FAIL)할 뿐 상향하지 않습니다."
+      },
+      "burned_holdout_reinference_executed": false,
+      "burned_splits": [
+        {
+          "split_id": "MIMIC_IV_ECG_SEALED_A",
+          "cohort": "MIMIC-IV-ECG 1.0",
+          "status": "BURNED",
+          "opened_date": "2026-12-16",
+          "receipt": "S-20261216-5355",
+          "verdict": "PASS_INTERNAL_SINGLE_SHOT (6/6; Macro-9 +0.0036/+0.0042)",
+          "n_subject": 12056,
+          "remaining_cohort_reserves": "ECG_SEALED_B (11,987 unique patients untouched)"
+        }
+      ],
+      "faves_hti1_map": {
+        "fair": {
+          "status": "HOLD",
+          "summary": "Demographic increment (+0.0131 adding Age+Sex to 12L) lacks standalone Age+Sex-only baseline; subgroup stratification deferred to untouched ECG_SEALED_B (11,987 subjects).",
+          "linked_claims": {
+            "status": "HOLD",
+            "claim_ids": [
+              "incremental_utility_beyond_age_sex"
+            ],
+            "verdicts": {
+              "incremental_utility_beyond_age_sex": "HOLD"
+            },
+            "evidence": [
+              "12L+Age+Sex AUROC 0.8429 vs 12L-only 0.8298 (+0.0131 adding demographics to waveform); standalone Age+Sex-only baseline=NOT_EVALUATED_IN_SEALED_RUN"
+            ]
+          }
+        },
+        "appropriate": {
+          "status": "HOLD",
+          "summary": "Intended dry-lab scope strictly limited to resting hospital 10s diagnostic ECG; ambulatory wearable patch and perioperative electrocautery excluded; automated cart labels (not blinded cardiologist gold).",
+          "linked_claims": {
+            "status": "HOLD",
+            "claim_ids": [
+              "automated_cart_label_provenance",
+              "ambulatory_wearable_generalization"
+            ],
+            "verdicts": {
+              "automated_cart_label_provenance": "HOLD",
+              "ambulatory_wearable_generalization": "HOLD"
+            },
+            "evidence": [
+              "Reference source=MACHINE_CART_AUTOMATED_REPORT (blinded cardiologist gold=false); prior PTB-XL Attempt 1 MISS (S-20261206-3299) and Attempt 2 VOID (S-20261207-3499) preserved",
+              "Acquisition=RESTING_HOSPITAL_10S_DIAGNOSTIC_ECG (supine hospital 12-lead cart Lead I); ambulatory wearable patch / perioperative electrocautery runs=0"
+            ]
+          }
+        },
+        "valid": {
+          "status": "PASS",
+          "summary": "12L Macro-9 AUROC 0.9746 (max 15-bin ECE 0.0119), Lead-I AFib 0.9755, 1-Yr mortality 0.8298 on BURNED ECG_SEALED_A (n=12,056, 0 re-inferences); prior PTB-XL MISS/VOID preserved.",
+          "linked_claims": {
+            "status": "PASS",
+            "claim_ids": [
+              "lead12_rhythm_conduction_discrimination_ece",
+              "pure_waveform_1yr_mortality_discrimination"
+            ],
+            "verdicts": {
+              "lead12_rhythm_conduction_discrimination_ece": "PASS",
+              "pure_waveform_1yr_mortality_discrimination": "PASS"
+            },
+            "evidence": [
+              "12L Macro-9 AUROC 0.9746 (+0.0036 vs XResNet1D, max 15-bin ECE 0.0119 <= 0.020); Lead-I AFib AUROC 0.9755 (max 15-bin ECE 0.0144 <= 0.020)",
+              "12L pure-waveform 1-Yr mortality AUROC 0.8298 [0.8177, 0.8429] (+0.0190 vs XResNet1D), 15-bin ECE 0.0055 (0 EHR covariates)"
+            ]
+          }
+        },
+        "effective": {
+          "status": "HOLD",
+          "summary": "Patient-level cardiology DCA and pre-locked 3x3 selective HOLD NOT_PERFORMED on BURNED ECG_SEALED_A (prohibited post-unblinding); pre-locked protocol deferred to unopened ECG_SEALED_B.",
+          "linked_claims": {
+            "status": "HOLD",
+            "claim_ids": [
+              "prelocked_selective_hold_and_patient_dca"
+            ],
+            "verdicts": {
+              "prelocked_selective_hold_and_patient_dca": "HOLD"
+            },
+            "evidence": [
+              "hold_rule_prelocked_before_unblinding=false on BURNED ECG_SEALED_A; patient_level_dca=NOT_PERFORMED; untouched ECG_SEALED_B=11,987 subjects"
+            ]
+          }
+        },
+        "safe": {
+          "status": "FAIL",
+          "summary": "Single-lead Lead-I MI collapses 0.9440 -> 0.7459 (-0.1981 AUROC; AUPRC -57.97%) and LVH 0.9552 -> 0.8744 (-0.0808); single-lead ischemia/structural rule-out claims mechanically BLOCKED.",
+          "linked_claims": {
+            "status": "FAIL",
+            "claim_ids": [
+              "lead1_structural_ischemic_interchangeability"
+            ],
+            "verdicts": {
+              "lead1_structural_ischemic_interchangeability": "FAIL"
+            },
+            "evidence": [
+              "Lead-I vs 12L spatial collapse: y_mi AUROC 0.9440 -> 0.7459 (delta -0.1981, AUPRC 0.7934 -> 0.3335, -57.97%; XResNet1D -0.1940); y_lvh AUROC 0.9552 -> 0.8744 (delta -0.0808, AUPRC -27.59%; XResNet1D -0.0830)"
+            ]
+          }
+        }
+      },
+      "eu_ai_act_art12_logging_map": {
+        "automatic_event_traceability": true,
+        "post_market_drift_and_hold_logged": true,
+        "burned_split_lock_enforced": true,
+        "minimum_retention_reference": "Art. 26(6) >= 6 months (extended per partner national law & RFC 4998 ERS)"
+      },
+      "tripod_ai_5state": {
+        "TRIPOD-B03-01": "MET",
+        "TRIPOD-B03-02": "MET",
+        "TRIPOD-B03-03": "MET",
+        "TRIPOD-B03-04": "MET",
+        "TRIPOD-B03-05": "PARTIAL",
+        "TRIPOD-B03-06": "NOT_PERFORMED",
+        "TRIPOD-B03-07": "PERFORMED_ZERO"
+      },
+      "testied_sandbox_binding": {
+        "seq": 5,
+        "event_code": "GALENOS_B03_ECG_SCOPE_GATE",
+        "sillok_receipt_id": "S-20261218-5671",
+        "sandbox_root_hash": "4cef8c1e7d8afb5a614c2f12626bc0e98c0f9f86b34a57a0fd79ee823697a6f3",
+        "key_scope": "DEMO-KEY-NOT-FOR-PRODUCTION"
+      }
+    },
+    {
+      "track_id": "B02",
+      "slug": "sepsis-ards",
+      "cohort": "eICU SEALED_BUCKET_B (62 hospitals, BURNED)",
+      "headline_verdict": "HOLD",
+      "headline_label_en": "HOLD — Transportability / ICU Selective Prediction",
+      "verdict_counts": {
+        "PASS": 2,
+        "HOLD": 0,
+        "FAIL": 2,
+        "NOT_AUDITABLE": 0,
+        "INSUFFICIENT": 0
+      },
+      "vector_string": "HOLD · PASS 2 / HOLD 0 / FAIL 2",
+      "human_auditor_signature": null,
+      "is_human_approval": false,
+      "prelock_provenance": {
+        "hold_rule_prelocked_before_unblinding": true,
+        "hold_rule_source": "2026-12-16-galenos-3track-phase2-sealed/lib/run_stage1b_icu_v42.py:326 (SHA256SUMS_PRE_SEAL.txt)",
+        "secondary_utility_audit_classification": "post_unblinding_fixed_seed_retrospective_secondary_audit_on_burned_split",
+        "note_en": "The epistemic disagreement HOLD rule (MIMIC DEV_VAL 90th pct) was pre-locked prior to eICU SEALED_BUCKET_B unblinding (S-20261216-5355); the hospital-cluster retrospective DCA, DL meta-analysis, and West missingness decomposition are post-unblinding fixed-seed secondary audits on the BURNED split.",
+        "note_ko": "인식적 불일치 HOLD 규칙(MIMIC DEV_VAL 90백분위)은 eICU SEALED_BUCKET_B 개봉(S-20261216-5355) 이전 사전 잠금되었습니다. 병원 군집 후향 DCA, DL 메타분석, West 결측 분해는 소진(BURNED) 분할의 개봉 후 고정시드 2차 감사입니다."
+      },
+      "burned_holdout_reinference_executed": false,
+      "burned_splits": [
+        {
+          "split_id": "EICU_SEALED_BUCKET_B",
+          "cohort": "eICU-CRD v2.0",
+          "status": "BURNED",
+          "opened_date": "2026-12-16",
+          "receipt": "S-20261216-5355",
+          "verdict": "PASS_INTERNAL_SINGLE_SHOT (2/2, 6/6; region=West FRAGILE +0.0004)",
+          "n_subject": 35722,
+          "remaining_cohort_reserves": "SEALED_BUCKET_A (63 hospitals, 60,254 stays, 43,603 patients untouched)"
+        }
+      ],
+      "faves_hti1_map": {
+        "fair": {
+          "status": "FAIL",
+          "claim_ids": [
+            "west_subgroup_transportability"
+          ],
+          "verdicts": {
+            "west_subgroup_transportability": "FAIL"
+          },
+          "evidence": [
+            "West (13 hospitals, 4,146 stays; APACHE matched 61.65%): InHospital APACHE_IVa 0.8488 > GALENOS 0.8319 (delta -0.0169), calibration slope 0.7527 < 0.80"
+          ]
+        },
+        "appropriate": {
+          "status": "HOLD",
+          "summary": "Zero-shot MIMIC-IV v3.1 -> eICU-CRD v2.0 (62 hospitals); West region charting missingness (+45.78pp gcs_motor_min) requires pre-deployment charting completeness gate."
+        },
+        "valid": {
+          "status": "PASS",
+          "claim_ids": [
+            "overall_continuous_dca"
+          ],
+          "verdicts": {
+            "overall_continuous_dca": "PASS"
+          },
+          "evidence": [
+            "Continuous GALENOS_v42 beats APACHE_IVa across pt=0.05..0.30 (2,000-draw hospital CI > 0) for both InHospital (+0.00604..+0.01145) and ICU (+0.00523..+0.01049); DL 95% PI [0.8455, 0.8885] / [0.8846, 0.9040]"
+          ]
+        },
+        "effective": {
+          "status": "FAIL",
+          "claim_ids": [
+            "overall_continuous_dca",
+            "inhospital_hold_enrichment",
+            "icu_24h_hold_enrichment"
+          ],
+          "verdicts": {
+            "overall_continuous_dca": "PASS",
+            "inhospital_hold_enrichment": "PASS",
+            "icu_24h_hold_enrichment": "FAIL"
+          },
+          "evidence": [
+            "Continuous GALENOS_v42 beats APACHE_IVa across pt=0.05..0.30 (2,000-draw hospital CI > 0) for both InHospital (+0.00604..+0.01145) and ICU (+0.00523..+0.01049); DL 95% PI [0.8455, 0.8885] / [0.8846, 0.9040]",
+            "InHospital HOLD (18.07%) forced error ratio 1.165x (95% CI [1.062, 1.287])",
+            "ICU_Mortality_24h HOLD (21.71%) forced error ratio 0.947x (95% CI [0.806, 1.099], lower bound <= 1.0 / spans 1.0); HOLD=Act loses NB vs APACHE_IVa at pt=0.10 (-0.00959)"
+          ]
+        },
+        "safe": {
+          "status": "FAIL",
+          "summary": "ICU_Mortality_24h HOLD=Act loses Net Benefit (-0.00959 at pt=0.10, error ratio 0.947x); ICU HOLD safety-net claim mechanically WITHDRAWN/DISABLED.",
+          "linked_claims": {
+            "status": "FAIL",
+            "claim_ids": [
+              "inhospital_hold_enrichment",
+              "west_subgroup_transportability",
+              "icu_24h_hold_enrichment"
+            ],
+            "verdicts": {
+              "inhospital_hold_enrichment": "PASS",
+              "west_subgroup_transportability": "FAIL",
+              "icu_24h_hold_enrichment": "FAIL"
+            },
+            "evidence": [
+              "InHospital HOLD (18.07%) forced error ratio 1.165x (95% CI [1.062, 1.287])",
+              "West (13 hospitals, 4,146 stays; APACHE matched 61.65%): InHospital APACHE_IVa 0.8488 > GALENOS 0.8319 (delta -0.0169), calibration slope 0.7527 < 0.80",
+              "ICU_Mortality_24h HOLD (21.71%) forced error ratio 0.947x (95% CI [0.806, 1.099], lower bound <= 1.0 / spans 1.0); HOLD=Act loses NB vs APACHE_IVa at pt=0.10 (-0.00959)"
+            ]
+          }
+        }
+      },
+      "eu_ai_act_art12_logging_map": {
+        "automatic_event_traceability": true,
+        "post_market_drift_and_hold_logged": true,
+        "burned_split_lock_enforced": true,
+        "minimum_retention_reference": "Art. 26(6) >= 6 months (extended per partner national law & RFC 4998 ERS)"
+      },
+      "tripod_ai_5state": {
+        "TRIPOD-01": "MET",
+        "TRIPOD-02": "MET",
+        "TRIPOD-03": "MET",
+        "TRIPOD-04": "MET",
+        "TRIPOD-05": "PARTIAL",
+        "TRIPOD-06": "PERFORMED_ZERO",
+        "TRIPOD-07": "NOT_PERFORMED"
+      },
+      "testied_sandbox_binding": null
+    },
+    {
+      "track_id": "I03",
+      "slug": "fundus-dr",
+      "cohort": "BRSET_SEALED_2557 (BURNED)",
+      "headline_verdict": "HOLD",
+      "headline_label_en": "HOLD — Safety / Device Disparity",
+      "verdict_counts": {
+        "PASS": 2,
+        "HOLD": 1,
+        "FAIL": 2,
+        "NOT_AUDITABLE": 1,
+        "INSUFFICIENT": 1
+      },
+      "vector_string": "HOLD · PASS 2 / HOLD 1 / FAIL 2 / NOT_AUDITABLE 1 / INSUFFICIENT 1",
+      "human_auditor_signature": null,
+      "is_human_approval": false,
+      "prelock_provenance": {
+        "hold_rule_formula": "(p_inad >= 0.45) | ((p_gal >= 0.15) & (p_gal <= 0.65)) | (ev_dis >= dev_dis_q96)",
+        "hold_rule_prelocked_before_unblinding": true,
+        "hold_rule_source": "2026-12-16-galenos-3track-phase2-sealed/phase2_eval_brset.py:351 (SHA256SUMS_PRE_SEAL.txt)",
+        "secondary_utility_audit_classification": "post_unblinding_fixed_seed_retrospective_secondary_audit_on_burned_split",
+        "note_en": "The HOLD rule itself was pre-locked in phase2_eval_brset.py prior to BRSET_SEALED_2557 unblinding (S-20261216-5355); the 3x3 error-rate ratio (4.936x) and retrospective DCA were computed post-unblinding as fixed-seed secondary clinical utility audits on the BURNED split (not pre-registered primary endpoints).",
+        "note_ko": "HOLD 규칙 자체는 BRSET_SEALED_2557 개봉(S-20261216-5355) 이전 phase2_eval_brset.py에 사전 잠금되었습니다. 다만 3×3 오류집중비(4.936배)와 후향 DCA는 이미 소진된(BURNED) 분할에서 개봉 후 고정시드로 산출한 2차 임상 효용 감사(사전등록 주평가지표 아님)입니다."
+      },
+      "burned_holdout_reinference_executed": false,
+      "burned_splits": [
+        {
+          "split_id": "BRSET_SEALED_2557",
+          "cohort": "BRSET 1.0.0",
+          "status": "BURNED",
+          "opened_date": "2026-12-16",
+          "receipt": "S-20261216-5355",
+          "verdict": "PASS_INTERNAL_SINGLE_SHOT (5/5)",
+          "n_subject": 2557,
+          "remaining_cohort_reserves": 0
+        },
+        {
+          "split_id": "mBRSET_V1_EXTERNAL",
+          "cohort": "mBRSET v1.0 (DOI 10.13026/qxpd-1y65)",
+          "status": "BURNED",
+          "opened_date": "2026-12-18",
+          "receipt": "S-20261218-5638",
+          "verdict": "FAIL_ZERO_SHOT_EXTERNAL (AUROC 0.9299 [0.9146, 0.9434]; calibration collapse E1 FAIL: O:E 1.9123, 15-bin ECE 0.0842, slope 1.2129, Brier 0.0818; E3 FAIL: 33/294 confident STDR FNs at p=0.50 [11.22%, CP95 upper 14.72%]; E2b Canon-referenced parity FAIL 15.32%)",
+          "n_subject": 1287,
+          "remaining_cohort_reserves": 0
+        }
+      ],
+      "faves_hti1_map": {
+        "fair": {
+          "status": "FAIL",
+          "claim_ids": [
+            "camera_device_disparity",
+            "race_ethnicity_subgroup",
+            "diabetes_duration_ge15y"
+          ],
+          "verdicts": {
+            "camera_device_disparity": "FAIL",
+            "race_ethnicity_subgroup": "NOT_AUDITABLE",
+            "diabetes_duration_ge15y": "INSUFFICIENT"
+          },
+          "evidence": [
+            "NIKON NF5050 HOLD 19.07% vs Canon CR 8.67% (2.20x > 1.50x cap)",
+            "race/ethnicity column absent from BRSET 1.0.0 labels.csv",
+            "diabetes >=15y n_pos=81 (<100 adequacy floor), ECE=0.0626"
+          ]
+        },
+        "appropriate": {
+          "status": "HOLD",
+          "summary": "Brazilian BRSET 1.0.0 fundus cohort; race/ethnicity column absent (NOT_AUDITABLE); mBRSET v1.0 handheld camera shift FAIL (S-20261218-5638) preserved."
+        },
+        "valid": {
+          "status": "PASS",
+          "claim_ids": [
+            "discrimination_calibration"
+          ],
+          "verdicts": {
+            "discrimination_calibration": "PASS"
+          },
+          "evidence": [
+            "AUROC 0.9820, slope 0.9323, O:E 0.9621, ECE 0.0057"
+          ]
+        },
+        "effective": {
+          "status": "FAIL",
+          "claim_ids": [
+            "dca_vs_convnext_and_hold_refer"
+          ],
+          "verdicts": {
+            "dca_vs_convnext_and_hold_refer": "FAIL"
+          },
+          "evidence": [
+            "Continuous dNB vs ConvNeXt NS (pt=0.05: -0.00001; pt=0.10: +0.00118 [-0.00039, +0.00270]); HOLD=Refer loses NB at pt=0.05 (-0.00488 [-0.00621, -0.00351])"
+          ]
+        },
+        "safe": {
+          "status": "FAIL",
+          "claim_ids": [
+            "hold_error_enrichment",
+            "stdr_critical_fn_safety",
+            "camera_device_disparity",
+            "race_ethnicity_subgroup",
+            "diabetes_duration_ge15y"
+          ],
+          "verdicts": {
+            "hold_error_enrichment": "PASS",
+            "stdr_critical_fn_safety": "HOLD",
+            "camera_device_disparity": "FAIL",
+            "race_ethnicity_subgroup": "NOT_AUDITABLE",
+            "diabetes_duration_ge15y": "INSUFFICIENT"
+          },
+          "evidence": [
+            "Forced-prediction error ratio 4.936x (95% CI [3.190, 7.279]); HOLD true RefDR 40 pos / 559 neg (6.68%)",
+            "DR_ICDR>=3 (n=162): 16 HOLD, <10 confident FN at p=0.5 (RefDR continuous sensitivity at pt=0.05 is 90.46%; HOLD=Refer RefDR sensitivity at pt=0.10 is 89.69%)",
+            "NIKON NF5050 HOLD 19.07% vs Canon CR 8.67% (2.20x > 1.50x cap)",
+            "race/ethnicity column absent from BRSET 1.0.0 labels.csv",
+            "diabetes >=15y n_pos=81 (<100 adequacy floor), ECE=0.0626"
+          ]
+        }
+      },
+      "eu_ai_act_art12_logging_map": {
+        "automatic_event_traceability": true,
+        "post_market_drift_and_hold_logged": true,
+        "burned_split_lock_enforced": true,
+        "minimum_retention_reference": "Art. 26(6) >= 6 months (extended per partner national law & RFC 4998 ERS)"
+      },
+      "tripod_ai_5state": null,
+      "testied_sandbox_binding": null
+    }
+  ],
+  "merkle_commitment": {
+    "algorithm": "RFC6962-SHA256",
+    "leaf_domain": "GALENOS-DSI-ASSURANCE-LEAF-V1",
+    "tree_size": 3,
+    "root_hash": "624de2567da784d34ff595fffd50d7fc0d7f0f2aaf3fab9ea9e79e88ae335f85",
+    "proofs": [
+      {
+        "index": 0,
+        "track_id": "B03",
+        "leaf_hash": "ec06a1e1168643a4d81237af10692a7e67e79a9af942fb71c6735cd86ecf1b46",
+        "inclusion_proof": [
+          "69cb82270b186ce1df0be94fc55197994d19803d26d51599276c25b52043bf4a",
+          "9f944ff923c775856c99e9c43d87ef7a4f0bce5ad8c9612279d1f8697a71c38e"
+        ]
+      },
+      {
+        "index": 1,
+        "track_id": "B02",
+        "leaf_hash": "69cb82270b186ce1df0be94fc55197994d19803d26d51599276c25b52043bf4a",
+        "inclusion_proof": [
+          "ec06a1e1168643a4d81237af10692a7e67e79a9af942fb71c6735cd86ecf1b46",
+          "9f944ff923c775856c99e9c43d87ef7a4f0bce5ad8c9612279d1f8697a71c38e"
+        ]
+      },
+      {
+        "index": 2,
+        "track_id": "I03",
+        "leaf_hash": "9f944ff923c775856c99e9c43d87ef7a4f0bce5ad8c9612279d1f8697a71c38e",
+        "inclusion_proof": [
+          "c70ef897e674155a7aaaca3ba719dbbb94dfef912fa648c1398c0192d0857774"
+        ]
+      }
+    ]
+  }
+}

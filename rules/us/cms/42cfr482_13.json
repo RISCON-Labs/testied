@@ -1,0 +1,51 @@
+{
+  "schema": "testied-jurisdiction-rulepack/v1",
+  "rulepack_id": "us-cms-42cfr482-13-drylab-ref-v1",
+  "jurisdiction": "US-FEDERAL-CMS",
+  "statute_ref": "42 CFR §482.13(e)-(g) (CMS Hospital Conditions of Participation: Patient's Rights — Restraint or Seclusion)",
+  "ownership_boundary": "PARTNER_OWNED_JURISDICTION_ADAPTER",
+  "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+  "drylab_notice": "Reference dry-lab schema only (NOT legal advice, NOT CMS certification). Under RISCON Labs' Peer-to-Peer Co-Protocol, each partner hospital directly reviews, adapts, signs, and owns its jurisdictional rulepack.",
+  "record_types": ["RESTRAINT", "SECLUSION"],
+  "prohibitions": {
+    "prn_or_standing_order_prohibited": true
+  },
+  "required_common_fields": [
+    "order_id",
+    "ordering_practitioner_role",
+    "clinical_justification",
+    "less_restrictive_alternatives_tried",
+    "start_time_utc"
+  ],
+  "modes": {
+    "VIOLENT_SELF_DESTRUCTIVE": {
+      "statute_clause": "42 CFR §482.13(e)(8)(i) & (e)(12)",
+      "max_order_hours_by_age": [
+        { "min_age": 18, "max_age": null, "max_hours": 4 },
+        { "min_age": 9, "max_age": 17, "max_hours": 2 },
+        { "min_age": 0, "max_age": 8, "max_hours": 1 }
+      ],
+      "max_total_hours_before_new_eval": 24,
+      "face_to_face_required_within_minutes": 60,
+      "continuous_monitoring_required": true
+    },
+    "NON_VIOLENT_NON_SELF_DESTRUCTIVE": {
+      "statute_clause": "42 CFR §482.13(e)(8)(ii)",
+      "max_order_hours_by_age": [
+        { "min_age": 0, "max_age": null, "max_hours": 24 }
+      ],
+      "max_total_hours_before_new_eval": 24,
+      "face_to_face_required_within_minutes": null,
+      "continuous_monitoring_required": false
+    }
+  },
+  "death_reporting": {
+    "statute_clause": "42 CFR §482.13(g)",
+    "reportable_triggers": [
+      "DEATH_WHILE_IN_RESTRAINT_OR_SECLUSION",
+      "DEATH_WITHIN_24H_AFTER_REMOVAL",
+      "DEATH_WITHIN_1_WEEK_REASONABLY_KNOWN_CONTRIBUTING"
+    ],
+    "cms_notification_deadline_note": "No later than close of next business day following knowledge of death (42 CFR §482.13(g)(2)); soft two-point wrist restraint death logged internally under §482.13(g)(4)."
+  }
+}

@@ -42,8 +42,12 @@ echo "   printf \"%s\" \"\$WEBHOOK_SECRET\" | npx wrangler secret put COMPUTE_GR
 echo "   unset WEBHOOK_SECRET"
 
 echo "7) Optional: install daily 09:05 KST LaunchAgent for zero-intervention Sillok sealing & grant packets:"
-echo "   cp tools/com.risconlabs.testied-loop.plist ~/Library/LaunchAgents/"
-echo "   launchctl load -w ~/Library/LaunchAgents/com.risconlabs.testied-loop.plist"
+echo "   mkdir -p ~/.local/share/testied-closed-loop/state ~/Library/Logs/testied-closed-loop"
+echo "   install -m 700 tools/run_closed_loop_tick.sh ~/.local/share/testied-closed-loop/run-tick.sh"
+echo "   install -m 700 tools/closed_loop_orchestrator.py ~/.local/share/testied-closed-loop/closed_loop_orchestrator.py"
+echo "   cp tools/com.risconlabs.testied-loop.plist ~/Library/LaunchAgents/com.risconlabs.testied-closed-loop.plist"
+echo "   launchctl bootout gui/\$(id -u) ~/Library/LaunchAgents/com.risconlabs.testied-closed-loop.plist 2>/dev/null || true"
+echo "   launchctl bootstrap gui/\$(id -u) ~/Library/LaunchAgents/com.risconlabs.testied-closed-loop.plist"
 
 echo "8) Run pre-deploy verification before 'npx wrangler deploy':"
 echo "   node tools/check_site.mjs && node --test tests/ && python3 -m unittest tests/test_closed_loop_orchestrator.py"
