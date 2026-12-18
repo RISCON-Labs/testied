@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://testied.risconlabs.com/ko/verifier/" />
   <link rel="alternate" hreflang="en" href="/verifier/" />
   <link rel="alternate" hreflang="ko" href="/ko/verifier/" />
-  <link rel="preload" href="/fonts/pretendard-ko-a1b642100f.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pretendard-ko-b6f9a7b7ca.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles/verifier.css" />
   <script src="/scripts/clinical-verifier.js" defer></script>
 </head>
@@ -87,6 +87,24 @@
         <strong id="cvVerdictTitle">브라우저 메모리에서 암호학적 증명 검증 중…</strong>
         <p id="cvVerdictDetail">SHA-256 리프 해시, RFC 6962 포함 경로, 일관성 증명, Ed25519 체크포인트 서명을 대조하고 있습니다.</p>
       </div>
+      <div id="cvTierStrip" class="cv-tier-grid" aria-label="4단계 검증 판정 요약">
+        <div class="cv-tier-card">
+          <div class="cv-tier-key">무결성 검증</div>
+          <div class="cv-tier-val" id="cvTierIntegrity">확인 중…</div>
+        </div>
+        <div class="cv-tier-card">
+          <div class="cv-tier-key">신뢰 앵커 검증</div>
+          <div class="cv-tier-val amber" id="cvTierTrust">부분 확인 (시연 키)</div>
+        </div>
+        <div class="cv-tier-card">
+          <div class="cv-tier-key">정책·게이트 충족</div>
+          <div class="cv-tier-val" id="cvTierPolicy">확인 중…</div>
+        </div>
+        <div class="cv-tier-card">
+          <div class="cv-tier-key">증거 미완결 항목</div>
+          <div class="cv-tier-val amber" id="cvTierIncomplete">예 (CLI로 TSA 검증 필요)</div>
+        </div>
+      </div>
     </section>
 
     <section class="grid-2">
@@ -131,8 +149,121 @@
       </div>
     </section>
 
+    <section class="card cv-section-gap" aria-labelledby="corpus-title">
+      <h2 id="corpus-title">공개 정상·위변조 검증 코퍼스 (RFC 4998 ERS · GALENOS DSI · FHIR R4)</h2>
+      <p class="cv-sub-copy">브라우저 메모리는 RFC 6962 임상 샌드박스 묶음과 업로드한 <code>galenos-dsi-assurance-evidence/v1</code> JSON(정상 및 위변조 반례)을 외부 전송 없이 직접 검증합니다. 완전한 ASN.1 DER · CMS · X.509 및 RFC 4998 ERS 시점확인 검증은 아래 파일과 <code>testied_verify.py</code> · OpenSSL로 오프라인 터미널에서 실행합니다.</p>
+      <div class="cv-corpus-links">
+        <a class="cv-corpus-link" href="/verify/testied_verify.py" download>testied_verify.py (CLI)</a>
+        <a class="cv-corpus-link" href="/data/ers/sample-ledger-renewal.ers" download>병동 ERS 갱신본 (.ers)</a>
+        <a class="cv-corpus-link" href="/data/ers/delivery-sample-renewal.ers" download>분만 ERS 갱신본 (.ers)</a>
+        <a class="cv-corpus-link" href="/data/dsi/galenos-dsi-assurance-evidence-v1.json" download>GALENOS DSI 예시 (.json)</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/corpus-manifest.json" download>코퍼스 매니페스트 (.json)</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/neg01-tampered-ward-ledger.json" download>반례01 원장 1바이트 변조</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/neg02-truncated-chain1.ers" download>반례02 체인 누락 (.ers)</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>반례04 DSI 임의 상향</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>합성 FHIR R4 묶음</a>
+        <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>DigiCert 루트 인증서</a>
+        <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>Certum 루트 인증서</a>
+        <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>FreeTSA 보관 인증서</a>
+        <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_tsa.crt" download>FreeTSA 서명 인증서</a>
+      </div>
+      <pre class="cv-cli-pre"># 1. RFC 4998 §5.2 시점·SHA-384 해시트리 갱신 오프라인 검증 (비공인 공개 TSA 기준)
+python3 testied_verify.py sample-ledger.json --ers sample-ledger-renewal.ers \
+  --freetsa-ca freetsa_cacert.pub.pem --freetsa-tsa-crt freetsa_tsa.crt \
+  --digicert-ca digicert_root_g4.pub.pem --certum-ca certum_trusted_network_ca.pub.pem --json
+
+# 2. GALENOS DSI 자체 선언 참조 예시 검증 (반례04 실패 재현 포함)
+python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</pre>
+    </section>
+
+    <section class="grid-2 cv-section-gap">
+      <article class="card">
+        <h2>구현 현황표 (v0.1.4.0 — 구현 완료 대 미구현)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">기능 항목</th>
+                <th scope="col">상태</th>
+                <th scope="col">검증 범위 및 한계 명시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RFC 6962 머클 · Ed25519</td>
+                <td><span class="cv-chip ok">구현 완료</span></td>
+                <td>브라우저 메모리(<code>connect-src 'none'</code>) 및 CLI 검증 지원. 시연 키 도메인 분리.</td>
+              </tr>
+              <tr>
+                <td>RFC 4998 §5.2 ERS 갱신</td>
+                <td><span class="cv-chip ok">구현 완료</span></td>
+                <td>FreeTSA → DigiCert·Certum SHA-384 갱신 및 <code>asn1crypto</code> 2차 교차검증 완료. 비공인 공개 TSA이며 과거 FreeTSA 폐지목록(CRL/OCSP) 미보관.</td>
+              </tr>
+              <tr>
+                <td>GALENOS DSI 참조 예시</td>
+                <td><span class="cv-chip ok">구현 완료</span></td>
+                <td>자체 선언 드라이랩 예시입니다(미국 HTI-5 규제 완화 이후 자율 FAVES 어휘, EU AI법 제12조 제공자·제26조 6항 배치자 분리). 매핑은 규제 적합 인증이 아닙니다.</td>
+              </tr>
+              <tr>
+                <td>Z3 SMT 핵심 불변식 증명</td>
+                <td><span class="cv-chip amber">부분 (6/16)</span></td>
+                <td><code>INV-01..06</code> Z3 모델 증명 및 반례 검증 완료. <code>INV-07..16</code>은 미증명 상태입니다.</td>
+              </tr>
+              <tr>
+                <td>C2SP <code>tlog-witness</code> 3/4 정족수</td>
+                <td><span class="cv-chip amber">프로토콜만</span></td>
+                <td>3/4 정족수·60초 배치 프로토콜을 단일 운영자 모의 시험으로 검증했습니다. 독립 다기관 증인망은 미구축입니다.</td>
+              </tr>
+              <tr>
+                <td>양자내성 혼합 서명 · 제3자 감사</td>
+                <td><span class="cv-chip err">미구현</span></td>
+                <td><code>ML-DSA-65</code> 혼합 서명은 후속 단계 유보. 규제 인허가 0건, 외부 병원 실운영 배치 0건입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>사실 기준 책임 경계표 (드라이랩 프로토콜 대 파트너 기관)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">영역</th>
+                <th scope="col">RISCON 드라이랩 (제작자)</th>
+                <th scope="col">파트너 의료기관 (관할권)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>데이터 · PHI</td>
+                <td>실제 환자 의료정보를 생성·수신·보관·전송하지 않습니다.</td>
+                <td>기관 내부 망 운영, PHI 보관, HSM/KMS 키 관리, 외부로는 트리 루트만 송출합니다.</td>
+              </tr>
+              <tr>
+                <td>법규 · 정책</td>
+                <td>비권위 참조 템플릿만 제공합니다(법률 자문 아님).</td>
+                <td>HIPAA, GDPR, EU AI법 제26조 6항, 의료법, IRB, 동의 및 병원 자체 정책 수치(예: 42 CFR §482.13(e)(8)(iii))를 직접 확정합니다.</td>
+              </tr>
+              <tr>
+                <td>소프트웨어 위생</td>
+                <td>비의료기기·비임상판단 경계 고지, 공개 테스트 벡터, 독립 이탈 번들(Exit Bundle)을 제공합니다.</td>
+                <td>기관 내부 보안심사, EHR 연동, 습식 실험 및 실제 임상 배치를 직접 수행합니다.</td>
+              </tr>
+              <tr>
+                <td>장기 지속성</td>
+                <td>RISCON 서버가 없어도 오프라인 검증기와 이탈 번들로 재검증할 수 있습니다.</td>
+                <td>장기 보존 기간, 소송 보류(FRCP 37(e)) 및 파기 승인을 직접 결정합니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL 22번째 판 · 임상 평가 에디션 · 외부 네트워크 전송 0바이트</span>
+      <span>© 2026 Testied · SIMUL 22번째 판 · v0.1.4.0 · 임상 평가 에디션 · 외부 네트워크 전송 0바이트</span>
       <span><a href="/ko/">Testied 홈</a> · <a href="/verifier/" hreflang="en" lang="en">English</a> · <a href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">wallet.risconlabs.com/clinical</a></span>
     </footer>
   </main>

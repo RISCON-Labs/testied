@@ -36,6 +36,17 @@ DOMAIN = "RISCON-EVIDENCE-V3"
 CHECKPOINT_SCHEMA = "RISCON-CHECKPOINT-V1"
 SANDBOX_BUNDLE_SCHEMA = "TESTIED-CLINICAL-SANDBOX-V1"
 SANDBOX_PROOF_SCHEMA = "SILLOK-CLINICAL-SANDBOX-PROOF-V1"
+DSI_BUNDLE_SCHEMA = "galenos-dsi-assurance-evidence/v1"
+DSI_LEAF_DOMAIN = b"GALENOS-DSI-ASSURANCE-LEAF-V1\x00"
+DSI_OVERCLAIM_RE = re.compile(
+    r"\b(FDA\s+Cleared|FDA\s+Approved|CE\s+Marked|HIPAA\s+Exempt|HIPAA\s+Compliant|eIDAS\s+Qualified|ONC\s+Certified|No\s+BAA\s+Required|Court-Proof|Tamper-Proof)\b",
+    re.IGNORECASE,
+)
+ERS_OID_TO_HASH = {
+    "2.16.840.1.101.3.4.2.1": "sha256",
+    "2.16.840.1.101.3.4.2.2": "sha384",
+    "2.16.840.1.101.3.4.2.3": "sha512",
+}
 SANDBOX_KEY_SCOPE = "DEMO-KEY-NOT-FOR-PRODUCTION"
 HEADER_FIELDS = ("event_time_ms", "prev_hash", "record_type", "recorded_time_ms", "seq",
                  "signer_pubkey_hex", "stream_id", "subject_id")
@@ -398,13 +409,379 @@ class VerifierArgumentParser(argparse.ArgumentParser):
         self.exit(input_error(message))
 
 
+def _der_read_tlv(buf, pos=0):
+    if pos >= len(buf):
+        raise ValueError("unexpected EOF in DER")
+    tag = buf[pos]
+    pos += 1
+    if pos >= len(buf):
+        raise ValueError("truncated DER length")
+    first = buf[pos]
+    pos += 1
+    if first < 0x80:
+        length = first
+    else:
+        nbytes = first & 0x7F
+        if nbytes == 0 or pos + nbytes > len(buf):
+            raise ValueError("invalid DER length")
+        length = int.from_bytes(buf[pos:pos + nbytes], "big")
+        pos += nbytes
+    end = pos + length
+    if end > len(buf):
+        raise ValueError("DER value truncated")
+    return tag, buf[pos:end], end
+
+
+def _der_parse_children(content):
+    items, pos = [], 0
+    while pos < len(content):
+        tag, val, nxt = _der_read_tlv(content, pos)
+        items.append((tag, val, content[pos:nxt]))
+        pos = nxt
+    return items
+
+
+def _der_decode_oid(raw):
+    if not raw:
+        raise ValueError("empty OID")
+    first = raw[0]
+    parts = [first // 40, first % 40] if first < 80 else [2, first - 80]
+    val = 0
+    for b in raw[1:]:
+        val = (val << 7) | (b & 0x7F)
+        if not (b & 0x80):
+            parts.append(val)
+            val = 0
+    return ".".join(str(x) for x in parts)
+
+
+def _ers_reduce_hashtree(alg, rht):
+    cur = hashlib.new(alg, b"".join(sorted(rht[0]))).digest()
+    for level in rht[1:]:
+        cur = hashlib.new(alg, b"".join(sorted([cur] + list(level)))).digest()
+    return cur
+
+
+def _ers_parse_ats(raw_content):
+    alg, rht, ts_der = None, None, None
+    for tag, val, raw in _der_parse_children(raw_content):
+        if tag == 0xA0:
+            oid_children = _der_parse_children(val)
+            alg = ERS_OID_TO_HASH.get(_der_decode_oid(oid_children[0][1]))
+        elif tag == 0xA2:
+            groups = []
+            for gtag, gval, _ in _der_parse_children(val):
+                if gtag != 0x30:
+                    raise ValueError("invalid PartialHashtree")
+                groups.append([lval for ltag, lval, _ in _der_parse_children(gval) if ltag == 0x04])
+            rht = groups
+        elif tag == 0x30:
+            ts_der = raw
+    return {"alg": alg, "reduced_hashtree": rht, "timestamp_token_der": ts_der}
+
+
+def _ers_decode_record(der_bytes):
+    tag, val, end = _der_read_tlv(der_bytes, 0)
+    if tag != 0x30 or end != len(der_bytes):
+        raise ValueError("EvidenceRecord must be single DER SEQUENCE")
+    children = _der_parse_children(val)
+    if len(children) < 3 or children[0][0] != 0x02 or int.from_bytes(children[0][1], "big") != 1:
+        raise ValueError("EvidenceRecord version must be v1")
+    algs = []
+    for atag, aval, _ in _der_parse_children(children[1][1]):
+        if atag == 0x30:
+            algs.append(ERS_OID_TO_HASH.get(_der_decode_oid(_der_parse_children(aval)[0][1])))
+    seq_val = children[-1][1]
+    chains = []
+    for ctag, cval, craw in _der_parse_children(seq_val):
+        if ctag != 0x30:
+            raise ValueError("ArchiveTimeStampChain must be SEQUENCE")
+        stamps = [_ers_parse_ats(sval) for stag, sval, _ in _der_parse_children(cval) if stag == 0x30]
+        chains.append({"stamps": stamps, "raw_chain_der": craw})
+    return {"digest_algorithms": algs, "chains": chains}
+
+
+def _ers_inspect_token(tok_der):
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "tok.tst")
+        with open(p, "wb") as f:
+            f.write(tok_der)
+        proc = subprocess.run(["openssl", "ts", "-reply", "-token_in", "-in", p, "-text"], capture_output=True, text=True, timeout=15)
+        if proc.returncode != 0:
+            raise ValueError("openssl ts -reply failed")
+        txt = proc.stdout
+    lines = txt.splitlines()
+    imprint = None
+    for i, ln in enumerate(lines):
+        if ln.strip().startswith("Message data:"):
+            hx = []
+            for nxt in lines[i + 1:]:
+                if re.match(r"^\s+[0-9a-fA-F]{4}\s+-", nxt):
+                    chunk = nxt.split("-", 1)[1][:49].replace("-", " ")
+                    hx.extend(re.findall(r"\b[0-9a-fA-F]{2}\b", chunk))
+                else:
+                    break
+            imprint = "".join(hx).lower()
+            break
+    return {"imprint_hex": imprint, "gen_time_ms": token_time_ms(txt)}
+
+
+def _ers_openssl_verify(tok_der, digest_hex, ca_file, untrusted=None):
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "tok.tst")
+        with open(p, "wb") as f:
+            f.write(tok_der)
+        cmd = ["openssl", "ts", "-verify", "-digest", digest_hex, "-token_in", "-in", p, "-CAfile", ca_file]
+        if untrusted:
+            cmd.extend(["-untrusted", untrusted])
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+        return proc.returncode == 0 and "Verification: OK" in proc.stdout.splitlines()
+
+
+def verify_ers_cli(ledger_path, ers_path, freetsa_ca, freetsa_tsa_crt, digicert_ca, certum_ca, as_json=False):
+    errors = []
+    try:
+        ledger_bytes = open(ledger_path, "rb").read()
+        ledger = json.loads(ledger_bytes.decode("utf-8"))
+        ers_der = open(ers_path, "rb").read()
+    except (OSError, ValueError) as exc:
+        return input_error(f"could not read ledger or ERS file: {exc}")
+
+    try:
+        er = _ers_decode_record(ers_der)
+    except Exception as exc:
+        errors.append(f"ers_der_decode_failed:{exc}")
+        er = None
+
+    if er is not None:
+        chains = er["chains"]
+        if len(chains) < 2:
+            errors.append(f"expected_at_least_2_chains_got_{len(chains)}")
+        else:
+            c0, c1 = chains[0], chains[1]
+            if len(c0["stamps"]) < 2:
+                errors.append("chain0_missing_timestamp_renewal")
+            else:
+                ats0, ats1 = c0["stamps"][0], c0["stamps"][1]
+                expected_cp = base64.b64decode(ledger["checkpoint"]["tsa_token_b64"])
+                if ats0["timestamp_token_der"] != expected_cp:
+                    errors.append("chain0_ats0_checkpoint_mismatch")
+                t0 = _ers_inspect_token(ats0["timestamp_token_der"])
+                if not _ers_openssl_verify(ats0["timestamp_token_der"], t0["imprint_hex"], freetsa_ca, freetsa_tsa_crt):
+                    errors.append("chain0_ats0_freetsa_verify_failed")
+
+                alg1 = ats1["alg"] or "sha256"
+                rht1 = ats1["reduced_hashtree"]
+                if not rht1:
+                    errors.append("chain0_ats1_missing_reduced_hashtree")
+                else:
+                    leaves1 = set(rht1[0])
+                    for lbl, raw in (
+                        ("ats0_token", ats0["timestamp_token_der"]),
+                        ("ledger_bytes", ledger_bytes),
+                        ("freetsa_ca", open(freetsa_ca, "rb").read()),
+                        ("freetsa_tsa_crt", open(freetsa_tsa_crt, "rb").read()),
+                    ):
+                        if hashlib.new(alg1, raw).digest() not in leaves1:
+                            errors.append(f"chain0_ats1_missing_leaf:{lbl}")
+                    root1 = _ers_reduce_hashtree(alg1, rht1)
+                    t1 = _ers_inspect_token(ats1["timestamp_token_der"])
+                    if t1["imprint_hex"] != root1.hex():
+                        errors.append("chain0_ats1_imprint_mismatch")
+                    if not _ers_openssl_verify(ats1["timestamp_token_der"], root1.hex(), digicert_ca):
+                        errors.append("chain0_ats1_digicert_verify_failed")
+                    if t0["gen_time_ms"] and t1["gen_time_ms"] and not (t0["gen_time_ms"] < t1["gen_time_ms"]):
+                        errors.append("non_ascending_chain0_times")
+
+            if not c1["stamps"]:
+                errors.append("chain1_empty")
+            else:
+                ats10 = c1["stamps"][0]
+                alg10 = ats10["alg"] or "sha384"
+                rht10 = ats10["reduced_hashtree"]
+                if not rht10:
+                    errors.append("chain1_ats0_missing_reduced_hashtree")
+                else:
+                    leaves10 = set(rht10[0])
+                    for lbl, raw in (
+                        ("ledger_bytes_sha384", ledger_bytes),
+                        ("prior_chain0_der_sha384", c0["raw_chain_der"]),
+                        ("digicert_ca_sha384", open(digicert_ca, "rb").read()),
+                        ("freetsa_ca_sha384", open(freetsa_ca, "rb").read()),
+                    ):
+                        if hashlib.new(alg10, raw).digest() not in leaves10:
+                            errors.append(f"chain1_ats0_missing_leaf:{lbl}")
+                    root10 = _ers_reduce_hashtree(alg10, rht10)
+                    t10 = _ers_inspect_token(ats10["timestamp_token_der"])
+                    if t10["imprint_hex"] != root10.hex():
+                        errors.append("chain1_ats0_imprint_mismatch")
+                    if not _ers_openssl_verify(ats10["timestamp_token_der"], root10.hex(), certum_ca):
+                        errors.append("chain1_ats0_certum_verify_failed")
+
+    ok = len(errors) == 0
+    report = {
+        "valid": ok,
+        "mode": "RFC4998_ERS",
+        "verdict_tiers": {
+            "INTEGRITY_VALID": ok,
+            "TRUST_VALIDATED": "PARTIAL_HISTORICAL_REVOCATION_UNVERIFIED" if ok else "FAILED",
+            "POLICY_SATISFIED": "NON_QUALIFIED_DRYLAB_ONLY" if ok else "FAILED",
+            "EVIDENCE_INCOMPLETE": True,
+            "evidence_incomplete_reasons": [
+                "FREETSA_INITIAL_HISTORICAL_CRL_OCSP_NOT_ARCHIVED",
+                "PUBLIC_NON_QUALIFIED_TSA_NOT_EIDAS_QTSP",
+            ],
+        },
+        "errors": errors,
+    }
+    if as_json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        for e in errors:
+            print("ERROR  ", e)
+        print(f"TIERS   INTEGRITY_VALID={ok} TRUST_VALIDATED={report['verdict_tiers']['TRUST_VALIDATED']} POLICY_SATISFIED={report['verdict_tiers']['POLICY_SATISFIED']} EVIDENCE_INCOMPLETE=True")
+        print("RESULT  valid · RFC 4998 ERS integrity verified (non-qualified dry-lab; historical CRL/OCSP incomplete)" if ok else "RESULT  NOT valid")
+    return 0 if ok else 1
+
+
+def _dsi_rfc6962_root(leaves):
+    n = len(leaves)
+    if n == 0:
+        return hashlib.sha256(b"").digest()
+    if n == 1:
+        return leaves[0]
+    k = 1
+    while (k << 1) < n:
+        k <<= 1
+    return merkle_node_hash(_dsi_rfc6962_root(leaves[:k]), _dsi_rfc6962_root(leaves[k:]))
+
+
+def _dsi_verify_inclusion(leaf_hex, index, tree_size, proof_hex, root_hex):
+    def _rec(idx, size, p_idx):
+        if size == 1:
+            return bytes.fromhex(leaf_hex), p_idx
+        k = 1
+        while (k << 1) < size:
+            k <<= 1
+        if idx < k:
+            left, nxt = _rec(idx, k, p_idx)
+            return merkle_node_hash(left, bytes.fromhex(proof_hex[nxt])), nxt + 1
+        right, nxt = _rec(idx - k, size - k, p_idx)
+        return merkle_node_hash(bytes.fromhex(proof_hex[nxt]), right), nxt + 1
+
+    try:
+        comp, used = _rec(index, tree_size, 0)
+        return used == len(proof_hex) and comp.hex() == root_hex
+    except Exception:
+        return False
+
+
+def verify_dsi_cli(bundle_path, as_json=False):
+    try:
+        raw_text = open(bundle_path, encoding="utf-8").read()
+        bundle = json.loads(raw_text)
+    except (OSError, ValueError) as exc:
+        return json_input_error("dsi bundle", bundle_path, exc)
+
+    errors = []
+    if bundle.get("schema") != DSI_BUNDLE_SCHEMA:
+        errors.append(f"invalid_schema:{bundle.get('schema')}")
+    if bundle.get("contains_phi") is not False:
+        errors.append("phi_boundary_violation")
+    if bundle.get("attestation_mode") != "SELF_ATTESTED_SYNTHETIC_REFERENCE_EXEMPLAR":
+        errors.append("missing_self_attested_exemplar_label")
+    if bundle.get("mapping_is_compliance") is not False:
+        errors.append("mapping_is_compliance_must_be_false")
+    if bundle.get("human_auditor_signature") is None and bundle.get("is_human_approval") is True:
+        errors.append("human_approval_without_signature")
+    m_over = DSI_OVERCLAIM_RE.search(raw_text)
+    if m_over:
+        errors.append(f"forbidden_regulatory_overclaim:{m_over.group(0)}")
+
+    tracks = bundle.get("tracks") or []
+    leaves = []
+    for tp in tracks:
+        tid = tp.get("track_id")
+        vc = tp.get("verdict_counts") or {}
+        if (vc.get("FAIL", 0) > 0 or vc.get("HOLD", 0) > 0) and tp.get("headline_verdict") == "PASS":
+            errors.append(f"HEADLINE_UPGRADE_VIOLATION:{tid}")
+        if tp.get("burned_holdout_reinference_executed") is not False:
+            errors.append(f"BURNED_REINFERENCE_VIOLATION:{tid}")
+        leaves.append(hashlib.sha256(b"\x00" + DSI_LEAF_DOMAIN + canonical(tp).encode("utf-8")).digest())
+
+    expected_root = _dsi_rfc6962_root(leaves).hex()
+    mc = bundle.get("merkle_commitment") or {}
+    if mc.get("root_hash") != expected_root:
+        errors.append("merkle_root_mismatch")
+    for pr in mc.get("proofs") or []:
+        idx = pr.get("index", -1)
+        if idx < 0 or idx >= len(leaves) or pr.get("leaf_hash") != leaves[idx].hex():
+            errors.append(f"leaf_hash_mismatch:{idx}")
+        elif not _dsi_verify_inclusion(pr["leaf_hash"], idx, len(leaves), pr.get("inclusion_proof", []), expected_root):
+            errors.append(f"inclusion_proof_failed:{idx}")
+
+    ok = len(errors) == 0
+    report = {
+        "valid": ok,
+        "mode": "GALENOS_DSI_EXEMPLAR",
+        "tracks_verified": len(tracks),
+        "merkle_root": expected_root,
+        "verdict_tiers": {
+            "INTEGRITY_VALID": ok,
+            "TRUST_VALIDATED": "SELF_ATTESTED_DRYLAB_ONLY" if ok else "FAILED",
+            "POLICY_SATISFIED": "HOLD_WITH_FAIL_GATES_PRESERVED" if ok else "FAILED",
+            "EVIDENCE_INCOMPLETE": True,
+            "evidence_incomplete_reasons": [
+                "SELF_ATTESTED_NO_INDEPENDENT_THIRD_PARTY_AUDIT",
+                "HUMAN_CLINICAL_APPROVAL_NONE",
+                "REGULATORY_CLEARANCES_ZERO",
+            ],
+        },
+        "errors": errors,
+    }
+    if as_json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        for e in errors:
+            print("ERROR  ", e)
+        print(f"TIERS   INTEGRITY_VALID={ok} TRUST_VALIDATED={report['verdict_tiers']['TRUST_VALIDATED']} POLICY_SATISFIED={report['verdict_tiers']['POLICY_SATISFIED']} EVIDENCE_INCOMPLETE=True")
+        print(f"RESULT  valid · DSI reference exemplar verified ({len(tracks)} tracks, self-attested dry-lab)" if ok else "RESULT  NOT valid")
+    return 0 if ok else 1
+
+
 def main(argv=None):
     ap = VerifierArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
     ap.add_argument("ledger")
-    ap.add_argument("--key", required=True, help="trusted Ed25519 public key, hex")
+    ap.add_argument("--key", required=False, help="trusted Ed25519 public key, hex (required for ledger and sandbox verification)")
     ap.add_argument("--tsa-ca", metavar="FILE", help="TSA root certificate (PEM); without it time stamps are not checked")
     ap.add_argument("--checkpoint", metavar="FILE", help="separately held signed checkpoint (JSON)")
+    ap.add_argument("--ers", metavar="FILE", help="RFC 4998 EvidenceRecord DER file to verify offline against the ledger")
+    ap.add_argument("--freetsa-ca", metavar="FILE", help="Archived FreeTSA CA certificate (PEM) for --ers")
+    ap.add_argument("--freetsa-tsa-crt", metavar="FILE", help="Archived FreeTSA TSA signing certificate (PEM) for --ers")
+    ap.add_argument("--digicert-ca", metavar="FILE", help="DigiCert Root G4 CA certificate (PEM) for --ers")
+    ap.add_argument("--certum-ca", metavar="FILE", help="Certum Trusted Network CA certificate (PEM) for --ers")
+    ap.add_argument("--dsi", action="store_true", help="verify a galenos-dsi-assurance-evidence/v1 bundle offline")
+    ap.add_argument("--json", action="store_true", help="emit machine-readable JSON verdict for --ers or --dsi")
     args = ap.parse_args(argv)
+
+    if args.dsi:
+        return verify_dsi_cli(args.ledger, as_json=args.json)
+
+    if args.ers:
+        missing = [flag for flag, val in (
+            ("--freetsa-ca", args.freetsa_ca),
+            ("--freetsa-tsa-crt", args.freetsa_tsa_crt),
+            ("--digicert-ca", args.digicert_ca),
+            ("--certum-ca", args.certum_ca),
+        ) if not val]
+        if missing:
+            return input_error(f"--ers requires trust anchor files: {', '.join(missing)}")
+        return verify_ers_cli(
+            args.ledger, args.ers, args.freetsa_ca, args.freetsa_tsa_crt, args.digicert_ca, args.certum_ca, as_json=args.json
+        )
+
+    if args.key is None:
+        ap.error("the following arguments are required: --key")
     if args.tsa_ca is not None:
         try:
             if not stat.S_ISREG(os.stat(args.tsa_ca).st_mode):

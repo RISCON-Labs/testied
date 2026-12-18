@@ -20,6 +20,11 @@ class TestDsiAssurancePack(unittest.TestCase):
         res = dsi.verify_dsi_pack(self.BUNDLE, verify_disk_pins=True)
         self.assertTrue(res["valid"], msg=f"Unexpected errors: {res['errors']}")
         self.assertEqual(res["tracks_verified"], 3)
+        self.assertEqual(res["attestation_mode"], "SELF_ATTESTED_SYNTHETIC_REFERENCE_EXEMPLAR")
+        self.assertFalse(res["mapping_is_compliance"])
+        self.assertTrue(res["verdict_tiers"]["INTEGRITY_VALID"])
+        self.assertEqual(res["verdict_tiers"]["TRUST_VALIDATED"], "SELF_ATTESTED_DRYLAB_ONLY")
+        self.assertTrue(res["verdict_tiers"]["EVIDENCE_INCOMPLETE"])
 
     def test_headline_upgrade_from_hold_to_pass_blocked(self):
         b = json.loads(self.BUNDLE.read_text(encoding="utf-8"))
@@ -45,13 +50,21 @@ class TestDsiAssurancePack(unittest.TestCase):
 
     def test_regulatory_overclaim_wording_blocked(self):
         b = json.loads(self.BUNDLE.read_text(encoding="utf-8"))
-        b["tracks"][0]["faves_hti1_map"]["valid"]["summary"] += " (FDA Cleared)"
+        b["tracks"][0]["faves_voluntary_governance_map"]["valid"]["summary"] += " (FDA Cleared)"
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "overclaim.json"
             p.write_text(json.dumps(b), encoding="utf-8")
             res = dsi.verify_dsi_pack(p)
             self.assertFalse(res["valid"])
             self.assertTrue(any(e.startswith("forbidden_regulatory_overclaim:") for e in res["errors"]))
+        b2 = json.loads(self.BUNDLE.read_text(encoding="utf-8"))
+        b2["tracks"][0]["faves_voluntary_governance_map"]["valid"]["summary"] += " (HIPAA Compliant)"
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "overclaim2.json"
+            p.write_text(json.dumps(b2), encoding="utf-8")
+            res2 = dsi.verify_dsi_pack(p)
+            self.assertFalse(res2["valid"])
+            self.assertTrue(any(e.startswith("forbidden_regulatory_overclaim:") for e in res2["errors"]))
 
     def test_human_approval_without_signature_blocked(self):
         b = json.loads(self.BUNDLE.read_text(encoding="utf-8"))

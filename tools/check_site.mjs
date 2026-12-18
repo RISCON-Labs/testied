@@ -129,7 +129,8 @@ for (const edgeLang of ["fr", "es", "de", "zh", "ja"]) {
 }
 
 // P0-1 / P0-3 / P0-4 / P0-5 clinical sandbox & evidentiary-boundary fail-closed checks.
-const OVERCLAIM_RE = /\btamper-proof\b|\bcourt-proof\b|\bhipaa[\s-]+exempt\b|\bno\s+baa\s+required\b|위변조\s*불가|증거능력\s*자동/i;
+const OVERCLAIM_RE = /\btamper-proof\b|\bcourt-proof\b|\bhipaa[\s-]+exempt\b|\bhipaa[\s-]+compliant\b|\beidas[\s-]+qualified\b|\bonc[\s-]+certified\b|\bno\s+baa\s+required\b|위변조\s*불가|증거능력\s*자동/i;
+const THIRD_PARTY_HOSPITAL_RE = /\bMayo\s+Clinic\b|\bJohns\s+Hopkins\b|\bCleveland\s+Clinic\b/i;
 for (const [lang, html] of Object.entries(pages)) {
   check(html.includes('id="synthetic-boundary-banner"'), `${lang}: top-level synthetic PHI=0 boundary banner present`);
   check(html.includes('id="intake-drylab-note"'), `${lang}: #intake non-custodial dry-lab research evaluation note present`);
@@ -149,8 +150,30 @@ for (const edgeLang of ["fr", "es", "de", "zh", "ja"]) {
 }
 for (const optRel of ["verifier/index.html", "ko/verifier/index.html"]) {
   if (existsSync(join(PUB, optRel))) {
-    check(!OVERCLAIM_RE.test(read(optRel)), `${optRel}: zero legal/regulatory overclaims`);
+    const optHtml = read(optRel);
+    check(!OVERCLAIM_RE.test(optHtml), `${optRel}: zero legal/regulatory overclaims`);
+    check(!THIRD_PARTY_HOSPITAL_RE.test(optHtml), `${optRel}: zero unauthorized third-party hospital names`);
   }
+}
+for (const [lang, html] of Object.entries(pages)) {
+  check(!THIRD_PARTY_HOSPITAL_RE.test(html), `${lang}: zero unauthorized third-party hospital names`);
+}
+const corpusManifest = json("data/verification-corpus/corpus-manifest.json");
+check(
+  corpusManifest.schema === "testied-verification-corpus/v1" &&
+    corpusManifest.contains_phi === false &&
+    corpusManifest.contains_secrets === false &&
+    corpusManifest.positive_vectors?.length >= 3 &&
+    corpusManifest.negative_vectors?.length >= 5,
+  "public verification corpus manifest stages >=3 positive and >=5 negative dry-lab vectors with 0 PHI/secrets"
+);
+for (const rel of [
+  "data/ers/sample-ledger-renewal.ers",
+  "data/ers/delivery-sample-renewal.ers",
+  "data/dsi/galenos-dsi-assurance-evidence-v1.json",
+  "data/verification-corpus/synthetic-fhir-r4-bundle.json",
+]) {
+  check(existsSync(join(PUB, rel)), `public v0.1.4.0 artifact exists: ${rel}`);
 }
 const sandboxRootBytes = readFileSync(join(PUB, "data/clinical-sandbox-root.json"));
 const sandboxBundle = json("data/clinical-sandbox-checkpoint.json");

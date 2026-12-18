@@ -680,6 +680,15 @@
     "or correspond asynchronously in writing via the": "oder korrespondieren Sie asynchron schriftlich über die",
     "GALENOS Partner Charter": "GALENOS-Partnercharta",
     ", or download": ", oder laden Sie herunter:",
-    "and run": "und führen Sie aus:"
+    "and run": "und führen Sie aus:",
+    "International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the": "Nationale und internationale akademische Gutachter, die Protokollmathematik oder isolierte synthetische Pakete prüfen, müssen dieses Formular für Krankenhausbetten-Förderung nicht ausfüllen (keine Erhebung personenbezogener Daten, keine Gebühren, keine Verwahrung von Patientendaten). Gemäß unserer Dry-Lab-Verantwortungsgrenze stellt RISCON offene Prüfspezifikationen, Offline-Werkzeuge und unabhängige Exit-Pakete bereit, während jede Partnereinrichtung lokale Rechtskonformität, Ethikkommission, Schlüsselverwaltung und eigene Krankenhausrichtlinien selbst verantwortet. Öffnen Sie den",
+    "For RFC 4998 §5.2 Evidence Record renewal and GALENOS DSI reference exemplar verification (including negative tamper test vectors), download the": "Zur Prüfung der RFC 4998 §5.2 Evidence-Record-Erneuerung und des GALENOS-DSI-Referenzexemplars (einschließlich negativer Manipulations-Testvektoren) laden Sie bitte das",
+    "verification corpus manifest": "Prüfkorpus-Manifest",
+    "sample-ledger-renewal.ers": "sample-ledger-renewal.ers",
+    ", and": " sowie",
+    "galenos-dsi-assurance-evidence-v1.json": "galenos-dsi-assurance-evidence-v1.json",
+    ", then run": " herunter und führen Sie anschließend",
+    "or use": "aus oder verwenden Sie",
+    "with the archived TSA certificates on the verifier page.": "mit den archivierten TSA-Zertifikaten auf der Prüfer-Seite."
   }
 }

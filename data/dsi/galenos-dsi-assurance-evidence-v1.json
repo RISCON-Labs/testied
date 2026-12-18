@@ -1,5 +1,8 @@
 {
   "schema": "galenos-dsi-assurance-evidence/v1",
+  "attestation_mode": "SELF_ATTESTED_SYNTHETIC_REFERENCE_EXEMPLAR",
+  "mapping_is_compliance": false,
+  "independent_third_party_audit": false,
   "contains_phi": false,
   "zero_raw_ids": true,
   "p7_small_cell_suppression_passed": true,
@@ -8,12 +11,12 @@
   "regulatory_clearances_count": 0,
   "governance_model": {
     "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
-    "riscon_drylab_scope": "100% dry-lab mathematical & cryptographic assurance receipts (0 wet-lab operations, 0 patient PHI custody, 0 private dividend, 0 commercial billing). Provides open FAVES/EU-AI-Act machine-verified evidence bundles, BURNED holdout locks, fail-closed HOLD downgrade logic, and air-gapped offline verification.",
+    "riscon_drylab_scope": "100% dry-lab mathematical & cryptographic reference exemplar (0 wet-lab operations, 0 patient PHI custody, 0 private dividend founder commitment, 0 commercial billing). Provides open voluntary FAVES/EU-AI-Act machine-verified evidence bundles, BURNED holdout locks, fail-closed HOLD downgrade logic, and air-gapped offline verification.",
     "partner_owned_jurisdiction_scope": "Partner medical centers (US/EU/UK/KR/JP/SG) directly own and resolve local jurisdiction law (HIPAA/MHRA/GDPR/eIDAS/HCSA/domestic statutes), IRB, clinical deployment, regulatory submissions (ONC/FDA/EU MDR/MFDS), and clinician sign-off.",
     "cross_jurisdiction_alignment": [
-      "US ONC HTI-1 45 CFR §170.315(b)(11) Predictive DSI (FAVES)",
-      "EU AI Act (Reg. (EU) 2024/1689) Art. 12 & Art. 26(6) Automatic Logging",
-      "FDA PCCP / ICH E6(R3) / TRIPOD+AI 2024 5-State Evidence Grounding",
+      "US Voluntary AI Governance (FAVES vocabulary; ASTP/ONC HTI-5 Final Rule effective 2026-12-28 removed federal 45 CFR §170.315(b)(11) predictive source-attribute/IRM mandates)",
+      "EU AI Act (Reg. (EU) 2024/1689) Art. 12 (Provider logging) & Art. 26(6) (Deployer >=6m retention) — separated",
+      "FDA PCCP / ICH E6(R3) / TRIPOD+AI 2024 5-State Evidence Grounding (dry-lab reference only)",
       "KR Digital Medical Products Act / MFDS SaMD dry-lab V&V traceability"
     ]
   },
@@ -92,7 +95,7 @@
           "remaining_cohort_reserves": "ECG_SEALED_B (11,987 unique patients untouched)"
         }
       ],
-      "faves_hti1_map": {
+      "faves_voluntary_governance_map": {
         "fair": {
           "status": "HOLD",
           "summary": "Demographic increment (+0.0131 adding Age+Sex to 12L) lacks standalone Age+Sex-only baseline; subgroup stratification deferred to untouched ECG_SEALED_B (11,987 subjects).",
@@ -180,11 +183,19 @@
           }
         }
       },
-      "eu_ai_act_art12_logging_map": {
-        "automatic_event_traceability": true,
-        "post_market_drift_and_hold_logged": true,
-        "burned_split_lock_enforced": true,
-        "minimum_retention_reference": "Art. 26(6) >= 6 months (extended per partner national law & RFC 4998 ERS)"
+      "faves_regulatory_status_note": "Voluntary hospital AI governance vocabulary (originally articulated in ONC HTI-1; federal predictive source-attribute and IRM certification mandates removed by ASTP/ONC HTI-5 Final Rule effective 2026-12-28). Mapping != compliance.",
+      "eu_ai_act_logging_map": {
+        "provider_art12_logging_capability": {
+          "role": "PROVIDER_OBLIGATION_ART_12",
+          "automatic_event_traceability": true,
+          "post_market_drift_and_hold_logged": true,
+          "burned_split_lock_enforced": true
+        },
+        "deployer_art26_6_log_retention": {
+          "role": "PARTNER_DEPLOYER_OBLIGATION_ART_26_6",
+          "minimum_retention_reference": "Art. 26(6) >= 6 months under deployer control (extended per partner national law & RFC 4998 ERS)",
+          "owned_by": "PARTNER_INSTITUTION"
+        }
       },
       "tripod_ai_5state": {
         "TRIPOD-B03-01": "MET",
@@ -239,7 +250,7 @@
           "remaining_cohort_reserves": "SEALED_BUCKET_A (63 hospitals, 60,254 stays, 43,603 patients untouched)"
         }
       ],
-      "faves_hti1_map": {
+      "faves_voluntary_governance_map": {
         "fair": {
           "status": "FAIL",
           "claim_ids": [
@@ -309,11 +320,19 @@
           }
         }
       },
-      "eu_ai_act_art12_logging_map": {
-        "automatic_event_traceability": true,
-        "post_market_drift_and_hold_logged": true,
-        "burned_split_lock_enforced": true,
-        "minimum_retention_reference": "Art. 26(6) >= 6 months (extended per partner national law & RFC 4998 ERS)"
+      "faves_regulatory_status_note": "Voluntary hospital AI governance vocabulary (originally articulated in ONC HTI-1; federal predictive source-attribute and IRM certification mandates removed by ASTP/ONC HTI-5 Final Rule effective 2026-12-28). Mapping != compliance.",
+      "eu_ai_act_logging_map": {
+        "provider_art12_logging_capability": {
+          "role": "PROVIDER_OBLIGATION_ART_12",
+          "automatic_event_traceability": true,
+          "post_market_drift_and_hold_logged": true,
+          "burned_split_lock_enforced": true
+        },
+        "deployer_art26_6_log_retention": {
+          "role": "PARTNER_DEPLOYER_OBLIGATION_ART_26_6",
+          "minimum_retention_reference": "Art. 26(6) >= 6 months under deployer control (extended per partner national law & RFC 4998 ERS)",
+          "owned_by": "PARTNER_INSTITUTION"
+        }
       },
       "tripod_ai_5state": {
         "TRIPOD-01": "MET",
@@ -373,7 +392,7 @@
           "remaining_cohort_reserves": 0
         }
       ],
-      "faves_hti1_map": {
+      "faves_voluntary_governance_map": {
         "fair": {
           "status": "FAIL",
           "claim_ids": [
@@ -445,11 +464,19 @@
           ]
         }
       },
-      "eu_ai_act_art12_logging_map": {
-        "automatic_event_traceability": true,
-        "post_market_drift_and_hold_logged": true,
-        "burned_split_lock_enforced": true,
-        "minimum_retention_reference": "Art. 26(6) >= 6 months (extended per partner national law & RFC 4998 ERS)"
+      "faves_regulatory_status_note": "Voluntary hospital AI governance vocabulary (originally articulated in ONC HTI-1; federal predictive source-attribute and IRM certification mandates removed by ASTP/ONC HTI-5 Final Rule effective 2026-12-28). Mapping != compliance.",
+      "eu_ai_act_logging_map": {
+        "provider_art12_logging_capability": {
+          "role": "PROVIDER_OBLIGATION_ART_12",
+          "automatic_event_traceability": true,
+          "post_market_drift_and_hold_logged": true,
+          "burned_split_lock_enforced": true
+        },
+        "deployer_art26_6_log_retention": {
+          "role": "PARTNER_DEPLOYER_OBLIGATION_ART_26_6",
+          "minimum_retention_reference": "Art. 26(6) >= 6 months under deployer control (extended per partner national law & RFC 4998 ERS)",
+          "owned_by": "PARTNER_INSTITUTION"
+        }
       },
       "tripod_ai_5state": null,
       "testied_sandbox_binding": null
@@ -459,32 +486,32 @@
     "algorithm": "RFC6962-SHA256",
     "leaf_domain": "GALENOS-DSI-ASSURANCE-LEAF-V1",
     "tree_size": 3,
-    "root_hash": "624de2567da784d34ff595fffd50d7fc0d7f0f2aaf3fab9ea9e79e88ae335f85",
+    "root_hash": "173bbed4111be498888608fdab323ae59029249012bc482241b6fa7a58598ac2",
     "proofs": [
       {
         "index": 0,
         "track_id": "B03",
-        "leaf_hash": "ec06a1e1168643a4d81237af10692a7e67e79a9af942fb71c6735cd86ecf1b46",
+        "leaf_hash": "64029975ee89e4af9c52ac3000fb895016169c49c893e0c715a151768be8e04d",
         "inclusion_proof": [
-          "69cb82270b186ce1df0be94fc55197994d19803d26d51599276c25b52043bf4a",
-          "9f944ff923c775856c99e9c43d87ef7a4f0bce5ad8c9612279d1f8697a71c38e"
+          "6f9c15278bec23e664c092baabbf557db8b717f6d6f1ad8064faf7b7a64bacc7",
+          "a392821ba77c3243475063d493df6464fff56b8fe38a4f34a6161f1a8ef5696b"
         ]
       },
       {
         "index": 1,
         "track_id": "B02",
-        "leaf_hash": "69cb82270b186ce1df0be94fc55197994d19803d26d51599276c25b52043bf4a",
+        "leaf_hash": "6f9c15278bec23e664c092baabbf557db8b717f6d6f1ad8064faf7b7a64bacc7",
         "inclusion_proof": [
-          "ec06a1e1168643a4d81237af10692a7e67e79a9af942fb71c6735cd86ecf1b46",
-          "9f944ff923c775856c99e9c43d87ef7a4f0bce5ad8c9612279d1f8697a71c38e"
+          "64029975ee89e4af9c52ac3000fb895016169c49c893e0c715a151768be8e04d",
+          "a392821ba77c3243475063d493df6464fff56b8fe38a4f34a6161f1a8ef5696b"
         ]
       },
       {
         "index": 2,
         "track_id": "I03",
-        "leaf_hash": "9f944ff923c775856c99e9c43d87ef7a4f0bce5ad8c9612279d1f8697a71c38e",
+        "leaf_hash": "a392821ba77c3243475063d493df6464fff56b8fe38a4f34a6161f1a8ef5696b",
         "inclusion_proof": [
-          "c70ef897e674155a7aaaca3ba719dbbb94dfef912fa648c1398c0192d0857774"
+          "f5184ff3935ad3a507a5af8ef566c12fa42f5b4bb8e31b60c33940e23b94052f"
         ]
       }
     ]

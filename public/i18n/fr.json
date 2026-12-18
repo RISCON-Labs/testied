@@ -680,6 +680,15 @@
     "or correspond asynchronously in writing via the": "ou échangez par écrit de manière asynchrone via la",
     "GALENOS Partner Charter": "Charte des partenaires GALENOS",
     ", or download": ", ou téléchargez",
-    "and run": "et exécutez"
+    "and run": "et exécutez",
+    "International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the": "Les évaluateurs académiques nationaux et internationaux examinant les spécifications du protocole ou les ensembles synthétiques hors ligne n'ont pas à soumettre ce formulaire de parrainage de lits hospitaliers (aucune donnée personnelle collectée, aucun frais, aucune conservation de données de santé). Selon notre frontière de responsabilité en laboratoire sec, RISCON fournit des spécifications ouvertes, des outils hors ligne et des paquets de sortie indépendants, tandis que chaque établissement partenaire assume sa conformité locale, son comité d'éthique, la garde des clés et ses paramètres de politique interne. Ouvrez le",
+    "For RFC 4998 §5.2 Evidence Record renewal and GALENOS DSI reference exemplar verification (including negative tamper test vectors), download the": "Pour vérifier le renouvellement RFC 4998 §5.2 Evidence Record et l'exemplaire de référence GALENOS DSI (y compris les vecteurs négatifs de falsification), téléchargez le",
+    "verification corpus manifest": "manifeste du corpus de vérification",
+    "sample-ledger-renewal.ers": "sample-ledger-renewal.ers",
+    ", and": ", et",
+    "galenos-dsi-assurance-evidence-v1.json": "galenos-dsi-assurance-evidence-v1.json",
+    ", then run": ", puis exécutez",
+    "or use": "ou utilisez",
+    "with the archived TSA certificates on the verifier page.": "avec les certificats TSA archivés sur la page du vérificateur."
   }
 }

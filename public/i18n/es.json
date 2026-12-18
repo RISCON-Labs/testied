@@ -680,6 +680,15 @@
     "or correspond asynchronously in writing via the": "o comuníquese de forma asíncrona por escrito mediante la",
     "GALENOS Partner Charter": "Carta de socios de GALENOS",
     ", or download": ", o descargue",
-    "and run": "y ejecute"
+    "and run": "y ejecute",
+    "International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the": "Los revisores académicos nacionales e internacionales que evalúan la matemática del protocolo o los paquetes sintéticos sin conexión no necesitan enviar este formulario de patrocinio de camas hospitalarias (cero datos personales recopilados, sin tarifas, cero custodia de datos clínicos). Según nuestro límite de responsabilidad de laboratorio seco, RISCON proporciona especificaciones abiertas, herramientas sin conexión y paquetes de salida independientes, mientras que cada institución socia asume el cumplimiento normativo local, el comité de ética, la custodia de claves y los parámetros de política interna. Abra el",
+    "For RFC 4998 §5.2 Evidence Record renewal and GALENOS DSI reference exemplar verification (including negative tamper test vectors), download the": "Para verificar la renovación RFC 4998 §5.2 Evidence Record y el ejemplar de referencia GALENOS DSI (incluidos vectores negativos de alteración), descargue el",
+    "verification corpus manifest": "manifiesto del corpus de verificación",
+    "sample-ledger-renewal.ers": "sample-ledger-renewal.ers",
+    ", and": ", y",
+    "galenos-dsi-assurance-evidence-v1.json": "galenos-dsi-assurance-evidence-v1.json",
+    ", then run": ", y luego ejecute",
+    "or use": "o utilice",
+    "with the archived TSA certificates on the verifier page.": "con los certificados TSA archivados en la página del verificador."
   }
 }

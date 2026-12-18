@@ -85,6 +85,10 @@ class TestErsRfc4998(unittest.TestCase):
         m = json.loads((ROOT / "data/ers/sample-ledger-renewal.ers.json").read_text(encoding="utf-8"))
         self.assertEqual(m["governance_model"]["relationship"], "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT")
         self.assertEqual(m["ers_der_file"]["openssl_asn1parse_ok"], True)
+        self.assertEqual(m["renewal_chains"][0]["renewal_type"], "INITIAL_PLUS_TIMESTAMP_RENEWAL_RFC4998_S5_2")
+        self.assertEqual(m["renewal_chains"][0]["stamps"][1]["role"], "TIMESTAMP_RENEWAL_RFC4998_S5_2")
+        self.assertEqual(m["trust_and_revocation_disclosure"]["tsa_qualification_scope"], "PUBLIC_RFC3161_NON_QUALIFIED_NOT_EIDAS_QTSP")
+        self.assertFalse(m["trust_and_revocation_disclosure"]["renewal_cures_unverified_initial_revocation"])
 
 
 if __name__ == "__main__":

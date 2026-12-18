@@ -1,0 +1,135 @@
+{
+  "schema": "testied-z3-invariants-receipt/v1",
+  "z3_version": "5.3.3",
+  "proved_count": 6,
+  "planned_remaining_count": 10,
+  "all_core_proved": true,
+  "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..06; INV-07..16 remain NOT_YET_PROVED and must not be claimed as formally verified.",
+  "proved_invariants": [
+    {
+      "id": "INV-01",
+      "title": "FRCP 37(e) & Permanent-Record Retention Gate Fail-Closed",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_protocol_v1.py:evaluate_destruction_gate",
+      "assumptions": [
+        "Boolean inputs accurately reflect partner HIM/Legal hold registries and replica inventory."
+      ],
+      "detail": "All 7 FRCP 37(e)/permanent-record/replica guards necessary and sufficient."
+    },
+    {
+      "id": "INV-02",
+      "title": "Track C Isolation & Patient-Derived Plaintext-Hash Prohibition",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_protocol_v1.py:build_leaf_commitment",
+      "assumptions": [
+        "Caller classifies record_category accurately before calling commitment builder."
+      ],
+      "detail": "Track C categories cannot enter A1/A2; plaintext SHA-256 restricted strictly to A1."
+    },
+    {
+      "id": "INV-03",
+      "title": "Patient-Derived Enclave Containment (Tree-Head-Only External Export)",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_protocol_v1.py:export_external_checkpoint_root",
+      "assumptions": [
+        "Partner deployment routes patient-derived leaf logs internally and transmits only checkpoint roots."
+      ],
+      "detail": "External export of patient-derived tracks is restricted strictly to aggregate tree heads."
+    },
+    {
+      "id": "INV-04",
+      "title": "Append-Only Clinical Amendment Dual-View Safety & EIE Retraction",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_protocol_v1.py:AmendmentLedger.reconstruct_views",
+      "assumptions": [
+        "Hash chain verification precedes view reconstruction."
+      ],
+      "detail": "Append-only clinical history strictly grows; ENTERED_IN_ERROR clears clinical display without erasing history."
+    },
+    {
+      "id": "INV-05",
+      "title": "GALENOS DSI Monotonic Restrictive Ratchet & BURNED Holdout Lock",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/build_dsi_assurance_pack.py:verify_dsi_pack",
+      "assumptions": [
+        "Verdict counts and burned_splits faithfully mirror sealed upstream receipts."
+      ],
+      "detail": "Monotonic restrictive headline ratchet and BURNED holdout non-reinference proved."
+    },
+    {
+      "id": "INV-06",
+      "title": "C2SP tlog-witness 3-of-4 Split-View & Rollback Prevention (b <= 1)",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/tlog_witness_protocol.py:verify_quorum_checkpoint",
+      "assumptions": [
+        "Four witness keys are held by administratively independent institutions (not satisfied in single-operator dry-lab simulation).",
+        "At most 1 of 4 witnesses is Byzantine (b <= 1); Ed25519 is EUF-CMA unforgeable."
+      ],
+      "detail": "N=4, K=3 quorum intersection >=2 guarantees >=1 honest witness blocks split-view under b<=1; b=2 counterexample verified SAT."
+    }
+  ],
+  "planned_invariants": [
+    {
+      "id": "INV-07",
+      "title": "RFC 4998 Multi-Century Hash-Tree Algorithm Agility Inductive Continuity",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-08",
+      "title": "RFC 6962 Arbitrary-Size Consistency Proof Completeness",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-09",
+      "title": "Post-Quantum Hybrid Ed25519+ML-DSA-65 Dual-Unforgeability",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-10",
+      "title": "Partner Key Rotation Zero-Gap Continuity",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-11",
+      "title": "FHIR R4 Consent Revocation Propagation Bound",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-12",
+      "title": "Multi-Jurisdiction Rulepack Conflict Resolution Precedence",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-13",
+      "title": "Clock-Skew Bounded Monotonicity Across Heterogenous TSAs",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-14",
+      "title": "Crash-Recovery Idempotency of <=60s Micro-Batch Checkpoint Daemon",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-15",
+      "title": "Zero-Leak Air-Gap Verifier Memory Isolation",
+      "status": "NOT_YET_PROVED"
+    },
+    {
+      "id": "INV-16",
+      "title": "Independent Exit Bundle Self-Sufficiency Under Origin Disappearance",
+      "status": "NOT_YET_PROVED"
+    }
+  ]
+}

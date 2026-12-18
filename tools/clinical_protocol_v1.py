@@ -131,6 +131,11 @@ def build_leaf_commitment(
         "commitment_scheme": commitment_scheme,
         "commitment_digest": digest,
         "opening_material_location": opening_material_location,
+        "external_transmission_scope": (
+            "PARTNER_LOG_ONLY_TREE_HEAD_CHECKPOINT_EXTERNAL"
+            if patient_derived
+            else "NON_PATIENT_LEAF_AND_TREE_HEAD_EXTERNAL_OK"
+        ),
         "salting_is_not_hipaa_deidentification": True,
         "jurisdiction_clearance_owner": "PARTNER_INSTITUTION",
         # Local enclave receipt retains salt_hex strictly inside partner boundary; export strips it.
@@ -139,9 +144,29 @@ def build_leaf_commitment(
 
 
 def export_witness_commitment(local_commitment: Dict[str, Any]) -> Dict[str, Any]:
-    """Strip any partner-local opening material before transmitting a witness receipt externally."""
+    """Strip any partner-local opening material before logging inside the partner operational boundary."""
     out = {k: v for k, v in local_commitment.items() if not k.startswith("_")}
     return out
+
+
+def export_external_checkpoint_root(commitments: List[Dict[str, Any]], *, batch_id: str) -> Dict[str, Any]:
+    """Aggregate partner-local commitments into an aggregate tree head so no individual patient-derived
+    commitment leaf leaves the partner operational log (HIPAA BA / GDPR pseudonymization defense)."""
+    if not commitments:
+        raise ValueError("EMPTY_COMMITMENT_BATCH")
+    digests = sorted(c["commitment_digest"] for c in commitments)
+    tree_head = sha256_hex(
+        ("TESTIED-ENCLAVE-TREE-HEAD-V1\x00" + "\n".join(digests)).encode("ascii")
+    )
+    return {
+        "schema": "testied-enclave-tree-head/v1",
+        "relationship": PEER_RELATIONSHIP,
+        "batch_id": batch_id,
+        "leaf_count": len(digests),
+        "tree_head_sha256": tree_head,
+        "contains_individual_patient_commitments": False,
+        "external_transmission_scope": "TREE_HEAD_CHECKPOINT_ONLY",
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -418,17 +443,38 @@ def evaluate_restraint_episode_against_rulepack(
         if val is None or val == "" or val == [] or val is False:
             gaps.append({"code": f"MISSING_REQUIRED_FIELD:{field}", "detail": f"Required item '{field}' absent; sealed as gap."})
 
-    # 3. Age-stratified order duration ceiling (e.g., 4h / 2h / 1h for violent/self-destructive vs 24h non-violent)
+    # 3. Order duration ceiling: federal age-stratified ceiling OR partner hospital_policy_parameter
     age = episode.get("patient_age_years")
     start_dt = _parse_iso_utc(episode.get("start_time_utc"))
     end_dt = _parse_iso_utc(episode.get("end_time_utc"))
+    renewal_governed_by = mode_cfg.get("renewal_governed_by", "STATUTORY_OR_TEMPLATE")
     max_hours = None
-    if age is not None and mode_cfg.get("max_order_hours_by_age"):
+    ceiling_source = None
+    if renewal_governed_by == "HOSPITAL_POLICY":
+        partner_max = episode.get("hospital_policy_max_hours")
+        if partner_max is None:
+            gaps.append({
+                "code": "HOSPITAL_POLICY_PARAMETER_UNSUPPLIED",
+                "detail": (
+                    f"{mode_cfg.get('statute_clause')} delegates renewal ceilings to hospital policy; "
+                    "supply partner-approved `hospital_policy_max_hours` (no uniform federal cap)."
+                ),
+            })
+        elif not isinstance(partner_max, (int, float)) or partner_max <= 0:
+            gaps.append({
+                "code": "INVALID_HOSPITAL_POLICY_PARAMETER",
+                "detail": f"hospital_policy_max_hours must be positive numeric; got {partner_max!r}",
+            })
+        else:
+            max_hours = float(partner_max)
+            ceiling_source = "PARTNER_HOSPITAL_POLICY"
+    elif age is not None and mode_cfg.get("max_order_hours_by_age"):
         for bracket in mode_cfg["max_order_hours_by_age"]:
             lo = bracket["min_age"]
             hi = bracket["max_age"]
             if age >= lo and (hi is None or age <= hi):
                 max_hours = bracket["max_hours"]
+                ceiling_source = "STATUTORY_AGE_BRACKET"
                 break
     elif mode_cfg.get("max_order_hours_by_age"):
         gaps.append({"code": "MISSING_PATIENT_AGE_FOR_ORDER_LIMIT", "detail": "patient_age_years missing; cannot verify age-bracket ceiling."})
@@ -439,9 +485,14 @@ def evaluate_restraint_episode_against_rulepack(
         if order_duration_hours < 0:
             gaps.append({"code": "NEGATIVE_EPISODE_DURATION", "detail": "end_time_utc precedes start_time_utc."})
         elif max_hours is not None and order_duration_hours > max_hours and not episode.get("renewal_orders_recorded"):
+            gap_code = (
+                "ORDER_DURATION_EXCEEDS_HOSPITAL_POLICY_LIMIT"
+                if ceiling_source == "PARTNER_HOSPITAL_POLICY"
+                else "ORDER_DURATION_EXCEEDS_STATUTORY_LIMIT"
+            )
             gaps.append({
-                "code": "ORDER_DURATION_EXCEEDS_STATUTORY_LIMIT",
-                "detail": f"duration={order_duration_hours}h exceeds {max_hours}h ceiling ({mode_cfg.get('statute_clause')}) without recorded renewal.",
+                "code": gap_code,
+                "detail": f"duration={order_duration_hours}h exceeds {max_hours}h ceiling ({mode_cfg.get('statute_clause')}, source={ceiling_source}) without recorded renewal.",
             })
 
     # 4. 1-hour face-to-face evaluation check (42 CFR §482.13(e)(12))
@@ -474,13 +525,23 @@ def evaluate_restraint_episode_against_rulepack(
     return {
         "schema": "testied-rulepack-evaluation/v1",
         "rulepack_id": rulepack["rulepack_id"],
+        "authority_status": rulepack.get("authority_status", "NON_AUTHORITATIVE_REFERENCE"),
+        "partner_approval_status": rulepack.get("partner_approval_status", "UNAPPROVED_DRYLAB_TEMPLATE"),
         "jurisdiction": rulepack["jurisdiction"],
         "ownership_boundary": rulepack["ownership_boundary"],
         "relationship": rulepack["relationship"],
         "mode": mode_name,
-        "age_bracket_max_hours": max_hours,
+        "renewal_governed_by": renewal_governed_by,
+        "ceiling_source": ceiling_source,
+        "age_bracket_max_hours": max_hours if ceiling_source == "STATUTORY_AGE_BRACKET" else None,
+        "effective_max_hours": max_hours,
         "observed_duration_hours": order_duration_hours,
         "compliance_gaps": gaps,
         "has_gaps": len(gaps) > 0,
+        "verdict_tier": (
+            "EVIDENCE_INCOMPLETE"
+            if any(g["code"].startswith("HOSPITAL_POLICY_PARAMETER_") or g["code"].startswith("MISSING_") for g in gaps)
+            else ("POLICY_SATISFIED" if len(gaps) == 0 else "POLICY_GAP_RECORDED")
+        ),
         "seal_note": "Neutral gap-as-gap record; legal compliance determination remains with partner hospital & regulators.",
     }

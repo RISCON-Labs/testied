@@ -86,6 +86,24 @@
         <strong id="cvVerdictTitle">Checking cryptographic proofs in browser RAM…</strong>
         <p id="cvVerdictDetail">Computing SHA-256 leaf digests, RFC 6962 paths, consistency proof, and Ed25519 checkpoint signatures.</p>
       </div>
+      <div id="cvTierStrip" class="cv-tier-grid" aria-label="Four-tier verification status">
+        <div class="cv-tier-card">
+          <div class="cv-tier-key">INTEGRITY_VALID</div>
+          <div class="cv-tier-val" id="cvTierIntegrity">Checking…</div>
+        </div>
+        <div class="cv-tier-card">
+          <div class="cv-tier-key">TRUST_VALIDATED</div>
+          <div class="cv-tier-val amber" id="cvTierTrust">PARTIAL (DEMO-KEY)</div>
+        </div>
+        <div class="cv-tier-card">
+          <div class="cv-tier-key">POLICY_SATISFIED</div>
+          <div class="cv-tier-val" id="cvTierPolicy">Checking…</div>
+        </div>
+        <div class="cv-tier-card">
+          <div class="cv-tier-key">EVIDENCE_INCOMPLETE</div>
+          <div class="cv-tier-val amber" id="cvTierIncomplete">YES (Verify TSA via CLI)</div>
+        </div>
+      </div>
     </section>
 
     <section class="grid-2">
@@ -130,8 +148,121 @@
       </div>
     </section>
 
+    <section class="card cv-section-gap" aria-labelledby="corpus-title">
+      <h2 id="corpus-title">Public Positive &amp; Negative Verification Corpus (RFC 4998 ERS · GALENOS DSI · FHIR R4)</h2>
+      <p class="cv-sub-copy">Browser RAM natively verifies RFC 6962 clinical sandbox bundles and uploaded <code>galenos-dsi-assurance-evidence/v1</code> JSON files (including negative tamper vectors). Complete ASN.1 DER / CMS / X.509 / RFC 4998 ERS timestamp verification runs offline via <code>testied_verify.py</code> + OpenSSL with zero network access.</p>
+      <div class="cv-corpus-links">
+        <a class="cv-corpus-link" href="/verify/testied_verify.py" download>testied_verify.py (CLI)</a>
+        <a class="cv-corpus-link" href="/data/ers/sample-ledger-renewal.ers" download>sample-ledger-renewal.ers (DER)</a>
+        <a class="cv-corpus-link" href="/data/ers/delivery-sample-renewal.ers" download>delivery-sample-renewal.ers (DER)</a>
+        <a class="cv-corpus-link" href="/data/dsi/galenos-dsi-assurance-evidence-v1.json" download>galenos-dsi-exemplar.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/corpus-manifest.json" download>corpus-manifest.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/neg01-tampered-ward-ledger.json" download>neg01-tamper-ledger.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/neg02-truncated-chain1.ers" download>neg02-truncated.ers</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>neg04-dsi-upgrade.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>synthetic-fhir-r4.json</a>
+        <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>digicert_root_g4.pem</a>
+        <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>certum_ca.pem</a>
+        <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>freetsa_ca.pem</a>
+        <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_tsa.crt" download>freetsa_tsa.crt</a>
+      </div>
+      <pre class="cv-cli-pre"># 1. Verify RFC 4998 §5.2 Timestamp + SHA-384 Hash-Tree Renewal offline (public non-qualified TSAs)
+python3 testied_verify.py sample-ledger.json --ers sample-ledger-renewal.ers \
+  --freetsa-ca freetsa_cacert.pub.pem --freetsa-tsa-crt freetsa_tsa.crt \
+  --digicert-ca digicert_root_g4.pub.pem --certum-ca certum_trusted_network_ca.pub.pem --json
+
+# 2. Verify GALENOS DSI self-attested reference exemplar (and test neg04-dsi-upgrade.json failure)
+python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</pre>
+    </section>
+
+    <section class="grid-2 cv-section-gap">
+      <article class="card">
+        <h2>Implementation Status (v0.1.4.0 — Verified vs. Not Yet Built)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">Status</th>
+                <th scope="col">Scope &amp; Honesty Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RFC 6962 Merkle &amp; Ed25519</td>
+                <td><span class="cv-chip ok">Implemented</span></td>
+                <td>Browser RAM (<code>connect-src 'none'</code>) + CLI; demo key scope separated.</td>
+              </tr>
+              <tr>
+                <td>RFC 4998 §5.2 ERS Renewal</td>
+                <td><span class="cv-chip ok">Implemented</span></td>
+                <td>FreeTSA → DigiCert + Certum SHA-384 cross-checked with <code>asn1crypto</code>; non-qualified TSAs; no historical FreeTSA CRL/OCSP archived.</td>
+              </tr>
+              <tr>
+                <td>GALENOS DSI Exemplar</td>
+                <td><span class="cv-chip ok">Implemented</span></td>
+                <td>Self-attested dry-lab exemplar (voluntary FAVES vocabulary post-HTI-5; EU AI Act Art. 12 vs Art. 26(6)); mapping ≠ compliance.</td>
+              </tr>
+              <tr>
+                <td>Z3 SMT Core Invariants</td>
+                <td><span class="cv-chip amber">Partial (6/16)</span></td>
+                <td><code>INV-01..06</code> proved in Z3 with non-vacuity checks; <code>INV-07..16</code> not yet proved.</td>
+              </tr>
+              <tr>
+                <td>C2SP <code>tlog-witness</code> 3-of-4</td>
+                <td><span class="cv-chip amber">Protocol Only</span></td>
+                <td>3-of-4 quorum + ≤60s batch protocol tested in single-operator simulation; independent multi-institution witnesses not yet deployed.</td>
+              </tr>
+              <tr>
+                <td>PQC Hybrid (<code>ML-DSA-65</code>) &amp; 3rd-Party Audit</td>
+                <td><span class="cv-chip err">Not Yet Built</span></td>
+                <td>Deferred to subsequent sprint; 0 regulatory clearances; 0 external hospital production deployments.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Factual Responsibility Boundary (Dry-Lab Protocol vs. Institution)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Scope</th>
+                <th scope="col">RISCON Dry-Lab (Producer)</th>
+                <th scope="col">Partner Institution (Jurisdiction)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Data &amp; PHI</td>
+                <td>0 real patient PHI received, maintained, or transmitted.</td>
+                <td>Local enclave hosting, PHI custody, HSM/KMS key control, tree-head-only external export.</td>
+              </tr>
+              <tr>
+                <td>Law &amp; Policy</td>
+                <td>Non-authoritative dry-lab templates only (no legal advice).</td>
+                <td>HIPAA, GDPR, EU AI Act Art. 26(6), DCB0160, IRB, consent, and hospital policy parameters (e.g., 42 CFR §482.13(e)(8)(iii)).</td>
+              </tr>
+              <tr>
+                <td>Software Hygiene</td>
+                <td>Intended-use boundary (non-CDS/non-SaMD), open vectors, Independent Exit Bundle, CVD.</td>
+                <td>Internal security review (HECVAT/DPIA), EHR interface, wet-lab &amp; clinical deployment.</td>
+              </tr>
+              <tr>
+                <td>Continuity</td>
+                <td>Offline verifiers + Exit Bundle allow verification without RISCON servers.</td>
+                <td>Long-term retention schedules, FRCP 37(e) legal hold &amp; destruction authorization.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL edition 22 · Clinical Evaluation Edition · Zero Outbound Egress</span>
+      <span>© 2026 Testied · SIMUL edition 22 · v0.1.4.0 · Clinical Evaluation Edition · Zero Outbound Egress</span>
       <span><a href="/">Testied Home</a> · <a href="/ko/verifier/" hreflang="ko" lang="ko">한국어</a> · <a href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">wallet.risconlabs.com/clinical</a></span>
     </footer>
   </main>

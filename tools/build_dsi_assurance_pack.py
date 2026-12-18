@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
-"""Build & verify `galenos-dsi-assurance-evidence/v1` (ONC HTI-1 FAVES + EU AI Act Art. 12 + Testied RFC 6962/4998).
+"""Build & verify `galenos-dsi-assurance-evidence/v1` (Voluntary FAVES Governance Vocabulary + EU AI Act Art. 12/26(6) + Testied RFC 6962/4998).
 
 Reads verified dry-lab governance receipts from GALENOS (read-only, zero patient PHI) and binds them
 with Testied's RFC 6962 clinical sandbox anchor (S-20261218-5671) and RFC 4998 ERS renewal archive.
+
+Regulatory Grounding (verified 2026-12-19):
+- ASTP/ONC HTI-5 Final Rule (published Oct 2026, effective 2026-12-28) removed the federal HTI-1
+  predictive DSI source-attribute and developer intervention risk management mandates from
+  45 CFR §170.315(b)(11). FAVES is used here strictly as voluntary hospital AI governance
+  vocabulary — NOT federal certification or statutory compliance.
+- EU AI Act (Reg. (EU) 2024/1689) separates Provider logging capability (Art. 12) from Deployer
+  log retention (Art. 26(6), >= 6 months).
+- This bundle is a SELF-ATTESTED, SYNTHETIC/DRY-LAB REFERENCE EXEMPLAR (`mapping_is_compliance = false`).
 
 Operating model: PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT
 - RISCON Labs delivers neutral dry-lab mathematical/cryptographic audit receipts & offline verifiers.
@@ -26,7 +35,7 @@ SCHEMA = "galenos-dsi-assurance-evidence/v1"
 LEAF_DOMAIN = b"GALENOS-DSI-ASSURANCE-LEAF-V1\x00"
 
 FORBIDDEN_OVERCLAIM_RE = re.compile(
-    r"\b(FDA\s+Cleared|FDA\s+Approved|CE\s+Marked|HIPAA\s+Exempt|No\s+BAA\s+Required|Court-Proof|Tamper-Proof)\b",
+    r"\b(FDA\s+Cleared|FDA\s+Approved|CE\s+Marked|HIPAA\s+Exempt|HIPAA\s+Compliant|eIDAS\s+Qualified|ONC\s+Certified|No\s+BAA\s+Required|Court-Proof|Tamper-Proof)\b",
     re.IGNORECASE,
 )
 
@@ -302,12 +311,24 @@ def build_dsi_pack(
             "prelock_provenance": tr["prelockProvenance"],
             "burned_holdout_reinference_executed": False,
             "burned_splits": burned_by_track[tid],
-            "faves_hti1_map": faves,
-            "eu_ai_act_art12_logging_map": {
-                "automatic_event_traceability": True,
-                "post_market_drift_and_hold_logged": True,
-                "burned_split_lock_enforced": True,
-                "minimum_retention_reference": "Art. 26(6) >= 6 months (extended per partner national law & RFC 4998 ERS)",
+            "faves_voluntary_governance_map": faves,
+            "faves_regulatory_status_note": (
+                "Voluntary hospital AI governance vocabulary (originally articulated in ONC HTI-1; "
+                "federal predictive source-attribute and IRM certification mandates removed by "
+                "ASTP/ONC HTI-5 Final Rule effective 2026-12-28). Mapping != compliance."
+            ),
+            "eu_ai_act_logging_map": {
+                "provider_art12_logging_capability": {
+                    "role": "PROVIDER_OBLIGATION_ART_12",
+                    "automatic_event_traceability": True,
+                    "post_market_drift_and_hold_logged": True,
+                    "burned_split_lock_enforced": True,
+                },
+                "deployer_art26_6_log_retention": {
+                    "role": "PARTNER_DEPLOYER_OBLIGATION_ART_26_6",
+                    "minimum_retention_reference": "Art. 26(6) >= 6 months under deployer control (extended per partner national law & RFC 4998 ERS)",
+                    "owned_by": "PARTNER_INSTITUTION",
+                },
             },
             "tripod_ai_5state": tripod_states,
             "testied_sandbox_binding": testied_sandbox_event,
@@ -328,6 +349,9 @@ def build_dsi_pack(
 
     bundle: Dict[str, Any] = {
         "schema": SCHEMA,
+        "attestation_mode": "SELF_ATTESTED_SYNTHETIC_REFERENCE_EXEMPLAR",
+        "mapping_is_compliance": False,
+        "independent_third_party_audit": False,
         "contains_phi": False,
         "zero_raw_ids": bool(v_res.get("zeroRawIds", True)),
         "p7_small_cell_suppression_passed": bool(v_res.get("p7DifferentialSuppressionPassed", True)),
@@ -337,9 +361,9 @@ def build_dsi_pack(
         "governance_model": {
             "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
             "riscon_drylab_scope": (
-                "100% dry-lab mathematical & cryptographic assurance receipts (0 wet-lab operations, "
-                "0 patient PHI custody, 0 private dividend, 0 commercial billing). Provides open "
-                "FAVES/EU-AI-Act machine-verified evidence bundles, BURNED holdout locks, fail-closed "
+                "100% dry-lab mathematical & cryptographic reference exemplar (0 wet-lab operations, "
+                "0 patient PHI custody, 0 private dividend founder commitment, 0 commercial billing). Provides open "
+                "voluntary FAVES/EU-AI-Act machine-verified evidence bundles, BURNED holdout locks, fail-closed "
                 "HOLD downgrade logic, and air-gapped offline verification."
             ),
             "partner_owned_jurisdiction_scope": (
@@ -348,9 +372,9 @@ def build_dsi_pack(
                 "regulatory submissions (ONC/FDA/EU MDR/MFDS), and clinician sign-off."
             ),
             "cross_jurisdiction_alignment": [
-                "US ONC HTI-1 45 CFR §170.315(b)(11) Predictive DSI (FAVES)",
-                "EU AI Act (Reg. (EU) 2024/1689) Art. 12 & Art. 26(6) Automatic Logging",
-                "FDA PCCP / ICH E6(R3) / TRIPOD+AI 2024 5-State Evidence Grounding",
+                "US Voluntary AI Governance (FAVES vocabulary; ASTP/ONC HTI-5 Final Rule effective 2026-12-28 removed federal 45 CFR §170.315(b)(11) predictive source-attribute/IRM mandates)",
+                "EU AI Act (Reg. (EU) 2024/1689) Art. 12 (Provider logging) & Art. 26(6) (Deployer >=6m retention) — separated",
+                "FDA PCCP / ICH E6(R3) / TRIPOD+AI 2024 5-State Evidence Grounding (dry-lab reference only)",
                 "KR Digital Medical Products Act / MFDS SaMD dry-lab V&V traceability",
             ],
         },
@@ -385,6 +409,11 @@ def verify_dsi_pack(bundle_path: Path, verify_disk_pins: bool = False, galenos_r
     if bundle.get("human_auditor_signature") is None and bundle.get("is_human_approval") is True:
         errors.append("human_approval_without_signature")
 
+    if bundle.get("attestation_mode") != "SELF_ATTESTED_SYNTHETIC_REFERENCE_EXEMPLAR":
+        errors.append("missing_self_attested_exemplar_label")
+    if bundle.get("mapping_is_compliance") is not False:
+        errors.append("mapping_is_compliance_must_be_false")
+
     # Reject regulatory overclaim strings anywhere in serialized bundle
     m_over = FORBIDDEN_OVERCLAIM_RE.search(raw_text)
     if m_over:
@@ -404,10 +433,13 @@ def verify_dsi_pack(bundle_path: Path, verify_disk_pins: bool = False, galenos_r
             errors.append(f"HEADLINE_UPGRADE_VIOLATION:{tid}")
         if tp.get("burned_holdout_reinference_executed") is not False:
             errors.append(f"BURNED_REINFERENCE_VIOLATION:{tid}")
-        faves = tp.get("faves_hti1_map") or {}
+        faves = tp.get("faves_voluntary_governance_map") or {}
         for axis in ("fair", "appropriate", "valid", "effective", "safe"):
             if axis not in faves:
                 errors.append(f"missing_faves_axis:{tid}:{axis}")
+        eu_map = tp.get("eu_ai_act_logging_map") or {}
+        if "provider_art12_logging_capability" not in eu_map or "deployer_art26_6_log_retention" not in eu_map:
+            errors.append(f"missing_eu_ai_act_role_separation:{tid}")
         recomputed_leaves.append(rfc6962_leaf_hash(canonical_bytes(tp)))
 
     mc = bundle.get("merkle_commitment") or {}
@@ -443,9 +475,23 @@ def verify_dsi_pack(bundle_path: Path, verify_disk_pins: bool = False, galenos_r
             elif file_sha256(fp) != pin.get("sha256"):
                 errors.append(f"pin_sha256_mismatch:{name}")
 
+    integrity_valid = len(errors) == 0
     return {
-        "valid": len(errors) == 0,
+        "valid": integrity_valid,
         "schema": SCHEMA,
+        "attestation_mode": bundle.get("attestation_mode"),
+        "mapping_is_compliance": bundle.get("mapping_is_compliance"),
+        "verdict_tiers": {
+            "INTEGRITY_VALID": integrity_valid,
+            "TRUST_VALIDATED": "SELF_ATTESTED_DRYLAB_ONLY" if integrity_valid else "FAILED",
+            "POLICY_SATISFIED": "HOLD_WITH_FAIL_GATES_PRESERVED" if integrity_valid else "FAILED",
+            "EVIDENCE_INCOMPLETE": True,
+            "evidence_incomplete_reasons": [
+                "SELF_ATTESTED_NO_INDEPENDENT_THIRD_PARTY_AUDIT",
+                "HUMAN_CLINICAL_APPROVAL_NONE",
+                "REGULATORY_CLEARANCES_ZERO",
+            ],
+        },
         "tracks_verified": len(tracks),
         "merkle_root": expected_root,
         "errors": errors,

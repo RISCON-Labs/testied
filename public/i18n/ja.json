@@ -680,6 +680,15 @@
     "or correspond asynchronously in writing via the": "を開くか、次の非同期書面手続にてご連絡ください：",
     "GALENOS Partner Charter": "GALENOS パートナー憲章",
     ", or download": "、または次をダウンロードし：",
-    "and run": "次を実行してください："
+    "and run": "次を実行してください：",
+    "International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the": "プロトコル仕様やオフライン合成バンドルを評価する国内外の学術査読者は、この病床支援フォームを送信する必要はありません（個人情報収集0件、無償、患者医療情報の預託0件）。ドライラボ責任境界に基づき、RISCONは公開検証仕様・オフラインツール・独立離脱バンドルを提供し、各提携医療機関が現地法令順守・倫理審査・鍵管理・院内規程パラメータを直接所管します。次のページを開いてください：",
+    "For RFC 4998 §5.2 Evidence Record renewal and GALENOS DSI reference exemplar verification (including negative tamper test vectors), download the": "RFC 4998 §5.2 証拠記録更新および GALENOS DSI 参照例（改ざん反例テストベクトルを含む）を検証するには、以下をダウンロードしてください：",
+    "verification corpus manifest": "検証コーパスマニフェスト",
+    "sample-ledger-renewal.ers": "sample-ledger-renewal.ers",
+    ", and": "および",
+    "galenos-dsi-assurance-evidence-v1.json": "galenos-dsi-assurance-evidence-v1.json",
+    ", then run": "。その後、次を実行してください：",
+    "or use": "または検証ページにある保管TSA証明書とともに",
+    "with the archived TSA certificates on the verifier page.": "を使用してください。"
   }
 }

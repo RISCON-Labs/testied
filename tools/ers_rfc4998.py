@@ -2,11 +2,17 @@
 """RFC 4998 Evidence Record Syntax (ERS) Prototype & Verifier for Testied.
 
 Implements deterministic ASN.1 DER encoding/decoding of RFC 4998 EvidenceRecord:
-  - ArchiveTimeStampSequence -> ArchiveTimeStampChain -> ArchiveTimeStamp
+  - RFC 4998 §5.1 Syntax: ArchiveTimeStampSequence -> ArchiveTimeStampChain -> ArchiveTimeStamp
   - RFC 4998 §4.2 lexicographically sorted PartialHashtree Merkle reduction
-  - RFC 4998 §5.1 Timestamp Renewal (wrapping expired/offline FreeTSA token + CA certs with DigiCert TSA)
-  - RFC 4998 §5.2 Hash Tree Renewal (upgrading SHA-256 -> SHA-384 over original data + prior chain with Certum TSA)
+  - RFC 4998 §5.2 Timestamp Renewal Generation (wrapping offline FreeTSA token + archived CA certs with DigiCert TSA)
+  - RFC 4998 §5.2 Hash-Tree Renewal Generation (upgrading SHA-256 -> SHA-384 over original data + prior chain with Certum TSA)
   - 100% offline cryptographic verification via Python stdlib + OpenSSL CLI (`openssl ts -verify`)
+
+Explicit Trust & Preservation Boundaries:
+  - Public DigiCert / Certum RFC 3161 endpoints are NON-QUALIFIED timestamps (NOT eIDAS QTSP).
+  - Renewal timestamps do NOT retroactively cure unverified revocation state (CRL/OCSP) of an earlier TSA.
+  - Hash-tree renewal requires original archived data objects; for partner-keyed clinical commitments,
+    hash-tree renewal executes inside the partner institution's enclave.
 
 Zero external Python dependencies required (stdlib + system `openssl`).
 Never modifies source ledgers (`public/data/*.json`) or `prod_engine/`.
@@ -625,12 +631,18 @@ def build_freetsa_ers_renewal(
             "partner_jurisdiction_scope": "Partner institution directly resolves local jurisdiction law (HIPAA/MHRA/GDPR/eIDAS/HCSA/domestic law), patient consent, legal retention schedules, enclave hosting, and regulatory filings.",
         },
         "global_applicability": [
-            "US: Minn. Stat. §145.32 / Minn. R. 4642.1000 permanent retention & FRE 902(13)/(14)",
-            "EU: eIDAS 2.0 (Reg. (EU) 2024/1183) Qualified Electronic Archiving interoperability",
+            "US: Minn. Stat. §145.32 / Minn. R. 4642.1000 permanent retention & FRE 902(13)/(14) authentication support",
+            "EU: RFC 4998 structural alignment with eIDAS 2.0 (Reg. (EU) 2024/1183) archiving concepts (non-qualified public TSAs; partner selects QTSP)",
             "JP: 3 Ministries 2 Guidelines (authenticity, readability, preservability)",
             "SG: Healthcare Services Act (HCSA) lifetime + 6 years electronic retention",
             "KR: Medical Service Act Art. 22/23 long-term clinical evidence integrity",
         ],
+        "trust_and_revocation_disclosure": {
+            "tsa_qualification_scope": "PUBLIC_RFC3161_NON_QUALIFIED_NOT_EIDAS_QTSP",
+            "initial_tsa_revocation_status": "FREETSA_OFFLINE_2026_12_07_NO_HISTORICAL_CRL_OCSP_ARCHIVED",
+            "renewal_cures_unverified_initial_revocation": False,
+            "partner_hash_tree_renewal_boundary": "RFC 4998 §5.2 Hash-Tree Renewal requires original archived objects; for partner-keyed commitments, renewal executes inside the partner enclave.",
+        },
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_ledger": {
             "path": _rel(ledger_path),
@@ -651,12 +663,13 @@ def build_freetsa_ers_renewal(
             {
                 "chain_index": 0,
                 "digest_algorithm": "sha256",
-                "renewal_type": "INITIAL_PLUS_TIMESTAMP_RENEWAL_RFC4998_S5_1",
+                "rfc4998_syntax_ref": "RFC 4998 §5.1 ArchiveTimeStampChain",
+                "renewal_type": "INITIAL_PLUS_TIMESTAMP_RENEWAL_RFC4998_S5_2",
                 "stamps": [
                     {
                         "ats_index": 0,
                         "role": "HISTORICAL_INITIAL_FREETSA_CHECKPOINT",
-                        "authority": "FreeTSA (offline since 2026-12-07; verified via archived CA)",
+                        "authority": "FreeTSA (offline since 2026-12-07; verified via archived CA; no historical CRL/OCSP archived)",
                         "ca_file": _rel(freetsa_ca_path),
                         "untrusted_tsa_cert": _rel(freetsa_tsa_crt_path),
                         "gen_time_utc": orig_cp_info["gen_time_utc"],
@@ -665,8 +678,8 @@ def build_freetsa_ers_renewal(
                     },
                     {
                         "ats_index": 1,
-                        "role": "TIMESTAMP_RENEWAL_RFC4998_S5_1",
-                        "authority": "DigiCert RFC 3161 TSA",
+                        "role": "TIMESTAMP_RENEWAL_RFC4998_S5_2",
+                        "authority": "DigiCert RFC 3161 TSA (public non-qualified)",
                         "tsa_url": digicert_url,
                         "ca_file": _rel(digicert_ca_path),
                         "gen_time_utc": digicert_info["gen_time_utc"],
@@ -683,12 +696,13 @@ def build_freetsa_ers_renewal(
             {
                 "chain_index": 1,
                 "digest_algorithm": "sha384",
+                "rfc4998_syntax_ref": "RFC 4998 §5.1 ArchiveTimeStampSequence",
                 "renewal_type": "HASH_TREE_RENEWAL_ALGO_UPGRADE_SHA256_TO_SHA384_RFC4998_S5_2",
                 "stamps": [
                     {
                         "ats_index": 0,
                         "role": "HASH_TREE_RENEWAL_RFC4998_S5_2",
-                        "authority": "Certum RFC 3161 TSA",
+                        "authority": "Certum RFC 3161 TSA (public non-qualified)",
                         "tsa_url": certum_url,
                         "ca_file": _rel(certum_ca_path),
                         "gen_time_utc": certum_info["gen_time_utc"],
@@ -884,9 +898,24 @@ def verify_ers_bundle(
                     errors.append("non_monotonic_hash_tree_renewal_time")
                 checks.append({"check": "chronology_freetsa_before_certum", "ok": mono02})
 
+    integrity_valid = len(errors) == 0
     return {
-        "valid": len(errors) == 0,
+        "valid": integrity_valid,
         "schema": SCHEMA_VERSION,
+        "verdict_tiers": {
+            "INTEGRITY_VALID": integrity_valid,
+            "TRUST_VALIDATED": (
+                "PARTIAL_HISTORICAL_REVOCATION_UNVERIFIED" if integrity_valid else "FAILED"
+            ),
+            "POLICY_SATISFIED": (
+                "NON_QUALIFIED_DRYLAB_ONLY" if integrity_valid else "FAILED"
+            ),
+            "EVIDENCE_INCOMPLETE": True,
+            "evidence_incomplete_reasons": [
+                "FREETSA_INITIAL_HISTORICAL_CRL_OCSP_NOT_ARCHIVED",
+                "PUBLIC_NON_QUALIFIED_TSA_NOT_EIDAS_QTSP",
+            ],
+        },
         "errors": errors,
         "checks": checks,
         "chains_verified": len(chains),

@@ -67,6 +67,11 @@ class TestCommitmentsAndTracks(unittest.TestCase):
         exported = cp.export_witness_commitment(c2)
         self.assertNotIn("_partner_local_salt_hex", exported)
         self.assertEqual(exported["relationship"], cp.PEER_RELATIONSHIP)
+        self.assertEqual(exported["external_transmission_scope"], "PARTNER_LOG_ONLY_TREE_HEAD_CHECKPOINT_EXTERNAL")
+        head = cp.export_external_checkpoint_root([c1, c2], batch_id="BATCH-SYN-1")
+        self.assertFalse(head["contains_individual_patient_commitments"])
+        self.assertEqual(head["external_transmission_scope"], "TREE_HEAD_CHECKPOINT_ONLY")
+        self.assertEqual(head["leaf_count"], 2)
 
 
 class TestAmendmentDualViews(unittest.TestCase):
@@ -276,9 +281,14 @@ class TestPartnerJurisdictionRulePacks(unittest.TestCase):
         self.assertIn("MISSING_STATUTORY_DEATH_REPORT", codes)
         self.assertEqual(res_bad["age_bracket_max_hours"], 2)
 
-    def test_us_482_13_non_violent_distinguished_from_violent(self):
+    def test_us_482_13_non_violent_delegates_to_hospital_policy(self):
         pack = cp.load_rulepack(self.US_PACK)
-        ep = {
+        self.assertEqual(pack["authority_status"], "NON_AUTHORITATIVE_REFERENCE")
+        self.assertEqual(
+            pack["modes"]["NON_VIOLENT_NON_SELF_DESTRUCTIVE"]["statute_clause"],
+            "42 CFR §482.13(e)(8)(iii)",
+        )
+        ep_missing_policy = {
             "mode": "NON_VIOLENT_NON_SELF_DESTRUCTIVE",
             "patient_age_years": 74,
             "is_prn_or_standing_order": False,
@@ -288,11 +298,27 @@ class TestPartnerJurisdictionRulePacks(unittest.TestCase):
             "less_restrictive_alternatives_tried": ["Bedside sitter", "Tube securement"],
             "start_time_utc": "2026-12-19T01:00:00Z",
             "end_time_utc": "2026-12-19T12:00:00Z",
-            # No 1-hour face-to-face required for non-violent under §482.13(e)(12)
         }
-        res = cp.evaluate_restraint_episode_against_rulepack(ep, pack)
-        self.assertFalse(res["has_gaps"], msg=res["compliance_gaps"])
-        self.assertEqual(res["age_bracket_max_hours"], 24)
+        # Without partner hospital_policy_max_hours, engine MUST report incomplete instead of fabricating a federal 24h cap
+        res_missing = cp.evaluate_restraint_episode_against_rulepack(ep_missing_policy, pack)
+        self.assertTrue(res_missing["has_gaps"])
+        self.assertEqual(res_missing["verdict_tier"], "EVIDENCE_INCOMPLETE")
+        self.assertIn("HOSPITAL_POLICY_PARAMETER_UNSUPPLIED", {g["code"] for g in res_missing["compliance_gaps"]})
+
+        # With partner-supplied hospital_policy_max_hours=24, episode within 11h satisfies partner policy
+        ep_with_policy = dict(ep_missing_policy, hospital_policy_max_hours=24)
+        res_ok = cp.evaluate_restraint_episode_against_rulepack(ep_with_policy, pack)
+        self.assertFalse(res_ok["has_gaps"], msg=res_ok["compliance_gaps"])
+        self.assertEqual(res_ok["ceiling_source"], "PARTNER_HOSPITAL_POLICY")
+        self.assertEqual(res_ok["effective_max_hours"], 24.0)
+        self.assertIsNone(res_ok["age_bracket_max_hours"])
+        self.assertEqual(res_ok["verdict_tier"], "POLICY_SATISFIED")
+
+        # Exceeding partner policy ceiling (e.g. hospital policy=8h, duration=11h) records hospital-policy gap
+        ep_exceed = dict(ep_missing_policy, hospital_policy_max_hours=8)
+        res_exceed = cp.evaluate_restraint_episode_against_rulepack(ep_exceed, pack)
+        self.assertTrue(res_exceed["has_gaps"])
+        self.assertIn("ORDER_DURATION_EXCEEDS_HOSPITAL_POLICY_LIMIT", {g["code"] for g in res_exceed["compliance_gaps"]})
 
     def test_kr_annex7_runs_on_same_partner_rulepack_engine(self):
         pack = cp.load_rulepack(self.KR_PACK)

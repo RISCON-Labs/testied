@@ -303,9 +303,9 @@
       btnTamperRollback: "Simulate Split-View Rollback (4 to 8)",
       btnDownload: "Download Bundle JSON",
       fileLabel: "Verify a local JSON bundle in browser RAM (0 bytes uploaded)",
-      verdictPassTitle: "VERIFIED — TAMPER-EVIDENT BUNDLE INTACT",
+      verdictPassTitle: "INTEGRITY VALID (Partial Browser Scope — Demo Sandbox)",
       verdictPassDetail:
-        "All 8 RFC 6962 leaf hashes, 8 inclusion paths, the 4-to-8 append-only consistency proof, both Ed25519 checkpoint signatures (DEMO-KEY-NOT-FOR-PRODUCTION), and root statement SHA-256 match dual-TSA receipt S-20261218-5671.",
+        "All 8 RFC 6962 leaf hashes, 8 inclusion paths, the 4-to-8 consistency proof, both Ed25519 demo checkpoint signatures (DEMO-KEY-NOT-FOR-PRODUCTION), and root statement SHA-256 verified in browser RAM. Full RFC 3161/CMS/X.509 and RFC 4998 ERS checks run offline via testied_verify.py.",
       verdictFailTitle: "VERIFICATION FAILED — TAMPER OR ROLLBACK DETECTED",
       verdictWarnTitle: "PARTIAL CHECK — ED25519 NOT SUPPORTED BY BROWSER",
       tblSeq: "Seq",
@@ -359,9 +359,9 @@
       btnTamperRollback: "이중 원장 롤백 시험 (크기 4에서 8 일관성 훼손)",
       btnDownload: "번들 JSON 내려받기",
       fileLabel: "로컬 JSON 번들 파일 검증 (브라우저 RAM 전용 · 서버 업로드 0바이트)",
-      verdictPassTitle: "검증 통과 — 위변조 탐지 가능(TAMPER-EVIDENT) 무결성 확인",
+      verdictPassTitle: "무결성 일치 (브라우저 부분 검증 범위 — 시연 샌드박스)",
       verdictPassDetail:
-        "8개 RFC 6962 리프 해시, 8개 머클 포함 경로, 크기 4에서 8로의 추가 전용(append-only) 일관성 증명, Ed25519 체크포인트 서명 2건(DEMO-KEY-NOT-FOR-PRODUCTION), 루트 성명서 SHA-256이 이중 시점확인 영수증 S-20261218-5671과 모두 일치합니다.",
+        "8개 RFC 6962 리프 해시, 8개 머클 포함 경로, 크기 4에서 8 일관성 증명, 시연용 Ed25519 체크포인트 서명 2건(DEMO-KEY-NOT-FOR-PRODUCTION), 루트 성명서 SHA-256이 브라우저 메모리에서 일치합니다. 완전한 RFC 3161/CMS/X.509 및 RFC 4998 ERS 검증은 아래 오프라인 CLI(testied_verify.py)로 실행합니다.",
       verdictFailTitle: "검증 실패 — 사후 데이터 변조 또는 롤백 탐지",
       verdictWarnTitle: "부분 검증 — 현재 브라우저가 WebCrypto Ed25519를 지원하지 않음",
       tblSeq: "순번",
@@ -723,8 +723,167 @@
     }
   }
 
+  const DSI_OVERCLAIM_RE = /\b(FDA\s+Cleared|FDA\s+Approved|CE\s+Marked|HIPAA\s+Exempt|HIPAA\s+Compliant|eIDAS\s+Qualified|ONC\s+Certified|No\s+BAA\s+Required|Court-Proof|Tamper-Proof)\b/i;
+
+  async function computeRfc6962RootHex(leafHexes) {
+    const leaves = leafHexes.map((h) => hexToBytes(h));
+    async function rec(arr) {
+      const n = arr.length;
+      if (n === 0) return sha256Bytes(new Uint8Array(0));
+      if (n === 1) return arr[0];
+      let k = 1;
+      while ((k << 1) < n) k <<= 1;
+      const left = await rec(arr.slice(0, k));
+      const right = await rec(arr.slice(k));
+      return nodeHashBytes(left, right);
+    }
+    return bytesToHex(await rec(leaves));
+  }
+
+  async function evaluateDsiBundle(bundle) {
+    const failures = [];
+    const rawStr = JSON.stringify(bundle);
+    if (bundle.contains_phi !== false) failures.push("PHI boundary violated (contains_phi !== false)");
+    if (bundle.attestation_mode !== "SELF_ATTESTED_SYNTHETIC_REFERENCE_EXEMPLAR") {
+      failures.push("Missing SELF_ATTESTED_SYNTHETIC_REFERENCE_EXEMPLAR label");
+    }
+    if (bundle.mapping_is_compliance !== false) failures.push("mapping_is_compliance must be false");
+    if (bundle.human_auditor_signature === null && bundle.is_human_approval === true) {
+      failures.push("Human approval claimed without signature");
+    }
+    const overMatch = rawStr.match(DSI_OVERCLAIM_RE);
+    if (overMatch) failures.push("Forbidden regulatory overclaim: " + overMatch[0]);
+
+    const tracks = Array.isArray(bundle.tracks) ? bundle.tracks : [];
+    const leafHexes = [];
+    const rows = [];
+    let leavesOkCount = 0;
+    const mc = bundle.merkle_commitment || {};
+    const proofs = Array.isArray(mc.proofs) ? mc.proofs : [];
+
+    for (let i = 0; i < tracks.length; i += 1) {
+      const tp = tracks[i];
+      const tid = tp.track_id || ("TRACK-" + i);
+      const vc = tp.verdict_counts || {};
+      let rowOk = true;
+      if (((vc.FAIL || 0) > 0 || (vc.HOLD || 0) > 0) && tp.headline_verdict === "PASS") {
+        failures.push("HEADLINE_UPGRADE_VIOLATION:" + tid);
+        rowOk = false;
+      }
+      if (tp.burned_holdout_reinference_executed !== false) {
+        failures.push("BURNED_REINFERENCE_VIOLATION:" + tid);
+        rowOk = false;
+      }
+      const leafHex = await computeLeafHashHex("GALENOS-DSI-ASSURANCE-LEAF-V1", tp);
+      leafHexes.push(leafHex);
+      const pr = proofs[i];
+      const leafMatches = Boolean(pr && pr.leaf_hash === leafHex);
+      if (!leafMatches) {
+        failures.push("DSI leaf hash mismatch at index " + i);
+        rowOk = false;
+      }
+      rows.push({
+        seq: i + 1,
+        streamId: tid + " (" + (tp.cohort || "dry-lab") + ")",
+        eventType: tp.slug || tid,
+        verdict: tp.headline_verdict || "HOLD",
+        summary: tp.headline_label_en || "GALENOS DSI track",
+        computedLeaf: leafHex,
+        rowOk,
+      });
+    }
+
+    const expectedRoot = await computeRfc6962RootHex(leafHexes);
+    const rootOk = expectedRoot === mc.root_hash;
+    if (!rootOk) failures.push("DSI RFC 6962 Merkle root mismatch");
+
+    for (let i = 0; i < rows.length; i += 1) {
+      const pr = proofs[i];
+      const incOk = Boolean(
+        pr &&
+          (await verifyInclusionProof({
+            leafHashHex: leafHexes[i],
+            leafIndex: i,
+            treeSize: leafHexes.length,
+            rootHashHex: expectedRoot,
+            auditPathHex: pr.inclusion_proof || [],
+          }))
+      );
+      if (!incOk) {
+        failures.push("DSI inclusion proof failed at index " + i);
+        rows[i].rowOk = false;
+      }
+      if (rows[i].rowOk && rootOk) leavesOkCount += 1;
+    }
+
+    const isKo = currentLang === "ko";
+    return {
+      isDsi: true,
+      overallOk: failures.length === 0,
+      edSupported: true,
+      failures,
+      leavesOkCount,
+      totalLeaves: rows.length,
+      receiptId: "DSI-EXEMPLAR",
+      computedRootStmtSha: expectedRoot,
+      rootStmtOk: rootOk,
+      root8Hex: mc.root_hash || "",
+      root4Hex: isKo ? "해당 없음 (3트랙 DSI 예시)" : "N/A (3-track DSI exemplar)",
+      consistencyOk: rootOk,
+      sig4Ok: true,
+      sig8Ok: true,
+      keyFpOk: true,
+      keyScopeOk: true,
+      pubkeyFp: "SELF-ATTESTED-DRYLAB-EXEMPLAR",
+      rows,
+      verdictTiers: {
+        integrity: failures.length === 0
+          ? (isKo ? "일치 (RFC 6962 + 단조 래칫)" : "TRUE (RFC 6962 + Ratchet)")
+          : (isKo ? "불일치 (위변조·정책 위반)" : "FALSE (Tamper / Policy Violation)"),
+        trust: failures.length === 0
+          ? (isKo ? "자체 선언 드라이랩 한정" : "SELF_ATTESTED_DRYLAB_ONLY")
+          : (isKo ? "실패" : "FAILED"),
+        policy: failures.length === 0
+          ? (isKo ? "HOLD/FAIL 게이트 보존 확인" : "HOLD_WITH_FAIL_GATES_PRESERVED")
+          : (isKo ? "실패" : "FAILED"),
+        incomplete: isKo
+          ? "예 (임상 승인 0건 · 외부 감사 미수행)"
+          : "YES (0 clinical approvals · no 3rd-party audit)",
+      },
+    };
+  }
+
+  function renderVerdictTiers(res) {
+    const isKo = currentLang === "ko";
+    const tiers = res.verdictTiers || {
+      integrity: res.overallOk
+        ? (isKo ? "일치 (브라우저 RAM RFC 6962 + Ed25519)" : "TRUE (Browser RAM RFC 6962 + Ed25519)")
+        : (isKo ? "불일치 (위변조·롤백 탐지)" : "FALSE (Tamper / Rollback Detected)"),
+      trust: res.overallOk
+        ? (isKo ? "부분 확인 (시연 키 · TSA는 CLI 검증)" : "PARTIAL (DEMO-KEY · Verify TSA via CLI)")
+        : (isKo ? "실패" : "FAILED"),
+      policy: res.overallOk
+        ? (isKo ? "합성 무PHI 샌드박스 규칙 충족" : "SYNTHETIC_ZERO_PHI_SANDBOX")
+        : (isKo ? "실패" : "FAILED"),
+      incomplete: isKo
+        ? "예 (CMS/X.509/ERS·외부 증인은 오프라인 검증)"
+        : "YES (CMS/X.509/ERS & witness verified offline)",
+    };
+    const setTier = (id, text, cls) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = "cv-tier-val " + cls;
+    };
+    setTier("cvTierIntegrity", tiers.integrity, res.overallOk ? "ok" : "err");
+    setTier("cvTierTrust", tiers.trust, res.overallOk ? "amber" : "err");
+    setTier("cvTierPolicy", tiers.policy, res.overallOk ? "ok" : "err");
+    setTier("cvTierIncomplete", tiers.incomplete, "amber");
+  }
+
   function renderReport(res) {
     const t = COPY[currentLang];
+    renderVerdictTiers(res);
     setText("cvMerkleVal", res.leavesOkCount + " / " + res.totalLeaves);
     setText("cvAnchorVal", res.receiptId);
 
@@ -833,7 +992,10 @@
   async function runAndRender() {
     applyStaticCopy();
     try {
-      const res = await evaluateBundle(activeBundle);
+      const res =
+        activeBundle && activeBundle.schema === "galenos-dsi-assurance-evidence/v1"
+          ? await evaluateDsiBundle(activeBundle)
+          : await evaluateBundle(activeBundle);
       renderReport(res);
     } catch (err) {
       const banner = document.getElementById("cvVerdictBanner");

@@ -1,0 +1,273 @@
+{
+  "schema": "TESTIED-CLINICAL-SANDBOX-V1",
+  "environment": "SYNTHETIC_SANDBOX",
+  "synthetic_only": true,
+  "contains_phi": false,
+  "production_phi_records": 0,
+  "regulatory_and_evidentiary_boundary": {
+    "hipaa_45_cfr_164_514c": "Under 45 CFR §164.514(c), patient-derived cryptographic hashes are treated as PHI/re-identification codes by default until institutionally cleared. This sandbox bundle contains 100% synthetic dry-lab fixtures and zero patient-derived hashes.",
+    "evidentiary_scope": "Tamper-evident integrity and time-existence verification supporting electronic evidence authentication workflows such as FRE 902(13)/(14). Admissibility and clinical truth are determined solely by the court and clinicians.",
+    "phi_disclosure_separation": "Cryptographic receipt verification is strictly separated from medical-record disclosure, which remains governed by hospital HIM/Legal authorization under 45 CFR §164.512 and applicable national law."
+  },
+  "root_statement_sha256": "d690a0d9a85208168da1591a5d5416b5bb7004d73e92ce721d402b472d68cd6f",
+  "root_statement": {
+    "schema": "TESTIED-CLINICAL-SANDBOX-ROOT-V1",
+    "environment": "SYNTHETIC_SANDBOX",
+    "contains_phi": false,
+    "production_phi_records": 0,
+    "leaf_domain": "TESTIED-CLINICAL-LEAF-V1",
+    "checkpoint_signature_domain": "TESTIED-CLINICAL-SANDBOX-DEMO-V1",
+    "signing_key": {
+      "algorithm": "Ed25519",
+      "key_scope": "DEMO-KEY-NOT-FOR-PRODUCTION",
+      "public_key_hex": "083334f0e21005d84f8eaa7bd2fc5c474698ba24d880a2061502f4d419fd72cf",
+      "fingerprint_sha256": "bbf8a24f7d656ce82219b8450d32e211a398d2b291d7f4722570e18eeaa0d773",
+      "trust_notice": "Public deterministic synthetic-sandbox key for browser and offline protocol verification only. Never used for hospital production signing."
+    },
+    "checkpoint_4": {
+      "body": {
+        "checkpoint_id": "CP-SYNTH-20261218-0004",
+        "environment": "SYNTHETIC_SANDBOX",
+        "issued_at_utc": "2026-12-18T08:31:05Z",
+        "key_fingerprint_sha256": "bbf8a24f7d656ce82219b8450d32e211a398d2b291d7f4722570e18eeaa0d773",
+        "key_scope": "DEMO-KEY-NOT-FOR-PRODUCTION",
+        "merkle_algorithm": "RFC6962-SHA256",
+        "root_hash": "84b42649a50302cf7f5252f5b16cef5b12f5ddd51389bd64c265f60e1d8db13d",
+        "signer_pubkey_hex": "083334f0e21005d84f8eaa7bd2fc5c474698ba24d880a2061502f4d419fd72cf",
+        "tree_size": 4
+      },
+      "signature_hex": "450f973693ca308484bee613140d8c67b0d21b842e310dcd350c47ab085d66d99a935e53a09fd89deeb650822ce3f040c806b2588c28e3fe9e30567bfd223d0f"
+    },
+    "checkpoint_8": {
+      "body": {
+        "checkpoint_id": "CP-SYNTH-20261218-0008",
+        "environment": "SYNTHETIC_SANDBOX",
+        "issued_at_utc": "2026-12-18T08:35:05Z",
+        "key_fingerprint_sha256": "bbf8a24f7d656ce82219b8450d32e211a398d2b291d7f4722570e18eeaa0d773",
+        "key_scope": "DEMO-KEY-NOT-FOR-PRODUCTION",
+        "merkle_algorithm": "RFC6962-SHA256",
+        "prior_checkpoint_id": "CP-SYNTH-20261218-0004",
+        "prior_root_hash": "84b42649a50302cf7f5252f5b16cef5b12f5ddd51389bd64c265f60e1d8db13d",
+        "prior_tree_size": 4,
+        "root_hash": "4cef8c1e7d8afb5a614c2f12626bc0e98c0f9f86b34a57a0fd79ee823697a6f3",
+        "signer_pubkey_hex": "083334f0e21005d84f8eaa7bd2fc5c474698ba24d880a2061502f4d419fd72cf",
+        "tree_size": 8
+      },
+      "signature_hex": "ac691886c3cfdb74868994f123220aeee71a8347bbe88ef0104ac92ba6f48e16f922eed44983ab5e952d05ba529e94f53ba7b273b70ac2b2fbc3d58a6f00f201"
+    },
+    "consistency_proof_4_to_8": [
+      "1d9dc90d5d770f3c21088d417f9ede42c1b9429c60f8035ce95186a30e8cc765"
+    ]
+  },
+  "dual_tsa_anchor": {
+    "sillok_receipt_id": "S-20261218-5671",
+    "anchored_file": "public/data/clinical-sandbox-root.json",
+    "anchored_file_sha256": "d690a0d9a85208168da1591a5d5416b5bb7004d73e92ce721d402b472d68cd6f",
+    "anchored_at_utc": "2026-12-18T08:49:38Z",
+    "rfc3161_authorities": [
+      "DigiCert",
+      "Certum"
+    ],
+    "historical_freetsa_note": "Historical 2026-11-09 ward/delivery demo ledgers retain archived FreeTSA tokens (freetsa.org offline since 2026-12-07); current clinical evaluation checkpoints use dual independent RFC 3161 authorities (DigiCert + Certum) plus OpenTimestamps."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "stream_id": "SYNTH-WARD-302B",
+      "event_type": "WARD_BED_EXIT_RADAR",
+      "recorded_at_utc": "2026-12-18T08:00:02Z",
+      "synthetic_fixture": true,
+      "verdict": "PASS",
+      "summary": "Bed-exit mmWave radar trigger captured as sent (zero patient identifiers).",
+      "metrics": {
+        "sensor_latency_ms": 42,
+        "ward_unit": "SYNTH-3W"
+      }
+    },
+    {
+      "seq": 2,
+      "stream_id": "SYNTH-WARD-302B",
+      "event_type": "WARD_NURSE_BEDSIDE_ARRIVAL",
+      "recorded_at_utc": "2026-12-18T08:00:21Z",
+      "synthetic_fixture": true,
+      "verdict": "PASS",
+      "summary": "Nurse RFID badge tap at bedside 19.4 s after bed-exit trigger.",
+      "metrics": {
+        "response_seconds": 19.4,
+        "verification_mode": "RFID_BADGE_TAP"
+      }
+    },
+    {
+      "seq": 3,
+      "stream_id": "SYNTH-LDR-02",
+      "event_type": "OB_CTG_MONITORING_GAP_SEALED",
+      "recorded_at_utc": "2026-12-18T08:06:00Z",
+      "synthetic_fixture": true,
+      "verdict": "HOLD",
+      "summary": "6.0-minute fetal heart-rate monitoring pause explicitly sealed as an immutable gap entry.",
+      "metrics": {
+        "gap_minutes": 6,
+        "sample_rate_hz": 4
+      }
+    },
+    {
+      "seq": 4,
+      "stream_id": "SYNTH-LDR-02",
+      "event_type": "OB_CAESAREAN_DECISION_DDI_ANCHOR",
+      "recorded_at_utc": "2026-12-18T08:31:00Z",
+      "synthetic_fixture": true,
+      "verdict": "PASS",
+      "summary": "Emergency caesarean decision-to-delivery interval anchored at 25.0 minutes.",
+      "metrics": {
+        "ddi_minutes": 25,
+        "missing_consent_fields": 0
+      }
+    },
+    {
+      "seq": 5,
+      "stream_id": "SYNTH-GALENOS-B03-ECG",
+      "event_type": "GALENOS_B03_ECG_SCOPE_GATE",
+      "recorded_at_utc": "2026-12-18T08:32:10Z",
+      "synthetic_fixture": true,
+      "verdict": "HOLD",
+      "audit_state": "OUT_OF_SCOPE_SINGLE_LEAD_MI",
+      "summary": "10-second Lead-I single-lead ECG acute MI rule-out claim blocked; routed to mandatory 12-lead ECG.",
+      "metrics": {
+        "claim_id": "C3_10S_1LEAD_MI_SCREEN",
+        "auroc_12lead": 0.944,
+        "auroc_1lead": 0.7459,
+        "delta_auroc": -0.1981,
+        "relative_auprc_drop_pct": 57.97
+      }
+    },
+    {
+      "seq": 6,
+      "stream_id": "SYNTH-GALENOS-B03-ECG",
+      "event_type": "CLINICIAN_12LEAD_ESCALATION_ACK",
+      "recorded_at_utc": "2026-12-18T08:33:04Z",
+      "synthetic_fixture": true,
+      "verdict": "HOLD",
+      "summary": "Ordering clinician acknowledged Lead-I attenuation HOLD and ordered standard 12-lead diagnostic ECG.",
+      "metrics": {
+        "escalation_order": "DIAGNOSTIC_12_LEAD_ECG",
+        "override_attempted": false
+      }
+    },
+    {
+      "seq": 7,
+      "stream_id": "SYNTH-GALENOS-M2-DUR",
+      "event_type": "GALENOS_M2_DUR_MISSING_EGFR_GATE",
+      "recorded_at_utc": "2026-12-18T08:34:18Z",
+      "synthetic_fixture": true,
+      "verdict": "HOLD",
+      "summary": "Renally cleared prescription held automatically because mandatory eGFR laboratory value was absent.",
+      "metrics": {
+        "egfr_present": false,
+        "fail_closed_gate": "M2_CLINICAL_CONTEXT_COMPLETENESS"
+      }
+    },
+    {
+      "seq": 8,
+      "stream_id": "SYNTH-MERKLE-WINDOW-02",
+      "event_type": "MERKLE_BATCH_WINDOW_CLOSE",
+      "recorded_at_utc": "2026-12-18T08:35:00Z",
+      "synthetic_fixture": true,
+      "verdict": "PASS",
+      "summary": "Per-minute batch Merkle checkpoint closed across 8 synthetic events for dual-TSA anchoring.",
+      "metrics": {
+        "window_events": 8,
+        "network_phi_bytes_egressed": 0
+      }
+    }
+  ],
+  "inclusion_proofs": [
+    {
+      "seq": 1,
+      "leaf_index": 0,
+      "leaf_hash": "48e2481570989d2e6b89d2845df72e5b8e37d9bfc664f850692003d266bc5829",
+      "tree_size": 8,
+      "audit_path": [
+        "60d323c37df63626bb07256e7e56d77e413511620ce2f31eaa722c7c96c4cd56",
+        "75b606d42d888b1100093db2c1c6d32154bee3a5f62407a6fc8b0f58ce0cff21",
+        "1d9dc90d5d770f3c21088d417f9ede42c1b9429c60f8035ce95186a30e8cc765"
+      ]
+    },
+    {
+      "seq": 2,
+      "leaf_index": 1,
+      "leaf_hash": "60d323c37df63626bb07256e7e56d77e413511620ce2f31eaa722c7c96c4cd56",
+      "tree_size": 8,
+      "audit_path": [
+        "48e2481570989d2e6b89d2845df72e5b8e37d9bfc664f850692003d266bc5829",
+        "75b606d42d888b1100093db2c1c6d32154bee3a5f62407a6fc8b0f58ce0cff21",
+        "1d9dc90d5d770f3c21088d417f9ede42c1b9429c60f8035ce95186a30e8cc765"
+      ]
+    },
+    {
+      "seq": 3,
+      "leaf_index": 2,
+      "leaf_hash": "d6a11688b0a3ca82ba8036f47429b897f8a052cb5923aea3fabdcfdfc3b09c81",
+      "tree_size": 8,
+      "audit_path": [
+        "bc3df36d2b8126895f966245faf74a0b76637f4207676620bcd0b064c150d4f3",
+        "a6d3c4bc162e8f6c7e921655776d79b01dc951dc7493e0661c61ec3e8328b38b",
+        "1d9dc90d5d770f3c21088d417f9ede42c1b9429c60f8035ce95186a30e8cc765"
+      ]
+    },
+    {
+      "seq": 4,
+      "leaf_index": 3,
+      "leaf_hash": "bc3df36d2b8126895f966245faf74a0b76637f4207676620bcd0b064c150d4f3",
+      "tree_size": 8,
+      "audit_path": [
+        "d6a11688b0a3ca82ba8036f47429b897f8a052cb5923aea3fabdcfdfc3b09c81",
+        "a6d3c4bc162e8f6c7e921655776d79b01dc951dc7493e0661c61ec3e8328b38b",
+        "1d9dc90d5d770f3c21088d417f9ede42c1b9429c60f8035ce95186a30e8cc765"
+      ]
+    },
+    {
+      "seq": 5,
+      "leaf_index": 4,
+      "leaf_hash": "fd4781ffdbbb40e6197708c349ac5a356f3aabadd79db5f51f0931b1768250d3",
+      "tree_size": 8,
+      "audit_path": [
+        "a6f93831cdae26f454596e61fd41428ecddf3e9b8aff4c268971a5c8d46c9964",
+        "4dcedd0eabb5f0de0f3a117f2dce4589bbb2ea03d5c3c2dc3f5cfa9e5ef89596",
+        "84b42649a50302cf7f5252f5b16cef5b12f5ddd51389bd64c265f60e1d8db13d"
+      ]
+    },
+    {
+      "seq": 6,
+      "leaf_index": 5,
+      "leaf_hash": "a6f93831cdae26f454596e61fd41428ecddf3e9b8aff4c268971a5c8d46c9964",
+      "tree_size": 8,
+      "audit_path": [
+        "fd4781ffdbbb40e6197708c349ac5a356f3aabadd79db5f51f0931b1768250d3",
+        "4dcedd0eabb5f0de0f3a117f2dce4589bbb2ea03d5c3c2dc3f5cfa9e5ef89596",
+        "84b42649a50302cf7f5252f5b16cef5b12f5ddd51389bd64c265f60e1d8db13d"
+      ]
+    },
+    {
+      "seq": 7,
+      "leaf_index": 6,
+      "leaf_hash": "04da05ff946926ee6222ff419e947e3a3309751e2e01464f3ea18290acea9c19",
+      "tree_size": 8,
+      "audit_path": [
+        "9dbe44402d230ce814e43cf8df1bc5c253439941b7edb815d3ca19db64249f8f",
+        "00d8ed8b092445f587fb12207f6a00740fe19e7878c30a2ccd383f992b10b3f6",
+        "84b42649a50302cf7f5252f5b16cef5b12f5ddd51389bd64c265f60e1d8db13d"
+      ]
+    },
+    {
+      "seq": 8,
+      "leaf_index": 7,
+      "leaf_hash": "9dbe44402d230ce814e43cf8df1bc5c253439941b7edb815d3ca19db64249f8f",
+      "tree_size": 8,
+      "audit_path": [
+        "04da05ff946926ee6222ff419e947e3a3309751e2e01464f3ea18290acea9c19",
+        "00d8ed8b092445f587fb12207f6a00740fe19e7878c30a2ccd383f992b10b3f6",
+        "84b42649a50302cf7f5252f5b16cef5b12f5ddd51389bd64c265f60e1d8db13d"
+      ]
+    }
+  ]
+}

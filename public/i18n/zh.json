@@ -680,6 +680,15 @@
     "or correspond asynchronously in writing via the": "或通过以下渠道进行异步书面交流：",
     "GALENOS Partner Charter": "GALENOS 合作伙伴宪章",
     ", or download": "，或下载",
-    "and run": "并运行"
+    "and run": "并运行",
+    "International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the": "评估协议数学模型或离线合成数据包的国内外学术评审人员无需填写此医院病床资助表单（不收集个人数据、不收费、不托管患者健康信息）。根据干实验责任边界，RISCON 提供开放验证规范、离线工具与独立退出包，各合作医疗机构自行负责当地法规合规、伦理审查、密钥保管及院内政策参数。请直接打开",
+    "For RFC 4998 §5.2 Evidence Record renewal and GALENOS DSI reference exemplar verification (including negative tamper test vectors), download the": "如需验证 RFC 4998 §5.2 证据记录续期及 GALENOS DSI 参考示例（含篡改反例测试向量），请下载",
+    "verification corpus manifest": "验证语料清单",
+    "sample-ledger-renewal.ers": "sample-ledger-renewal.ers",
+    ", and": "以及",
+    "galenos-dsi-assurance-evidence-v1.json": "galenos-dsi-assurance-evidence-v1.json",
+    ", then run": "，然后运行",
+    "or use": "或搭配验证器页面中的归档 TSA 证书使用",
+    "with the archived TSA certificates on the verifier page.": "进行离线验证。"
   }
 }
