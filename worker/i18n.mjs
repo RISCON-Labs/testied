@@ -24,12 +24,12 @@ const VOID_TAGS = new Set([
 const RESERVED_PREFIXES = [
   "/api/",
   "/assets/", "/data/", "/fonts/", "/i18n/", "/media/", "/room/",
-  "/scene/", "/scripts/", "/styles/", "/vendor/", "/verify/",
+  "/scene/", "/scripts/", "/styles/", "/vendor/", "/verify/", "/verifier/",
   "/ko/", "/fr/", "/es/", "/de/", "/zh/", "/ja/",
 ];
 const RESERVED_EXACT = new Set([
   "/favicon.svg", "/robots.txt", "/sitemap.xml", "/404.html",
-  "/ko", "/fr", "/es", "/de", "/zh", "/ja",
+  "/verifier", "/ko", "/fr", "/es", "/de", "/zh", "/ja",
 ]);
 const STATIC_ARTIFACT_EXT_RE = /\.(?:json|jsonl|tar|gz|tgz|zip|sha256|sha512|sig|asc|py|csv|tsv|pdf|txt|png|jpe?g|webp|svg|ico|woff2?|ttf|otf|css|m?js|map|xml|bin|wasm|ply|splat|glb|gltf)$/i;
 
@@ -76,7 +76,7 @@ const SECURITY_HEADERS = Object.freeze({
     "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'none'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
   "referrer-policy": "no-referrer",
   "x-content-type-options": "nosniff",
-  "x-testied-version": "0.1.1.2",
+  "x-testied-version": "0.1.2.0",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
   "strict-transport-security": "max-age=31536000",
   "cross-origin-opener-policy": "same-origin",

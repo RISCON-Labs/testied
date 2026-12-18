@@ -1,6 +1,6 @@
 {
   "lang": "ja",
-  "count": 653,
+  "count": 672,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied｜医療記録のための封印証拠台帳",
     "Testied seals the medical records of a fall, a restraint or a delivery as they are made, so anyone can later prove the record was never altered.": "Testiedは、転倒・身体拘束・分娩に関する医療記録を作成と同時に封印し、後日誰でも改ざんがないことを証明できるようにします。",
@@ -654,6 +654,25 @@
     "Sealing request was cancelled in Sillok Wallet.": "Sillok ウォレットで封緘承認がキャンセルされました。",
     "Could not seal copy in Sillok Wallet: {reason}": "Sillok ウォレットへの控え保管に失敗しました: {reason}",
     "Saved PII-free SILLOK-GATE-BUNDLE-V1 JSON. Install or update Sillok Wallet (wallet.vericullx.com) for in-browser PQC vault sealing.": "個人情報を含まない SILLOK-GATE-BUNDLE-V1 JSON 控えを保存しました。ブラウザ内の耐量子金庫直接封緘は Sillok ウォレット（wallet.vericullx.com）で対応しています。",
-    "Testied · 3D room": "Testied · 3Dルーム"
+    "Testied · 3D room": "Testied · 3Dルーム",
+    "Clinical verifier": "臨床オフライン検証器",
+    "Synthetic data and dry-lab evaluation boundary": "合成データおよびドライラボ評価の境界",
+    "SYNTHETIC DEMO DATA — ZERO REAL PATIENT PHI": "合成デモデータ — 実患者の医療情報 (PHI) ゼロ",
+    "Every incident, waveform, 3D room, and SIMUL staff profile on this site is 100% synthetic (0 custodial hospital records). Stage-2 dry-lab protocol evaluation requires no fee, zero medical-record custody, and zero network egress.": "本サイト上の事例・波形・3D病室・SIMUL組織プロフィールはすべて100%合成データです（受託病院記録 0件）。外部研究機関との第2段階ドライラボ・プロトコル検証は、費用ゼロ・診療録受託ゼロ・外部ネットワーク送信 0バイトで実施します。",
+    "Open Offline Clinical Verifier": "オフライン臨床証拠検証器を開く",
+    "Historical 9 November 2026 tokens verified against archived FreeTSA root (freetsa.org offline since 7 December 2026); active 18 December 2026 clinical sandbox root S-20261218-5671 verified with DigiCert and Certum RFC 3161 authorities": "2026年11月9日の履歴トークンは保管済みFreeTSAルート証明書で検証（freetsa.orgは2026年12月7日以降オフライン）。2026年12月18日の臨床サンドボックスルート S-20261218-5671 は DigiCert および Certum の二重 RFC 3161 機関で検証済み",
+    "RFC 6962 SHA-256 Merkle checkpoint bundle (tree sizes 4 and 8, inclusion and consistency proofs, receipt S-20261218-5671) verified offline in the Clinical Verifier; hospital-scale per-minute daemon integration is planned": "RFC 6962 SHA-256 マークルチェックポイント束（ツリーサイズ 4 および 8、包含・一貫性証明、受領証 S-20261218-5671）を臨床検証器にてオフライン実測検証済み。病院サーバー向けの1分周期デーモン連携は計画段階",
+    "A recognised Korean authority for hospital use; historical demos retain FreeTSA tokens and active sandbox checkpoints use DigiCert and Certum": "病院運用向けの公認タイムスタンプ機関を検討中。過去の標本はFreeTSAトークンを保持し、現在のサンドボックスチェックポイントは DigiCert と Certum を使用",
+    "Dual independent RFC 3161 authorities (DigiCert and Certum) plus OpenTimestamps verified on clinical sandbox root S-20261218-5671 (18 December 2026)": "独立した2つの RFC 3161 機関（DigiCert および Certum）と OpenTimestamps による二重時刻証明を臨床サンドボックスルート S-20261218-5671 にて実測検証済み（2026年12月18日）",
+    "No. Sealing makes a record tamper-evident: it proves the entry is unchanged since it was sealed, and when that digest existed. That supports electronic evidence authentication workflows such as Federal Rules of Evidence 902(13) and 902(14), while legal admissibility and clinical truth remain solely for the court and clinicians to decide; Testied never interprets clinical content.": "いいえ。封印は改ざん検知可能性（tamper-evident）を提供します。記録が封印後に変更されていないこととハッシュの存在時点を証明し、米国連邦証拠規則 FRE 902(13)・902(14) 等の電子的証拠認証手続を補助しますが、法的な証拠能力の採否および臨床的真実性は裁判所と医療陣のみが判断し、Testiedが臨床内容を解釈することはありません。",
+    "Only hashes in the planned remote-signing architecture, and zero network bytes in offline verification. Under U.S. HIPAA 45 CFR §164.514(c), patient-derived hashes are treated as protected re-identification codes by default unless cleared by institutional governance; Stage-2 dry-lab evaluation therefore uses 100% synthetic non-patient fixtures. Cryptographic integrity verification is strictly separated from medical-record disclosure, which remains governed by hospital HIM and Legal authorization under 45 CFR §164.512 and national law. ISMS-P and SOC 2 certifications are planned and not yet held.": "計画中のリモート署名構成でもハッシュのみを送信し、オフライン検証では外部へ 0バイトを送信します。米国 HIPAA 45 CFR §164.514(c) に基づき、患者記録由来のハッシュは機関承認がない限り原則として保護対象の仮名・再識別コード（PHI）として保守的に扱うため、第2段階ドライラボ検証では100%非患者の合成フィクスチャのみを使用します。暗号学的整合性検証と実際の診療録開示は厳格に分離されており、実際の記録開示は 45 CFR §164.512 および国内法に基づく病院の診療情報管理・法務部門の承認手続に従います。ISMS-P および SOC 2 認証は計画段階であり未取得です。",
+    "The 9 November 2026 ward and delivery samples retain historical FreeTSA tokens verified against the archived FreeTSA root certificate (freetsa.org has been offline since 7 December 2026). Current checkpoints and the 18 December 2026 clinical sandbox bundle (S-20261218-5671) use dual independent RFC 3161 authorities (DigiCert and Certum) plus OpenTimestamps. All browser demos use domain-separated public keys explicitly tagged DEMO-KEY-NOT-FOR-PRODUCTION; hospital production keys belong in a separate KMS or hospital HSM.": "2026年11月9日に封印された病棟・分娩サンプルは、保管済みFreeTSAルート証明書で検証可能な履歴FreeTSAトークンを保持しています（freetsa.orgは2026年12月7日以降オフライン）。現在のチェックポイントおよび2026年12月18日の臨床サンドボックス束（S-20261218-5671）は、独立した2つの RFC 3161 機関（DigiCert および Certum）と OpenTimestamps を使用します。すべてのブラウザデモは DEMO-KEY-NOT-FOR-PRODUCTION と明示されたドメイン分離公開鍵を使用し、実運用の病院鍵は分離された KMS または病院自身の HSM で保管します。",
+    ". The key is passed on the command line (scope:": "。公開鍵はコマンドラインから渡します（スコープ:",
+    "); the script never trusts the key written in the file. Key fingerprint:": "）。スクリプトはファイル内に書かれた鍵を信用しません。公開鍵フィンガープリント:",
+    "For extension-free, zero-token RFC 6962 Merkle inclusion and consistency checks anchored with dual RFC 3161 authorities (DigiCert and Certum, receipt": "拡張機能不要・トークン不要の RFC 6962 マークル包含・一貫性証明および二重 RFC 3161 機関アンカー（DigiCert と Certum、受領証",
+    "), open the": "）の検証には、",
+    "Offline Clinical Evidence Verifier": "オフライン臨床証拠検証器",
+    "or download": "を開くか、次をダウンロードしてください:",
+    "clinical-sandbox-checkpoint.json": "clinical-sandbox-checkpoint.json"
   }
 }

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testied × Sillok — Offline Clinical Evidence Verifier</title>
+  <meta name="description" content="Extension-free, zero-crypto-token browser-RAM clinical evidence verifier enforcing CSP connect-src 'none' (0 bytes network egress, 0 real patient PHI)." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://testied.risconlabs.com/verifier/" />
+  <link rel="alternate" hreflang="en" href="/verifier/" />
+  <link rel="alternate" hreflang="ko" href="/ko/verifier/" />
+  <link rel="stylesheet" href="/styles/verifier.css" />
+  <script src="/scripts/clinical-verifier.js" defer></script>
+</head>
+<body class="clinical-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-brand" href="/" aria-label="Testied home">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="6.5" fill="#222f30" stroke="#4d5757"/><path d="M10.6 15.6 8.4 23.6l3.1-1.4 1.6 2.7 1.4-8.1z" fill="#cef79e"/><path d="M17.4 15.6l2.2 8-3.1-1.4-1.6 2.7-1.4-8.1z" fill="#cef79e"/><circle cx="14" cy="11.4" r="6.6" fill="#fff"/><circle cx="14" cy="11.4" r="5.2" fill="none" stroke="#222f30" stroke-width=".9" stroke-dasharray="1.2 1.05"/><path d="M11.4 9.3h5.2M14 9.3v5" stroke="#222f30" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Testied · Sillok</span>
+      </a>
+      <nav class="nav-links" aria-label="Verifier Navigation">
+        <a class="nav-link active" href="/verifier/">Clinical Verifier</a>
+        <a class="nav-link" href="/" data-cv-i18n="navBackTestied">Back to Testied</a>
+        <a class="nav-link" href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">Sillok Clinical Mirror</a>
+        <a class="nav-link" href="https://galenos.risconlabs.com/" target="_blank" rel="noopener noreferrer">GALENOS Audit</a>
+      </nav>
+      <div class="nav-right">
+        <span class="status-readout"><span class="status-dot"></span><span>CSP connect-src 'none'</span></span>
+        <a class="lang-btn" href="/ko/verifier/" hreflang="ko" lang="ko">한국어</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cv-synth-bar" aria-label="Synthetic data and zero-PHI disclosure">
+      <span class="cv-chip ok" data-cv-i18n="synthBadge">SYNTHETIC DRY-LAB FIXTURE — ZERO REAL PATIENT PHI</span>
+      <p class="cv-synth-text" data-cv-i18n="synthCopy">All 8 clinical and algorithmic audit events below are 100% synthetic dry-lab fixtures (0 custodial hospital records). Cryptographic verification executes entirely in local browser RAM with outbound network connections blocked by HTTP Content-Security-Policy.</p>
+    </section>
+
+    <section class="console-head">
+      <div>
+        <div class="cv-eyebrow mono" data-cv-i18n="eyebrow">CLINICAL EVALUATION EDITION · EXTENSION-FREE · ZERO CRYPTO TOKENS</div>
+        <h1 data-cv-i18n="title">Sillok Clinical Evidence Verifier</h1>
+        <p class="console-sub" data-cv-i18n="subtitle">Browser-RAM WebCrypto verifier · CSP connect-src 'none' · 0 bytes network egress · 0 real patient PHI</p>
+      </div>
+      <div>
+        <a class="btn ghost" href="/data/clinical-sandbox-checkpoint.json" download="clinical-sandbox-checkpoint.json" data-cv-i18n="btnDownload">Download Bundle JSON</a>
+      </div>
+    </section>
+
+    <section class="account-strip" aria-label="Air-Gapped Security Telemetry">
+      <div class="proof-cell">
+        <div class="proof-lbl" data-cv-i18n="kpiEgressLbl">Outbound Network Egress</div>
+        <div class="proof-val mono" id="cvEgressVal" data-cv-i18n="kpiEgressVal">0 B</div>
+        <div class="proof-sub" data-cv-i18n="kpiEgressSub">Enforced by CSP connect-src 'none'</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl" data-cv-i18n="kpiSurfaceLbl">Extension &amp; Token Surface</div>
+        <div class="proof-val mono" id="cvSurfaceVal" data-cv-i18n="kpiSurfaceVal">0</div>
+        <div class="proof-sub" data-cv-i18n="kpiSurfaceSub">No browser extension · no ERC-20/NFT</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl" data-cv-i18n="kpiMerkleLbl">RFC 6962 Merkle Proofs</div>
+        <div class="proof-val mono" id="cvMerkleVal">8 / 8</div>
+        <div class="proof-sub" data-cv-i18n="kpiMerkleSub">Inclusion + 4 to 8 consistency</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl" data-cv-i18n="kpiAnchorLbl">Dual RFC 3161 Anchor</div>
+        <div class="proof-val mono" id="cvAnchorVal">S-20261218-5671</div>
+        <div class="proof-sub" data-cv-i18n="kpiAnchorSub">DigiCert + Certum + OpenTimestamps</div>
+      </div>
+    </section>
+
+    <section class="card cv-controls-card" aria-label="Interactive Verification and Counterfactual Controls">
+      <div class="cv-action-row">
+        <button id="btnVerifyClean" class="btn ivory" type="button" data-cv-i18n="btnClean">Verify Clean Sandbox Bundle</button>
+        <button id="btnTamperEcg" class="btn ghost" type="button" data-cv-i18n="btnTamperEcg">Simulate 1-Byte Tamper (ECG HOLD to PASS)</button>
+        <button id="btnTamperRollback" class="btn ghost" type="button" data-cv-i18n="btnTamperRollback">Simulate Split-View Rollback (4 to 8)</button>
+      </div>
+      <div class="cv-file-row">
+        <label for="cvFileInput" data-cv-i18n="fileLabel">Verify a local JSON bundle in browser RAM (0 bytes uploaded)</label>
+        <input id="cvFileInput" type="file" accept=".json,application/json" />
+      </div>
+      <div id="cvVerdictBanner" class="cv-verdict ok" role="status" aria-live="polite">
+        <strong id="cvVerdictTitle">Checking cryptographic proofs in browser RAM…</strong>
+        <p id="cvVerdictDetail">Computing SHA-256 leaf digests, RFC 6962 paths, consistency proof, and Ed25519 checkpoint signatures.</p>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2 data-cv-i18n="summaryCardTitle">Cryptographic &amp; Regulatory Boundary Summary</h2>
+        <ul id="cvChecksList" class="cv-checks-list"></ul>
+      </article>
+
+      <article class="card">
+        <ul class="tier2-points">
+          <li>
+            <strong data-cv-i18n="b1Title">45 CFR §164.514(c) Default-PHI Boundary</strong>
+            <span data-cv-i18n="b1Body">Patient-derived hashes are treated as protected re-identification codes by default until cleared by institutional governance. Stage-2 dry-lab evaluation uses 100% synthetic non-patient fixtures.</span>
+          </li>
+          <li>
+            <strong data-cv-i18n="b2Title">Tamper-Evident Authentication (FRE 902(13)/(14))</strong>
+            <span data-cv-i18n="b2Body">Proves a digital record has not changed since sealing and binds existence time via dual independent RFC 3161 authorities (DigiCert and Certum). Legal admissibility and clinical truth are decided solely by the court and clinicians.</span>
+          </li>
+          <li>
+            <strong data-cv-i18n="b3Title">Key Domain Separation &amp; PHI Disclosure Separation</strong>
+            <span data-cv-i18n="b3Body">This sandbox uses a public deterministic key tagged DEMO-KEY-NOT-FOR-PRODUCTION. Production hospital keys belong in an isolated KMS or hospital HSM, and record disclosure remains governed by hospital HIM/Legal under 45 CFR §164.512.</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 data-cv-i18n="EventsCardTitle">Event-Level RFC 6962 Leaf &amp; Merkle Inclusion Audit</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-cv-i18n="tblSeq">Seq</th>
+              <th scope="col" data-cv-i18n="tblStream">Stream &amp; Event Type</th>
+              <th scope="col" data-cv-i18n="tblVerdict">Clinical Gate</th>
+              <th scope="col" data-cv-i18n="tblLeaf">Computed RFC 6962 Leaf SHA-256</th>
+              <th scope="col" data-cv-i18n="tblProof">Inclusion Check</th>
+            </tr>
+          </thead>
+          <tbody id="cvEventsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>© 2026 Testied · SIMUL edition 22 · Clinical Evaluation Edition · Zero Outbound Egress</span>
+      <span><a href="/">Testied Home</a> · <a href="/ko/verifier/" hreflang="ko" lang="ko">한국어</a> · <a href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">wallet.risconlabs.com/clinical</a></span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.risconlabs.testied-closed-loop</string>
+
+  <!-- Runs once daily at 09:05 local time (KST), honoring Sillok Directive 10 (1 scheduled SNAPSHOT/day). -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>5</integer>
+  </dict>
+
+  <!-- Reads TESTIED_LOOP_SECRET from macOS Keychain at runtime; no secret is stored in this plist. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>export TESTIED_LOOP_SECRET="$(security find-generic-password -s testied-closed-loop -a TESTIED_LOOP_SECRET -w)"; exec /opt/homebrew/bin/python3 -I "/Volumes/Dionyas/RE/testied-site/tools/closed_loop_orchestrator.py" tick --base-url "https://testied.risconlabs.com" --state-dir "/Volumes/Dionyas/RE/testied-site/handoff/closed-loop" --allow-dispatch</string>
+  </array>
+
+  <key>StandardOutPath</key>
+  <string>/Volumes/Dionyas/RE/testied-site/handoff/closed-loop/launchd.stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Volumes/Dionyas/RE/testied-site/handoff/closed-loop/launchd.stderr.log</string>
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

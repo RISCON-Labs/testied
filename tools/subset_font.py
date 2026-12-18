@@ -20,6 +20,10 @@ FONTS = os.path.join(PUB, "fonts")
 OUT = os.path.join(FONTS, "pretendard-ko-subset.tmp.woff2")
 
 text = open(os.path.join(PUB, "ko", "index.html"), encoding="utf-8").read()
+for extra_rel in (("ko", "verifier", "index.html"), ("scripts", "clinical-verifier.js")):
+    extra_path = os.path.join(PUB, *extra_rel)
+    if os.path.exists(extra_path):
+        text += "\n" + open(extra_path, encoding="utf-8").read()
 text = re.sub(r"<[^>]+>", " ", text)  # tags are not rendered, but their JSON strings are kept
 chars = set(text)
 chars.update(chr(c) for c in range(0x20, 0x7F))  # Latin, digits, punctuation
@@ -35,8 +39,10 @@ for old in os.listdir(FONTS):
     if old.startswith("pretendard-ko-") and old != os.path.basename(OUT):
         os.remove(os.path.join(FONTS, old))
 os.replace(OUT, os.path.join(FONTS, name))
-for rel in ("styles/site.css", "ko/index.html"):
+for rel in ("styles/site.css", "styles/verifier.css", "ko/index.html", "ko/verifier/index.html"):
     path = os.path.join(PUB, rel)
+    if not os.path.exists(path):
+        continue
     src = open(path, encoding="utf-8").read()
     open(path, "w", encoding="utf-8").write(re.sub(r"/fonts/pretendard-ko-[0-9a-z.-]+[.]woff2", f"/fonts/{name}", src))
 hangul = sum(1 for c in chars if "\uac00" <= c <= "\ud7a3")

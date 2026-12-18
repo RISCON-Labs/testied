@@ -1,0 +1,18 @@
+Testied Webfont License Notice (SIL Open Font License 1.1)
+==========================================================
+
+All bundled web fonts in this directory are licensed under the SIL Open Font License, Version 1.1.
+In compliance with Section 3 (Reserved Font Names), modified subset files do not use any
+Reserved Font Name in their font metadata, filenames, or CSS font-family declarations.
+
+Bundled Fonts:
+- IBM Plex Sans (ibm-plex-sans-latin.woff2, ibm-plex-sans-latin-ext.woff2, ibm-plex-sans-greek.woff2): Unmodified upstream variable webfont release v23 (Copyright © 2017 IBM Corp. with Reserved Font Name 'Plex').
+- Marcellus (marcellus-latin.woff2, marcellus-latin-ext.woff2): Unmodified upstream release v14 (Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI), with Reserved Font Names "Marcellus").
+- Red Hat Mono (red-hat-mono-latin-400-normal.woff2, red-hat-mono-latin-500-normal.woff2): Unmodified upstream release (Copyright 2020 The Red Hat Project Authors).
+- Pretendard Korean subset (pretendard-ko-979bcf1142.woff2): Subset from Pretendard (Copyright 2021-2023 Kil Hyung-jin; RFN 'Pretendard').
+- Testied JP Sans (testied-jp-sans-400.woff2, testied-jp-sans-500.woff2): Japanese subsets modified from IBM Plex Sans JP (Copyright © 2017 IBM Corp. with Reserved Font Name 'Plex'). Renamed per OFL 1.1 Section 3.
+- Testied JP Serif (testied-jp-serif-400.woff2): Japanese subset modified from Shippori Mincho (Copyright 2021 The Shippori Mincho Project Authors). Renamed per OFL 1.1 Section 3.
+- Testied ZH Sans (testied-zh-sans-400.woff2, testied-zh-sans-500.woff2): Simplified Chinese subsets modified from Noto Sans SC (Copyright 2014-2021 Adobe; RFN 'Source'). Renamed per OFL 1.1 Section 3.
+- Testied ZH Serif (testied-zh-serif-400.woff2): Simplified Chinese subset modified from Noto Serif SC (Copyright 2012 Google Inc.). Renamed per OFL 1.1 Section 3.
+
+Full SIL OFL 1.1 text: https://openfontlicense.org/open-font-license-official-text/

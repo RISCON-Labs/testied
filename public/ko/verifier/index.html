@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testied × 실록 — 오프라인 임상 증거 검증기</title>
+  <meta name="description" content="확장프로그램과 가상자산 토큰이 없고 CSP connect-src 'none'으로 외부 네트워크 전송을 0바이트 차단하는 브라우저 메모리 전용 임상 증거 검증기(실제 환자 PHI 0건)." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://testied.risconlabs.com/ko/verifier/" />
+  <link rel="alternate" hreflang="en" href="/verifier/" />
+  <link rel="alternate" hreflang="ko" href="/ko/verifier/" />
+  <link rel="preload" href="/fonts/pretendard-ko-dfc8a55dbf.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/verifier.css" />
+  <script src="/scripts/clinical-verifier.js" defer></script>
+</head>
+<body class="clinical-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-brand" href="/ko/" aria-label="Testied 홈">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="6.5" fill="#222f30" stroke="#4d5757"/><path d="M10.6 15.6 8.4 23.6l3.1-1.4 1.6 2.7 1.4-8.1z" fill="#cef79e"/><path d="M17.4 15.6l2.2 8-3.1-1.4-1.6 2.7-1.4-8.1z" fill="#cef79e"/><circle cx="14" cy="11.4" r="6.6" fill="#fff"/><circle cx="14" cy="11.4" r="5.2" fill="none" stroke="#222f30" stroke-width=".9" stroke-dasharray="1.2 1.05"/><path d="M11.4 9.3h5.2M14 9.3v5" stroke="#222f30" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Testied · 실록</span>
+      </a>
+      <nav class="nav-links" aria-label="검증기 메뉴">
+        <a class="nav-link active" href="/ko/verifier/">임상 검증기</a>
+        <a class="nav-link" href="/ko/" data-cv-i18n="navBackTestied">Testied 홈으로</a>
+        <a class="nav-link" href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">실록 임상 미러</a>
+        <a class="nav-link" href="https://galenos.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer">GALENOS 감사</a>
+      </nav>
+      <div class="nav-right">
+        <span class="status-readout"><span class="status-dot"></span><span>CSP connect-src 'none'</span></span>
+        <a class="lang-btn" href="/verifier/" hreflang="en" lang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cv-synth-bar" aria-label="합성 데이터 및 환자 의료정보 비포함 고지">
+      <span class="cv-chip ok" data-cv-i18n="synthBadge">합성 드라이랩 픽스처 — 실제 환자 의료정보(PHI) 0건</span>
+      <p class="cv-synth-text" data-cv-i18n="synthCopy">아래 8건의 임상·알고리즘 감사 이벤트는 전량 비환자 합성 드라이랩 픽스처(실제 병원 수탁 기록 0건)입니다. 모든 암호학적 검증은 브라우저 로컬 메모리에서만 수행되며 외부 네트워크 연결은 HTTP CSP 헤더로 원천 차단됩니다.</p>
+    </section>
+
+    <section class="console-head">
+      <div>
+        <div class="cv-eyebrow mono" data-cv-i18n="eyebrow">임상 평가 전용 에디션 · 확장프로그램 불필요 · 가상자산 토큰 0건</div>
+        <h1 data-cv-i18n="title">실록 임상 증거 오프라인 검증기</h1>
+        <p class="console-sub" data-cv-i18n="subtitle">브라우저 메모리(RAM) WebCrypto 검증 · CSP connect-src 'none' · 외부 전송 0바이트 · 실제 환자 PHI 0건</p>
+      </div>
+      <div>
+        <a class="btn ghost" href="/data/clinical-sandbox-checkpoint.json" download="clinical-sandbox-checkpoint.json" data-cv-i18n="btnDownload">번들 JSON 내려받기</a>
+      </div>
+    </section>
+
+    <section class="account-strip" aria-label="에어갭 보안 실측 지표">
+      <div class="proof-cell">
+        <div class="proof-lbl" data-cv-i18n="kpiEgressLbl">외부 네트워크 전송량</div>
+        <div class="proof-val mono" id="cvEgressVal" data-cv-i18n="kpiEgressVal">0 B</div>
+        <div class="proof-sub" data-cv-i18n="kpiEgressSub">CSP connect-src 'none' 강제 차단</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl" data-cv-i18n="kpiSurfaceLbl">확장프로그램 · 토큰 표면</div>
+        <div class="proof-val mono" id="cvSurfaceVal" data-cv-i18n="kpiSurfaceVal">0</div>
+        <div class="proof-sub" data-cv-i18n="kpiSurfaceSub">지갑 확장 불필요 · ERC-20/NFT 없음</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl" data-cv-i18n="kpiMerkleLbl">RFC 6962 머클 증명</div>
+        <div class="proof-val mono" id="cvMerkleVal">8 / 8</div>
+        <div class="proof-sub" data-cv-i18n="kpiMerkleSub">포함 증명 + 4에서 8 일관성 증명</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl" data-cv-i18n="kpiAnchorLbl">이중 RFC 3161 시점확인</div>
+        <div class="proof-val mono" id="cvAnchorVal">S-20261218-5671</div>
+        <div class="proof-sub" data-cv-i18n="kpiAnchorSub">DigiCert + Certum + OpenTimestamps</div>
+      </div>
+    </section>
+
+    <section class="card cv-controls-card" aria-label="대화형 무결성 검증 및 반례 주입 제어">
+      <div class="cv-action-row">
+        <button id="btnVerifyClean" class="btn ivory" type="button" data-cv-i18n="btnClean">정상 샌드박스 묶음 검증</button>
+        <button id="btnTamperEcg" class="btn ghost" type="button" data-cv-i18n="btnTamperEcg">1바이트 위변조 시험 (심전도 HOLD를 PASS로 변조)</button>
+        <button id="btnTamperRollback" class="btn ghost" type="button" data-cv-i18n="btnTamperRollback">이중 원장 롤백 시험 (크기 4에서 8 일관성 훼손)</button>
+      </div>
+      <div class="cv-file-row">
+        <label for="cvFileInput" data-cv-i18n="fileLabel">로컬 JSON 번들 파일 검증 (브라우저 RAM 전용 · 서버 업로드 0바이트)</label>
+        <input id="cvFileInput" type="file" accept=".json,application/json" />
+      </div>
+      <div id="cvVerdictBanner" class="cv-verdict ok" role="status" aria-live="polite">
+        <strong id="cvVerdictTitle">브라우저 메모리에서 암호학적 증명 검증 중…</strong>
+        <p id="cvVerdictDetail">SHA-256 리프 해시, RFC 6962 포함 경로, 일관성 증명, Ed25519 체크포인트 서명을 대조하고 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2 data-cv-i18n="summaryCardTitle">암호학적 검증 상세 및 규제·증거법 경계</h2>
+        <ul id="cvChecksList" class="cv-checks-list"></ul>
+      </article>
+
+      <article class="card">
+        <ul class="tier2-points">
+          <li>
+            <strong data-cv-i18n="b1Title">45 CFR §164.514(c) 환자 파생 해시 기본 보호 경계</strong>
+            <span data-cv-i18n="b1Body">미국 HIPAA 45 CFR §164.514(c)에 따라 환자 기록에서 파생된 해시는 기관 승인 전까지 보호 대상 재식별 코드로 보수적 취급합니다. 2단계 드라이랩 검증은 100% 비환자 합성 픽스처만 사용합니다.</span>
+          </li>
+          <li>
+            <strong data-cv-i18n="b2Title">위변조 탐지 가능(Tamper-Evident) 진정성립 보조 (FRE 902(13)/(14))</strong>
+            <span data-cv-i18n="b2Body">봉인 이후 전자기록의 미변경 여부와 독립된 두 RFC 3161 기관(DigiCert 및 Certum) 기준 존재 시점을 입증합니다. 법적 증거능력 채택 여부와 임상적 진실성은 오직 법원과 의료진이 판단합니다.</span>
+          </li>
+          <li>
+            <strong data-cv-i18n="b3Title">시연 키 도메인 분리 및 의무기록 제출 분리</strong>
+            <span data-cv-i18n="b3Body">이 샌드박스는 DEMO-KEY-NOT-FOR-PRODUCTION 표지가 붙은 공개 결정론 키를 사용합니다. 실제 병원 운영 키는 분리된 KMS나 병원 HSM에 보관하며, 의무기록 열람·제출은 45 CFR §164.512 및 의료법에 따른 병원 의무기록·법무 승인 절차를 따릅니다.</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 data-cv-i18n="EventsCardTitle">이벤트별 RFC 6962 리프 해시 및 머클 포함 감사</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-cv-i18n="tblSeq">순번</th>
+              <th scope="col" data-cv-i18n="tblStream">스트림 및 이벤트 유형</th>
+              <th scope="col" data-cv-i18n="tblVerdict">임상 게이트</th>
+              <th scope="col" data-cv-i18n="tblLeaf">재계산된 RFC 6962 리프 SHA-256</th>
+              <th scope="col" data-cv-i18n="tblProof">머클 포함 검증</th>
+            </tr>
+          </thead>
+          <tbody id="cvEventsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>© 2026 Testied · SIMUL 22번째 판 · 임상 평가 에디션 · 외부 네트워크 전송 0바이트</span>
+      <span><a href="/ko/">Testied 홈</a> · <a href="/verifier/" hreflang="en" lang="en">English</a> · <a href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">wallet.risconlabs.com/clinical</a></span>
+    </footer>
+  </main>
+</body>
+</html>

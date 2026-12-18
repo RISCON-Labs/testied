@@ -1,20 +1,47 @@
-/* Native details is the no-script baseline. This file adds dismissal and live language parity. */
+/* Native details is the no-script baseline. This file adds dismissal and 7-language parity. */
 (() => {
   'use strict';
   const selector = 'details[data-group-switcher]';
+  const STRINGS = {
+    en: { label: 'Group', nav: 'Medical research family sites', current: 'Current', dir: 'Group directory', newTab: ' — opens in a new tab' },
+    fr: { label: 'Groupe', nav: 'Sites de la famille de recherche médicale', current: 'Actuel', dir: 'Répertoire du groupe', newTab: ' — ouvre dans un nouvel onglet' },
+    es: { label: 'Grupo', nav: 'Sitios de la familia de investigación médica', current: 'Actual', dir: 'Directorio del grupo', newTab: ' — se abre en una nueva pestaña' },
+    de: { label: 'Gruppe', nav: 'Websites der medizinischen Forschungsgruppe', current: 'Aktuell', dir: 'Gruppenverzeichnis', newTab: ' — öffnet in einem neuen Tab' },
+    ko: { label: '그룹', nav: '의료 연구 패밀리 사이트', current: '현재', dir: '그룹 전체 지도', newTab: ' — 새 탭에서 열림' },
+    zh: { label: '研究组', nav: '医学研究家族网站', current: '当前', dir: '研究组目录', newTab: ' — 在新标签页中打开' },
+    ja: { label: 'グループ', nav: '医学研究ファミリーサイト', current: '現在', dir: 'グループ全体マップ', newTab: ' — 新しいタブで開きます' },
+  };
+  function localizeUrl(enUrl, koUrl, lang) {
+    if (lang === 'ko') return koUrl || enUrl;
+    if (lang === 'en' || !enUrl) return enUrl;
+    if (enUrl === '/') return '/' + lang + '/';
+    if (enUrl.includes('?lang=en')) return enUrl.replace('?lang=en', '?lang=' + lang);
+    try {
+      const u = new URL(enUrl);
+      const path = u.pathname === '/' ? '/' + lang + '/' : '/' + lang + u.pathname;
+      return u.origin + path + u.search + u.hash;
+    } catch {
+      return enUrl;
+    }
+  }
   function syncLanguage() {
-    const ko = document.documentElement.lang.toLowerCase().startsWith('ko');
+    const raw = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+    const lang = Object.prototype.hasOwnProperty.call(STRINGS, raw) ? raw : 'en';
+    const copy = STRINGS[lang];
     document.querySelectorAll(selector).forEach(details => {
-      details.querySelector('[data-group-label]').textContent = ko ? '그룹' : 'Group';
-      details.querySelector('[data-group-navigation]').setAttribute('aria-label', ko ? '의료 연구 패밀리 사이트' : 'Medical research family sites');
-      details.querySelectorAll('[data-group-current]').forEach(label => { label.textContent = ko ? '현재' : 'Current'; });
-      details.querySelector('[data-group-directory]').textContent = ko ? '그룹 전체 지도' : 'Group directory';
+      const labelEl = details.querySelector('[data-group-label]');
+      const navEl = details.querySelector('[data-group-navigation]');
+      const dirEl = details.querySelector('[data-group-directory]');
+      if (labelEl) labelEl.textContent = copy.label;
+      if (navEl) navEl.setAttribute('aria-label', copy.nav);
+      details.querySelectorAll('[data-group-current]').forEach(el => { el.textContent = copy.current; });
+      if (dirEl) dirEl.textContent = copy.dir;
       details.querySelectorAll('[data-group-href-en]').forEach(link => {
-        link.href = ko ? link.dataset.groupHrefKo : link.dataset.groupHrefEn;
+        link.href = localizeUrl(link.dataset.groupHrefEn, link.dataset.groupHrefKo, lang);
       });
       details.querySelectorAll('[data-group-new-tab]').forEach(link => {
-        const name = link.dataset.groupName || (ko ? '그룹 전체 지도' : 'Group directory');
-        link.setAttribute('aria-label', name + (ko ? ' — 새 탭에서 열림' : ' — opens in a new tab'));
+        const name = link.dataset.groupName || copy.dir;
+        link.setAttribute('aria-label', name + copy.newTab);
       });
     });
   }

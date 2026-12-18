@@ -1,9 +1,59 @@
 {
   "name": "testied",
+  "main": "worker/index.mjs",
   "compatibility_date": "2026-11-01",
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "TESTIED_DB",
+      "database_name": "testied-closed-loop",
+      "database_id": "e303448a-f6a5-4dbe-b79f-4246e91f7047",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "vars": {
+    "AI_MODEL": "@cf/openai/gpt-oss-20b",
+    "AI_DAILY_CAP": "80",
+    "INTAKE_IP_HOURLY_CAP": "12",
+    "INTAKE_EMAIL_DAILY_CAP": "5",
+    "INTAKE_GLOBAL_HOURLY_CAP": "120",
+    "DEFAULT_GRANT_INSTITUTION": "NIPA_KOREA_PUBLIC_COMPUTE",
+    "GRANT_DISPATCH_OWNER": "orchestrator",
+    "TRUSTED_AUTHSERV_ID": "mx.cloudflare.net",
+    "VERIFY_EMAIL_ADDRESS": "testied-verify@risconlabs.com",
+    "ENDORSE_EMAIL_ADDRESS": "testied-endorse@risconlabs.com"
+  },
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/intake/*",
+      "/api/sillok/*",
+      "/fr",
+      "/fr/*",
+      "/es",
+      "/es/*",
+      "/de",
+      "/de/*",
+      "/zh",
+      "/zh/*",
+      "/ja",
+      "/ja/*"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    }
   },
   "routes": [
     { "pattern": "testied.risconlabs.com", "custom_domain": true }

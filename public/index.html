@@ -6,13 +6,23 @@
   <title>Testied — sealed evidence ledger for medical records</title>
   <meta name="description" content="Testied seals the medical records of a fall, a restraint or a delivery as they are made, so anyone can later prove the record was never altered.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://testied.risconlabs.com/">
+  <link rel="alternate" hreflang="en" href="/">
+  <link rel="alternate" hreflang="fr" href="/fr/">
+  <link rel="alternate" hreflang="es" href="/es/">
+  <link rel="alternate" hreflang="de" href="/de/">
   <link rel="alternate" hreflang="ko" href="/ko/">
-  <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" hreflang="zh-Hans" href="/zh/">
+  <link rel="alternate" hreflang="ja" href="/ja/">
+  <link rel="alternate" hreflang="x-default" href="/">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
   <meta property="og:title" content="Testied — prove your medical records were never altered">
   <meta property="og:description" content="Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.">
   <meta property="og:image" content="/scene/ward-room.webp">
 <!-- group-switcher:assets --><link rel="stylesheet" href="assets/group-switcher.40bc00c522e9.css"><script src="assets/group-switcher.d40cf9207b86.js" defer></script><!-- group-switcher:assets:end -->
+  <script src="/scripts/lang-switcher.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,12 +38,25 @@
         <a href="#tamper">Tamper test</a>
         <a href="#scope">What it seals</a>
         <a href="#status">Measured and planned</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#pricing">Sponsorship</a>
         <a href="#about">About</a>
       </nav>
       <div class="header-right group-switcher-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <a href="/" hreflang="en" lang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/ko/" hreflang="ko" lang="ko">KR</a>
+        <div class="lang-switcher" data-lang-switcher>
+          <button type="button" class="lang-trigger" data-lang-trigger aria-haspopup="true" aria-expanded="false" aria-label="Language: English">
+            <svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19"/></svg>
+            <span class="lang-code" data-lang-code>EN</span>
+            <svg class="lang-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
+          </button>
+          <div class="lang-menu" data-lang-menu hidden>
+            <a class="lang-option is-active" href="/" hreflang="en" lang="en" data-lang-option="en" aria-current="true"><span class="lang-option-name">English</span><span class="lang-option-code">EN</span></a>
+            <a class="lang-option" href="/fr/" hreflang="fr" lang="fr" data-lang-option="fr"><span class="lang-option-name">Français</span><span class="lang-option-code">FR</span></a>
+            <a class="lang-option" href="/es/" hreflang="es" lang="es" data-lang-option="es"><span class="lang-option-name">Español</span><span class="lang-option-code">ES</span></a>
+            <a class="lang-option" href="/de/" hreflang="de" lang="de" data-lang-option="de"><span class="lang-option-name">Deutsch</span><span class="lang-option-code">DE</span></a>
+            <a class="lang-option" href="/ko/" hreflang="ko" lang="ko" data-lang-option="ko"><span class="lang-option-name">한국어</span><span class="lang-option-code">KO</span></a>
+            <a class="lang-option" href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang-option="zh"><span class="lang-option-name">中文</span><span class="lang-option-code">ZH</span></a>
+            <a class="lang-option" href="/ja/" hreflang="ja" lang="ja" data-lang-option="ja"><span class="lang-option-name">日本語</span><span class="lang-option-code">JA</span></a>
+          </div>
         </div>
         <!-- group-switcher:start --><details class="group-switcher group-switcher--testied" data-group-switcher data-group-site="testied" data-notr><summary class="group-switcher__summary"><span data-group-label>Group</span><svg class="group-switcher__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></summary><nav class="group-switcher__panel" data-group-navigation aria-label="Medical research family sites"><ul class="group-switcher__list"><li class="group-switcher__item"><a class="group-switcher__link" href="https://galenos.risconlabs.com/" data-group-href-en="https://galenos.risconlabs.com/" data-group-href-ko="https://galenos.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="GALENOS" aria-label="GALENOS — opens in a new tab"><span>GALENOS</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://iatheon.risconlabs.com/?lang=en" data-group-href-en="https://iatheon.risconlabs.com/?lang=en" data-group-href-ko="https://iatheon.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="IATHEON" aria-label="IATHEON — opens in a new tab"><span>IATHEON</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://noematheon.risconlabs.com/" data-group-href-en="https://noematheon.risconlabs.com/" data-group-href-ko="https://noematheon.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="NOEMATHEON" aria-label="NOEMATHEON — opens in a new tab"><span>NOEMATHEON</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://hebe.risconlabs.com/?lang=en" data-group-href-en="https://hebe.risconlabs.com/?lang=en" data-group-href-ko="https://hebe.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="HEBE" aria-label="HEBE — opens in a new tab"><span>HEBE</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://apostolus.risconlabs.com/" data-group-href-en="https://apostolus.risconlabs.com/" data-group-href-ko="https://apostolus.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="APOSTOLUS" aria-label="APOSTOLUS — opens in a new tab"><span>APOSTOLUS</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="/" data-group-href-en="/" data-group-href-ko="/ko/" aria-current="page"><span>Testied</span><span class="group-switcher__current" data-group-current>Current</span></a></li></ul><a class="group-switcher__directory" href="https://galenos.risconlabs.com/about/#group-map" data-group-href-en="https://galenos.risconlabs.com/about/#group-map" data-group-href-ko="https://galenos.risconlabs.com/kr/about/#group-map" target="_blank" rel="noopener noreferrer" data-group-new-tab aria-label="Group directory — opens in a new tab"><span data-group-directory>Group directory</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></nav></details><!-- group-switcher:end --><details class="menu">
           <summary>Menu</summary>
@@ -43,7 +66,9 @@
         <a href="#scope">What it seals</a>
         <a href="#status">Measured and planned</a>
         <a href="#proves">What it proves</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#pricing">Sponsorship</a>
+        <a href="#intake">Intake desk</a>
+        <a href="/verifier/">Clinical verifier</a>
         <a href="#about">About</a>
           </nav>
         </details>
@@ -53,6 +78,16 @@
   </header>
 
   <main id="main">
+    <section class="synth-banner" id="synthetic-boundary-banner" aria-label="Synthetic data and dry-lab evaluation boundary">
+      <div class="wrap synth-banner-inner">
+        <div class="synth-banner-copy">
+          <span class="synth-badge">SYNTHETIC DEMO DATA — ZERO REAL PATIENT PHI</span>
+          <p class="synth-text">Every incident, waveform, 3D room, and SIMUL staff profile on this site is 100% synthetic (0 custodial hospital records). Stage-2 dry-lab protocol evaluation requires no fee, zero medical-record custody, and zero network egress.</p>
+        </div>
+        <a class="synth-link" href="/verifier/">Open Offline Clinical Verifier</a>
+      </div>
+    </section>
+
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true"><img src="/scene/hero-ward-1280.webp" srcset="/scene/hero-ward-1280.webp 1280w, /scene/hero-ward-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high"></div>
       <div class="wrap">
@@ -455,13 +490,13 @@
           <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Detail</th></tr></thead>
           <tbody>
             <tr><td>Integrity test suite</td><td class="state-measured">Measured</td><td>27 of 27 passing on 9 November 2026 (sealing core 21, delivery module 6)<small>Outside edits, insider re-signing, late re-stamping, rewrites after a checkpoint, deletions, forged checkpoints, concurrent writers, time-stamp outages.</small></td></tr>
-            <tr><td>Independent time stamps</td><td class="state-measured">Measured</td><td>Token from FreeTSA verified against its root, 9 November 2026</td></tr>
+            <tr><td>Independent time stamps</td><td class="state-measured">Measured</td><td>Historical 9 November 2026 tokens verified against archived FreeTSA root (freetsa.org offline since 7 December 2026); active 18 December 2026 clinical sandbox root S-20261218-5671 verified with DigiCert and Certum RFC 3161 authorities</td></tr>
             <tr><td>The sample on this page</td><td class="state-measured">Measured</td><td>4 records sealed with the production code and FreeTSA, re-checked in your browser</td></tr>
-            <tr><td>Batch stamping</td><td class="state-planned">Planned</td><td>One time stamp per minute of events through a Merkle tree, for hospitals with thousands of beds</td></tr>
-            <tr><td>Korean time-stamp authority</td><td class="state-review">Under review</td><td>A recognised Korean authority for hospital use; this site uses FreeTSA</td></tr>
-            <tr><td>More than one authority</td><td class="state-planned">Planned</td><td>Each record stamped by two or more independent authorities</td></tr>
+            <tr><td>Batch stamping</td><td class="state-measured">Measured</td><td>RFC 6962 SHA-256 Merkle checkpoint bundle (tree sizes 4 and 8, inclusion and consistency proofs, receipt S-20261218-5671) verified offline in the Clinical Verifier; hospital-scale per-minute daemon integration is planned</td></tr>
+            <tr><td>Korean time-stamp authority</td><td class="state-review">Under review</td><td>A recognised Korean authority for hospital use; historical demos retain FreeTSA tokens and active sandbox checkpoints use DigiCert and Certum</td></tr>
+            <tr><td>More than one authority</td><td class="state-measured">Measured</td><td>Dual independent RFC 3161 authorities (DigiCert and Certum) plus OpenTimestamps verified on clinical sandbox root S-20261218-5671 (18 December 2026)</td></tr>
             <tr><td>Long-term re-stamping</td><td class="state-planned">Planned</td><td>Stamping the tokens again before an authority's certificate or algorithm ages, so records stay verifiable for as long as they must be kept</td></tr>
-            <tr><td>Remote signing via Testied-held key service (standard plans)</td><td class="state-planned">Planned</td><td>On Care Ledger and Delivery Ledger the ledger runs on the hospital's server and sends each record's hash to a Testied key management service, kept apart from the ledger, which signs it and keeps its own log of every hash it signed<small>This demo signs with a public demo key file.</small></td></tr>
+            <tr><td>Remote signing via Testied-held key service (ward and delivery tracks)</td><td class="state-planned">Planned</td><td>On Care Ledger and Delivery Ledger the ledger runs on the hospital's server and sends each record's hash to a Testied key management service, kept apart from the ledger, which signs it and keeps its own log of every hash it signed<small>This demo signs with a public demo key file.</small></td></tr>
             <tr><td>Delivery-room records</td><td class="state-measured">Measured</td><td>A synthetic emergency caesarean: 27 records sealed in real time with FreeTSA on 9 November 2026, re-checked in your browser<small>14 one-minute CTG segments, a sealed monitoring gap, caesarean decision, consent, 9 anaesthesia-depth EEG readings as sent, delivery. Not yet connected to hospital devices.</small></td></tr>
             <tr><td>CTG waveform files</td><td class="state-planned">Planned</td><td>Sealing the fetal monitor's own export file for each segment, with its hash in the ledger<small>Today each one-minute segment seals its 240 fetal heart rate and contraction samples at 4 Hz, as received.</small></td></tr>
             <tr><td>Correction records</td><td class="state-planned">Planned</td><td>A record format that names the entry it corrects and why<small>Today a correction is added as a new record, and the original stays in the chain.</small></td></tr>
@@ -481,7 +516,7 @@
         <div class="about faq">
           <div>
             <h3>Does a seal prove the chart is true?</h3>
-            <p>No. It proves the entry is unchanged since it was sealed, and when it was sealed. Whether the content was right is still for clinicians and the court to judge; Testied never interprets it.</p>
+            <p>No. Sealing makes a record tamper-evident: it proves the entry is unchanged since it was sealed, and when that digest existed. That supports electronic evidence authentication workflows such as Federal Rules of Evidence 902(13) and 902(14), while legal admissibility and clinical truth remain solely for the court and clinicians to decide; Testied never interprets clinical content.</p>
           </div>
           <div>
             <h3>What if a device was wrong before sealing?</h3>
@@ -501,15 +536,15 @@
           </div>
           <div>
             <h3>Who holds the signing key?</h3>
-            <p>On Care Ledger and Delivery Ledger the ledger runs on the hospital's own server, so the full records never leave the hospital. A planned remote signing service is designed to keep the signing key separate from the ledger and enforce authenticated chain-head progression with its own audit log. Once an outside party such as a guardian or insurer retains an independent checkpoint, even a party holding the signing key cannot silently rewrite records covered by that checkpoint. On Enterprise the key can sit in the hospital's own HSM or cloud KMS, kept apart from the ledger. A verified TSA token proves that a digest existed by the token's issuance time, not when an event occurred. This demo signs with a public demo key file; remote signing is planned.</p>
+            <p>On Care Ledger and Delivery Ledger the ledger runs on the hospital's own server, so the full records never leave the hospital. A planned remote signing service is designed to keep the signing key separate from the ledger and enforce authenticated chain-head progression with its own audit log. Once an outside party such as a guardian or insurer retains an independent checkpoint, even a party holding the signing key cannot silently rewrite records covered by that checkpoint. For large tertiary hospitals (1,000+ beds), the key can sit in the hospital's own HSM or cloud KMS, kept apart from the ledger. A verified TSA token proves that a digest existed by the token's issuance time, not when an event occurred. This demo signs with a public demo key file; remote signing is planned.</p>
           </div>
           <div>
             <h3>What does sealing send outside?</h3>
-            <p>Only hashes. On Care Ledger and Delivery Ledger the ledger runs on the hospital's server, so the records themselves stay there. A time-stamp request carries the record's hash and nothing else, as does a request to Testied's key service for a signature, and a checkpoint is a signed hash of the chain head. “Anyone can verify” means anyone the hospital gives the records to. ISMS-P certification is planned and not yet held.</p>
+            <p>Only hashes in the planned remote-signing architecture, and zero network bytes in offline verification. Under U.S. HIPAA 45 CFR §164.514(c), patient-derived hashes are treated as protected re-identification codes by default unless cleared by institutional governance; Stage-2 dry-lab evaluation therefore uses 100% synthetic non-patient fixtures. Cryptographic integrity verification is strictly separated from medical-record disclosure, which remains governed by hospital HIM and Legal authorization under 45 CFR §164.512 and national law. ISMS-P and SOC 2 certifications are planned and not yet held.</p>
           </div>
           <div>
             <h3>Which time-stamp authority is used?</h3>
-            <p>This demo uses FreeTSA, a free public authority, so anyone can check its tokens. For hospitals, a recognised Korean authority is under review, and more than one authority per record and re-stamping over the years a record must be kept are planned, as the table above shows.</p>
+            <p>The 9 November 2026 ward and delivery samples retain historical FreeTSA tokens verified against the archived FreeTSA root certificate (freetsa.org has been offline since 7 December 2026). Current checkpoints and the 18 December 2026 clinical sandbox bundle (S-20261218-5671) use dual independent RFC 3161 authorities (DigiCert and Certum) plus OpenTimestamps. All browser demos use domain-separated public keys explicitly tagged DEMO-KEY-NOT-FOR-PRODUCTION; hospital production keys belong in a separate KMS or hospital HSM.</p>
           </div>
         </div>
       </div>
@@ -517,59 +552,329 @@
 
     <section class="section" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="pricing-title">Priced per bed and per delivery room.</h2>
-        <p class="intro">Annual contracts. The first ward runs free for 90 days. Prices exclude VAT and were set on 9 November 2026. They cover sealing, verification and, on Care Ledger and Delivery Ledger, Testied's signing-key service; connecting your EMR, nurse call or sensors, and the other items still marked planned above, are scoped and quoted separately.</p>
+        <h2 id="pricing-title">Per-bed at-cost compute sponsorship, zero private dividend.</h2>
+        <p class="intro">Testied takes no private dividend and issues no commercial license bill. Hospitals participate through a per-bed or per-delivery-room compute sponsorship pledge covering only actual AI orchestration cost and actual compute cost. Smaller hospitals (up to 300 beds) substitute a sponsorship request and recommendation letter from a tertiary hospital. Sealed requests draw first from RISCON Labs' self-staked compute pool; when that pool is full, they queue automatically for institutional compute grant requests.</p>
         <div class="plans">
           <article class="plan" aria-labelledby="plan-care">
             <h3 id="plan-care">Care Ledger</h3>
-            <p class="plan-for">Wards and long-term care hospitals</p>
-            <p class="price"><span class="amount">$9</span><span class="per">per bed per month</span></p>
-            <p class="price-local">USD list price outside Korea</p>
+            <p class="plan-for">Wards, long-term care and tertiary hospitals</p>
+            <p class="price"><span class="amount">At cost</span><span class="per">per bed · AI orchestration + compute</span></p>
+            <p class="price-local">Zero private dividend · zero commercial markup (1 bed = 1 compute unit)</p>
             <ul class="ticks yes">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bed-exit, nurse-call, badge and EMR events, sealed as sent<small>Connecting each system is quoted separately.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bed-exit, nurse-call, badge and EMR events, sealed as sent<small>Connecting each hospital system is scoped at actual AI orchestration and compute cost.</small></span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Restraint orders, consent, observations and release under Annex 7</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guardian notifications with message receipts</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledger on your hospital server; signing key held by Testied in a separate key service, kept apart from the ledger<small>Only record hashes go out to be signed. Remote signing is planned; the demo signs with a public demo key file.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Checkpoints handed to outside parties</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guardian notifications with message receipts and outside checkpoints</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledger on your hospital server; signing key kept apart in a separate key service<small>Only record hashes go out to be signed. Remote signing is planned; the demo signs with a public demo key file.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Autonomous closed loop: instant AI reply, Sillok seal, staked-pool draw or FIFO waitlist</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Record bundles for litigation and audits <small>Periodic re-stamping for multi-year archival is planned.</small></span></li>
             </ul>
-            <a class="btn btn-primary" href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">Start a 90-day pilot</a>
+            <a class="btn btn-primary" href="#intake" data-intake-track="ward_pledge">Submit bed-unit pledge</a>
           </article>
           <article class="plan" aria-labelledby="plan-ob">
             <h3 id="plan-ob">Delivery Ledger</h3>
             <p class="plan-for">Labour and delivery rooms and caesarean ORs</p>
-            <p class="price"><span class="amount">$290</span><span class="per">per delivery room per month</span></p>
-            <p class="price-local">USD list price outside Korea</p>
+            <p class="price"><span class="amount">At cost</span><span class="per">per delivery room · AI orchestration + compute</span></p>
+            <p class="price-local">Zero private dividend · zero commercial markup (1 delivery room = 10 units)</p>
             <ul class="ticks yes">
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CTG segments, sealed as they are recorded</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fetal monitoring gaps sealed as their own records</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Decision-to-delivery interval from the systems that recorded it</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disclosure and informed consent, with missing items sealed as gaps</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anaesthesia-depth EEG output, sealed exactly as the device sent it</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledger on your hospital server; signing key held by Testied in a separate key service, kept apart from the ledger<small>Only record hashes go out to be signed. Remote signing is planned; the demo signs with a public demo key file.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledger on your hospital server; signing key kept apart in a separate key service<small>Only record hashes go out to be signed. Remote signing is planned; the demo signs with a public demo key file.</small></span></li>
             </ul>
-            <a class="btn btn-primary" href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">Start a 90-day pilot</a>
+            <a class="btn btn-primary" href="#intake" data-intake-track="delivery_pledge">Submit delivery-room pledge</a>
           </article>
           <article class="plan" aria-labelledby="plan-ent">
-            <h3 id="plan-ent">Enterprise</h3>
-            <p class="plan-for">1,000 beds or more</p>
-            <p class="price"><span class="amount">Quote</span><span class="per">per contract</span></p>
-            <p class="price-local">Priced with you</p>
+            <h3 id="plan-ent">Small Hospitals and Tertiary Referral</h3>
+            <p class="plan-for">Up to 300 beds · backed by a tertiary hospital</p>
+            <p class="price"><span class="amount">Referral</span><span class="per">sponsorship request and recommendation letter</span></p>
+            <p class="price-local">Replaces direct cost pledge · tertiary co-sponsorship or institutional grant</p>
             <ul class="ticks yes">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Signing key in your own HSM or cloud KMS, kept apart from the ledger (planned)</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One time stamp per minute of events, for thousands of beds (planned, not in this demo)</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rules for your country, starting with the United States (planned, not in this demo)</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your EMR, nurse call and sensor vendors (planned, not in this demo)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Smaller hospitals replace direct bed pledges with a sponsorship request and recommendation letter from a tertiary hospital</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tertiary hospitals verify their recommendation via institutional email (DKIM/DMARC) and optional local PDF SHA-256; the PDF stays on hospital systems</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>After Sillok sealing and endorsement collection, units draw automatically from RISCON's self-staked pool or queue for institutional compute grant requests</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tertiary hospitals (1,000+ beds) may also keep signing keys in their own HSM or cloud KMS, use per-minute batch stamping (planned), and co-sponsor regional hospitals</span></li>
             </ul>
-            <a class="btn btn-secondary" href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">Talk to RISCON Labs</a>
+            <a class="btn btn-secondary" href="#intake" data-intake-track="small_hospital_referral">Request tertiary sponsorship</a>
           </article>
         </div>
-        <p class="hero-note">A 200-bed hospital on Care Ledger pays $21,600 a year at $9 per bed per month, excluding VAT.</p>
-        <p class="hero-note">Contracting party: RISCON Co., Ltd. (주식회사 리스콘 · Business Registration No. 578-88-03643 · CEO Yoon Jeong (Claire) Kang · Busan, Republic of Korea). The contract, the data-processing terms and custody of any signing key Testied holds are its responsibility, and checking a record needs no company at all.</p>
+        <p class="hero-note">Sponsorship policy set on 9 December 2026: zero private dividend, zero commercial billing. Only actual AI orchestration cost and actual compute cost are settled against usage receipts; hospitals that draw from RISCON's self-staked compute pool or an approved institutional compute grant pay only the unsubsidised remainder, if any.</p>
+        <p class="hero-note">Contracting party: RISCON Co., Ltd. (주식회사 리스콘 · Business Registration No. 578-88-03643 · CEO Yoon Jeong (Claire) Kang · Busan, Republic of Korea). The sponsorship agreement, data-processing terms and custody of any signing key Testied holds are its responsibility, and checking a record needs no company at all.</p>
       </div>
     </section>
 
-    <section class="section section-soft" id="about" aria-labelledby="about-title">
+    <section class="section section-soft" id="intake" aria-labelledby="intake-title">
+      <div class="wrap">
+        <h2 id="intake-title">Autonomous sponsorship and endorsement closed loop.</h2>
+        <p class="intro">Every request runs end to end without manual mediation: intake, automated AI reply, PII-free SHA-256 sealing in Sillok, pledge convergence or tertiary recommendation collection, immediate draw from RISCON's self-staked compute pool when available, and automated institutional compute grant requests when the pool is full. The founder audits only the hash-chained ledger and Sillok receipts.</p>
+
+        <ol class="loop-rail" aria-label="Closed-loop workflow">
+          <li><span class="loop-step-num">Step 01</span><span class="loop-step-title">Intake &amp; AI reply</span><span class="loop-step-desc">Institutional email pledge or small-hospital referral</span></li>
+          <li><span class="loop-step-num">Step 02</span><span class="loop-step-title">DKIM/DMARC verify</span><span class="loop-step-desc">72h single-use email challenge &amp; 2-tier domain gate</span></li>
+          <li><span class="loop-step-num">Step 03</span><span class="loop-step-title">Sillok sealing</span><span class="loop-step-desc">Immutable PII-free SHA-256 manifest with RFC 3161 proof</span></li>
+          <li><span class="loop-step-num">Step 04</span><span class="loop-step-title">Pledge or letter</span><span class="loop-step-desc">Tier A verified pledge or tertiary endorsement converges</span></li>
+          <li><span class="loop-step-num">Step 05</span><span class="loop-step-title">Staked pool gate</span><span class="loop-step-desc">Safe-cap auto draw if pool fits; else strict FIFO waitlist</span></li>
+          <li><span class="loop-step-num">Step 06</span><span class="loop-step-title">Compute grant request</span><span class="loop-step-desc">Sealed waitlist demand bundled for compute institutions</span></li>
+        </ol>
+
+        <div class="pool-bar" id="intake-pool-bar" aria-live="polite">
+          <div class="pool-bar-grid">
+            <div class="pool-metric">
+              <span class="pool-metric-label">Self-staked available / total</span>
+              <span class="pool-metric-val" id="pool-val-available">—</span>
+            </div>
+            <div class="pool-metric">
+              <span class="pool-metric-label">Allocated units</span>
+              <span class="pool-metric-val" id="pool-val-allocated">—</span>
+            </div>
+            <div class="pool-metric">
+              <span class="pool-metric-label">FIFO waitlist</span>
+              <span class="pool-metric-val" id="pool-val-waitlist">—</span>
+            </div>
+            <div class="pool-metric">
+              <span class="pool-metric-label">Sillok-sealed cases</span>
+              <span class="pool-metric-val" id="pool-val-sealed">—</span>
+            </div>
+            <div class="pool-metric">
+              <span class="pool-metric-label">Grant batches queued / sent</span>
+              <span class="pool-metric-val" id="pool-val-grants">—</span>
+            </div>
+          </div>
+          <p class="pool-bar-note" id="intake-pool-note">Checking self-staked compute pool telemetry…</p>
+        </div>
+
+        <div class="intake-card">
+          <div class="intake-tabs" role="tablist" aria-label="Sponsorship desk modes">
+            <button type="button" class="intake-tab is-active" id="tab-pledge" role="tab" aria-selected="true" aria-controls="panel-pledge" data-intake-tab="pledge">At-cost pledge</button>
+            <button type="button" class="intake-tab" id="tab-small" role="tab" aria-selected="false" aria-controls="panel-small" data-intake-tab="small">Small hospital request</button>
+            <button type="button" class="intake-tab" id="tab-endorse" role="tab" aria-selected="false" aria-controls="panel-endorse" data-intake-tab="endorse">Tertiary endorsement</button>
+            <button type="button" class="intake-tab" id="tab-status" role="tab" aria-selected="false" aria-controls="panel-status" data-intake-tab="status">Track status</button>
+          </div>
+
+          <div class="intake-panel" id="panel-pledge" role="tabpanel" aria-labelledby="tab-pledge" data-intake-panel="pledge">
+            <p class="intake-panel-lead">For wards, delivery units and tertiary hospitals pledging actual AI orchestration and compute costs per bed or delivery room (zero private dividend).</p>
+            <form id="intake-pledge-form" novalidate>
+              <div class="intake-grid">
+                <div class="intake-field">
+                  <label for="pledge-track">Sponsorship track</label>
+                  <select id="pledge-track" name="track">
+                    <option value="ward_pledge">Care Ledger — per bed at cost</option>
+                    <option value="delivery_pledge">Delivery Ledger — per delivery room at cost</option>
+                    <option value="tertiary_sponsor">Tertiary hospital — direct pledge + regional co-sponsorship</option>
+                  </select>
+                </div>
+                <div class="intake-field">
+                  <label for="pledge-tier">Hospital classification</label>
+                  <select id="pledge-tier" name="hospital_tier">
+                    <option value="tertiary">Tertiary hospital</option>
+                    <option value="general">General hospital</option>
+                    <option value="ltc">Long-term care hospital</option>
+                    <option value="clinic">Specialty or obstetric hospital</option>
+                  </select>
+                </div>
+                <div class="intake-field">
+                  <label for="pledge-hospital">Hospital name</label>
+                  <input type="text" id="pledge-hospital" name="hospital_name" required maxlength="140" placeholder="Example University Medical Center">
+                </div>
+                <div class="intake-field">
+                  <label for="pledge-country">Country (ISO-2)</label>
+                  <input type="text" id="pledge-country" name="country_code" value="KR" maxlength="2" required>
+                </div>
+                <div class="intake-field">
+                  <label for="pledge-beds">Beds covered</label>
+                  <input type="number" id="pledge-beds" name="bed_count" min="0" max="20000" value="120" required>
+                  <small>1 bed = 1 compute unit</small>
+                </div>
+                <div class="intake-field">
+                  <label for="pledge-rooms">Delivery rooms covered</label>
+                  <input type="number" id="pledge-rooms" name="delivery_room_count" min="0" max="500" value="0">
+                  <small>1 delivery room = 10 compute units</small>
+                </div>
+                <div class="intake-field">
+                  <label for="pledge-dept">Department</label>
+                  <input type="text" id="pledge-dept" name="contact_department" required maxlength="100" placeholder="Quality &amp; Patient Safety / Legal">
+                </div>
+                <div class="intake-field">
+                  <label for="pledge-contact">Contact person</label>
+                  <input type="text" id="pledge-contact" name="contact_name" required maxlength="80">
+                </div>
+                <div class="intake-field is-full">
+                  <label for="pledge-email">Hospital email</label>
+                  <input type="email" id="pledge-email" name="contact_email" required maxlength="200" placeholder="qi-office@hospital.org">
+                  <small>Never exported to Sillok or public institutional grant packets.</small>
+                </div>
+                <div class="intake-field is-full">
+                  <label for="pledge-notes">Deployment notes (optional)</label>
+                  <textarea id="pledge-notes" name="notes" maxlength="1000" placeholder="Target wards, EMR vendor, on-premise server or KMS constraints"></textarea>
+                </div>
+              </div>
+              <input type="text" id="pledge-hp" name="website_url" class="intake-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="intake-calc" id="pledge-calc-out" role="status"></p>
+              <label class="intake-check">
+                <input type="checkbox" id="pledge-ack" required>
+                <span>I confirm this is a per-bed at-cost compute sponsorship pledge (AI orchestration actual cost + compute actual cost, zero private dividend, zero commercial billing) and that PII-free hashes are sealed in Sillok after institutional email verification.</span>
+              </label>
+              <label class="intake-check">
+                <input type="checkbox" id="pledge-privacy-ack" required>
+                <span>Privacy notice (PIPA): RISCON Co., Ltd. collects department, contact name, official hospital email and deployment notes solely for sponsorship verification and allocation, retains them until withdrawal or completion (max 3 years), never exports personal data to Sillok or compute grant packets, and lets you withdraw and erase personal data immediately via the Status tab.</span>
+              </label>
+              <div class="intake-actions">
+                <button type="submit" class="btn btn-primary" id="pledge-submit-btn">Submit sponsorship pledge</button>
+              </div>
+            </form>
+            <div class="intake-result" id="pledge-result" role="status" tabindex="-1" hidden></div>
+          </div>
+
+          <div class="intake-panel" id="panel-small" role="tabpanel" aria-labelledby="tab-small" data-intake-panel="small" hidden>
+            <p class="intake-panel-lead">For smaller hospitals (up to 300 beds) replacing a direct compute pledge with a sponsorship request and recommendation letter from a tertiary hospital.</p>
+            <form id="intake-small-form" novalidate>
+              <div class="intake-grid">
+                <div class="intake-field">
+                  <label for="small-hospital">Hospital name</label>
+                  <input type="text" id="small-hospital" name="hospital_name" required maxlength="140" placeholder="Regional Community Hospital">
+                </div>
+                <div class="intake-field">
+                  <label for="small-tier">Hospital classification</label>
+                  <select id="small-tier" name="hospital_tier">
+                    <option value="small_hospital">Small regional hospital</option>
+                    <option value="ltc">Long-term care hospital</option>
+                    <option value="clinic">Obstetric or specialty clinic</option>
+                  </select>
+                </div>
+                <div class="intake-field">
+                  <label for="small-beds">Beds covered (max 300)</label>
+                  <input type="number" id="small-beds" name="bed_count" min="1" max="300" value="60" required>
+                </div>
+                <div class="intake-field">
+                  <label for="small-rooms">Delivery rooms covered</label>
+                  <input type="number" id="small-rooms" name="delivery_room_count" min="0" max="50" value="0">
+                </div>
+                <div class="intake-field is-full">
+                  <label for="small-tertiary">Target tertiary hospital for sponsorship and recommendation</label>
+                  <input type="text" id="small-tertiary" name="target_tertiary_hospital" required maxlength="140" placeholder="Regional Tertiary Referral University Hospital">
+                </div>
+                <div class="intake-field">
+                  <label for="small-country">Country (ISO-2)</label>
+                  <input type="text" id="small-country" name="country_code" value="KR" maxlength="2" required>
+                </div>
+                <div class="intake-field">
+                  <label for="small-dept">Department</label>
+                  <input type="text" id="small-dept" name="contact_department" required maxlength="100" placeholder="Nursing / Medical Records">
+                </div>
+                <div class="intake-field">
+                  <label for="small-contact">Contact person</label>
+                  <input type="text" id="small-contact" name="contact_name" required maxlength="80">
+                </div>
+                <div class="intake-field">
+                  <label for="small-email">Hospital email</label>
+                  <input type="email" id="small-email" name="contact_email" required maxlength="200" placeholder="admin@smallhospital.org">
+                </div>
+                <div class="intake-field is-full">
+                  <label for="small-notes">Clinical context and request summary (optional)</label>
+                  <textarea id="small-notes" name="notes" maxlength="1000" placeholder="Fall, restraint or delivery documentation needs"></textarea>
+                </div>
+              </div>
+              <input type="text" id="small-hp" name="website_url" class="intake-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="intake-calc" id="small-calc-out" role="status"></p>
+              <label class="intake-check">
+                <input type="checkbox" id="small-ack" required>
+                <span>I confirm that a DKIM/DMARC-verified tertiary-hospital sponsorship request and recommendation letter substitutes for a direct bed-unit cost pledge, and that PII-free hashes are sealed in Sillok.</span>
+              </label>
+              <label class="intake-check">
+                <input type="checkbox" id="small-privacy-ack" required>
+                <span>Privacy notice (PIPA): RISCON Co., Ltd. collects department, contact name, official hospital email and clinical context solely for referral verification and compute allocation, retains them until withdrawal or completion (max 3 years), never exports personal data to Sillok or compute grant packets, and lets you withdraw and erase personal data immediately via the Status tab.</span>
+              </label>
+              <div class="intake-actions">
+                <button type="submit" class="btn btn-primary" id="small-submit-btn">Generate referral and DKIM challenge</button>
+              </div>
+            </form>
+            <div class="intake-result" id="small-result" role="status" tabindex="-1" hidden></div>
+          </div>
+
+          <div class="intake-panel" id="panel-endorse" role="tabpanel" aria-labelledby="tab-endorse" data-intake-panel="endorse" hidden>
+            <p class="intake-panel-lead">For tertiary-hospital quality, medical-affairs or executive staff pre-registering a recommendation letter and optional local PDF SHA-256. The PDF stays on your device. Endorsement verification completes only after a DKIM/DMARC-signed confirmation email is sent from your official hospital domain.</p>
+            <form id="intake-endorse-form" novalidate>
+              <div class="intake-grid">
+                <div class="intake-field">
+                  <label for="endorse-case-id">Referred case ID</label>
+                  <input type="text" id="endorse-case-id" name="case_id" required maxlength="40" placeholder="TST-20261209-XXXXXXXX">
+                </div>
+                <div class="intake-field">
+                  <label for="endorse-challenge">72h single-use verification challenge</label>
+                  <input type="text" id="endorse-challenge" name="challenge_nonce" required maxlength="128">
+                </div>
+                <div class="intake-field">
+                  <label for="endorse-hospital">Endorsing tertiary hospital</label>
+                  <input type="text" id="endorse-hospital" name="tertiary_hospital_name" required maxlength="140">
+                </div>
+                <div class="intake-field">
+                  <label for="endorse-dept">Endorsing department</label>
+                  <input type="text" id="endorse-dept" name="endorser_department" required maxlength="100" placeholder="Office of Medical Affairs / QI">
+                </div>
+                <div class="intake-field">
+                  <label for="endorse-role">Title / role</label>
+                  <input type="text" id="endorse-role" name="endorser_role" required maxlength="80" placeholder="Director of Patient Safety">
+                </div>
+                <div class="intake-field">
+                  <label for="endorse-name">Endorser name</label>
+                  <input type="text" id="endorse-name" name="endorser_name" required maxlength="80">
+                </div>
+                <div class="intake-field is-full">
+                  <label for="endorse-email">Official hospital email</label>
+                  <input type="email" id="endorse-email" name="endorser_email" required maxlength="200">
+                </div>
+                <div class="intake-field is-full">
+                  <label for="endorse-text">Recommendation statement (min 20 characters)</label>
+                  <textarea id="endorse-text" name="recommendation_text" required maxlength="2000" placeholder="Confirm clinical referral relationship and recommend Testied cost-only compute sponsorship for the regional hospital"></textarea>
+                </div>
+                <div class="intake-field is-full">
+                  <label for="endorse-letter-file">Optional signed PDF recommendation letter (hashed locally)</label>
+                  <input type="file" id="endorse-letter-file" accept=".pdf,application/pdf">
+                  <input type="hidden" id="endorse-letter-sha256" name="letter_file_sha256">
+                  <small id="endorse-file-status">SHA-256 is computed in this browser; the PDF stays on your device.</small>
+                </div>
+              </div>
+              <label class="intake-check">
+                <input type="checkbox" id="endorse-cosponsor">
+                <span>Our tertiary hospital also offers to co-sponsor actual compute units for this referred hospital.</span>
+              </label>
+              <div class="intake-field" id="endorse-cosponsor-units-wrap" hidden>
+                <label for="endorse-cosponsor-units">Co-sponsored compute units</label>
+                <input type="number" id="endorse-cosponsor-units" min="1" max="25000" value="60">
+              </div>
+              <input type="text" id="endorse-hp" name="website_url" class="intake-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="intake-actions">
+                <button type="submit" class="btn btn-primary" id="endorse-submit-btn">Pre-register draft &amp; get DKIM email template</button>
+              </div>
+            </form>
+            <div class="intake-result" id="endorse-result" role="status" tabindex="-1" hidden></div>
+          </div>
+
+          <div class="intake-panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" data-intake-panel="status" hidden>
+            <p class="intake-panel-lead">Inspect every closed-loop stage — automated AI reply, Sillok receipt ID, endorsement binding, self-staked pool draw or FIFO waitlist position, institutional compute grant batch, and hash-chained audit events.</p>
+            <form id="intake-status-form" novalidate>
+              <div class="intake-grid">
+                <div class="intake-field">
+                  <label for="status-case-id">Case ID</label>
+                  <input type="text" id="status-case-id" name="case_id" required maxlength="40" placeholder="TST-20261209-XXXXXXXX">
+                </div>
+                <div class="intake-field">
+                  <label for="status-token">Status token</label>
+                  <input type="text" id="status-token" name="token" required maxlength="128">
+                </div>
+              </div>
+              <div class="intake-actions">
+                <button type="submit" class="btn btn-primary" id="status-submit-btn">Inspect closed-loop status</button>
+              </div>
+            </form>
+            <div class="intake-result" id="status-result" role="status" tabindex="-1" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <h2 id="about-title">About Testied</h2>
         <div class="about">
@@ -598,15 +903,16 @@
         <p>The sample ledger contains the records, their signatures and the time-stamp tokens. For an independent check, use a trusted signing public key and the time-stamping authority’s root certificate.</p>
         <div class="hero-actions">
           <a class="btn btn-on-dark" href="/data/sample-ledger.json" download="testied-sample-ledger.json">Download the sample ledger</a>
-          <a class="btn btn-ghost-dark" href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">Talk to RISCON Labs about a pilot</a>
+          <a class="btn btn-ghost-dark" href="#intake" data-intake-track="ward_pledge">Open sponsorship intake desk</a>
         </div>
         <details id="offline-verification">
           <summary>How to verify it without this website</summary>
           <p>Download the verifier to check the ledger independently, or follow the steps by hand.</p>
           <ol>
             <li>Download <a href="/verify/testied_verify.py" download>testied_verify.py</a> (SHA-256 <code class="wrap-anywhere">224bcb7dbb6b888657dda078fd22aaab7b5e7b69a7d76a208e920aef27af0a86</code>) and FreeTSA's root certificate from <a href="https://freetsa.org/files/cacert.pem" target="_blank" rel="noopener noreferrer">freetsa.org</a> (SHA-256 fingerprint <code class="wrap-anywhere">A6:37:9E:7C:EC:C0:5F:AA:3C:BF:07:60:13:D7:45:E3:27:BB:BA:A3:8C:0B:9A:F2:24:69:D4:70:1D:18:AA:BC</code>). It needs Python, the <code>cryptography</code> package and <code>openssl</code>.</li>
-            <li>Run <code class="wrap-anywhere">python3 testied_verify.py testied-sample-ledger.json --key 8245cf25328591adac95b7cdda76e7d856eada030dab2e9883e3c6e285c34b41 --tsa-ca cacert.pem</code>. The key is passed on the command line; the script never trusts the key written in the file. Key fingerprint: <code class="wrap-anywhere">00793eba869f8b5941c3e39582419b53ddc98fa42ea99628cf13bd28b647e844</code>.</li>
+            <li>Run <code class="wrap-anywhere">python3 testied_verify.py testied-sample-ledger.json --key 8245cf25328591adac95b7cdda76e7d856eada030dab2e9883e3c6e285c34b41 --tsa-ca cacert.pem</code>. The key is passed on the command line (scope: <code>DEMO-KEY-NOT-FOR-PRODUCTION</code>); the script never trusts the key written in the file. Key fingerprint: <code class="wrap-anywhere">00793eba869f8b5941c3e39582419b53ddc98fa42ea99628cf13bd28b647e844</code>.</li>
             <li>By hand: for each record, write the header fields <code>event_time_ms, prev_hash, record_type, recorded_time_ms, seq, signer_pubkey_hex, stream_id, subject_id</code> as JSON with sorted keys and no spaces. SHA-256 of <code>RISCON-EVIDENCE-V3</code>, a newline, that header, a newline and <code>payload_json</code> must equal <code>record_hash</code>; <code>prev_hash</code> must equal the hash before it; <code>signature_hex</code> must verify over that hash with Ed25519 and the key above; and <code>openssl ts -verify -digest &lt;record_hash&gt; -token_in -in record.tst -CAfile cacert.pem</code> must say OK for the record's <code>tsa_token_b64</code> saved as a file.</li>
+            <li>For extension-free, zero-token RFC 6962 Merkle inclusion and consistency checks anchored with dual RFC 3161 authorities (DigiCert and Certum, receipt <code>S-20261218-5671</code>), open the <a href="/verifier/">Offline Clinical Evidence Verifier</a> or download <a href="/data/clinical-sandbox-checkpoint.json" download>clinical-sandbox-checkpoint.json</a>.</li>
           </ol>
           <p>If you already hold a separate signed checkpoint, add <code>--checkpoint checkpoint.json</code>. The verifier reports how far that copy anchors the ledger. An incomplete check is reported separately from a failed check.</p>
         </details>
@@ -617,7 +923,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 Testied · SIMUL edition 22 · built by simul.risconlabs.com · sample data is synthetic</span>
-      <span><a href="/" hreflang="en" lang="en">EN</a> / <a href="/ko/" hreflang="ko" lang="ko">KR</a> · <a href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">RISCON Labs</a></span>
+      <span data-notr><a href="/" hreflang="en" lang="en">EN</a> / <a href="/fr/" hreflang="fr" lang="fr">FR</a> / <a href="/es/" hreflang="es" lang="es">ES</a> / <a href="/de/" hreflang="de" lang="de">DE</a> / <a href="/ko/" hreflang="ko" lang="ko">KO</a> / <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">ZH</a> / <a href="/ja/" hreflang="ja" lang="ja">JA</a> · <a href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">RISCON Labs</a></span>
     </div>
   </footer>
 
@@ -683,7 +989,7 @@
 }
   </script>
   <script type="application/json" id="tw-trust">
-  {"keyHex": "8245cf25328591adac95b7cdda76e7d856eada030dab2e9883e3c6e285c34b41", "fingerprint": "00793eba869f8b5941c3e39582419b53ddc98fa42ea99628cf13bd28b647e844"}
+  {"keyHex": "8245cf25328591adac95b7cdda76e7d856eada030dab2e9883e3c6e285c34b41", "fingerprint": "00793eba869f8b5941c3e39582419b53ddc98fa42ea99628cf13bd28b647e844", "keyScope": "DEMO-KEY-NOT-FOR-PRODUCTION", "domainSeparation": "RISCON-EVIDENCE-V3-PUBLIC-DEMO"}
   </script>
   <script type="application/json" id="ob-strings">
 {
@@ -909,7 +1215,64 @@
  }
 }
   </script>
+  <script type="application/json" id="intake-strings">
+{
+  "poolOffline": "Live staked-pool telemetry activates once the D1 ledger is provisioned for this origin.",
+  "poolBreakerOpen": "Founder audit circuit breaker is open: automatic allocations and institutional dispatches are paused for inspection.",
+  "poolLiveNote": "Live self-staked compute pool telemetry · hash-chained audit ledger: {events} events (head {head}…).",
+  "calcPoolUnknown": "Pool availability will be checked on submission.",
+  "calcPoolFits": "Fits current self-staked pool ({avail} units available) within safety caps after DKIM/DMARC verification and Sillok sealing.",
+  "calcPoolWaitlist": "Exceeds single-case auto cap or spendable self-staked pool ({avail} units available): queues FIFO for institutional compute grant requests after verification and Sillok sealing.",
+  "calcSummary": "Estimated scope: {units} compute units · reference monthly at-cost estimate {total} (AI orchestration {ai} + compute {compute}, zero private dividend). {hint}",
+  "smallCalcSummary": "Requested scope: {units} compute units — direct cost pledge replaced by DKIM/DMARC-verified tertiary-hospital sponsorship request and recommendation letter.",
+  "copied": "Copied",
+  "aiReplyHeading": "Automated AI desk reply",
+  "pledgeSubmittedTitle": "Sponsorship pledge received · {id}",
+  "smallSubmittedTitle": "Referral request received · {id}",
+  "endorseDraftTitle": "Draft saved — send DKIM/DMARC email to verify · {id}",
+  "submitFailedTitle": "Submission could not be completed",
+  "statusNotFoundTitle": "Status lookup failed",
+  "networkError": "Could not reach the intake API from this browser.",
+  "fieldCaseId": "Case ID",
+  "fieldStatusToken": "Status token (save once)",
+  "fieldDomainTier": "Domain trust tier",
+  "fieldUnits": "Compute units",
+  "fieldCommitment": "Sillok commitment SHA-256",
+  "fieldAiMode": "AI responder",
+  "fieldEmailVerifyTarget": "DKIM/DMARC verification mailbox",
+  "fieldEmailVerifyBody": "Required signed email body",
+  "fieldEndorseVerifyTarget": "Tertiary DKIM/DMARC mailbox",
+  "fieldEndorseChallenge": "Tertiary signed email template",
+  "fieldEndorseLink": "Tertiary pre-hash link (fragment only)",
+  "fieldDraftId": "Pre-registered draft ID",
+  "fieldLetterHash": "Letter PDF SHA-256",
+  "fieldCurrentStatus": "Closed-loop status",
+  "fieldSillokReceipt": "Sillok receipt",
+  "fieldWaitlistPos": "FIFO waitlist position",
+  "fieldEndorseSummary": "Tertiary endorsement",
+  "fieldGrantBatch": "Institutional compute grant batch",
+  "fieldError": "Detail",
+  "pendingSeal": "Pending next Sillok batch seal",
+  "copyTokenBtn": "Copy status token",
+  "copyVerifyTemplateBtn": "Copy email challenge template",
+  "copyEndorseLinkBtn": "Copy tertiary fragment link",
+  "openStatusBtn": "Inspect closed-loop status",
+  "downloadBundleBtn": "Download audit JSON bundle",
+  "withdrawBtn": "Withdraw & erase personal data",
+  "withdrawConfirmBtn": "Confirm withdrawal & PII erasure",
+  "fileHashedNote": "Local SHA-256 computed for {name}: {sha}… (file kept on your device).",
+  "fileHashFailed": "Could not compute SHA-256 for the selected file.",
+  "sealSillokWalletBtn": "Save copy in Sillok Wallet",
+  "sealSillokOfflineBtn": "Save PII-free Sillok copy JSON",
+  "sealSillokPending": "Requesting approval in Sillok Wallet and verifying server gate head…",
+  "sealSillokDone": "Sealed in Sillok PQC vault ({id}) · Server seq #{seq} verified · Attestation {att}…",
+  "sealSillokCancelled": "Sealing request was cancelled in Sillok Wallet.",
+  "sealSillokFailed": "Could not seal copy in Sillok Wallet: {reason}",
+  "sealSillokSavedOffline": "Saved PII-free SILLOK-GATE-BUNDLE-V1 JSON. Install or update Sillok Wallet (wallet.vericullx.com) for in-browser PQC vault sealing."
+}
+  </script>
   <script type="module" src="/scripts/room-dialog.js"></script>
+  <script type="module" src="/scripts/intake.js"></script>
 
 </body>
 </html>
