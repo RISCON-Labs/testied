@@ -1,6 +1,6 @@
 {
   "lang": "fr",
-  "count": 672,
+  "count": 679,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied — registre de preuves scellées pour dossiers médicaux",
     "Testied seals the medical records of a fall, a restraint or a delivery as they are made, so anyone can later prove the record was never altered.": "Testied scelle les dossiers médicaux d'une chute, d'une contention ou d'un accouchement au fur et à mesure de leur rédaction, afin que chacun puisse prouver ultérieurement que le dossier n'a jamais été altéré.",
@@ -673,6 +673,13 @@
     "), open the": "), ouvrez le",
     "Offline Clinical Evidence Verifier": "Vérificateur clinique de preuves hors ligne",
     "or download": "ou téléchargez",
-    "clinical-sandbox-checkpoint.json": "clinical-sandbox-checkpoint.json"
+    "clinical-sandbox-checkpoint.json": "clinical-sandbox-checkpoint.json",
+    "External dry-lab research evaluation (Stage 1 and Stage 2):": "Évaluation de recherche dry-lab externe (étapes 1 et 2) :",
+    "International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Open the": "Les chercheurs nationaux et internationaux évaluant le protocole mathématique ou les lots synthétiques hors ligne ne soumettent pas ce formulaire hospitalier (zéro donnée personnelle collectée, aucun frais, zéro garde de PHI). Ouvrez le",
+    "Offline Clinical Verifier": "Vérificateur clinique hors ligne",
+    "or correspond asynchronously in writing via the": "ou échangez par écrit de manière asynchrone via la",
+    "GALENOS Partner Charter": "Charte des partenaires GALENOS",
+    ", or download": ", ou téléchargez",
+    "and run": "et exécutez"
   }
 }

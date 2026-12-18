@@ -345,3 +345,41 @@ class OfflineVerifierTest(unittest.TestCase):
         status, output = self.run_check(self.ward, checkpoint=cctv["checkpoint"])
         self.assertEqual(status, 1)
         self.assertIn("external checkpoint at seq 4: the signed head hash does not match", output)
+
+    def test_clinical_sandbox_bundle_verifies_rfc6962_and_ed25519(self):
+        sandbox = json.loads((PUBLIC / "clinical-sandbox-checkpoint.json").read_text(encoding="utf-8"))
+        sandbox_key = sandbox["root_statement"]["signing_key"]["public_key_hex"]
+        status, output = self.run_check(sandbox, key=sandbox_key)
+        self.assertEqual(status, 0, output)
+        self.assertIn("sandbox events checked: 8, tree_size 4->8", output)
+        self.assertIn("S-20261218-5671", output)
+        self.assertIn("RESULT  valid · RFC 6962 Merkle inclusion, 4->8 consistency and Ed25519 checkpoints verified", output)
+
+    def test_clinical_sandbox_detects_single_field_ecg_tamper(self):
+        sandbox = json.loads((PUBLIC / "clinical-sandbox-checkpoint.json").read_text(encoding="utf-8"))
+        sandbox_key = sandbox["root_statement"]["signing_key"]["public_key_hex"]
+        tampered = deepcopy(sandbox)
+        tampered["events"][4]["verdict"] = "PASS"
+        status, output = self.run_check(tampered, key=sandbox_key)
+        self.assertEqual(status, 1, output)
+        self.assertIn("seq 5: content does not match stored RFC 6962 leaf_hash", output)
+        self.assertIn("seq 5: RFC 6962 Merkle inclusion path does not resolve to checkpoint_8 root", output)
+        self.assertEqual(output.splitlines()[-1], "RESULT  NOT valid")
+
+    def test_clinical_sandbox_detects_split_view_rollback_and_wrong_key(self):
+        sandbox = json.loads((PUBLIC / "clinical-sandbox-checkpoint.json").read_text(encoding="utf-8"))
+        sandbox_key = sandbox["root_statement"]["signing_key"]["public_key_hex"]
+        # Wrong key must fail even when internal signatures match embedded key
+        status_wrong, out_wrong = self.run_check(sandbox, key=DEMO_KEY)
+        self.assertEqual(status_wrong, 1, out_wrong)
+        self.assertIn("signed by a key other than the --key you gave", out_wrong)
+
+        # Split-view rollback on checkpoint_4 must fail consistency + Ed25519 + root statement hash
+        rolled = deepcopy(sandbox)
+        rolled["root_statement"]["checkpoint_4"]["body"]["root_hash"] = "f" * 64
+        status_roll, out_roll = self.run_check(rolled, key=sandbox_key)
+        self.assertEqual(status_roll, 1, out_roll)
+        self.assertIn("checkpoint_4: Ed25519 signature does not verify", out_roll)
+        self.assertIn("consistency_proof_4_to_8: RFC 6962 append-only consistency proof failed", out_roll)
+        self.assertEqual(out_roll.splitlines()[-1], "RESULT  NOT valid")
+

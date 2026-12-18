@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="/zh/">
   <link rel="alternate" hreflang="ja" href="/ja/">
   <link rel="alternate" hreflang="x-default" href="/">
-  <link rel="preload" href="/fonts/pretendard-ko-dfc8a55dbf.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pretendard-ko-a1b642100f.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
@@ -608,6 +608,9 @@
       <div class="wrap">
         <h2 id="intake-title">무개입 후원약정 · 추천서 자동화 폐루프.</h2>
         <p class="intro">접수부터 AI 자동 답변, 개인정보 제외 해시의 실록(Sillok) 봉인, 후원약정 수렴 및 상급병원 추천서 수집, 자체 스테이크 컴퓨팅 풀 지급·대기 판정, 컴퓨팅 기관 지원 요청 패킷 발행까지 사람 개입 없이 자동으로 돌아갑니다. 설립자는 해시 체인 원장과 실록 영수증만 감사합니다.</p>
+        <div class="intake-drylab-callout" id="intake-drylab-note">
+          <strong>외부 연구기관 드라이랩 프로토콜 검증 안내(1단계 및 2단계):</strong> 알고리즘·암호학 규격이나 합성 번들을 검토하는 국내외 연구진은 아래 병원 병상 후원약정 폼을 작성하실 필요가 없습니다(개인정보 수집 0건, 비용 없음, 의무기록 수탁 0건). <a href="/ko/verifier/">오프라인 임상 검증기</a>를 바로 열거나 <a href="https://galenos.risconlabs.com/kr/partner-charter/" target="_blank" rel="noopener noreferrer">GALENOS 파트너 헌장</a>의 비동기 서면 절차로 교신해 주십시오.
+        </div>
 
         <ol class="loop-rail" aria-label="자동화 폐루프 단계">
           <li><span class="loop-step-num">01 접수·답변</span><span class="loop-step-title">기관 접수 · AI 회신</span><span class="loop-step-desc">병원 공식 이메일 약정 또는 소규모 병원 추천 요청</span></li>
@@ -909,10 +912,10 @@
           <summary>이 사이트 없이 검증하는 방법</summary>
           <p>독립 검증 도구를 내려받아 원장을 확인하거나 아래 절차를 직접 따라 <span class="ko-keep">할 수 있습니다.</span></p>
           <ol>
-            <li><a href="/verify/testied_verify.py" download>testied_verify.py</a>(SHA-256 <code class="wrap-anywhere">224bcb7dbb6b888657dda078fd22aaab7b5e7b69a7d76a208e920aef27af0a86</code>)와 <a href="https://freetsa.org/files/cacert.pem" target="_blank" rel="noopener noreferrer">freetsa.org</a>의 FreeTSA 루트 인증서(SHA-256 지문 <code class="wrap-anywhere">A6:37:9E:7C:EC:C0:5F:AA:3C:BF:07:60:13:D7:45:E3:27:BB:BA:A3:8C:0B:9A:F2:24:69:D4:70:1D:18:AA:BC</code>)를 내려받습니다. Python, <code>cryptography</code> 패키지, <code>openssl</code>이 필요합니다.</li>
+            <li><a href="/verify/testied_verify.py" download>testied_verify.py</a>(SHA-256 <code class="wrap-anywhere">8a483f019553c21a5214dd7a4f1145c49b690e15b2467255d29a80120c5ac8ed</code>)와 <a href="https://freetsa.org/files/cacert.pem" target="_blank" rel="noopener noreferrer">freetsa.org</a>의 FreeTSA 루트 인증서(SHA-256 지문 <code class="wrap-anywhere">A6:37:9E:7C:EC:C0:5F:AA:3C:BF:07:60:13:D7:45:E3:27:BB:BA:A3:8C:0B:9A:F2:24:69:D4:70:1D:18:AA:BC</code>)를 내려받습니다. Python, <code>cryptography</code> 패키지, <code>openssl</code>이 필요합니다.</li>
             <li><code class="wrap-anywhere">python3 testied_verify.py testied-sample-ledger.json --key 8245cf25328591adac95b7cdda76e7d856eada030dab2e9883e3c6e285c34b41 --tsa-ca cacert.pem</code>을 실행합니다. 공개키는 명령줄로 넘기며(범위: <code>DEMO-KEY-NOT-FOR-PRODUCTION</code>), 파일 안에 적힌 키는 믿지 않습니다. 공개키 지문: <code class="wrap-anywhere">00793eba869f8b5941c3e39582419b53ddc98fa42ea99628cf13bd28b647e844</code>.</li>
             <li>직접 확인: 기록마다 헤더 필드 <code>event_time_ms, prev_hash, record_type, recorded_time_ms, seq, signer_pubkey_hex, stream_id, subject_id</code>를 키를 정렬하고 공백을 없앤 JSON으로 씁니다. <code>RISCON-EVIDENCE-V3</code>, 줄바꿈, 헤더, 줄바꿈, <code>payload_json</code>을 이은 문자열의 SHA-256이 <code>record_hash</code>와 같아야 하고, <code>prev_hash</code>는 바로 앞 기록의 해시와 같아야 합니다. <code>signature_hex</code>는 위 공개키로 Ed25519 검증을 통과해야 하며, 기록의 <code>tsa_token_b64</code>를 파일로 저장해 <code>openssl ts -verify -digest &lt;record_hash&gt; -token_in -in record.tst -CAfile cacert.pem</code>을 실행하면 OK가 나와야 합니다.</li>
-            <li>확장프로그램과 가상자산 토큰이 전혀 없는 RFC 6962 머클 포함·일관성 증명 및 DigiCert·Certum 이중 시점확인(영수증 <code>S-20261218-5671</code>) 검증은 <a href="/ko/verifier/">오프라인 임상 증거 검증기</a>를 열거나 <a href="/data/clinical-sandbox-checkpoint.json" download>clinical-sandbox-checkpoint.json</a>을 내려받아 확인합니다.</li>
+            <li>확장프로그램과 가상자산 토큰이 전혀 없는 RFC 6962 머클 포함·일관성 증명 및 DigiCert·Certum 이중 시점확인(영수증 <code>S-20261218-5671</code>) 검증은 <a href="/ko/verifier/">오프라인 임상 증거 검증기</a>를 열거나, <a href="/data/clinical-sandbox-checkpoint.json" download>clinical-sandbox-checkpoint.json</a>을 내려받아 터미널에서 <code class="wrap-anywhere">python3 testied_verify.py clinical-sandbox-checkpoint.json --key 083334f0e21005d84f8eaa7bd2fc5c474698ba24d880a2061502f4d419fd72cf</code>를 실행합니다.</li>
           </ol>
           <p>별도로 보관한 서명된 체크포인트가 있다면 <code>--checkpoint checkpoint.json</code>을 추가합니다. 검증기는 그 사본이 원장의 몇 번 기록까지 확인하는지 표시하며, 검사를 끝내지 못한 경우와 실패한 경우를 구분해 알려 줍니다.</p>
         </details>

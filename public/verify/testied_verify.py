@@ -34,6 +34,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 DOMAIN = "RISCON-EVIDENCE-V3"
 CHECKPOINT_SCHEMA = "RISCON-CHECKPOINT-V1"
+SANDBOX_BUNDLE_SCHEMA = "TESTIED-CLINICAL-SANDBOX-V1"
+SANDBOX_PROOF_SCHEMA = "SILLOK-CLINICAL-SANDBOX-PROOF-V1"
+SANDBOX_KEY_SCOPE = "DEMO-KEY-NOT-FOR-PRODUCTION"
 HEADER_FIELDS = ("event_time_ms", "prev_hash", "record_type", "recorded_time_ms", "seq",
                  "signer_pubkey_hex", "stream_id", "subject_id")
 CHECKPOINT_FIELDS = ("created_ms", "head_hash", "head_seq", "schema", "signer_pubkey_hex")
@@ -152,6 +155,197 @@ def read_json(path):
         return json.load(f)
 
 
+def merkle_node_hash(left_bytes, right_bytes):
+    return hashlib.sha256(b"\x01" + left_bytes + right_bytes).digest()
+
+
+def verify_merkle_inclusion(leaf_hash_hex, leaf_index, tree_size, root_hash_hex, audit_path_hex):
+    if type(leaf_index) is not int or type(tree_size) is not int or leaf_index < 0 or leaf_index >= tree_size:
+        return False
+    if not isinstance(audit_path_hex, list) or not re.fullmatch(r"[0-9a-f]{64}", str(leaf_hash_hex)):
+        return False
+    fn = leaf_index
+    sn = tree_size - 1
+    r = bytes.fromhex(leaf_hash_hex)
+    for step_hex in audit_path_hex:
+        if not isinstance(step_hex, str) or not re.fullmatch(r"[0-9a-f]{64}", step_hex) or sn == 0:
+            return False
+        p = bytes.fromhex(step_hex)
+        if (fn & 1) == 1 or fn == sn:
+            r = merkle_node_hash(p, r)
+            while (fn & 1) == 0 and fn != 0:
+                fn >>= 1
+                sn >>= 1
+        else:
+            r = merkle_node_hash(r, p)
+        fn >>= 1
+        sn >>= 1
+    return sn == 0 and r.hex() == root_hash_hex
+
+
+def verify_merkle_consistency(first_size, second_size, first_root_hex, second_root_hex, proof_hex):
+    if (type(first_size) is not int or type(second_size) is not int
+            or first_size <= 0 or first_size > second_size):
+        return False
+    if (not re.fullmatch(r"[0-9a-f]{64}", str(first_root_hex))
+            or not re.fullmatch(r"[0-9a-f]{64}", str(second_root_hex))
+            or not isinstance(proof_hex, list)):
+        return False
+    if first_size == second_size:
+        return first_root_hex == second_root_hex and len(proof_hex) == 0
+    if not proof_hex:
+        return False
+    path_bufs = []
+    for h in proof_hex:
+        if not isinstance(h, str) or not re.fullmatch(r"[0-9a-f]{64}", h):
+            return False
+        path_bufs.append(bytes.fromhex(h))
+    idx = 0
+    fn = first_size - 1
+    sn = second_size - 1
+    while (fn & 1) == 1:
+        fn >>= 1
+        sn >>= 1
+    if fn != 0:
+        fr = path_bufs[idx]
+        sr = path_bufs[idx]
+        idx += 1
+    else:
+        fr = bytes.fromhex(first_root_hex)
+        sr = bytes.fromhex(first_root_hex)
+    while idx < len(path_bufs):
+        c = path_bufs[idx]
+        idx += 1
+        if sn == 0:
+            return False
+        if (fn & 1) == 1 or fn == sn:
+            fr = merkle_node_hash(c, fr)
+            sr = merkle_node_hash(c, sr)
+            while (fn & 1) == 0 and fn != 0:
+                fn >>= 1
+                sn >>= 1
+        else:
+            sr = merkle_node_hash(sr, c)
+        fn >>= 1
+        sn >>= 1
+    return sn == 0 and fr.hex() == first_root_hex and sr.hex() == second_root_hex
+
+
+def verify_clinical_sandbox(data, key_hex, key_bytes, key, ca_file):
+    """Verify RFC 6962 clinical sandbox checkpoint bundle or single-event proof."""
+    errors = []
+    incomplete = []
+    is_single_proof = data.get("schema") == SANDBOX_PROOF_SCHEMA
+    if is_single_proof:
+        rs = {
+            "leaf_domain": data.get("leaf_domain"),
+            "checkpoint_signature_domain": data.get("checkpoint_signature_domain"),
+            "signing_key": data.get("signing_key"),
+            "checkpoint_4": data.get("checkpoint_4"),
+            "checkpoint_8": data.get("checkpoint_8"),
+            "consistency_proof_4_to_8": data.get("consistency_proof_4_to_8"),
+        }
+        events = [data["event"]] if isinstance(data.get("event"), dict) else []
+        proofs = [data["inclusion_proof"]] if isinstance(data.get("inclusion_proof"), dict) else []
+    else:
+        rs = data.get("root_statement") if isinstance(data.get("root_statement"), dict) else {}
+        events = data.get("events") if isinstance(data.get("events"), list) else []
+        proofs = data.get("inclusion_proofs") if isinstance(data.get("inclusion_proofs"), list) else []
+
+    if not events or len(events) != len(proofs):
+        print("ERROR   clinical sandbox export must contain matching events and inclusion proofs")
+        print("RESULT  NOT valid")
+        return 1
+
+    key_fp = hashlib.sha256(key_bytes).hexdigest()
+    sk = rs.get("signing_key") if isinstance(rs.get("signing_key"), dict) else {}
+    if not isinstance(sk.get("public_key_hex"), str) or sk["public_key_hex"].lower() != key_hex:
+        errors.append("signing_key: signed by a key other than the --key you gave")
+    if sk.get("fingerprint_sha256") != key_fp:
+        errors.append("signing_key: fingerprint_sha256 does not match --key")
+    if sk.get("key_scope") != SANDBOX_KEY_SCOPE:
+        errors.append(f"signing_key: expected key_scope {SANDBOX_KEY_SCOPE!r}")
+
+    if not is_single_proof:
+        try:
+            computed_root_stmt = hashlib.sha256((canonical(rs) + "\n").encode("utf-8")).hexdigest()
+        except ValueError:
+            computed_root_stmt = ""
+        anchor = data.get("dual_tsa_anchor") if isinstance(data.get("dual_tsa_anchor"), dict) else {}
+        if computed_root_stmt != data.get("root_statement_sha256") or computed_root_stmt != anchor.get("anchored_file_sha256"):
+            errors.append("root_statement: canonical SHA-256 does not match dual_tsa_anchor")
+
+    leaf_domain = rs.get("leaf_domain")
+    sig_domain = rs.get("checkpoint_signature_domain")
+    if not isinstance(leaf_domain, str) or not leaf_domain or not isinstance(sig_domain, str) or not sig_domain:
+        errors.append("root_statement: missing leaf_domain or checkpoint_signature_domain")
+        leaf_domain = leaf_domain or ""
+        sig_domain = sig_domain or ""
+
+    cp4 = rs.get("checkpoint_4") if isinstance(rs.get("checkpoint_4"), dict) else {}
+    cp8 = rs.get("checkpoint_8") if isinstance(rs.get("checkpoint_8"), dict) else {}
+    cp4_body = cp4.get("body") if isinstance(cp4.get("body"), dict) else {}
+    cp8_body = cp8.get("body") if isinstance(cp8.get("body"), dict) else {}
+
+    for label, cp_obj, cp_body in (("checkpoint_4", cp4, cp4_body), ("checkpoint_8", cp8, cp8_body)):
+        if not cp_body or str(cp_body.get("signer_pubkey_hex", "")).lower() != key_hex:
+            errors.append(f"{label}: signed by a key other than the --key you gave")
+        elif cp_body.get("key_scope") != SANDBOX_KEY_SCOPE:
+            errors.append(f"{label}: missing {SANDBOX_KEY_SCOPE} key_scope")
+        else:
+            msg = f"{sig_domain}\n{canonical(cp_body)}".encode("utf-8")
+            if not signature_ok(key, cp_obj.get("signature_hex"), msg):
+                errors.append(f"{label}: Ed25519 signature does not verify")
+
+    root4_hex = cp4_body.get("root_hash", "")
+    root8_hex = cp8_body.get("root_hash", "")
+    size4 = cp4_body.get("tree_size")
+    size8 = cp8_body.get("tree_size")
+
+    if not verify_merkle_consistency(size4, size8, root4_hex, root8_hex, rs.get("consistency_proof_4_to_8")):
+        errors.append("consistency_proof_4_to_8: RFC 6962 append-only consistency proof failed")
+
+    for i, (ev, proof) in enumerate(zip(events, proofs)):
+        if not isinstance(ev, dict) or not isinstance(proof, dict):
+            errors.append(f"event {i + 1}: malformed event or inclusion proof")
+            continue
+        seq_label = f"seq {ev.get('seq', i + 1)}"
+        try:
+            leaf_payload = b"\x00" + f"{leaf_domain}\n{canonical(ev)}".encode("utf-8")
+            computed_leaf = hashlib.sha256(leaf_payload).hexdigest()
+        except ValueError:
+            errors.append(f"{seq_label}: event cannot be canonicalized")
+            continue
+        if computed_leaf != proof.get("leaf_hash"):
+            errors.append(f"{seq_label}: content does not match stored RFC 6962 leaf_hash")
+        if not verify_merkle_inclusion(
+            computed_leaf,
+            proof.get("leaf_index"),
+            size8,
+            root8_hex,
+            proof.get("audit_path"),
+        ):
+            errors.append(f"{seq_label}: RFC 6962 Merkle inclusion path does not resolve to checkpoint_8 root")
+
+    if ca_file:
+        incomplete.append("sandbox bundle anchors via Sillok dual-TSA receipt; verify external .tsr tokens with openssl ts -verify")
+
+    anchor_id = (data.get("dual_tsa_anchor") or {}).get("sillok_receipt_id", "unanchored")
+    print(f"sandbox events checked: {len(events)}, tree_size {size4}->{size8}, key fingerprint {key_fp}, anchor {anchor_id}")
+    for e in errors:
+        print("ERROR  ", e)
+    for note in incomplete:
+        print("INCOMPLETE", note)
+    if errors:
+        print("RESULT  NOT valid")
+        return 1
+    if incomplete:
+        print("RESULT  incomplete")
+        return 2
+    print(f"RESULT  valid · RFC 6962 Merkle inclusion, {size4}->{size8} consistency and Ed25519 checkpoints verified")
+    return 0
+
+
 def verify_checkpoint(source, cp, key_hex, key, hashes, verified_through, ca_file, errors, incomplete):
     if (not isinstance(cp, dict) or any(k not in cp for k in CHECKPOINT_FIELDS)
             or cp["schema"] != CHECKPOINT_SCHEMA or type(cp["head_seq"]) is not int
@@ -245,6 +439,11 @@ def main(argv=None):
         data = read_json(args.ledger)
     except (OSError, ValueError, RecursionError) as exc:
         return json_input_error("ledger", args.ledger, exc)
+
+    if isinstance(data, dict) and data.get("schema") in (SANDBOX_BUNDLE_SCHEMA, SANDBOX_PROOF_SCHEMA):
+        if args.checkpoint is not None:
+            return input_error("--checkpoint is not used with RFC 6962 clinical sandbox bundles (checkpoints 4 and 8 are embedded).")
+        return verify_clinical_sandbox(data, key_hex, key_bytes, key, args.tsa_ca)
 
     external = None
     if args.checkpoint is not None:

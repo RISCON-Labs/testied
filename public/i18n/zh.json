@@ -1,6 +1,6 @@
 {
   "lang": "zh",
-  "count": 672,
+  "count": 679,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied｜医疗记录封存存证账本",
     "Testied seals the medical records of a fall, a restraint or a delivery as they are made, so anyone can later prove the record was never altered.": "Testied 在跌倒、身体约束或分娩的医疗记录生成之时即时封存，使任何人日后均可证明记录从未被篡改。",
@@ -673,6 +673,13 @@
     "), open the": "），请打开",
     "Offline Clinical Evidence Verifier": "离线临床证据验证器",
     "or download": "或下载",
-    "clinical-sandbox-checkpoint.json": "clinical-sandbox-checkpoint.json"
+    "clinical-sandbox-checkpoint.json": "clinical-sandbox-checkpoint.json",
+    "External dry-lab research evaluation (Stage 1 and Stage 2):": "外部研究机构干实验协议评估说明（第 1 与第 2 阶段）：",
+    "International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Open the": "评估协议数学规范或离线合成包的国内外学术审阅人员无需填写下方医院床位资助表单（零个人信息收集、零费用、零病历托管）。请直接打开",
+    "Offline Clinical Verifier": "离线临床验证器",
+    "or correspond asynchronously in writing via the": "或通过以下渠道进行异步书面交流：",
+    "GALENOS Partner Charter": "GALENOS 合作伙伴宪章",
+    ", or download": "，或下载",
+    "and run": "并运行"
   }
 }

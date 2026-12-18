@@ -1,6 +1,6 @@
 {
   "lang": "ja",
-  "count": 672,
+  "count": 679,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied｜医療記録のための封印証拠台帳",
     "Testied seals the medical records of a fall, a restraint or a delivery as they are made, so anyone can later prove the record was never altered.": "Testiedは、転倒・身体拘束・分娩に関する医療記録を作成と同時に封印し、後日誰でも改ざんがないことを証明できるようにします。",
@@ -673,6 +673,13 @@
     "), open the": "）の検証には、",
     "Offline Clinical Evidence Verifier": "オフライン臨床証拠検証器",
     "or download": "を開くか、次をダウンロードしてください:",
-    "clinical-sandbox-checkpoint.json": "clinical-sandbox-checkpoint.json"
+    "clinical-sandbox-checkpoint.json": "clinical-sandbox-checkpoint.json",
+    "External dry-lab research evaluation (Stage 1 and Stage 2):": "外部研究機関ドライラボ・プロトコル検証のご案内（第1・第2段階）：",
+    "International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Open the": "暗号・数理仕様やオフライン合成束を検証される国内外の研究者は、下記の病床スポンサー申込フォームを送信する必要はありません（個人情報収集ゼロ・費用ゼロ・PHI受託ゼロ）。直接",
+    "Offline Clinical Verifier": "オフライン臨床検証器",
+    "or correspond asynchronously in writing via the": "を開くか、次の非同期書面手続にてご連絡ください：",
+    "GALENOS Partner Charter": "GALENOS パートナー憲章",
+    ", or download": "、または次をダウンロードし：",
+    "and run": "次を実行してください："
   }
 }

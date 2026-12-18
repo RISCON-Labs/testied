@@ -132,6 +132,7 @@ for (const edgeLang of ["fr", "es", "de", "zh", "ja"]) {
 const OVERCLAIM_RE = /\btamper-proof\b|\bcourt-proof\b|\bhipaa[\s-]+exempt\b|\bno\s+baa\s+required\b|위변조\s*불가|증거능력\s*자동/i;
 for (const [lang, html] of Object.entries(pages)) {
   check(html.includes('id="synthetic-boundary-banner"'), `${lang}: top-level synthetic PHI=0 boundary banner present`);
+  check(html.includes('id="intake-drylab-note"'), `${lang}: #intake non-custodial dry-lab research evaluation note present`);
   check(
     html.includes("DigiCert") &&
       html.includes("Certum") &&

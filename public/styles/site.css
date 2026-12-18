@@ -99,7 +99,7 @@
 /* Subset to the Korean page's own characters (tools/subset_font.py); anything else falls back. */
 @font-face {
   font-family: "Pretendard";
-  src: url("/fonts/pretendard-ko-dfc8a55dbf.woff2") format("woff2-variations");
+  src: url("/fonts/pretendard-ko-a1b642100f.woff2") format("woff2-variations");
   font-weight: 45 920;
   font-style: normal;
   font-display: swap;
@@ -524,7 +524,7 @@ html:lang(zh) .hero h1 {
   background: rgba(34, 47, 48, 0.72);
   color: var(--on-deep);
   font-family: var(--label);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: var(--label-track);
   text-transform: uppercase;
 }
@@ -1067,7 +1067,7 @@ html:lang(zh) .section h2 { line-height: 1.24; font-size: clamp(1.9rem, 3.5vw, 3
 .ctg-grid line { stroke: var(--frost); stroke-width: 1; }
 .ctg-grid line.major { stroke: var(--line); }
 .ctg-axis text {
-  font-size: 11px;
+  font-size: 12px;
   fill: var(--ink-3);
   font-family: var(--mono);
 }
@@ -1115,7 +1115,7 @@ html:lang(zh) .section h2 { line-height: 1.24; font-size: clamp(1.9rem, 3.5vw, 3
 .ctg-mark[data-state="warn"] text { fill: var(--ink-3); }
 .ctg-eeg circle { fill: var(--ink-2); }
 .ctg-eeg text {
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--mono);
   fill: var(--ink-3);
 }
@@ -1750,7 +1750,7 @@ html:lang(zh) .close h2 { line-height: 1.2; }
   display: block;
   margin-top: 2px;
   color: var(--on-deep-2);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .scene-enter::after {
   content: "";
@@ -2835,4 +2835,23 @@ html:lang(ko) .synth-badge {
 @media (max-width: 760px) {
   .synth-badge { white-space: normal; }
   .synth-link { min-height: 44px; width: 100%; }
+}
+
+.intake-drylab-callout {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.intake-drylab-callout strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.intake-drylab-callout a {
+  color: var(--teal-strong);
+  font-weight: 500;
 }

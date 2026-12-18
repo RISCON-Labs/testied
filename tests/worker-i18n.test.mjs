@@ -91,7 +91,7 @@ test("handleLocalizedRequest preserves strict CSP, X-Testied-Version, and sets C
   const jaRes = await handleLocalizedRequest(new Request("https://testied.risconlabs.com/ja/"), env);
   assert.equal(jaRes.status, 200);
   assert.equal(jaRes.headers.get("content-language"), "ja");
-  assert.equal(jaRes.headers.get("x-testied-version"), "0.1.2.0");
+  assert.equal(jaRes.headers.get("x-testied-version"), "0.1.3.0");
   assert.ok(jaRes.headers.get("content-security-policy").includes("script-src 'self'"));
   assert.ok(jaRes.headers.get("link").includes("/fonts/testied-jp-sans-400.woff2"));
 
