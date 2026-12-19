@@ -29,6 +29,7 @@ EXIT_ALLOWLIST = [
     ("tools/fhir_r4_adapter.py", "verifiers/fhir_r4_adapter.py"),
     ("tools/pqc_hybrid_signer.py", "verifiers/pqc_hybrid_signer.py"),
     ("tools/rulepack_conformance.py", "verifiers/rulepack_conformance.py"),
+    ("tools/evidence_lock_v1.py", "verifiers/evidence_lock_v1.py"),
     ("LICENSE", "governance/LICENSE"),
     ("SBOM.spdx.json", "governance/SBOM.spdx.json"),
     ("SECURITY.md", "governance/SECURITY.md"),
@@ -116,6 +117,53 @@ print("DSI_EXEMPLAR_OK:", res["merkle_root"], res["verdict_tiers"])
 neg = dsi.verify_dsi_pack(root / "corpus/neg04-dsi-headline-upgrade.json")
 assert not neg["valid"], "DSI headline upgrade MUST fail"
 print("DSI_NEG04_REJECTED_OK:", neg["errors"])
+PY
+
+echo "--- 3. Verify Evidence Lock v1 (Raw/Metadata Dual-Hash + Verbatim Quote + Machine Scope) ---"
+python3 - "$HERE" <<'PY'
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root / "verifiers"))
+import evidence_lock_v1 as elock
+wf = b"testied-exit-bundle-evidence-lock-workflow/v1"
+scope = json.dumps({
+    "engagement_id": "testied-offline-exit-bundle",
+    "authorization_ref": "PEER-TO-PEER-OFFLINE-VERIFICATION",
+    "enforcement_mode": "machine_enforced",
+    "allowed_targets": ["evidence/", "corpus/", "formal/"],
+}, sort_keys=True).encode("utf-8")
+env = {"verifier_id": "testied-evidence-lock", "verifier_version": "1.0.0", "runtime_mode": "offline_airgapped"}
+neg_sha = elock.sha256_bytes((root / "corpus/neg01-tampered-ward-ledger.json").read_bytes())
+neg_lock = elock.build_evidence_lock(
+    root, "corpus/neg01-tampered-ward-ledger.json", wf, scope, env,
+    metadata={"artifact": "neg01-tampered-ward-ledger", "expected": "tampered"},
+    verdict="BLOCK", reason=["TAMPERED_NEGATIVE_CONTROL"],
+)
+# Bind raw_sha256 to clean sample-ledger so the tampered corpus file fails raw verification dynamically
+neg_lock["raw_sha256"] = elock.sha256_bytes((root / "evidence/sample-ledger.json").read_bytes())
+neg_lock["lock_sha256"] = elock.compute_lock_digest(neg_lock)
+rec = elock.build_evidence_lock(
+    root, "evidence/sample-ledger.json", wf, scope, env,
+    metadata={"artifact": "sample-ledger", "tier": "clinical_ward"},
+    control_ref={
+        "control_id": "neg01-tampered-ward-ledger",
+        "control_path": "corpus/neg01-tampered-ward-ledger.json",
+        "control_raw_sha256": neg_sha,
+        "expected_verdict": "BLOCK",
+        "observed_verdict": "BLOCK",
+        "control_lock_record": neg_lock,
+    },
+    quote_spans=[(0, 32)],
+)
+res = elock.verify_evidence_lock(
+    rec, root,
+    expected_workflow_sha256=elock.sha256_bytes(wf),
+    scope_bytes=scope,
+    expected_environment_sha256=elock.compute_environment_sha256(env),
+)
+assert res["valid"] and res["verdict"] == "PASS", res["errors"]
+print("EVIDENCE_LOCK_V1_OK:", res["lock_sha256"][:16])
 PY
 
 echo "EXIT_BUNDLE_ALL_CHECKS_PASS"
