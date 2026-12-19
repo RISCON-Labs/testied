@@ -1,10 +1,12 @@
 # Testied — Universal Cryptographic Evidence & Multi-Decade Preservation Protocol for All Medical Records
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25403850.svg)](https://doi.org/10.5281/zenodo.25403850)
 
 - **Live Site:** https://testied.risconlabs.com (EN / KO / FR / ES / DE / ZH / JA)
 - **Offline Air-Gapped Verifier:** https://testied.risconlabs.com/verifier/ (`CSP connect-src 'none'`, 0 bytes network egress)
 - **Partner Charter & Responsibility Boundary:** https://testied.risconlabs.com/partner-charter/ ([docs/RESPONSIBILITY_BOUNDARY_v1.md](docs/RESPONSIBILITY_BOUNDARY_v1.md))
+- **Zenodo Archival DOIs:** Concept DOI [`10.5281/zenodo.25403850`](https://doi.org/10.5281/zenodo.25403850) · `v0.1.5.0` DOI [`10.5281/zenodo.25403851`](https://doi.org/10.5281/zenodo.25403851) ([CITATION.cff](CITATION.cff))
 - **License:** [Apache License 2.0](LICENSE) · [NOTICE](NOTICE) · [SECURITY.md](SECURITY.md) · [SBOM.spdx.json](SBOM.spdx.json)
 - **Founder:** Byung Chul (Alex) Lee (ORCID: [0009-0009-6157-1839](https://orcid.org/0009-0009-6157-1839)) · Contracting Entity: RISCON Co., Ltd. (주식회사 리스콘)
 

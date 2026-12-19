@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you cite or evaluate the Testied protocol, verifier, or formal safety models, please cite this software release."
+type: software
+title: "Testied: Universal Cryptographic Evidence, Multi-Decade Archival Renewal, and Offline Verification Protocol for Hospital Medical Records"
+version: "0.1.5.0"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.25403851"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25403851"
+    description: "Version v0.1.5.0 archived snapshot on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25403850"
+    description: "Concept DOI resolving to the latest archived Testied release on Zenodo"
+license: "Apache-2.0"
+repository-code: "https://github.com/RISCON-Labs/testied"
+url: "https://testied.risconlabs.com"
+authors:
+  - family-names: "Lee"
+    given-names: "Byung Chul (Alex)"
+    affiliation: "RISCON Labs (RISCON Co., Ltd.)"
+    orcid: "https://orcid.org/0009-0009-6157-1839"
+keywords:
+  - medical records
+  - cryptographic evidence
+  - RFC 4998
+  - post-quantum cryptography
+  - ML-DSA-65
+  - SLH-DSA
+  - Z3 formal verification
+  - HL7 FHIR R4
+  - clinical AI governance
+  - offline verifier

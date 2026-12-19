@@ -1,0 +1,33 @@
+{
+  "title": "Testied: Universal Cryptographic Evidence, Multi-Decade Archival Renewal, and Offline Verification Protocol for Hospital Medical Records",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Lee, Byung Chul (Alex)",
+      "affiliation": "RISCON Labs (RISCON Co., Ltd.)",
+      "orcid": "0009-0009-6157-1839"
+    }
+  ],
+  "description": "Non-custodial, dry-lab cryptographic evidence, IETF RFC 4998 §5.2 multi-decade archival renewal, post-quantum hybrid signing (Ed25519 + NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA), Z3 SMT formal safety verification (INV-01..16), HL7 FHIR R4 local enclave adapter, and air-gapped offline verification protocol for all hospital medical records under an Apache-2.0 Peer-to-Peer Co-Protocol.",
+  "keywords": [
+    "medical records",
+    "cryptographic evidence",
+    "RFC 4998",
+    "post-quantum cryptography",
+    "ML-DSA-65",
+    "SLH-DSA",
+    "Z3 formal verification",
+    "HL7 FHIR R4",
+    "clinical AI governance",
+    "offline verifier"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://testied.risconlabs.com/partner-charter/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
