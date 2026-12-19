@@ -13,9 +13,10 @@ import base64
 import json
 import os
 import sqlite3
+from pathlib import Path
 import sys
 
-sys.path.insert(0, "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine")
+if os.environ.get("TESTIED_CORE_DIR"): sys.path.insert(0, os.environ["TESTIED_CORE_DIR"])
 from evidence_seal import (  # noqa: E402
     EvidenceChain, FileKeySigner, HttpTimestampTransport, TimestampAuthority, TimestampVerifier,
     _COLUMNS, _SCHEMA, build_header, canonical_json, key_fingerprint, now_ms, record_digest,

@@ -1,7 +1,7 @@
 /**
  * Testied Cost-Only Compute Sponsorship & Endorsement Closed-Loop Engine (Rev 3).
  *
- * Rev 3 Hardening (closes Opus 5.5 S-20261209-3662 + Astra 6.2 S-20261209-3661):
+ * Rev 3 Security Hardening:
  *   - R3-01: Defeats DKIM reply/auto-responder replay (strict signed To/Date/Subject/h=, exact
  *     domain matching by default `allow_subdomains=0`, org-level self-endorsement check, and
  *     cryptographic `DRAFT_SHA256` binding when confirming web endorsement drafts).

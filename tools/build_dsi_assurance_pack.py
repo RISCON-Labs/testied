@@ -23,13 +23,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
-GALENOS_ROOT = Path("/Volumes/RISCON Labs/GALENOS")
+GALENOS_ROOT = Path(os.environ.get("GALENOS_ROOT", "."))
 
 SCHEMA = "galenos-dsi-assurance-evidence/v1"
 LEAF_DOMAIN = b"GALENOS-DSI-ASSURANCE-LEAF-V1\x00"

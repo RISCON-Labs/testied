@@ -2,8 +2,8 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "testied-v0.1.5.0",
-  "documentNamespace": "https://testied.risconlabs.com/spdx/testied-v0.1.5.0",
+  "name": "testied-v0.1.5.1",
+  "documentNamespace": "https://testied.risconlabs.com/spdx/testied-v0.1.5.1",
   "creationInfo": {
     "created": "2026-12-19T01:40:00Z",
     "creators": ["Organization: RISCON Co., Ltd. (RISCON Labs)"],
@@ -13,7 +13,7 @@
     {
       "name": "testied",
       "SPDXID": "SPDXRef-Package-testied",
-      "versionInfo": "0.1.5.0",
+      "versionInfo": "0.1.5.1",
       "downloadLocation": "https://github.com/RISCON-Labs/testied",
       "filesAnalyzed": false,
       "licenseConcluded": "Apache-2.0",

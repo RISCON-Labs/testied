@@ -2,7 +2,7 @@
 // The 3D room downloads a large file as several parts (public/scripts/room3d.js, fetchBytes).
 // The room script needs a browser, so this test takes that one function from the source and
 // runs it with a scripted fetch. The button label itself is checked in a real browser; see
-// handoff/HANDOFF.md.
+// See README.md for 3D room download specification.
 //
 // Regression: one part of a full-detail download failed, but the other part kept downloading
 // and kept reporting progress, which replaced the "Did not load. Try again" label.

@@ -10,10 +10,11 @@ import hashlib
 import json
 import os
 import sqlite3
+from pathlib import Path
 import sys
 import time
 
-sys.path.insert(0, "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine")
+if os.environ.get("TESTIED_CORE_DIR"): sys.path.insert(0, os.environ["TESTIED_CORE_DIR"])
 from evidence_seal import (EvidenceChain, FileKeySigner, HttpTimestampTransport, TimestampAuthority,  # noqa: E402
                            TimestampVerifier, key_fingerprint, now_ms)
 from care_evidence_ledger_service import CareEvidenceLedgerService, RestraintOrder  # noqa: E402
@@ -116,6 +117,6 @@ out = {
     "checkpoint": checkpoint,
     "records": rows,
 }
-dest = f"/Volumes/Dionyas/RE/testied-site/public/data/{which}-sample.json"
+dest = str(Path(__file__).resolve().parent.parent / "public" / "data" / f"{which}-sample.json")
 open(dest, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=1))
 print("wrote", dest, len(rows), "records", flush=True)

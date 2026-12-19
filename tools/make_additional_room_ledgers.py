@@ -14,13 +14,14 @@ import base64
 import hashlib
 import json
 import subprocess
+import os
 import sys
 import tempfile
 import time
 from decimal import Decimal
 from pathlib import Path
 
-sys.path.insert(0, "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine")
+if os.environ.get("TESTIED_CORE_DIR"): sys.path.insert(0, os.environ["TESTIED_CORE_DIR"])
 from care_evidence_ledger_service import CareEvidenceLedgerService
 from evidence_seal import (
     EvidenceChain,

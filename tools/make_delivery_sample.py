@@ -5,14 +5,14 @@ Timeline (minutes from start): CTG every minute 0-10; monitoring pause 10-16 (se
 CTG 16-20 with decelerations; emergency caesarean decided at 20; consent at 21; anaesthesia-depth
 EEG output every minute 24-32; delivery at 33. All clinical data are synthetic."""
 import base64, json, math, os, random, sqlite3, sys, time
-sys.path.insert(0, "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine")
+if os.environ.get("TESTIED_CORE_DIR"): sys.path.insert(0, os.environ["TESTIED_CORE_DIR"])
 from evidence_seal import (EvidenceChain, FileKeySigner, HttpTimestampTransport, TimestampAuthority,
                            TimestampVerifier, key_fingerprint, now_ms)
 from obstetric_evidence_service import ObstetricEvidenceService
 
 HERE = os.path.expanduser("~/.riscon/testied")
 KEY, DB = f"{HERE}/demo-signing.pem", f"{HERE}/ledgers/delivery-sample.sqlite3"
-OUT = "/Volumes/Dionyas/RE/testied-site/public/data/delivery-sample.json"
+OUT = str(Path(__file__).resolve().parent.parent / "public" / "data" / "delivery-sample.json")
 if os.path.exists(DB):
     os.remove(DB)
 signer = FileKeySigner(KEY, b"testied-public-demo") if os.path.exists(KEY) else None

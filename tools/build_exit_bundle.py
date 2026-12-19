@@ -157,5 +157,5 @@ def build_exit_bundle(out_dir: Path) -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "data/exit-bundle-v0.1.5.0")
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "data/exit-bundle-v0.1.5.1")
     print(json.dumps(build_exit_bundle(target), indent=2, ensure_ascii=False))

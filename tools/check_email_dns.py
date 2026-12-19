@@ -2,8 +2,8 @@
 """Audit outbound email authentication DNS (SPF, DMARC, DKIM) for risconlabs.com.
 
 Prints current DNS records and exact Cloudflare DNS records required before
-sending institutional dry-lab outreach to @mayo.edu, @mit.edu, @stanford.edu,
-@snuh.org, or @amc.seoul.kr.
+sending institutional dry-lab outreach to partner academic medical center
+gateways.
 """
 import json
 import subprocess

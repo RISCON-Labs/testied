@@ -9,11 +9,12 @@ keychain by the API client; it is never printed.
 """
 import json
 import os
+from pathlib import Path
 import sys
 import time
 import urllib.request
 
-sys.path.insert(0, "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine")
+if os.environ.get("TESTIED_CORE_DIR"): sys.path.insert(0, os.environ["TESTIED_CORE_DIR"])
 import worldlabs_api_client as wl  # noqa: E402
 
 name, display, prompt = sys.argv[1], sys.argv[2], sys.argv[3]

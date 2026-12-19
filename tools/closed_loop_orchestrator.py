@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Autonomous Closed-Loop Orchestrator (Rev 4) for Testied Cost-Only Compute Sponsorship.
 
-Rev 4 Hardening (closes Astra 6.2 S-20261209-3669 + Opus 5.5 S-20261209-3671):
+Rev 4 Security Hardening:
   1. Exclusive single-owner external sealing (`fcntl.flock` + server `POST /api/intake/admin/begin-seal`
      `CLAIMED -> SEALING` atomic 1-owner transition + pre-seal `find_existing_sillok_receipt_by_sha256`),
      guaranteeing N concurrent orchestrators invoke `seal.py add` AT MOST ONCE!
@@ -1311,8 +1311,8 @@ def main(argv=None) -> int:
 
     p_tick = sub.add_parser("tick", help="Run one autonomous Sillok seal + grant dossier + audit cycle")
     p_tick.add_argument("--base-url", default="https://testied.risconlabs.com")
-    p_tick.add_argument("--state-dir", default="handoff/closed-loop")
-    p_tick.add_argument("--seal-script", default="~/riscon/seal/seal.py")
+    p_tick.add_argument("--state-dir", default=os.environ.get("TESTIED_STATE_DIR", ".state/closed-loop"))
+    p_tick.add_argument("--seal-script", default=os.environ.get("TESTIED_SEAL_SCRIPT", ""))
     p_tick.add_argument("--python-bin", default="/usr/bin/python3")
     p_tick.add_argument("--domain", default="galenos")
     p_tick.add_argument("--author", default=f"예약/testied-loop/{host}")

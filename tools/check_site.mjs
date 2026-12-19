@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUB = join(SITE, "public");
-const CORE = "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine";
+const CORE = process.env.TESTIED_CORE_DIR || "";
 const problems = [];
 const ok = [];
 const check = (cond, what) => (cond ? ok.push(what) : problems.push(what));
@@ -51,7 +51,7 @@ for (const [name, l] of Object.entries({ keyholder, ...ledgers })) {
 }
 
 // 2. The test count printed on the pages matches the test files (graceful when running inside isolated sandbox without external CORE repo).
-const selfContained = process.argv.includes("--self-contained") || !existsSync(join(CORE, "tests", "test_evidence_seal.py"));
+const selfContained = process.argv.includes("--self-contained") || !CORE || !existsSync(join(CORE, "tests", "test_evidence_seal.py"));
 if (selfContained) {
   ok.push("external prod_engine core check skipped (--self-contained or external repo absent)");
 } else {
@@ -373,6 +373,59 @@ if (existsSync(join(SITE, "tests/ledger-core.test.mjs"))) {
   } catch (e) {
     problems.push(`ledger-core.js tests fail:\n${String(e.stdout).slice(-1500)}`);
   }
+}
+
+// 12. Public repository hygiene & anti-leak regression gate (blocks local paths, private keys,
+// internal handoff/review docs, active embargoes, internal Tailscale IPs, and real hospital test domains).
+{
+  let tracked = [];
+  try {
+    tracked = execFileSync("git", ["ls-files"], { cwd: SITE, encoding: "utf8" }).split(/\r?\n/).filter(Boolean);
+  } catch {
+    tracked = [];
+  }
+  const forbiddenPaths = tracked.filter((rel) =>
+    /^(?:handoff\/|docs\/designs\/reviews\/|AGENTS\.md$|tools\/com\.risconlabs\..*\.plist$|tools\/run_closed_loop_tick\.sh$|tools\/provision_closed_loop\.sh$|\.(?:env|dev\.vars|DS_Store))|\.(?:map|env|dev\.vars)$/.test(rel)
+  );
+  check(
+    forbiddenPaths.length === 0,
+    `public repo hygiene: zero tracked internal handoff/ops/secret paths${forbiddenPaths.length ? ": " + forbiddenPaths.join(", ") : ""}`
+  );
+
+  const leakRules = [
+    { name: "private-key-pem", rx: new RegExp("-----BEGIN [A-Z0-9 ]*PRI" + "VATE KEY-----") },
+    { name: "local-mac-home", rx: new RegExp("/Users/" + "byungchullee|~/\\.(?:claude|gemini)/|~/riscon/" + "seal", "i") },
+    { name: "local-volumes", rx: new RegExp("/Volumes/" + "(?:Dionyas|RISCON Labs)|worldlabs_" + "bci_rea", "i") },
+    { name: "internal-tailscale-ip", rx: new RegExp("(?:100\\." + "(?:120\\.162\\.86|116\\.4\\.20|106\\.233\\.95|79\\.204\\.91|95\\.95\\.3))") },
+    { name: "active-embargo", rx: new RegExp("NSRR" + "\\s*#?31728|\\b31728\\b", "i") },
+    { name: "internal-ai-audit-log", rx: new RegExp("\\b(?:mool" + "leeg|Opus\\s+5\\.5|Astra\\s+6\\.2)\\b") },
+  ];
+  const testHospitalRx = new RegExp("@(?:snuh\\.org|snubh\\.org|amc\\.seoul\\.kr)|세브" + "란스", "i");
+  const textExts = new Set([".html", ".js", ".mjs", ".css", ".json", ".md", ".py", ".sh", ".txt", ".cff", ".sql", ".yml", ".yaml", ".toml", ""]);
+  const leakHits = [];
+  for (const rel of tracked) {
+    // Frozen historical release exit bundles keep immutable SHA-256 manifests.
+    if (rel.startsWith("data/exit-bundle-v0.1.4.0/") || rel.startsWith("data/exit-bundle-v0.1.5.0/")) continue;
+    if (rel === "tools/check_site.mjs") continue;
+    const full = join(SITE, rel);
+    if (!existsSync(full) || !statSync(full).isFile()) continue;
+    const dot = rel.lastIndexOf(".");
+    const ext = dot >= 0 && dot > rel.lastIndexOf("/") ? rel.slice(dot).toLowerCase() : "";
+    if (!textExts.has(ext) && !["LICENSE", "NOTICE", "VERSION", "_headers"].includes(rel.split("/").pop())) continue;
+    const buf = readFileSync(full);
+    if (buf.subarray(0, 2048).includes(0)) continue;
+    const txt = buf.toString("utf8");
+    for (const rule of leakRules) {
+      if (rule.rx.test(txt)) leakHits.push(`${rel} [${rule.name}]`);
+    }
+    if ((rel.startsWith("tests/") || rel.startsWith("tools/")) && testHospitalRx.test(txt)) {
+      leakHits.push(`${rel} [real-hospital-test-domain]`);
+    }
+  }
+  check(
+    leakHits.length === 0,
+    `public repo hygiene: zero local paths, secrets, embargoes, internal logs, or real hospital test domains${leakHits.length ? ": " + leakHits.slice(0, 8).join(", ") : ""}`
+  );
 }
 
 for (const line of ok) console.log("ok   ", line);

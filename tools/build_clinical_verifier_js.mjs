@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const TESTIED_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const WALLET_ROOT = "/Users/byungchullee/riscon/sillok-wallet-web";
+const WALLET_ROOT = process.env.TESTIED_WALLET_ROOT || "";
 
 const bundleRaw = fs.readFileSync(
   path.join(TESTIED_ROOT, "public", "data", "clinical-sandbox-checkpoint.json"),

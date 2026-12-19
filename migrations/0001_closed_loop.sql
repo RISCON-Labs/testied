@@ -1,7 +1,7 @@
 -- Testied Cost-Only Compute Sponsorship Closed-Loop Schema Rev 4 (Cloudflare D1 / SQLite)
 -- Zero private dividend, zero commercial billing: AI orchestration cost + compute cost only.
 -- Small hospitals (<= 300 beds) substitute a tertiary-hospital sponsorship request & recommendation letter.
--- Rev 4 hardening (closes Astra 6.2 S-20261209-3669 + Opus 5.5 S-20261209-3671):
+-- Rev 4 security hardening:
 --   - R4-01: Strict 1:1 DKIM signature binding + positive Subject whitelist + clean copy templates
 --   - R4-02: Exclusive single-owner `CLAIMED -> SEALING` transition (`seal_lease_token`) + non-orphaning
 --            receipt commit across `breaker_epoch` changes + `WAITLIST_VELOCITY_CAP` non-looping guard
@@ -64,6 +64,7 @@ INSERT OR IGNORE INTO compute_pool (
 );
 
 -- Tier A pre-verified tertiary & university hospital email domain registry.
+-- Listing a public institutional domain enables DKIM auto-eligibility only; it does NOT imply partnership, endorsement, or deployment.
 -- Rev 4: `institution_id` links multi-domain hospital systems to prevent cross-domain self-endorsement.
 CREATE TABLE IF NOT EXISTS trusted_hospital_domains (
   domain TEXT PRIMARY KEY,

@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "phase"))
 import ed25519_pure  # noqa: E402
 
-KEYCHAIN_SERVICE = "testied-release-ed25519-v1"
-KEYCHAIN_ACCOUNT = "riscon-testied-release"
+KEYCHAIN_SERVICE = os.environ.get("TESTIED_KEYCHAIN_SERVICE", "testied-release-ed25519-v1")
+KEYCHAIN_ACCOUNT = os.environ.get("TESTIED_KEYCHAIN_ACCOUNT", "testied-release")
 KEY_ID = "testied-release-ed25519-v1"
 FREETSA_URL = "https://freetsa.org/tsr"
 DIGICERT_URL = "http://timestamp.digicert.com"
@@ -143,8 +143,6 @@ def _ensure_keychain_ed25519(pin_path: Path) -> tuple[bytes, bytes]:
         "schema": "testied.release-key-pin.v1",
         "algorithm": "Ed25519-RFC8032",
         "key_id": KEY_ID,
-        "keychain_service": KEYCHAIN_SERVICE,
-        "keychain_account": KEYCHAIN_ACCOUNT,
         "public_key_hex": pub.hex(),
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return seed, pub

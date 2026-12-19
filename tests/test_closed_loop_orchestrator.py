@@ -125,6 +125,12 @@ import workerDefault from {json.dumps(os.path.join(SITE_DIR, "worker/index.mjs")
 
 const db = new LocalD1Database(":memory:");
 await db.exec(readFileSync({json.dumps(os.path.join(SITE_DIR, "migrations/0001_closed_loop.sql"))}, "utf8"));
+await db.exec(`
+  INSERT OR IGNORE INTO trusted_hospital_domains (domain, institution_id, institution_label, country_code, tier, allow_self_staked_pool, allow_endorse, allow_subdomains, verified_by, created_at) VALUES
+    ('synth-hospital-a.org', 'SYN-HOSP-A', 'Synthetic Medical Center A', 'KR', 'TERTIARY_REGISTRY', 1, 1, 0, 'test_seed', '2026-12-09T00:00:00Z'),
+    ('synth-branch-a.org', 'SYN-HOSP-A', 'Synthetic Medical Center A Branch', 'KR', 'TERTIARY_REGISTRY', 1, 1, 0, 'test_seed', '2026-12-09T00:00:00Z'),
+    ('synth-hospital-b.org', 'SYN-HOSP-B', 'Synthetic Medical Center B', 'KR', 'TERTIARY_REGISTRY', 1, 1, 0, 'test_seed', '2026-12-09T00:00:00Z');
+`);
 const env = {{
   TESTIED_DB: db,
   TESTIED_LOOP_SECRET: {json.dumps(ADMIN_SECRET)},
@@ -246,12 +252,12 @@ server.listen(0, "127.0.0.1", () => {{
             "/api/intake/submit",
             {
                 "track": "ward_pledge",
-                "hospital_name": "서울대시범병원",
+                "hospital_name": "합성상급병원A",
                 "hospital_tier": "tertiary",
                 "bed_count": 80,
                 "contact_department": "QI실",
                 "contact_name": "비밀담당자1",
-                "contact_email": "secret1@snuh.org",
+                "contact_email": "secret1@synth-hospital-a.org",
                 "no_private_dividend_ack": True,
                 "privacy_notice_ack": True,
                 "lang": "ko",
@@ -261,12 +267,12 @@ server.listen(0, "127.0.0.1", () => {{
             "/api/intake/submit",
             {
                 "track": "ward_pledge",
-                "hospital_name": "아산시범병원",
+                "hospital_name": "합성상급병원B",
                 "hospital_tier": "tertiary",
                 "bed_count": 150,
                 "contact_department": "의무기록팀",
                 "contact_name": "비밀담당자2",
-                "contact_email": "secret2@amc.seoul.kr",
+                "contact_email": "secret2@synth-hospital-b.org",
                 "no_private_dividend_ack": True,
                 "privacy_notice_ack": True,
                 "lang": "ko",
@@ -288,7 +294,7 @@ server.listen(0, "127.0.0.1", () => {{
             },
         )
 
-        for d, addr in [(d1, "secret1@snuh.org"), (d2, "secret2@amc.seoul.kr"), (d3, "secret3@custom-unverified-clinic.org")]:
+        for d, addr in [(d1, "secret1@synth-hospital-a.org"), (d2, "secret2@synth-hospital-b.org"), (d3, "secret3@custom-unverified-clinic.org")]:
             st, res = self._deliver_email(
                 build_dkim_email(addr, f"CASE: {d['case_id']}\r\nCHALLENGE: {d['email_verification']['challenge_nonce']}\r\n")
             )
@@ -330,7 +336,7 @@ server.listen(0, "127.0.0.1", () => {{
             for name in os.listdir(folder):
                 with open(os.path.join(folder, name), "r", encoding="utf-8") as fp:
                     txt = fp.read()
-                for pii in ("비밀담당자1", "비밀담당자2", "비밀담당자3", "secret1@snuh.org", "secret2@amc.seoul.kr", "서울대시범병원"):
+                for pii in ("비밀담당자1", "비밀담당자2", "비밀담당자3", "secret1@synth-hospital-a.org", "secret2@synth-hospital-b.org", "합성상급병원A"):
                     self.assertNotIn(pii, txt, f"PII leaked into {name}: {pii}")
 
         digest = self._read_json(os.path.join(self.state_dir, "audit-digest-latest.json"))
@@ -367,14 +373,14 @@ server.listen(0, "127.0.0.1", () => {{
                 "bed_count": 30,
                 "contact_department": "QI실",
                 "contact_name": "박동시",
-                "contact_email": "conc@snuh.org",
+                "contact_email": "conc@synth-hospital-a.org",
                 "no_private_dividend_ack": True,
                 "privacy_notice_ack": True,
                 "lang": "ko",
             },
         )
         st, _ = self._deliver_email(
-            build_dkim_email("conc@snuh.org", f"CASE: {d1['case_id']}\r\nCHALLENGE: {d1['email_verification']['challenge_nonce']}\r\n")
+            build_dkim_email("conc@synth-hospital-a.org", f"CASE: {d1['case_id']}\r\nCHALLENGE: {d1['email_verification']['challenge_nonce']}\r\n")
         )
         self.assertEqual(st, 200)
 
@@ -400,7 +406,7 @@ server.listen(0, "127.0.0.1", () => {{
             "/api/intake/submit",
             {
                 "track": "ward_pledge",
-                "hospital_name": "세브란스시범병원",
+                "hospital_name": "합성상급병원C",
                 "hospital_tier": "tertiary",
                 "bed_count": 40,
                 "contact_department": "QI실",
@@ -491,14 +497,14 @@ server.listen(0, "127.0.0.1", () => {{
                 "bed_count": 25,
                 "contact_department": "QI실",
                 "contact_name": "이복구",
-                "contact_email": "retry@snuh.org",
+                "contact_email": "retry@synth-hospital-a.org",
                 "no_private_dividend_ack": True,
                 "privacy_notice_ack": True,
                 "lang": "ko",
             },
         )
         st, _ = self._deliver_email(
-            build_dkim_email("retry@snuh.org", f"CASE: {d1['case_id']}\r\nCHALLENGE: {d1['email_verification']['challenge_nonce']}\r\n")
+            build_dkim_email("retry@synth-hospital-a.org", f"CASE: {d1['case_id']}\r\nCHALLENGE: {d1['email_verification']['challenge_nonce']}\r\n")
         )
         self.assertEqual(st, 200)
 

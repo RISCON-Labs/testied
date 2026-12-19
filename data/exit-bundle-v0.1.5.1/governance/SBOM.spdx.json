@@ -1,0 +1,71 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "testied-v0.1.5.1",
+  "documentNamespace": "https://testied.risconlabs.com/spdx/testied-v0.1.5.1",
+  "creationInfo": {
+    "created": "2026-12-19T01:40:00Z",
+    "creators": ["Organization: RISCON Co., Ltd. (RISCON Labs)"],
+    "licenseListVersion": "3.25"
+  },
+  "packages": [
+    {
+      "name": "testied",
+      "SPDXID": "SPDXRef-Package-testied",
+      "versionInfo": "0.1.5.1",
+      "downloadLocation": "https://github.com/RISCON-Labs/testied",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright 2026 RISCON Co., Ltd. (RISCON Labs)"
+    },
+    {
+      "name": "python-cryptography",
+      "SPDXID": "SPDXRef-Package-cryptography",
+      "versionInfo": "external-runtime",
+      "downloadLocation": "https://pypi.org/project/cryptography/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0 OR BSD-3-Clause",
+      "licenseDeclared": "Apache-2.0 OR BSD-3-Clause",
+      "copyrightText": "The Cryptography Developers"
+    },
+    {
+      "name": "asn1crypto",
+      "SPDXID": "SPDXRef-Package-asn1crypto",
+      "versionInfo": "external-runtime",
+      "downloadLocation": "https://pypi.org/project/asn1crypto/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Will Bond"
+    },
+    {
+      "name": "z3-solver",
+      "SPDXID": "SPDXRef-Package-z3",
+      "versionInfo": "external-verification",
+      "downloadLocation": "https://github.com/Z3Prover/z3",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Microsoft Corporation"
+    },
+    {
+      "name": "openssl",
+      "SPDXID": "SPDXRef-Package-openssl",
+      "versionInfo": "4.1.0-runtime-cli",
+      "downloadLocation": "https://www.openssl.org/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "The OpenSSL Project Authors"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-testied"
+    }
+  ]
+}

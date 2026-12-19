@@ -3,7 +3,7 @@ r"""TESTIED Phase 13-4 Read-Only Bridge to GALENOS `riscon-audit-ledger/v1` (Ver
 
 Maps Testied `RISCON-EVIDENCE-V3` sample ledgers (`public/data/*.json`) + `RISCON-CHECKPOINT-V1`
 + RFC 3161 TSA tokens to GALENOS's canonical `riscon-audit-ledger/v1` audit envelope WITHOUT modifying
-`/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine/` or any public ledger file.
+the sealing engine or any public ledger file.
 Enforces all 5 Vericull P20 requirements & strict `\A[0-9a-f]{64}\Z` fullmatch + 6/6 tamper controls.
 """
 from __future__ import annotations

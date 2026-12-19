@@ -1,3 +1,5 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 // Full-page captures through the Chrome DevTools Protocol with real device emulation.
 import { spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
@@ -5,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const OUT = "/Volumes/Dionyas/RE/testied-site/.impeccable/review";
+const OUT = process.env.TESTIED_CAPTURE_OUT || join(dirname(fileURLToPath(import.meta.url)), "..", ".impeccable", "review");
 const jobs = [
   { url: "http://localhost:8788/", file: "desktop.png", w: 1440, h: 900, mobile: false },
   { url: "http://localhost:8788/", file: "mobile.png", w: 390, h: 844, mobile: true },

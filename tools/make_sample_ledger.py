@@ -1,7 +1,7 @@
 """Build the site's sample ledger with the real sealing code, a demo key and FreeTSA tokens.
 The incident is synthetic; the cryptography is real. Records are written as events happen."""
 import base64, json, os, sqlite3, sys, time
-sys.path.insert(0, "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine")
+if os.environ.get("TESTIED_CORE_DIR"): sys.path.insert(0, os.environ["TESTIED_CORE_DIR"])
 from evidence_seal import (EvidenceChain, FileKeySigner, HttpTimestampTransport, TimestampAuthority,
                            TimestampVerifier, key_fingerprint, now_ms)
 from care_evidence_ledger_service import CareEvidenceLedgerService
@@ -56,6 +56,6 @@ out = {
     "checkpoint": checkpoint,
     "records": rows,
 }
-dest = "/Volumes/Dionyas/RE/testied-site/public/data/sample-ledger.json"
+dest = str(Path(__file__).resolve().parent.parent / "public" / "data" / "sample-ledger.json")
 open(dest, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=1))
 print("wrote", dest, len(rows), "records", flush=True)

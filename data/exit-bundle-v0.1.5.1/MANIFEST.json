@@ -1,0 +1,180 @@
+{
+  "schema": "testied-independent-exit-bundle/v1",
+  "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+  "requires_riscon_servers": false,
+  "contains_phi": false,
+  "contains_secrets": false,
+  "purpose": "One-Day Institutional Reproduction Kit & Independent Exit Bundle — verify all positive/negative clinical evidence offline with zero dependency on RISCON Labs.",
+  "files": [
+    {
+      "path": "verifiers/testied_verify.py",
+      "bytes": 40638,
+      "sha256": "3e6c781df78d291a4c878d7a33d483dd97e5c9b3811af270fd71f5fbec8f1086"
+    },
+    {
+      "path": "verifiers/ers_rfc4998.py",
+      "bytes": 41526,
+      "sha256": "ffb4ded636c2a6adaeb009a20bb0d158586548b7e2b3e469f7af3e987113c30a"
+    },
+    {
+      "path": "verifiers/verify_ers_independent.py",
+      "bytes": 14562,
+      "sha256": "3faae789fc7062c00b19d92f0b642e5177f92e570af4f0c69bf7f2c40e066255"
+    },
+    {
+      "path": "verifiers/build_dsi_assurance_pack.py",
+      "bytes": 25270,
+      "sha256": "2ce620496e43cce91c5f8e6590bcdbe9f852f0934b177249f302916b12aff2fb"
+    },
+    {
+      "path": "verifiers/clinical_protocol_v1.py",
+      "bytes": 24738,
+      "sha256": "83430067850b47459dfc4478d75da05d1e36cfbeadb8ec8d54ab618a194b0a7f"
+    },
+    {
+      "path": "verifiers/fhir_r4_adapter.py",
+      "bytes": 9198,
+      "sha256": "3aacf912f7ce75b4213afc03bab012487a5d7a07dc192bb42bd19cf8506a973c"
+    },
+    {
+      "path": "verifiers/pqc_hybrid_signer.py",
+      "bytes": 11512,
+      "sha256": "f865ce67e17978279ee60f361cdf22c1a569d0c3c3d3cbd67f80ee5ce9c83f88"
+    },
+    {
+      "path": "verifiers/rulepack_conformance.py",
+      "bytes": 4118,
+      "sha256": "62a838bb257ee3ead03d2ce4f445832c50ea73b5cb8eee087246d2f0afaafc9d"
+    },
+    {
+      "path": "governance/LICENSE",
+      "bytes": 10748,
+      "sha256": "051ef82a6458733ddb2af4be16d990f260c6ba5ad04bfe69b8abbcfe579da25e"
+    },
+    {
+      "path": "governance/SBOM.spdx.json",
+      "bytes": 2309,
+      "sha256": "39f5b02bb5eced36b37e2e390345bb65a1e9fa21941a4a4f80fff2ebe61f588b"
+    },
+    {
+      "path": "governance/SECURITY.md",
+      "bytes": 1402,
+      "sha256": "41d6cfb277757e85a01e7df158d5e5774849bfc18ec08b3e77efabd2291d82cf"
+    },
+    {
+      "path": "governance/RESPONSIBILITY_BOUNDARY_v1.md",
+      "bytes": 7121,
+      "sha256": "c2bf3f4511f61cbc7eadb2e5171e4172ded5d87d6720fdb0e03a784c5d95e8ac"
+    },
+    {
+      "path": "evidence/pqc-hybrid-demo-receipt.json",
+      "bytes": 19418,
+      "sha256": "e1bf4d20dc7e425dc6e216567708f232599d8de440fa08c32ea475e13278cfa1"
+    },
+    {
+      "path": "evidence/sample-ledger.json",
+      "bytes": 36908,
+      "sha256": "43a3d9540d5b2bdb87da494a3464d33b77b9d3220c627e50ec9e6bb05bdd9430"
+    },
+    {
+      "path": "evidence/delivery-sample.json",
+      "bytes": 226146,
+      "sha256": "aa6a7b3d8cf43178e22613ac58e1c29683ced26180e0ef5305d3ae0998456a2d"
+    },
+    {
+      "path": "evidence/clinical-sandbox-checkpoint.json",
+      "bytes": 11294,
+      "sha256": "c81bc64b5071fce26ef3a6216acf5c61f40f5a6ba48ca27266576d790fe3b359"
+    },
+    {
+      "path": "evidence/sample-ledger-renewal.ers",
+      "bytes": 17397,
+      "sha256": "a26cb5344e8321d3aee12e0a07b5802f59d0905afd13a5ccffd802a04974a0bb"
+    },
+    {
+      "path": "evidence/sample-ledger-renewal.ers.json",
+      "bytes": 7325,
+      "sha256": "b4198a9ee01eac2e56ab1c489fdda260118cc24bfaf1e5153d0ee2fca34fe54e"
+    },
+    {
+      "path": "evidence/delivery-sample-renewal.ers",
+      "bytes": 18178,
+      "sha256": "1faf838ff30ce9d28dc84513bf03de756440f26e66dddac49ee66f1928018fee"
+    },
+    {
+      "path": "evidence/delivery-sample-renewal.ers.json",
+      "bytes": 14733,
+      "sha256": "38a22eb5bd5e94f8a613569e89c6ca1221555591aced9f48c8b772033bd3f460"
+    },
+    {
+      "path": "evidence/galenos-dsi-assurance-evidence-v1.json",
+      "bytes": 25962,
+      "sha256": "6c4272a9256c9d87f6f34adce6ef2c248770d453800f103f948d6e4ef8d087fc"
+    },
+    {
+      "path": "corpus/corpus-manifest.json",
+      "bytes": 4100,
+      "sha256": "efcd1b49bd95e3ab245608c351b371267c9f1f72fc7618d4118736c11dc0d888"
+    },
+    {
+      "path": "corpus/neg01-tampered-ward-ledger.json",
+      "bytes": 36908,
+      "sha256": "de4f2d48cd6c1093e545d1f0b796fbf182e297e4c97134dbfd36cdf3f94f4a9f"
+    },
+    {
+      "path": "corpus/neg02-truncated-chain1.ers",
+      "bytes": 10966,
+      "sha256": "9e63f653e069a60644f39befac16fb13a61ed81d9a184f370c428a995776fa11"
+    },
+    {
+      "path": "corpus/neg04-dsi-headline-upgrade.json",
+      "bytes": 25962,
+      "sha256": "640787e772437e305b45f9c003eb589da445bf8040b52c3071ceebedaab890cd"
+    },
+    {
+      "path": "corpus/neg05-dsi-burned-reinference.json",
+      "bytes": 25961,
+      "sha256": "75ae1ea2582b7ff5b8917dacdcd280596a9f680dd6a37f24fe681479e2f87f02"
+    },
+    {
+      "path": "corpus/synthetic-fhir-r4-bundle.json",
+      "bytes": 2856,
+      "sha256": "36e5e8277345e2415a1f6a22bc08c8e253c8e024aa6e8c7eab3fbaba8ef61223"
+    },
+    {
+      "path": "trust-anchors/freetsa_cacert.pub.pem",
+      "bytes": 2833,
+      "sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438"
+    },
+    {
+      "path": "trust-anchors/freetsa_tsa.crt",
+      "bytes": 2273,
+      "sha256": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467"
+    },
+    {
+      "path": "trust-anchors/digicert_root_g4.pub.pem",
+      "bytes": 1988,
+      "sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee"
+    },
+    {
+      "path": "trust-anchors/certum_trusted_network_ca.pub.pem",
+      "bytes": 1354,
+      "sha256": "43f1bade6454349c258017cc99113f8b6a5712e3807e82ad9371348d52d60190"
+    },
+    {
+      "path": "formal/z3-invariants-receipt.json",
+      "bytes": 9223,
+      "sha256": "5b68ac0996f06ec77b4a9096b4e5354fb69649592b7bd21bd647042732fecdb3"
+    },
+    {
+      "path": "rulepacks-non-authoritative/us-cms-42cfr482_13.json",
+      "bytes": 3163,
+      "sha256": "e8b4df7240b33e31e486e9614293bae33cbcb565d230e713f691d2fecc2dacaa"
+    },
+    {
+      "path": "rulepacks-non-authoritative/kr-mohw-annex7.json",
+      "bytes": 1628,
+      "sha256": "d0a03ae369055b02e18464d6abefdaa7ffb522455a90f76c8fedbf817b5690aa"
+    }
+  ]
+}

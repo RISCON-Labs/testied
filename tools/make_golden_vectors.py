@@ -20,11 +20,12 @@ import os
 import re
 import shutil
 import sqlite3
+from pathlib import Path
 import sys
 import tempfile
 
 sys.dont_write_bytecode = True  # leave the core's folders untouched
-CORE = "/Volumes/Dionyas/RE/worldlabs_bci_rea/prod_engine"
+CORE = os.environ.get("TESTIED_CORE_DIR", "")
 sys.path[:0] = [CORE, os.path.join(CORE, "tests")]
 
 import evidence_seal as es  # noqa: E402

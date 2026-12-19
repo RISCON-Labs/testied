@@ -108,6 +108,12 @@ async function buildSignedEmail({
 async function createTestHarness(extraEnv = {}) {
   const db = new LocalD1Database(":memory:");
   await db.exec(SCHEMA_SQL);
+  await db.exec(`
+    INSERT OR IGNORE INTO trusted_hospital_domains (domain, institution_id, institution_label, country_code, tier, allow_self_staked_pool, allow_endorse, allow_subdomains, verified_by, created_at) VALUES
+      ('synth-hospital-a.org', 'SYN-HOSP-A', 'Synthetic Medical Center A', 'KR', 'TERTIARY_REGISTRY', 1, 1, 0, 'test_seed', '2026-12-09T00:00:00Z'),
+      ('synth-branch-a.org', 'SYN-HOSP-A', 'Synthetic Medical Center A Branch', 'KR', 'TERTIARY_REGISTRY', 1, 1, 0, 'test_seed', '2026-12-09T00:00:00Z'),
+      ('synth-hospital-b.org', 'SYN-HOSP-B', 'Synthetic Medical Center B', 'KR', 'TERTIARY_REGISTRY', 1, 1, 0, 'test_seed', '2026-12-09T00:00:00Z');
+  `);
   const env = {
     TESTIED_DB: db,
     TESTIED_LOOP_SECRET: ADMIN_SECRET,
@@ -145,7 +151,7 @@ async function adminReq(env, method, path, body, fetchImpl) {
 }
 
 async function submitAndVerifyDirectCase(env, {
-  email = "qi@snuh.org",
+  email = "qi@synth-hospital-a.org",
   hospital = "Seoul National University Hospital",
   beds = 60,
   track = "ward_pledge",
@@ -227,7 +233,7 @@ test("R2-01a: rejects free/disposable webmail domains and missing PIPA privacy a
         bed_count: 50,
         contact_department: "QI",
         contact_name: "Hong",
-        contact_email: "qi@snuh.org",
+        contact_email: "qi@synth-hospital-a.org",
         no_private_dividend_ack: true,
         privacy_notice_ack: false,
       },
@@ -279,7 +285,7 @@ test("R2-01b: small-hospital submit NEVER returns endorsement_token; self-endors
     assert.equal(selfDraft.status, 403);
     assert.equal(selfDraft.json.code, "SELF_ENDORSEMENT_FORBIDDEN");
 
-    // 2. Spoofed web draft claiming @snuh.org stays UNVERIFIED (202), cannot seal or draw pool,
+    // 2. Spoofed web draft claiming @synth-hospital-a.org stays UNVERIFIED (202), cannot seal or draw pool,
     //    AND cannot lock out the real tertiary hospital!
     const pdfHash = await sha256Hex("signed-snuh-recommendation.pdf");
     const draft = await apiReq(env, "POST", "/api/intake/endorse", {
@@ -290,7 +296,7 @@ test("R2-01b: small-hospital submit NEVER returns endorsement_token; self-endors
         endorser_department: "Patient Safety",
         endorser_role: "Director",
         endorser_name: "Dr. Park",
-        endorser_email: "safety@snuh.org",
+        endorser_email: "safety@synth-hospital-a.org",
         recommendation_text: "We verify our referral partnership with Rural Maternity Clinic for maternal safety.",
         letter_file_sha256: pdfHash,
       },
@@ -302,9 +308,9 @@ test("R2-01b: small-hospital submit NEVER returns endorsement_token; self-endors
     const preClaim = await adminReq(env, "POST", "/api/intake/admin/claim-seal-batch", {});
     assert.equal(preClaim.json.batch, null, "unverified web draft must NOT enter Sillok seal batch");
 
-    // 3. Real DKIM/DMARC email from safety@snuh.org with mismatched letter hash is rejected!
+    // 3. Real DKIM/DMARC email from safety@synth-hospital-a.org with mismatched letter hash is rejected!
     const wrongHashEmail = await buildSignedEmail({
-      from: "safety@snuh.org",
+      from: "safety@synth-hospital-a.org",
       to: "testied-endorse@risconlabs.com",
       body: `CASE: ${caseId}\r\nCHALLENGE: ${challenge}\r\nLETTER_SHA256: ${"a".repeat(64)}\r\n`,
     });
@@ -314,14 +320,14 @@ test("R2-01b: small-hospital submit NEVER returns endorsement_token; self-endors
 
     // 4. Genuine DKIM/DMARC email via real worker.email() export with matching DRAFT_SHA256 & bh=-verified LETTER_SHA256 succeeds!
     const goodEmail = await buildSignedEmail({
-      from: "safety@snuh.org",
+      from: "safety@synth-hospital-a.org",
       to: "testied-endorse@risconlabs.com",
       body: `CASE: ${caseId}\r\nCHALLENGE: ${challenge}\r\nDRAFT_SHA256: ${draft.json.draft_sha256}\r\nLETTER_SHA256: ${pdfHash}\r\n`,
     });
     let rejectedMsg = null;
     await workerDefault.email(
       {
-        from: "safety@snuh.org",
+        from: "safety@synth-hospital-a.org",
         to: "testied-endorse@risconlabs.com",
         raw: new TextEncoder().encode(goodEmail),
         setReject(msg) {
@@ -393,12 +399,12 @@ test("R2-01d: RFC 6376 email-verify blocks forged lower Authentication-Results, 
 
   // 1. Forged lower Authentication-Results under a real Cloudflare dmarc=fail topmost header
   const spoofedAr = await buildSignedEmail({
-    from: "qi@snuh.org",
+    from: "qi@synth-hospital-a.org",
     body,
     dmarcResult: "fail",
     dkimResult: "fail",
     extraLowerHeaders:
-      "Authentication-Results: mx.cloudflare.net; dkim=pass header.d=snuh.org header.s=sel1; dmarc=pass header.from=snuh.org",
+      "Authentication-Results: mx.cloudflare.net; dkim=pass header.d=synth-hospital-a.org header.s=sel1; dmarc=pass header.from=synth-hospital-a.org",
   });
   const r1 = await verifyInboundInstitutionalEmail(spoofedAr, { nowIso: "2026-12-09T09:00:00.000Z" });
   assert.equal(r1.ok, false);
@@ -406,7 +412,7 @@ test("R2-01d: RFC 6376 email-verify blocks forged lower Authentication-Results, 
 
   // 2. Foreign Received header sitting above Authentication-Results
   const foreignTop = await buildSignedEmail({
-    from: "qi@snuh.org",
+    from: "qi@synth-hospital-a.org",
     body,
     extraTopHeaders: "Received: from evil.attacker.example (1.2.3.4) by fake-mx.example",
   });
@@ -416,7 +422,7 @@ test("R2-01d: RFC 6376 email-verify blocks forged lower Authentication-Results, 
 
   // 3. Duplicate From: headers
   const dupFrom = await buildSignedEmail({
-    from: "qi@snuh.org",
+    from: "qi@synth-hospital-a.org",
     body,
     extraLowerHeaders: "From: attacker@evil.org",
   });
@@ -426,7 +432,7 @@ test("R2-01d: RFC 6376 email-verify blocks forged lower Authentication-Results, 
 
   // 4. DKIM l= body-length tag strictly forbidden
   const withL = await buildSignedEmail({
-    from: "qi@snuh.org",
+    from: "qi@synth-hospital-a.org",
     body,
     includeLengthTag: true,
   });
@@ -436,7 +442,7 @@ test("R2-01d: RFC 6376 email-verify blocks forged lower Authentication-Results, 
 
   // 5. Body modified after signing (bh= mismatch)
   const tampered = await buildSignedEmail({
-    from: "qi@snuh.org",
+    from: "qi@synth-hospital-a.org",
     body,
     tamperBodyAfterSign: "LETTER_SHA256: " + "f".repeat(64) + "\r\n",
   });
@@ -445,14 +451,14 @@ test("R2-01d: RFC 6376 email-verify blocks forged lower Authentication-Results, 
   assert.equal(r5.code, "DKIM_BODY_HASH_MISMATCH");
 
   // 6. Weak rsa-sha1 rejected
-  const sha1Sig = await buildSignedEmail({ from: "qi@snuh.org", body, algo: "rsa-sha1" });
+  const sha1Sig = await buildSignedEmail({ from: "qi@synth-hospital-a.org", body, algo: "rsa-sha1" });
   const r6 = await verifyInboundInstitutionalEmail(sha1Sig, { nowIso: "2026-12-09T09:00:00.000Z" });
   assert.equal(r6.ok, false);
   assert.equal(r6.code, "DKIM_UNSUPPORTED_ALGORITHM");
 
   // 7. Valid simple/simple AND relaxed/relaxed both pass
   for (const canon of ["simple/simple", "relaxed/relaxed"]) {
-    const valid = await buildSignedEmail({ from: "qi@snuh.org", body, canon });
+    const valid = await buildSignedEmail({ from: "qi@synth-hospital-a.org", body, canon });
     const ok = await verifyInboundInstitutionalEmail(valid, { nowIso: "2026-12-09T09:00:00.000Z" });
     assert.equal(ok.ok, true, `expected ${canon} to pass: ${JSON.stringify(ok)}`);
     assert.equal(ok.case_id, "TST-20261209-AABBCCDD");
@@ -469,14 +475,14 @@ test("R2-01d: RFC 6376 email-verify blocks forged lower Authentication-Results, 
         bed_count: 40,
         contact_department: "QI",
         contact_name: "Kim",
-        contact_email: "qi@snuh.org",
+        contact_email: "qi@synth-hospital-a.org",
         no_private_dividend_ack: true,
         privacy_notice_ack: true,
       },
     });
     const ev = sub.json.email_verification;
     const raw = await buildSignedEmail({
-      from: "qi@snuh.org",
+      from: "qi@synth-hospital-a.org",
       dateHeader: "Sat, 12 Dec 2026 10:00:00 GMT",
       body: `CASE: ${sub.json.case_id}\r\nCHALLENGE: ${ev.challenge_nonce}\r\n`,
     });
@@ -501,19 +507,19 @@ test("R2-02a: single-case cap (>100u) routes to grant waitlist; per-domain 30d c
   const { db, env } = await createTestHarness();
   try {
     // 1. Large 180-bed verified Tier A request (> 100u single-case auto cap) goes straight to grant waitlist (0 pool draw)
-    await submitAndVerifyDirectCase(env, { email: "qi@snuh.org", beds: 180 });
+    await submitAndVerifyDirectCase(env, { email: "qi@synth-hospital-a.org", beds: 180 });
     const { commit: c1 } = await sealAllClaimed(env, "S-20261209-9101");
     assert.equal(c1.outcomes[0].outcome, "COMPUTE_GRANT_REQUESTED");
     assert.equal(c1.outcomes[0].reason, "EXCEEDS_SINGLE_AUTO_CAP");
     const p1 = await apiReq(env, "GET", "/api/intake/pool");
     assert.equal(p1.json.pool.allocated_units, 0);
 
-    // 2. Per-domain 30d cap (150u): two 80u requests from same domain (amc.seoul.kr) -> 1st allocates (80u), 2nd AUDIT_HOLD!
-    await submitAndVerifyDirectCase(env, { email: "a1@amc.seoul.kr", hospital: "Asan 1", beds: 80 });
+    // 2. Per-domain 30d cap (150u): two 80u requests from same domain (synth-hospital-b.org) -> 1st allocates (80u), 2nd AUDIT_HOLD!
+    await submitAndVerifyDirectCase(env, { email: "a1@synth-hospital-b.org", hospital: "Synthetic Hospital B-1", beds: 80 });
     const { commit: c2 } = await sealAllClaimed(env, "S-20261209-9102");
     assert.equal(c2.outcomes[0].outcome, "POOL_ALLOCATED");
 
-    await submitAndVerifyDirectCase(env, { email: "a2@amc.seoul.kr", hospital: "Asan 2", beds: 80 });
+    await submitAndVerifyDirectCase(env, { email: "a2@synth-hospital-b.org", hospital: "Synthetic Hospital B-2", beds: 80 });
     const { commit: c3 } = await sealAllClaimed(env, "S-20261209-9103");
     assert.equal(c3.outcomes[0].outcome, "AUDIT_HOLD");
     assert.equal(c3.outcomes[0].reason, "DOMAIN_30D_CAP_EXCEEDED");
@@ -527,9 +533,9 @@ test("R2-02b: 24h (>40%), 7d slow-drip (>60%), and 100u safety-floor auto-trip c
   {
     const { db, env } = await createTestHarness();
     try {
-      await submitAndVerifyDirectCase(env, { email: "u1@snuh.org", beds: 100 });
+      await submitAndVerifyDirectCase(env, { email: "u1@synth-hospital-a.org", beds: 100 });
       await sealAllClaimed(env, "S-20261209-9201");
-      await submitAndVerifyDirectCase(env, { email: "u2@amc.seoul.kr", beds: 100 });
+      await submitAndVerifyDirectCase(env, { email: "u2@synth-hospital-b.org", beds: 100 });
       await sealAllClaimed(env, "S-20261209-9202");
       await submitAndVerifyDirectCase(env, { email: "u3@yuhs.ac", beds: 10 });
       const { commit } = await sealAllClaimed(env, "S-20261209-9203");
@@ -548,8 +554,8 @@ test("R2-02b: 24h (>40%), 7d slow-drip (>60%), and 100u safety-floor auto-trip c
     const { db, env } = await createTestHarness({ __NOW_ISO: "2026-12-01T09:00:00.000Z" });
     try {
       // Day 1: 100u + 50u = 150u (< 200u 24h cap)
-      await submitAndVerifyDirectCase(env, { email: "d1a@snuh.org", beds: 100 });
-      await submitAndVerifyDirectCase(env, { email: "d1b@amc.seoul.kr", beds: 50 });
+      await submitAndVerifyDirectCase(env, { email: "d1a@synth-hospital-a.org", beds: 100 });
+      await submitAndVerifyDirectCase(env, { email: "d1b@synth-hospital-b.org", beds: 50 });
       await sealAllClaimed(env, "S-20261201-9211");
 
       // Day 3 (+48h, new 24h window!): 100u + 50u = 150u (7d total = 300u <= 300u)
@@ -569,13 +575,13 @@ test("R2-02b: 24h (>40%), 7d slow-drip (>60%), and 100u safety-floor auto-trip c
     }
   }
 
-  // Test 3: 17-day normal demand reaches 100u safety floor -> preserves 100u reserve cleanly & routes next demand to WAITLIST_SAFETY_FLOOR (Opus M-1 fix!)
+  // Test 3: 17-day normal demand reaches 100u safety floor -> preserves 100u reserve cleanly & routes next demand to WAITLIST_SAFETY_FLOOR (R3 M-1 fix!)
   {
     const { db, env } = await createTestHarness({ __NOW_ISO: "2026-12-01T09:00:00.000Z" });
     try {
       // Day 1: 150u (avail 350)
-      await submitAndVerifyDirectCase(env, { email: "s1a@snuh.org", beds: 100 });
-      await submitAndVerifyDirectCase(env, { email: "s1b@amc.seoul.kr", beds: 50 });
+      await submitAndVerifyDirectCase(env, { email: "s1a@synth-hospital-a.org", beds: 100 });
+      await submitAndVerifyDirectCase(env, { email: "s1b@synth-hospital-b.org", beds: 50 });
       await sealAllClaimed(env, "S-20261201-9221");
 
       // Day 10 (+9d, 7d window cleared!): 150u (avail 200)
@@ -614,7 +620,7 @@ test("R2-02b: 24h (>40%), 7d slow-drip (>60%), and 100u safety-floor auto-trip c
 test("R2-03 & R2-04: circuit breaker returns 423 on seal/dispatch; immutable seal batch survives late endorsement & idempotent replay", async () => {
   const { db, env } = await createTestHarness();
   try {
-    await submitAndVerifyDirectCase(env, { email: "c1@snuh.org", beds: 40 });
+    await submitAndVerifyDirectCase(env, { email: "c1@synth-hospital-a.org", beds: 40 });
 
     // Open breaker -> pending empty, claim-seal-batch 423
     const openRes = await adminReq(env, "POST", "/api/intake/admin/circuit-breaker", {
@@ -635,7 +641,7 @@ test("R2-03 & R2-04: circuit breaker returns 423 on seal/dispatch; immutable sea
     const batch1 = claim1.json.batch;
 
     // A second case verifies WHILE batch1 is in flight!
-    await submitAndVerifyDirectCase(env, { email: "c2@amc.seoul.kr", beds: 30 });
+    await submitAndVerifyDirectCase(env, { email: "c2@synth-hospital-b.org", beds: 30 });
 
     // Re-claiming while lease active returns the EXACT same immutable batch1
     const claimAgain = await adminReq(env, "POST", "/api/intake/admin/claim-seal-batch", {});
@@ -692,14 +698,14 @@ test("R2-05 & R2-06: strict FIFO blocks jumping ahead, mandatory >=32-char HMAC 
       .run();
 
     // Case A requests 80u (> 60u pool, <= 100u cap) -> WAITLISTED #1 + grant batch
-    const { sub: subA } = await submitAndVerifyDirectCase(env, { email: "fa@snuh.org", beds: 80 });
+    const { sub: subA } = await submitAndVerifyDirectCase(env, { email: "fa@synth-hospital-a.org", beds: 80 });
     const { commit: cA } = await sealAllClaimed(env, "S-20261209-9401");
     assert.equal(cA.outcomes[0].outcome, "COMPUTE_GRANT_REQUESTED");
     const batchId = cA.outcomes[0].compute_grant_batch_id;
     assert.ok(batchId);
 
     // Case B requests 20u (would fit 60u pool, BUT Case A is ahead in FIFO!) -> MUST NOT jump ahead!
-    const { sub: subB } = await submitAndVerifyDirectCase(env, { email: "fb@amc.seoul.kr", beds: 20 });
+    const { sub: subB } = await submitAndVerifyDirectCase(env, { email: "fb@synth-hospital-b.org", beds: 20 });
     const { commit: cB } = await sealAllClaimed(env, "S-20261209-9402");
     assert.equal(cB.outcomes[0].reason, "FIFO_HEAD_OF_LINE");
     assert.equal(cB.outcomes[0].blocked_by_case_id, subA.case_id);
@@ -788,7 +794,7 @@ test("R2-07: SSRF guard blocks IPv4-mapped IPv6, 0.0.0.0, Tailscale 100.64/10, h
     assert.equal(isAllowedPublicHttpsUrl(u), false, `SSRF MUST block ${u}`);
   }
 
-  // Astra M-4 fix: domains starting with `fc` or `fd` MUST pass!
+  // R4 M-4 fix: domains starting with `fc` or `fd` MUST pass!
   assert.equal(isAllowedPublicHttpsUrl("https://fdbank.com/webhook"), true);
   assert.equal(isAllowedPublicHttpsUrl("https://fc-grants.hospital.org/api"), true);
   assert.equal(isAllowedPublicHttpsUrl("https://nipa.kr/grant-intake"), true);
@@ -898,7 +904,7 @@ test("R2-09: Sillok audit-head anchor catches DB tail truncation; RATE_LIMIT_BLO
   const { db, env } = await createTestHarness({ INTAKE_IP_HOURLY_CAP: "1" });
   try {
     // 1. Trigger rate limit 5 times -> only 1 RATE_LIMIT_BLOCKED audit row, zero IP hash in payload!
-    await submitAndVerifyDirectCase(env, { email: "ok@snuh.org", beds: 30, ip: "203.0.113.5" });
+    await submitAndVerifyDirectCase(env, { email: "ok@synth-hospital-a.org", beds: 30, ip: "203.0.113.5" });
     for (let i = 0; i < 5; i++) {
       const blocked = await apiReq(env, "POST", "/api/intake/submit", {
         headers: { "cf-connecting-ip": "203.0.113.5" },
@@ -909,7 +915,7 @@ test("R2-09: Sillok audit-head anchor catches DB tail truncation; RATE_LIMIT_BLO
           bed_count: 10,
           contact_department: "QI",
           contact_name: "Spam",
-          contact_email: `s${i}@snuh.org`,
+          contact_email: `s${i}@synth-hospital-a.org`,
           no_private_dividend_ack: true,
           privacy_notice_ack: true,
         },
@@ -961,7 +967,7 @@ test("R2-10: status rejects ?token= query param; POST /api/intake/withdraw redac
   const { db, env } = await createTestHarness();
   try {
     const { sub } = await submitAndVerifyDirectCase(env, {
-      email: "privacy@snuh.org",
+      email: "privacy@synth-hospital-a.org",
       hospital: "SNUH Privacy Test",
       beds: 60,
     });
@@ -1013,76 +1019,76 @@ test("R2-10b: canonicalJson uses strict Unicode codepoint key ordering matching 
   const sample = { b: 1, B: 2, _: 3, a: 4, "1": 5 };
   assert.equal(canonicalJson(sample), '{"1":5,"B":2,"_":3,"a":4,"b":1}');
 
-  // Astra L01: U+E000 (57344) MUST sort BEFORE U+10000 (65536), matching Python `json.dumps(..., sort_keys=True)`!
+  // R4 L01: U+E000 (57344) MUST sort BEFORE U+10000 (65536), matching Python `json.dumps(..., sort_keys=True)`!
   const astral = { "\u{10000}": 2, "\uE000": 1 };
   assert.equal(canonicalJson(astral), '{"\uE000":1,"\u{10000}":2}');
 });
 
 // ============================================================================
-// Rev 3 Adversarial PoC Regressions (Opus 5.5 S-20261209-3662 + Astra 6.2 S-20261209-3661)
+// Rev 3 Adversarial PoC Regressions (Rev 3 Security Regressions)
 // ============================================================================
 
-test("R3-01 (Opus H-1 + Astra M01/M02): defeats DKIM reply replay, auto-responder, subdomain spoof, duplicate DKIM tag, bad MIME, and unbound web draft", async () => {
+test("R3-01 (R3 H-1 + R4 M01/M02): defeats DKIM reply replay, auto-responder, subdomain spoof, duplicate DKIM tag, bad MIME, and unbound web draft", async () => {
   const { db, env } = await createTestHarness();
   try {
     const body = "CASE: TST-20261209-AABBCCDD\r\nCHALLENGE: " + "b".repeat(48) + "\r\n";
     const opts = { nowIso: "2026-12-09T09:00:00.000Z" };
 
-    // 1. Opus H-1: Signed To: addressed to attacker instead of Testied mailbox -> MUST reject!
-    const wrongTo = await buildSignedEmail({ from: "doc@snuh.org", to: "attacker@evil.example", body });
+    // 1. R3 H-1: Signed To: addressed to attacker instead of Testied mailbox -> MUST reject!
+    const wrongTo = await buildSignedEmail({ from: "doc@synth-hospital-a.org", to: "attacker@evil.example", body });
     const rTo = await verifyInboundInstitutionalEmail(wrongTo, opts);
     assert.equal(rTo.ok, false);
     assert.equal(rTo.code, "SIGNED_TO_MISMATCH");
 
-    // 2. Opus H-1: DKIM h= omits date/to/subject -> MUST reject!
+    // 2. R3 H-1: DKIM h= omits date/to/subject -> MUST reject!
     for (const badH of ["from:subject", "from:to:subject", "from:to:date"]) {
-      const missingH = await buildSignedEmail({ from: "doc@snuh.org", body, signedHeaders: badH });
+      const missingH = await buildSignedEmail({ from: "doc@synth-hospital-a.org", body, signedHeaders: badH });
       const rH = await verifyInboundInstitutionalEmail(missingH, opts);
       assert.equal(rH.ok, false, `must reject h=${badH}`);
       assert.equal(rH.code, "DKIM_INCOMPLETE_SIGNED_HEADERS");
     }
 
-    // 3. Opus H-1: Reply/auto-responder headers or Re:/Fwd: Subject -> MUST reject!
-    const inReplyTo = await buildSignedEmail({ from: "doc@snuh.org", body, extraLowerHeaders: "In-Reply-To: <orig@evil.example>" });
+    // 3. R3 H-1: Reply/auto-responder headers or Re:/Fwd: Subject -> MUST reject!
+    const inReplyTo = await buildSignedEmail({ from: "doc@synth-hospital-a.org", body, extraLowerHeaders: "In-Reply-To: <orig@evil.example>" });
     assert.equal((await verifyInboundInstitutionalEmail(inReplyTo, opts)).code, "REPLY_OR_AUTORESPONDER_FORBIDDEN");
-    const autoSub = await buildSignedEmail({ from: "doc@snuh.org", body, extraLowerHeaders: "Auto-Submitted: auto-replied" });
+    const autoSub = await buildSignedEmail({ from: "doc@synth-hospital-a.org", body, extraLowerHeaders: "Auto-Submitted: auto-replied" });
     assert.equal((await verifyInboundInstitutionalEmail(autoSub, opts)).code, "REPLY_OR_AUTORESPONDER_FORBIDDEN");
-    const reSub = await buildSignedEmail({ from: "doc@snuh.org", body, subject: "Re: Testied Verification TST-20261209-AABBCCDD" });
+    const reSub = await buildSignedEmail({ from: "doc@synth-hospital-a.org", body, subject: "Re: Testied Verification TST-20261209-AABBCCDD" });
     assert.equal((await verifyInboundInstitutionalEmail(reSub, opts)).code, "SUBJECT_NOT_EXACT_TEMPLATE");
 
-    // 4. Opus H-1: Quoted reply block `>` or `On ... wrote:` in body -> MUST reject!
+    // 4. R3 H-1: Quoted reply block `>` or `On ... wrote:` in body -> MUST reject!
     const quoted = await buildSignedEmail({
-      from: "doc@snuh.org",
+      from: "doc@synth-hospital-a.org",
       body: "On Wed, Dec 9, 2026 Attacker wrote:\r\n> CASE: TST-20261209-AABBCCDD\r\n> CHALLENGE: " + "b".repeat(48) + "\r\n",
     });
     assert.equal((await verifyInboundInstitutionalEmail(quoted, opts)).code, "QUOTED_REPLY_BLOCK_FORBIDDEN");
 
-    // 5. Opus H-1: Stale Date (> 72h old) or expired DKIM x= tag -> MUST reject!
-    const oldDate = await buildSignedEmail({ from: "doc@snuh.org", body, dateHeader: "Mon, 01 Dec 2026 09:00:00 GMT" });
+    // 5. R3 H-1: Stale Date (> 72h old) or expired DKIM x= tag -> MUST reject!
+    const oldDate = await buildSignedEmail({ from: "doc@synth-hospital-a.org", body, dateHeader: "Mon, 01 Dec 2026 09:00:00 GMT" });
     assert.equal((await verifyInboundInstitutionalEmail(oldDate, opts)).code, "DATE_HEADER_OUT_OF_WINDOW");
-    const expX = await buildSignedEmail({ from: "doc@snuh.org", body, dkimExtraTags: "x=1700000000;" });
+    const expX = await buildSignedEmail({ from: "doc@synth-hospital-a.org", body, dkimExtraTags: "x=1700000000;" });
     assert.equal((await verifyInboundInstitutionalEmail(expX, opts)).code, "DKIM_SIGNATURE_EXPIRED");
 
-    // 6. Astra M01: Duplicate DKIM tag, unsigned MIME CTE header, and malformed Base64 MIME (no raw fallback!) -> MUST reject!
-    const dupTag = await buildSignedEmail({ from: "doc@snuh.org", body, dkimExtraTags: "d=snuh.org;" });
+    // 6. R4 M01: Duplicate DKIM tag, unsigned MIME CTE header, and malformed Base64 MIME (no raw fallback!) -> MUST reject!
+    const dupTag = await buildSignedEmail({ from: "doc@synth-hospital-a.org", body, dkimExtraTags: "d=synth-hospital-a.org;" });
     assert.equal((await verifyInboundInstitutionalEmail(dupTag, opts)).code, "DKIM_DUPLICATE_TAG");
     const unsignedB64 = await buildSignedEmail({
-      from: "doc@snuh.org",
+      from: "doc@synth-hospital-a.org",
       body: Buffer.from(body, "utf8").toString("base64"),
       contentTransferEncoding: "base64",
     });
     assert.equal((await verifyInboundInstitutionalEmail(unsignedB64, opts)).code, "DKIM_UNSIGNED_MIME_HEADERS");
     const badB64 = await buildSignedEmail({
-      from: "doc@snuh.org",
+      from: "doc@synth-hospital-a.org",
       body: "!!!NOT_VALID_BASE64!!!\r\nCASE: TST-20261209-AABBCCDD\r\n",
       signedHeaders: "from:to:date:subject:content-transfer-encoding",
       contentTransferEncoding: "base64",
     });
     assert.equal((await verifyInboundInstitutionalEmail(badB64, opts)).code, "MALFORMED_MIME_BASE64");
 
-    // 7. Opus L-7: Subdomain `alumni.snuh.org` MUST NOT inherit Tier A by default (`allow_subdomains=0`)!
+    // 7. R3-01: Subdomain `alumni.synth-hospital-a.org` MUST NOT inherit Tier A by default (`allow_subdomains=0`)!
     const { verify: subDomVerify } = await submitAndVerifyDirectCase(env, {
-      email: "grad@alumni.snuh.org",
+      email: "grad@alumni.synth-hospital-a.org",
       hospital: "Alumni Spoof",
       beds: 60,
     });
@@ -1090,7 +1096,7 @@ test("R3-01 (Opus H-1 + Astra M01/M02): defeats DKIM reply replay, auto-responde
     assert.equal(subDomVerify.domain_trust_tier, "TIER_B_UNREGISTERED", "unapproved subdomain must route to Tier B");
     assert.equal(subDomVerify.status, "PENDING_DOMAIN_VERIFY");
 
-    // 8. Astra M02: Web draft fields MUST NOT be imported unless signed email includes matching DRAFT_SHA256!
+    // 8. R4 M02: Web draft fields MUST NOT be imported unless signed email includes matching DRAFT_SHA256!
     const smallSub = await apiReq(env, "POST", "/api/intake/submit", {
       body: {
         track: "small_hospital_referral",
@@ -1117,7 +1123,7 @@ test("R3-01 (Opus H-1 + Astra M01/M02): defeats DKIM reply replay, auto-responde
         endorser_department: "POISONED_DEPT",
         endorser_role: "POISONED_ROLE",
         endorser_name: "POISONED_PERSON",
-        endorser_email: "chief@amc.seoul.kr",
+        endorser_email: "chief@synth-hospital-b.org",
         recommendation_text: "Attacker injected fake co-sponsor recommendation text for poisoning.",
         co_sponsor_pledge: true,
         co_sponsor_units: 999,
@@ -1127,7 +1133,7 @@ test("R3-01 (Opus H-1 + Astra M01/M02): defeats DKIM reply replay, auto-responde
 
     // Real endorser sends clean DKIM email WITHOUT DRAFT_SHA256 -> MUST NOT import poisoned draft!
     const cleanEndorseMail = await buildSignedEmail({
-      from: "chief@amc.seoul.kr",
+      from: "chief@synth-hospital-b.org",
       to: "testied-endorse@risconlabs.com",
       body: `CASE: ${cid}\r\nCHALLENGE: ${ch}\r\n`,
     });
@@ -1141,11 +1147,11 @@ test("R3-01 (Opus H-1 + Astra M01/M02): defeats DKIM reply replay, auto-responde
   }
 });
 
-test("R3-02 (Astra H01 + M07): partial 1u grant credit NEVER unlocks 500u self-staked safety floor; concurrent same-ms grant credit never double-adds", async () => {
+test("R3-02 (R4 H01 + M07): partial 1u grant credit NEVER unlocks 500u self-staked safety floor; concurrent same-ms grant credit never double-adds", async () => {
   const { db, env } = await createTestHarness();
   try {
-    // 1. Astra H01 PoC: 500u verified request waitlisted -> grant batch queued -> 1u partial grant credit!
-    const { sub: bigSub } = await submitAndVerifyDirectCase(env, { email: "big@snuh.org", beds: 500 });
+    // 1. R4 H01 PoC: 500u verified request waitlisted -> grant batch queued -> 1u partial grant credit!
+    const { sub: bigSub } = await submitAndVerifyDirectCase(env, { email: "big@synth-hospital-a.org", beds: 500 });
     const { commit } = await sealAllClaimed(env, "S-20261209-9701");
     assert.equal(commit.outcomes[0].outcome, "COMPUTE_GRANT_REQUESTED");
     const batchId = commit.outcomes[0].compute_grant_batch_id;
@@ -1163,8 +1169,8 @@ test("R3-02 (Astra H01 + M07): partial 1u grant credit NEVER unlocks 500u self-s
     assert.equal(inv1.self_available_units, 500, "self-staked 500u pool MUST stay 100% intact");
     assert.equal(inv1.safety_floor_intact, true);
 
-    // 2. Astra M07 PoC: concurrent same-millisecond 80u grant credit on a 2nd batch -> strictly +80u, NEVER +160u!
-    const { sub: sub2 } = await submitAndVerifyDirectCase(env, { email: "g2@amc.seoul.kr", beds: 120 });
+    // 2. R4 M07 PoC: concurrent same-millisecond 80u grant credit on a 2nd batch -> strictly +80u, NEVER +160u!
+    const { sub: sub2 } = await submitAndVerifyDirectCase(env, { email: "g2@synth-hospital-b.org", beds: 120 });
     const { commit: c2 } = await sealAllClaimed(env, "S-20261209-9702");
     const batchId2 = c2.outcomes[0].compute_grant_batch_id;
     const beforeStaked = (await apiReq(env, "GET", "/api/intake/pool")).json.pool.staked_units;
@@ -1193,13 +1199,13 @@ test("R3-02 (Astra H01 + M07): partial 1u grant credit NEVER unlocks 500u self-s
   }
 });
 
-test("R3-03 (Astra H02 + M04 + M05 + Opus M-2): concurrent claim-seal-batch returns 1 ID; mid-commit failure resumes cleanly; breaker_epoch blocks stale commit", async () => {
+test("R3-03 (R4 H02 + M04 + M05 + R3 M-2): concurrent claim-seal-batch returns 1 ID; mid-commit failure resumes cleanly; breaker_epoch blocks stale commit", async () => {
   const { db, env } = await createTestHarness();
   try {
-    await submitAndVerifyDirectCase(env, { email: "m1@snuh.org", beds: 30 });
-    await submitAndVerifyDirectCase(env, { email: "m2@amc.seoul.kr", beds: 30 });
+    await submitAndVerifyDirectCase(env, { email: "m1@synth-hospital-a.org", beds: 30 });
+    await submitAndVerifyDirectCase(env, { email: "m2@synth-hospital-b.org", beds: 30 });
 
-    // 1. Astra H02: Concurrent claim-seal-batch MUST return the exact same single seal_batch_id!
+    // 1. R4 H02: Concurrent claim-seal-batch MUST return the exact same single seal_batch_id!
     const [cl1, cl2] = await Promise.all([
       claimSealBatch(db, { nowIso: env.__NOW_ISO }),
       claimSealBatch(db, { nowIso: env.__NOW_ISO }),
@@ -1208,7 +1214,7 @@ test("R3-03 (Astra H02 + M04 + M05 + Opus M-2): concurrent claim-seal-batch retu
     const activeCount = await db.prepare(`SELECT COUNT(*) AS cnt FROM seal_batches WHERE status IN ('CLAIMED', 'COMMITTING')`).first();
     assert.equal(Number(activeCount.cnt), 1);
 
-    // 2. Astra M04 + Opus M-1 (Rev 4): Opening breaker increments breaker_epoch -> begin-seal blocks pre-breaker CLAIMED batch with 423 BREAKER_EPOCH_MISMATCH!
+    // 2. R4 M04 + R3 M-1 (Rev 4): Opening breaker increments breaker_epoch -> begin-seal blocks pre-breaker CLAIMED batch with 423 BREAKER_EPOCH_MISMATCH!
     await adminReq(env, "POST", "/api/intake/admin/circuit-breaker", { open: true, reason_code: "FOUNDER_MANUAL_HOLD" });
     await adminReq(env, "POST", "/api/intake/admin/circuit-breaker", { open: false, reason_code: "FOUNDER_MANUAL_RESUME" });
     const staleBegin = await adminReq(env, "POST", "/api/intake/admin/begin-seal", {
@@ -1218,7 +1224,7 @@ test("R3-03 (Astra H02 + M04 + M05 + Opus M-2): concurrent claim-seal-batch retu
     assert.equal(staleBegin.status, 423);
     assert.equal(staleBegin.json.code, "BREAKER_EPOCH_MISMATCH");
 
-    // 3. Astra M05 + Opus M-2: Fresh claim after breaker close succeeds; inject failure on 2nd item -> batch stays COMMITTING -> retry completes 2nd item!
+    // 3. R4 M05 + R3 M-2: Fresh claim after breaker close succeeds; inject failure on 2nd item -> batch stays COMMITTING -> retry completes 2nd item!
     const freshClaim = await claimSealBatch(db, { nowIso: env.__NOW_ISO });
     assert.notEqual(freshClaim.batch.seal_batch_id, cl1.batch.seal_batch_id);
 
@@ -1273,12 +1279,12 @@ test("R3-03 (Astra H02 + M04 + M05 + Opus M-2): concurrent claim-seal-batch retu
   }
 });
 
-test("R3-04 (Astra M03 + Opus L-1 + Astra M12): concurrent 30d domain cap race blocked atomically; Cron trips breaker on tampered audit chain", async () => {
+test("R3-04 (R4 M03 + R3 L-1 + R4 M12): concurrent 30d domain cap race blocked atomically; Cron trips breaker on tampered audit chain", async () => {
   const { db, env } = await createTestHarness();
   try {
-    // Two 100u verified cases from the SAME domain (snuh.org, 30d cap = 150u) evaluated concurrently!
-    const { sub: cA } = await submitAndVerifyDirectCase(env, { email: "r1@snuh.org", beds: 100 });
-    const { sub: cB } = await submitAndVerifyDirectCase(env, { email: "r2@snuh.org", beds: 100 });
+    // Two 100u verified cases from the SAME domain (synth-hospital-a.org, 30d cap = 150u) evaluated concurrently!
+    const { sub: cA } = await submitAndVerifyDirectCase(env, { email: "r1@synth-hospital-a.org", beds: 100 });
+    const { sub: cB } = await submitAndVerifyDirectCase(env, { email: "r2@synth-hospital-a.org", beds: 100 });
     // Pre-mark both as PLEDGE_CONVERGED with valid Sillok receipts to isolate concurrent evaluatePoolOrWaitlist race
     await db
       .prepare(`UPDATE intake_cases SET status = 'PLEDGE_CONVERGED', sillok_receipt_id = 'S-20261209-9720' WHERE case_id IN (?, ?)`)
@@ -1295,7 +1301,7 @@ test("R3-04 (Astra M03 + Opus L-1 + Astra M12): concurrent 30d domain cap race b
     assert.equal(inv.ok, true);
     assert.equal(inv.pool_allocated_units, 100, "domain total must stay <= 150u");
 
-    // Astra M12: Tamper with an audit event and run Cron -> Cron MUST auto-trip AUDIT_ANOMALY_CHAIN_BROKEN!
+    // R4 M12: Tamper with an audit event and run Cron -> Cron MUST auto-trip AUDIT_ANOMALY_CHAIN_BROKEN!
     await db.prepare(`UPDATE audit_events SET payload_json = '{"tampered":true}' WHERE seq = 1`).run();
     const cronRes = await runScheduledClosedLoopTick(db, env, fetch, env.__NOW_ISO);
     assert.equal(cronRes.ok, false);
@@ -1307,8 +1313,8 @@ test("R3-04 (Astra M03 + Opus L-1 + Astra M12): concurrent 30d domain cap race b
   }
 });
 
-test("R3-05 (Opus M-4 + Astra L03 + Opus L-6): global hourly cap defeats IPv6 /48 flood; missing secret fails closed 503; post-commit anchor catches tail truncation", async () => {
-  // 1. Astra L03: missing TESTIED_LOOP_SECRET fails closed 503 RATE_KEY_UNCONFIGURED
+test("R3-05 (R3 M-4 + R4 L03 + R3 L-6): global hourly cap defeats IPv6 /48 flood; missing secret fails closed 503; post-commit anchor catches tail truncation", async () => {
+  // 1. R4 L03: missing TESTIED_LOOP_SECRET fails closed 503 RATE_KEY_UNCONFIGURED
   {
     const { db, env } = await createTestHarness({ TESTIED_LOOP_SECRET: "" });
     try {
@@ -1320,7 +1326,7 @@ test("R3-05 (Opus M-4 + Astra L03 + Opus L-6): global hourly cap defeats IPv6 /4
           bed_count: 10,
           contact_department: "QI",
           contact_name: "Kim",
-          contact_email: "qi@snuh.org",
+          contact_email: "qi@synth-hospital-a.org",
           no_private_dividend_ack: true,
           privacy_notice_ack: true,
         },
@@ -1332,12 +1338,12 @@ test("R3-05 (Opus M-4 + Astra L03 + Opus L-6): global hourly cap defeats IPv6 /4
     }
   }
 
-  // 2. Opus M-4: Global hourly intake cap blocks IPv6 /48 rotation flood!
+  // 2. R3 M-4: Global hourly intake cap blocks IPv6 /48 rotation flood!
   {
     const { db, env } = await createTestHarness({ INTAKE_GLOBAL_HOURLY_CAP: "2" });
     try {
-      await submitAndVerifyDirectCase(env, { email: "v1@snuh.org", beds: 20, ip: "2001:db8:0001::1" });
-      await submitAndVerifyDirectCase(env, { email: "v2@amc.seoul.kr", beds: 20, ip: "2001:db8:0002::1" });
+      await submitAndVerifyDirectCase(env, { email: "v1@synth-hospital-a.org", beds: 20, ip: "2001:db8:0001::1" });
+      await submitAndVerifyDirectCase(env, { email: "v2@synth-hospital-b.org", beds: 20, ip: "2001:db8:0002::1" });
       const flood = await apiReq(env, "POST", "/api/intake/submit", {
         headers: { "cf-connecting-ip": "2001:db8:0003::1" },
         body: {
@@ -1355,7 +1361,7 @@ test("R3-05 (Opus M-4 + Astra L03 + Opus L-6): global hourly cap defeats IPv6 /4
       assert.equal(flood.status, 429);
       assert.equal(flood.json.code, "GLOBAL_RATE_LIMITED");
 
-      // 3. Opus L-6: Seal anchors BOTH pre-claim AND post-commit SILLOK_SEALED audit head!
+      // 3. R3 L-6: Seal anchors BOTH pre-claim AND post-commit SILLOK_SEALED audit head!
       await sealAllClaimed(env, "S-20261209-9730");
       const chainOk = await verifyAuditChain(db);
       assert.equal(chainOk.ok, true);
@@ -1372,7 +1378,7 @@ test("R3-05 (Opus M-4 + Astra L03 + Opus L-6): global hourly cap defeats IPv6 /4
   }
 });
 
-test("R3-06 (Astra M08 + Opus L-4): grant dispatch lease token, 302 clean release, network throw DISPATCH_UNCERTAIN, expired lease sweep, and withdrawal supersede", async () => {
+test("R3-06 (R4 M08 + R3 L-4): grant dispatch lease token, 302 clean release, network throw DISPATCH_UNCERTAIN, expired lease sweep, and withdrawal supersede", async () => {
   const { db, env } = await createTestHarness({
     GRANT_DISPATCH_OWNER: "worker",
     COMPUTE_GRANT_WEBHOOK_URL: "https://grants.example-org.org/hook",
@@ -1380,7 +1386,7 @@ test("R3-06 (Astra M08 + Opus L-4): grant dispatch lease token, 302 clean releas
     COMPUTE_GRANT_WEBHOOK_SECRET: WEBHOOK_SECRET,
   });
   try {
-    const { sub } = await submitAndVerifyDirectCase(env, { email: "g@snuh.org", beds: 150 });
+    const { sub } = await submitAndVerifyDirectCase(env, { email: "g@synth-hospital-a.org", beds: 150 });
     const { commit } = await sealAllClaimed(env, "S-20261209-9740");
     const batchId = commit.outcomes[0].compute_grant_batch_id;
 
@@ -1416,7 +1422,7 @@ test("R3-06 (Astra M08 + Opus L-4): grant dispatch lease token, 302 clean releas
   }
 });
 
-test("R3-07, R3-08 & R3-09 (Astra M09/M10/M11 + Opus L-2/L-3/L-5): hardened SSRF, immutable AI policy receipt + evasion block, and complete PIPA erasure", async () => {
+test("R3-07, R3-08 & R3-09 (R4 M09/M10/M11 + R3 L-2/L-3/L-5): hardened SSRF, immutable AI policy receipt + evasion block, and complete PIPA erasure", async () => {
   // 1. R3-07 Hardened SSRF (octal, short IPv4, IPv4-compat ::/96, 6to4 2002::/16, Teredo 2001::/32, NAT64 64:ff9b::/96)
   for (const bad of [
     "https://0177.0.0.1/hook",
@@ -1497,12 +1503,12 @@ test("R3-07, R3-08 & R3-09 (Astra M09/M10/M11 + Opus L-2/L-3/L-5): hardened SSRF
         endorser_department: "Secret Endorser Dept",
         endorser_role: "Secret Chair",
         endorser_name: "Secret Professor",
-        endorser_email: "prof@snuh.org",
+        endorser_email: "prof@synth-hospital-a.org",
         recommendation_text: "Secret recommendation body text exceeding twenty chars.",
       },
     });
     const endMail = await buildSignedEmail({
-      from: "prof@snuh.org",
+      from: "prof@synth-hospital-a.org",
       to: "testied-endorse@risconlabs.com",
       body: `CASE: ${cid}\r\nCHALLENGE: ${ch}\r\nDRAFT_SHA256: ${draft.json.draft_sha256}\r\n`,
     });
@@ -1534,63 +1540,63 @@ test("R3-07, R3-08 & R3-09 (Astra M09/M10/M11 + Opus L-2/L-3/L-5): hardened SSRF
     assert.equal(stRes.json.status, "WITHDRAWN");
     assert.equal(stRes.json.hospital_name, undefined, "withdrawn status response must be minimal");
     assert.equal(stRes.json.endorsement, undefined, "withdrawn status response must omit endorsement PII");
-    assert.equal(stRes.json.audit_events, undefined, "Rev 4 Astra M5: withdrawn status must omit audit_events");
+    assert.equal(stRes.json.audit_events, undefined, "Rev 4 R4 M5: withdrawn status must omit audit_events");
   } finally {
     db.close();
   }
 });
 
 // ============================================================================
-// Rev 4 Adversarial PoC Regressions (Astra 6.2 S-20261209-3669 + Opus 5.5 S-20261209-3671)
+// Rev 4 Adversarial PoC Regressions (Rev 4 Security Regressions)
 // ============================================================================
 
-test("R4-01 (Astra H1/L6 + Opus L-2/PoC-1): defeats forged 2nd DKIM-Signature b=-clone, missing header.s/b, authserv spoof, multilingual replies, and validates copyable template", async () => {
+test("R4-01 (R4 H1/L6 + R3 L-2/PoC-1): defeats forged 2nd DKIM-Signature b=-clone, missing header.s/b, authserv spoof, multilingual replies, and validates copyable template", async () => {
   const { db, env } = await createTestHarness();
   try {
     const body = "CASE: TST-20261209-AABBCCDD\r\nCHALLENGE: " + "c".repeat(48) + "\r\n";
     const opts = { nowIso: "2026-12-09T09:00:00.000Z" };
 
-    // 1. Opus PoC-1 1A: Real sig lacking to/subject + forged 2nd DKIM-Signature cloning 8-char b= prefix -> REJECTED!
+    // 1. R3 PoC-1 1A: Real sig lacking to/subject + forged 2nd DKIM-Signature cloning 8-char b= prefix -> REJECTED!
     const forged2nd = await buildSignedEmail({
-      from: "admin@snuh.org",
+      from: "admin@synth-hospital-a.org",
       body,
       signedHeaders: "from:date",
       arOverride:
-        "Authentication-Results: mx.cloudflare.net; dkim=pass header.d=snuh.org header.s=sel1 header.b=ABCDEF12; dkim=fail header.d=snuh.org header.s=sel1 header.b=ABCDEF12; dmarc=pass header.from=snuh.org",
+        "Authentication-Results: mx.cloudflare.net; dkim=pass header.d=synth-hospital-a.org header.s=sel1 header.b=ABCDEF12; dkim=fail header.d=synth-hospital-a.org header.s=sel1 header.b=ABCDEF12; dmarc=pass header.from=synth-hospital-a.org",
       extraDkimSigs: [
-        "DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=snuh.org; s=sel1; h=from:to:date:subject; bh=__BH__; b=ABCDEF12FORGEDFORGED",
+        "DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synth-hospital-a.org; s=sel1; h=from:to:date:subject; bh=__BH__; b=ABCDEF12FORGEDFORGED",
       ],
     });
     assert.equal((await verifyInboundInstitutionalEmail(forged2nd, opts)).code, "ALIGNED_DKIM_FAILURE_PRESENT");
 
-    // 2. Opus PoC-1 D1: Even without dkim=fail in AR, an extra aligned DKIM-Signature (e.g. cloning around expired x=) is REJECTED!
+    // 2. R3 PoC-1 D1: Even without dkim=fail in AR, an extra aligned DKIM-Signature (e.g. cloning around expired x=) is REJECTED!
     const extraSig = await buildSignedEmail({
-      from: "admin@snuh.org",
+      from: "admin@synth-hospital-a.org",
       body,
       dkimExtraTags: "x=1700000000;",
       extraDkimSigs: [
-        "DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=snuh.org; s=sel1; h=from:to:date:subject; bh=__BH__; b=ABCDEF12CLONED",
+        "DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synth-hospital-a.org; s=sel1; h=from:to:date:subject; bh=__BH__; b=ABCDEF12CLONED",
       ],
     });
     assert.equal((await verifyInboundInstitutionalEmail(extraSig, opts)).code, "AMBIGUOUS_OR_EXTRA_ALIGNED_DKIM_SIGNATURE");
 
-    // 3. Astra H1 + Opus L-2: AR missing header.s or header.b (<8 chars) -> REJECTED!
+    // 3. R4 H1 + R3 L-2: AR missing header.s or header.b (<8 chars) -> REJECTED!
     const noSelector = await buildSignedEmail({
-      from: "admin@snuh.org",
+      from: "admin@synth-hospital-a.org",
       body,
-      arOverride: "Authentication-Results: mx.cloudflare.net; dkim=pass header.d=snuh.org; dmarc=pass header.from=snuh.org",
+      arOverride: "Authentication-Results: mx.cloudflare.net; dkim=pass header.d=synth-hospital-a.org; dmarc=pass header.from=synth-hospital-a.org",
     });
     assert.equal((await verifyInboundInstitutionalEmail(noSelector, opts)).code, "DKIM_AR_MISSING_SELECTOR_OR_B_PREFIX");
 
-    // 4. Opus PoC-1 1C: attacker.mx.cloudflare.net authserv-id -> REJECTED!
-    const spoofAuthserv = await buildSignedEmail({ from: "admin@snuh.org", body, authserv: "attacker.mx.cloudflare.net" });
+    // 4. R3 PoC-1 1C: attacker.mx.cloudflare.net authserv-id -> REJECTED!
+    const spoofAuthserv = await buildSignedEmail({ from: "admin@synth-hospital-a.org", body, authserv: "attacker.mx.cloudflare.net" });
     assert.equal((await verifyInboundInstitutionalEmail(spoofAuthserv, opts)).code, "UNTRUSTED_AUTHSERV_ID");
 
-    // 5. Astra H1: missing trusted Cloudflare Received header -> REJECTED!
-    const noReceived = await buildSignedEmail({ from: "admin@snuh.org", body, includeTrustedReceived: false });
+    // 5. R4 H1: missing trusted Cloudflare Received header -> REJECTED!
+    const noReceived = await buildSignedEmail({ from: "admin@synth-hospital-a.org", body, includeTrustedReceived: false });
     assert.equal((await verifyInboundInstitutionalEmail(noReceived, opts)).code, "MISSING_TRUSTED_RECEIVED_HEADER");
 
-    // 6. Opus PoC-1 1B: ALL multilingual/auto-reply/RFC2047 subjects rejected by positive whitelist!
+    // 6. R3 PoC-1 1B: ALL multilingual/auto-reply/RFC2047 subjects rejected by positive whitelist!
     for (const badSubj of [
       "회신: Testied Verification TST-20261209-AABBCCDD",
       "자동 회신: Testied Verification TST-20261209-AABBCCDD",
@@ -1604,12 +1610,12 @@ test("R4-01 (Astra H1/L6 + Opus L-2/PoC-1): defeats forged 2nd DKIM-Signature b=
       "=?utf-8?Q?Testied_Verification_TST-20261209-AABBCCDD?=",
       "[EXT] Testied Verification TST-20261209-AABBCCDD",
     ]) {
-      const r = await verifyInboundInstitutionalEmail(await buildSignedEmail({ from: "admin@snuh.org", body, subject: badSubj }), opts);
+      const r = await verifyInboundInstitutionalEmail(await buildSignedEmail({ from: "admin@synth-hospital-a.org", body, subject: badSubj }), opts);
       assert.equal(r.ok, false, `must reject subject: ${badSubj}`);
       assert.equal(r.code, "SUBJECT_NOT_EXACT_TEMPLATE");
     }
 
-    // 7. Astra L6: Copying default `endorsement_verification.body_template` verbatim passes email verification out-of-the-box!
+    // 7. R4 L6: Copying default `endorsement_verification.body_template` verbatim passes email verification out-of-the-box!
     const smallSub = await apiReq(env, "POST", "/api/intake/submit", {
       body: {
         track: "small_hospital_referral",
@@ -1627,7 +1633,7 @@ test("R4-01 (Astra H1/L6 + Opus L-2/PoC-1): defeats forged 2nd DKIM-Signature b=
     const ev = smallSub.json.endorsement_verification;
     assert.ok(!ev.body_template.includes("<optional"), "default template must NOT include unparsable placeholder");
     const copiedMail = await buildSignedEmail({
-      from: "chief@amc.seoul.kr",
+      from: "chief@synth-hospital-b.org",
       to: ev.target_address,
       subject: ev.required_subject,
       body: ev.body_template.replace(/\n/g, "\r\n") + "\r\n",
@@ -1639,13 +1645,13 @@ test("R4-01 (Astra H1/L6 + Opus L-2/PoC-1): defeats forged 2nd DKIM-Signature b=
   }
 });
 
-test("R4-02 & R4-03 (Astra H2/M1/M2/M6/M12 + Opus M-1/L-1/L-4): exclusive begin-seal, non-orphaning receipt commit across breaker, atomic SILLOK_SEALED, rotating historical backfill & velocity non-loop", async () => {
+test("R4-02 & R4-03 (R4 H2/M1/M2/M6/M12 + R3 M-1/L-1/L-4): exclusive begin-seal, non-orphaning receipt commit across breaker, atomic SILLOK_SEALED, rotating historical backfill & velocity non-loop", async () => {
   const { db, env } = await createTestHarness();
   try {
-    await submitAndVerifyDirectCase(env, { email: "e1@snuh.org", beds: 40 });
-    await submitAndVerifyDirectCase(env, { email: "e2@amc.seoul.kr", beds: 40 });
+    await submitAndVerifyDirectCase(env, { email: "e1@synth-hospital-a.org", beds: 40 });
+    await submitAndVerifyDirectCase(env, { email: "e2@synth-hospital-b.org", beds: 40 });
 
-    // 1. Astra H2: Concurrent beginSealExecution -> strictly 1 EXECUTE_SEAL + 1 WAIT_FOR_OWNER!
+    // 1. R4 H2: Concurrent beginSealExecution -> strictly 1 EXECUTE_SEAL + 1 WAIT_FOR_OWNER!
     const cl = await claimSealBatch(db, { nowIso: env.__NOW_ISO });
     const [b1, b2] = await Promise.all([
       beginSealExecution(db, { sealBatchId: cl.batch.seal_batch_id, owner: "orch-A", nowIso: env.__NOW_ISO }),
@@ -1654,7 +1660,7 @@ test("R4-02 & R4-03 (Astra H2/M1/M2/M6/M12 + Opus M-1/L-1/L-4): exclusive begin-
     assert.deepEqual([b1.action, b2.action].sort(), ["EXECUTE_SEAL", "WAIT_FOR_OWNER"]);
     const winner = b1.action === "EXECUTE_SEAL" ? b1 : b2;
 
-    // 2. Opus M-1: Breaker opens WHILE batch is SEALING -> external receipt STILL commits cleanly with 0 units allocated and 0 re-claims!
+    // 2. R3 M-1: Breaker opens WHILE batch is SEALING -> external receipt STILL commits cleanly with 0 units allocated and 0 re-claims!
     await adminReq(env, "POST", "/api/intake/admin/circuit-breaker", { open: true, reason_code: "FOUNDER_MANUAL_HOLD" });
     const committedWhileOpen = await commitSillokSeal(db, {
       env,
@@ -1676,7 +1682,7 @@ test("R4-02 & R4-03 (Astra H2/M1/M2/M6/M12 + Opus M-1/L-1/L-4): exclusive begin-
     await adminReq(env, "POST", "/api/intake/admin/circuit-breaker", { open: false });
     assert.equal((await claimSealBatch(db, { nowIso: env.__NOW_ISO })).batch, null, "zero re-claim after receipt committed");
 
-    // 3. Astra M1 + Opus L-4: Simulated crash AFTER committed_at BEFORE SILLOK_SEALED -> retry emits missing event cleanly!
+    // 3. R4 M1 + R3 L-4: Simulated crash AFTER committed_at BEFORE SILLOK_SEALED -> retry emits missing event cleanly!
     await submitAndVerifyDirectCase(env, { email: "e3@yuhs.ac", beds: 20 });
     const cl3 = await claimSealBatch(db, { nowIso: env.__NOW_ISO });
     await db
@@ -1701,7 +1707,7 @@ test("R4-02 & R4-03 (Astra H2/M1/M2/M6/M12 + Opus M-1/L-1/L-4): exclusive begin-
     const evCntAfter = await db.prepare(`SELECT COUNT(*) AS cnt FROM audit_events WHERE event_type = 'SILLOK_SEALED'`).first();
     assert.equal(Number(evCntAfter.cnt), 3, "missing SILLOK_SEALED event MUST be emitted on retry");
 
-    // 4. Astra M6 + M12: Rotating historical backfill catches tampering BEFORE verified_seq AND Cron prunes old rate_limits!
+    // 4. R4 M6 + M12: Rotating historical backfill catches tampering BEFORE verified_seq AND Cron prunes old rate_limits!
     await verifyAuditChain(db, null, { incremental: false }); // advances audit_checkpoints.verified_seq to head
     await db.prepare(`INSERT INTO rate_limits (bucket_key, count, updated_at) VALUES ('old_bucket', 5, '2026-12-01T00:00:00.000Z')`).run();
     await db.prepare(`UPDATE audit_events SET payload_json = '{"hist_tamper":1}' WHERE seq = 1`).run();
@@ -1716,22 +1722,22 @@ test("R4-02 & R4-03 (Astra H2/M1/M2/M6/M12 + Opus M-1/L-1/L-4): exclusive begin-
   }
 });
 
-test("R4-04 & R4-05 (Astra M3/M4/M8/M9/M10/L1/I2 + Opus M-3/L-5/L-8/I-5): zero-side-effect 409 topup, multi-tranche partial grant 1u+499u, grant credit restore on withdraw, dispatch release/resolve", async () => {
+test("R4-04 & R4-05 (R4 M3/M4/M8/M9/M10/L1/I2 + R3 M-3/L-5/L-8/I-5): zero-side-effect 409 topup, multi-tranche partial grant 1u+499u, grant credit restore on withdraw, dispatch release/resolve", async () => {
   const { db, env } = await createTestHarness({
     GRANT_DISPATCH_OWNER: "worker",
     COMPUTE_GRANT_WEBHOOK_URL: "https://grants.example-org.org/hook",
     COMPUTE_GRANT_WEBHOOK_SECRET: WEBHOOK_SECRET,
   });
   try {
-    // 1. Astra L1 + Opus I-5: Worker dispatch without GRANT_WEBHOOK_ALLOW_HOSTS fails closed 503!
-    const { sub: bigSub } = await submitAndVerifyDirectCase(env, { email: "mt@snuh.org", beds: 500 });
+    // 1. R4 L1 + R3 I-5: Worker dispatch without GRANT_WEBHOOK_ALLOW_HOSTS fails closed 503!
+    const { sub: bigSub } = await submitAndVerifyDirectCase(env, { email: "mt@synth-hospital-a.org", beds: 500 });
     const { commit } = await sealAllClaimed(env, "S-20261209-9810");
     const batchId = commit.outcomes[0].compute_grant_batch_id;
     const noAllowTick = await adminReq(env, "POST", "/api/intake/admin/reconcile", {});
     assert.equal(noAllowTick.status, 503);
     assert.equal(noAllowTick.json.code, "GRANT_ALLOWLIST_REQUIRED");
 
-    // 2. Astra M4 + Opus M-3: Tokenless QUEUED -> DISPATCHED rejected; lease -> release(uncertain=true) -> resolve(requeue) works!
+    // 2. R4 M4 + R3 M-3: Tokenless QUEUED -> DISPATCHED rejected; lease -> release(uncertain=true) -> resolve(requeue) works!
     await assert.rejects(
       () => markGrantBatchDispatched(db, { batchId, leaseToken: "", channel: "webhook", receipt: "fake", nowIso: env.__NOW_ISO }),
       (e) => e.status === 409 && e.code === "LEASE_TOKEN_MISMATCH"
@@ -1764,7 +1770,7 @@ test("R4-04 & R4-05 (Astra M3/M4/M8/M9/M10/L1/I2 + Opus M-3/L-5/L-8/I-5): zero-s
       nowIso: env.__NOW_ISO,
     });
 
-    // 3. Astra M9: Multi-tranche partial grant 1u (PARTIALLY_CREDITED, 0 allocated, self pool intact) + 499u -> APPROVED_CREDITED & 500u allocated!
+    // 3. R4 M9: Multi-tranche partial grant 1u (PARTIALLY_CREDITED, 0 allocated, self pool intact) + 499u -> APPROVED_CREDITED & 500u allocated!
     const t1 = await topUpStakedPool(db, {
       env,
       addUnits: 1,
@@ -1783,8 +1789,8 @@ test("R4-04 & R4-05 (Astra M3/M4/M8/M9/M10/L1/I2 + Opus M-3/L-5/L-8/I-5): zero-s
       () => topUpStakedPool(db, { env, addUnits: 1, grantBatchId: batchId, trancheRef: "GRANT-TRANCHE-1", actor: "compute_grant", nowIso: env.__NOW_ISO }),
       (e) => e.status === 409
     );
-    assert.equal((await apiReq(env, "GET", "/api/intake/pool")).json.pool.staked_units, stakedBeforeConflict, "Astra M3: 409 MUST leave staked_units unchanged");
-    assert.equal(Number((await db.prepare(`SELECT COUNT(*) AS cnt FROM pool_topups`).first()).cnt), topupCountBefore, "Astra M3: 409 MUST insert 0 pool_topups rows");
+    assert.equal((await apiReq(env, "GET", "/api/intake/pool")).json.pool.staked_units, stakedBeforeConflict, "R4 M3: 409 MUST leave staked_units unchanged");
+    assert.equal(Number((await db.prepare(`SELECT COUNT(*) AS cnt FROM pool_topups`).first()).cnt), topupCountBefore, "R4 M3: 409 MUST insert 0 pool_topups rows");
 
     // Second tranche 499u completes 500u -> promotes bigSub cleanly while preserving 500u self-staked pool!
     const t2 = await topUpStakedPool(db, {
@@ -1803,7 +1809,7 @@ test("R4-04 & R4-05 (Astra M3/M4/M8/M9/M10/L1/I2 + Opus M-3/L-5/L-8/I-5): zero-s
     assert.equal(inv1.self_available_units, 500);
     assert.equal(inv1.grant_credit_mismatches, 0);
 
-    // 4. Astra M10 + I2: Withdrawing bigSub restores grant_credits.remaining_units to 500 AND logs grant_batch_amendments!
+    // 4. R4 M10 + I2: Withdrawing bigSub restores grant_credits.remaining_units to 500 AND logs grant_batch_amendments!
     const wRes = await apiReq(env, "POST", "/api/intake/withdraw", {
       headers: { "X-Testied-Status-Token": bigSub.status_token },
       body: { case_id: bigSub.case_id },
@@ -1821,13 +1827,13 @@ test("R4-04 & R4-05 (Astra M3/M4/M8/M9/M10/L1/I2 + Opus M-3/L-5/L-8/I-5): zero-s
   }
 });
 
-test("R4-06, R4-07, R4-08 & R4-09 (Astra M7/M5/M11/L2 + Opus M-2/L-6): single-IP flood cannot starve global cap; same institution_id multi-domain self-endorse blocked; idempotency_key hashed & erased; AI pre-approved note ID only", async () => {
+test("R4-06, R4-07, R4-08 & R4-09 (R4 M7/M5/M11/L2 + R3 M-2/L-6): single-IP flood cannot starve global cap; same institution_id multi-domain self-endorse blocked; idempotency_key hashed & erased; AI pre-approved note ID only", async () => {
   const { db, env } = await createTestHarness({
     INTAKE_IP_HOURLY_CAP: "1",
     INTAKE_GLOBAL_HOURLY_CAP: "2",
   });
   try {
-    // 1. Astra M7 + Opus M-2: Single IP submits 1 valid + 10 blocked requests -> MUST NOT consume global cap (2)!
+    // 1. R4 M7 + R3 M-2: Single IP submits 1 valid + 10 blocked requests -> MUST NOT consume global cap (2)!
     const first = await apiReq(env, "POST", "/api/intake/submit", {
       headers: { "cf-connecting-ip": "198.51.100.1" },
       body: {
@@ -1837,7 +1843,7 @@ test("R4-06, R4-07, R4-08 & R4-09 (Astra M7/M5/M11/L2 + Opus M-2/L-6): single-IP
         bed_count: 20,
         contact_department: "QI",
         contact_name: "Kim",
-        contact_email: "a@snuh.org",
+        contact_email: "a@synth-hospital-a.org",
         idempotency_key: "SENSITIVE-USER-IDEM-KEY-123",
         no_private_dividend_ack: true,
         privacy_notice_ack: true,
@@ -1858,7 +1864,7 @@ test("R4-06, R4-07, R4-08 & R4-09 (Astra M7/M5/M11/L2 + Opus M-2/L-6): single-IP
           bed_count: 10,
           contact_department: "QI",
           contact_name: "Flood",
-          contact_email: `f${i}@amc.seoul.kr`,
+          contact_email: `f${i}@synth-hospital-b.org`,
           no_private_dividend_ack: true,
           privacy_notice_ack: true,
         },
@@ -1878,14 +1884,14 @@ test("R4-06, R4-07, R4-08 & R4-09 (Astra M7/M5/M11/L2 + Opus M-2/L-6): single-IP
         target_tertiary_hospital: "SNUBH",
         contact_department: "Ward",
         contact_name: "Lee",
-        contact_email: "ward@snuh.org",
+        contact_email: "ward@synth-hospital-a.org",
         no_private_dividend_ack: true,
         privacy_notice_ack: true,
       },
     });
     assert.equal(otherIp.status, 201, "blocked IP spam MUST NOT exhaust global hourly cap for other hospitals");
 
-    // 2. Astra M11: Multi-domain same institution_id (`KR-SNUH`: snuh.org -> snubh.org) self-endorsement BLOCKED!
+    // 2. R4-08: Multi-domain same institution_id (`SYN-HOSP-A`: synth-hospital-a.org -> synth-branch-a.org) self-endorsement BLOCKED!
     const crossDomSelf = await apiReq(env, "POST", "/api/intake/endorse", {
       body: {
         case_id: otherIp.json.case_id,
@@ -1894,14 +1900,14 @@ test("R4-06, R4-07, R4-08 & R4-09 (Astra M7/M5/M11/L2 + Opus M-2/L-6): single-IP
         endorser_department: "QI",
         endorser_role: "Director",
         endorser_name: "Dr. Choi",
-        endorser_email: "director@snubh.org",
-        recommendation_text: "Cross-domain endorsement from sister campus sharing KR-SNUH institution_id.",
+        endorser_email: "director@synth-branch-a.org",
+        recommendation_text: "Cross-domain endorsement from sister campus sharing SYN-HOSP-A institution_id.",
       },
     });
     assert.equal(crossDomSelf.status, 403);
     assert.equal(crossDomSelf.json.code, "SELF_ENDORSEMENT_FORBIDDEN");
 
-    // 3. Astra L2 + Opus L-6: AI responder emits ONLY pre-approved localized note ID; multilingual free-text is NEVER emitted!
+    // 3. R4 L2 + R3 L-6: AI responder emits ONLY pre-approved localized note ID; multilingual free-text is NEVER emitted!
     env.AI = {
       async run() {
         return { response: "월 999円 또는 Gebühr 100元, KFDA 보건복지부 승인 완료" };
@@ -1956,8 +1962,8 @@ test("R5-Fable (M1/M2/M3 + L1/L4/L7/L11): velocity-cap resume non-loop, SEALING 
   const { db, env } = await createTestHarness();
   try {
     // 1. M1 + L11: 24h velocity cap trips breaker ONCE; after founder resume, Cron MUST NOT re-trip breaker!
-    await submitAndVerifyDirectCase(env, { email: "v1@snuh.org", beds: 100 });
-    await submitAndVerifyDirectCase(env, { email: "v2@amc.seoul.kr", beds: 100 });
+    await submitAndVerifyDirectCase(env, { email: "v1@synth-hospital-a.org", beds: 100 });
+    await submitAndVerifyDirectCase(env, { email: "v2@synth-hospital-b.org", beds: 100 });
     await sealAllClaimed(env, "S-20261209-9901"); // 200u allocated (40% of 500u 24h cap)
 
     const { sub: v3 } = await submitAndVerifyDirectCase(env, { email: "v3@yuhs.ac", beds: 20 });
@@ -2015,8 +2021,8 @@ test("R5-Fable (M1/M2/M3 + L1/L4/L7/L11): velocity-cap resume non-loop, SEALING 
     });
 
     // 3. M3: Withdrawal during DISPATCHING records amendment and allows in-flight 2xx dispatch to finalize DISPATCHED (never supersedes & double-POSTs!)
-    const { sub: g1 } = await submitAndVerifyDirectCase(env, { email: "g1@snuh.org", beds: 150 });
-    const { sub: g2 } = await submitAndVerifyDirectCase(env, { email: "g2@amc.seoul.kr", beds: 150 });
+    const { sub: g1 } = await submitAndVerifyDirectCase(env, { email: "g1@synth-hospital-a.org", beds: 150 });
+    const { sub: g2 } = await submitAndVerifyDirectCase(env, { email: "g2@synth-hospital-b.org", beds: 150 });
     const { commit: gc } = await sealAllClaimed(env, "S-20261209-9904");
     const gBatchId = gc.outcomes.find((o) => o.case_id === g2.case_id)?.compute_grant_batch_id;
     assert.ok(gBatchId);
@@ -2042,7 +2048,7 @@ test("R5-Fable (M1/M2/M3 + L1/L4/L7/L11): velocity-cap resume non-loop, SEALING 
     assert.ok(Number(amends.c) >= 1, "M3: withdrawal during DISPATCHING must leave amendment record");
 
     // 4. L1: Purpose-agnostic institution_id check blocks endorse-only sister campus self-endorsement!
-    await db.prepare(`UPDATE trusted_hospital_domains SET allow_self_staked_pool = 0 WHERE domain = 'snubh.org'`).run();
+    await db.prepare(`UPDATE trusted_hospital_domains SET allow_self_staked_pool = 0 WHERE domain = 'synth-branch-a.org'`).run();
     const sSub = await apiReq(env, "POST", "/api/intake/submit", {
       body: {
         track: "small_hospital_referral",
@@ -2052,7 +2058,7 @@ test("R5-Fable (M1/M2/M3 + L1/L4/L7/L11): velocity-cap resume non-loop, SEALING 
         target_tertiary_hospital: "SNUH",
         contact_department: "Ward",
         contact_name: "Kim",
-        contact_email: "ward@snubh.org",
+        contact_email: "ward@synth-branch-a.org",
         no_private_dividend_ack: true,
         privacy_notice_ack: true,
       },
@@ -2066,7 +2072,7 @@ test("R5-Fable (M1/M2/M3 + L1/L4/L7/L11): velocity-cap resume non-loop, SEALING 
         endorser_department: "QI",
         endorser_role: "Chair",
         endorser_name: "Prof Park",
-        endorser_email: "chair@snuh.org",
+        endorser_email: "chair@synth-hospital-a.org",
         recommendation_text: "Endorsing sister campus whose pool flag is disabled.",
       },
     });
@@ -2112,7 +2118,7 @@ test("Phase 1 SILLOK-GATE-HEAD-V1: zero-PII gate head, event proof lookup, and p
         bed_count: 15,
         contact_department: "ICU",
         contact_name: "Dr. Secret Person",
-        contact_email: "icu.lead@snuh.org",
+        contact_email: "icu.lead@synth-hospital-a.org",
         no_private_dividend_ack: true,
         privacy_notice_ack: true,
       },
@@ -2141,18 +2147,18 @@ test("Phase 1 SILLOK-GATE-HEAD-V1: zero-PII gate head, event proof lookup, and p
       sub.json.status_token,
       "Confidential Hospital Alpha",
       "Dr. Secret Person",
-      "icu.lead@snuh.org",
+      "icu.lead@synth-hospital-a.org",
     ]) {
       assert.equal(rawJson.includes(secretOrPii), false, `Gate head must NEVER leak ${secretOrPii}`);
     }
 
     // 5. After DKIM email verification & Sillok sealing, gate-head reflects sillok_receipt_id automatically
     const rawMail = await buildSignedEmail({
-      from: "icu.lead@snuh.org",
+      from: "icu.lead@synth-hospital-a.org",
       to: "testied-verify@risconlabs.com",
       subject: sub.json.email_verification.required_subject,
       body: sub.json.email_verification.body_template,
-      dkimDomain: "snuh.org",
+      dkimDomain: "synth-hospital-a.org",
     });
     const emailRes = await processVerifiedInboundEmail({
       db,

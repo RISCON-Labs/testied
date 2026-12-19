@@ -2,6 +2,7 @@
 """Unit & fail-closed invariant tests for galenos-dsi-assurance-evidence/v1."""
 import copy
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -17,7 +18,8 @@ class TestDsiAssurancePack(unittest.TestCase):
     BUNDLE = ROOT / "data/dsi/galenos-dsi-assurance-evidence-v1.json"
 
     def test_live_bundle_verifies_with_disk_pins(self):
-        res = dsi.verify_dsi_pack(self.BUNDLE, verify_disk_pins=True)
+        has_galenos = bool(os.environ.get("GALENOS_ROOT"))
+        res = dsi.verify_dsi_pack(self.BUNDLE, verify_disk_pins=has_galenos)
         self.assertTrue(res["valid"], msg=f"Unexpected errors: {res['errors']}")
         self.assertEqual(res["tracks_verified"], 3)
         self.assertEqual(res["attestation_mode"], "SELF_ATTESTED_SYNTHETIC_REFERENCE_EXEMPLAR")
