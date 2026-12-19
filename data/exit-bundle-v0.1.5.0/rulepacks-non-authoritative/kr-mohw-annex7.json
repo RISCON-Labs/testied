@@ -1,0 +1,40 @@
+{
+  "schema": "testied-jurisdiction-rulepack/v1",
+  "rulepack_id": "kr-mohw-medical-act-annex7-drylab-ref-v1",
+  "authority_status": "NON_AUTHORITATIVE_REFERENCE",
+  "partner_approval_status": "UNAPPROVED_DRYLAB_TEMPLATE",
+  "jurisdiction": "KR-NATIONAL",
+  "statute_ref": "의료법 제36조 제12호 · 의료법 시행규칙 제39조의7 및 별표 7 (신체보호대 사용 기준)",
+  "verified_date_utc": "2026-12-19",
+  "ownership_boundary": "PARTNER_OWNED_JURISDICTION_ADAPTER",
+  "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+  "drylab_notice": "NON_AUTHORITATIVE_REFERENCE dry-lab template aligned with existing Testied synthetic restraint sample. Partner hospitals directly verify current statutory text, approve, sign, and own their rulepack.",
+  "record_types": ["RESTRAINT"],
+  "prohibitions": {
+    "prn_or_standing_order_prohibited": true
+  },
+  "required_common_fields": [
+    "order_id",
+    "ordering_practitioner_role",
+    "clinical_justification",
+    "less_restrictive_alternatives_tried",
+    "guardian_consent_recorded",
+    "start_time_utc"
+  ],
+  "modes": {
+    "STANDARD_ANNEX7": {
+      "statute_clause": "의료법 시행규칙 별표 7",
+      "max_order_hours_by_age": [
+        { "min_age": 0, "max_age": null, "max_hours": 24 }
+      ],
+      "max_total_hours_before_new_eval": 24,
+      "face_to_face_required_within_minutes": null,
+      "observation_interval_minutes": 15,
+      "continuous_monitoring_required": false
+    }
+  },
+  "death_reporting": {
+    "statute_clause": "N/A (governed by national patient safety reporting statutes)",
+    "reportable_triggers": []
+  }
+}

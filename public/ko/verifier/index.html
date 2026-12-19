@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://testied.risconlabs.com/ko/verifier/" />
   <link rel="alternate" hreflang="en" href="/verifier/" />
   <link rel="alternate" hreflang="ko" href="/ko/verifier/" />
-  <link rel="preload" href="/fonts/pretendard-ko-b6f9a7b7ca.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pretendard-ko-ca862c6409.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles/verifier.css" />
   <script src="/scripts/clinical-verifier.js" defer></script>
 </head>
@@ -22,9 +22,9 @@
       </a>
       <nav class="nav-links" aria-label="검증기 메뉴">
         <a class="nav-link active" href="/ko/verifier/">임상 검증기</a>
+        <a class="nav-link" href="/ko/partner-charter/">파트너 헌장</a>
         <a class="nav-link" href="/ko/" data-cv-i18n="navBackTestied">Testied 홈으로</a>
-        <a class="nav-link" href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">실록 임상 미러</a>
-        <a class="nav-link" href="https://galenos.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer">GALENOS 감사</a>
+        <a class="nav-link" href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub (Apache-2.0)</a>
       </nav>
       <div class="nav-right">
         <span class="status-readout"><span class="status-dot"></span><span>CSP connect-src 'none'</span></span>
@@ -162,6 +162,8 @@
         <a class="cv-corpus-link" href="/data/verification-corpus/neg02-truncated-chain1.ers" download>반례02 체인 누락 (.ers)</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>반례04 DSI 임의 상향</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>합성 FHIR R4 묶음</a>
+        <a class="cv-corpus-link" href="/data/pqc/pqc-hybrid-demo-receipt.json" download>양자내성 ML-DSA-65 영수증</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>Z3 불변식 16/16 영수증</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>DigiCert 루트 인증서</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>Certum 루트 인증서</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>FreeTSA 보관 인증서</a>
@@ -178,7 +180,7 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
 
     <section class="grid-2 cv-section-gap">
       <article class="card">
-        <h2>구현 현황표 (v0.1.4.0 — 구현 완료 대 미구현)</h2>
+        <h2>구현 현황표 (v0.1.5.0 — 구현 완료 대 외부 마일스톤)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -200,24 +202,29 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
                 <td>FreeTSA → DigiCert·Certum SHA-384 갱신 및 <code>asn1crypto</code> 2차 교차검증 완료. 비공인 공개 TSA이며 과거 FreeTSA 폐지목록(CRL/OCSP) 미보관.</td>
               </tr>
               <tr>
-                <td>GALENOS DSI 참조 예시</td>
+                <td>양자내성 혼합 서명 (<code>ML-DSA-65</code>·<code>SLH-DSA</code>)</td>
                 <td><span class="cv-chip ok">구현 완료</span></td>
-                <td>자체 선언 드라이랩 예시입니다(미국 HTI-5 규제 완화 이후 자율 FAVES 어휘, EU AI법 제12조 제공자·제26조 6항 배치자 분리). 매핑은 규제 적합 인증이 아닙니다.</td>
+                <td>OpenSSL 4.1.0 기반 실제 FIPS 204 <code>ML-DSA-65</code> + FIPS 205 <code>SLH-DSA-SHA2-128s</code> + <code>Ed25519</code> 이중 위조불가 엔진 및 시연 영수증 검증 완료.</td>
               </tr>
               <tr>
-                <td>Z3 SMT 핵심 불변식 증명</td>
-                <td><span class="cv-chip amber">부분 (6/16)</span></td>
-                <td><code>INV-01..06</code> Z3 모델 증명 및 반례 검증 완료. <code>INV-07..16</code>은 미증명 상태입니다.</td>
+                <td>Z3 SMT 형식 안전 모델</td>
+                <td><span class="cv-chip ok">구현 완료 (16/16)</span></td>
+                <td><code>INV-01..16</code> 전량 UNSAT 증명 및 비공허 반례 확인 완료(<code>z3-invariants-receipt.json</code>). 추상 모델 증명과 별도로 런타임 테스트 병행.</td>
+              </tr>
+              <tr>
+                <td>GALENOS DSI · FHIR R4 · 규칙팩</td>
+                <td><span class="cv-chip ok">구현 완료</span></td>
+                <td>자체 선언 드라이랩 예시(HTI-5 이후 자율 FAVES, EU AI법 제12조·제26조 6항 분리), FHIR R4 합성 어댑터, US·KR·EU·JP·SG 규칙팩 적합성 키트 포함.</td>
               </tr>
               <tr>
                 <td>C2SP <code>tlog-witness</code> 3/4 정족수</td>
                 <td><span class="cv-chip amber">프로토콜만</span></td>
-                <td>3/4 정족수·60초 배치 프로토콜을 단일 운영자 모의 시험으로 검증했습니다. 독립 다기관 증인망은 미구축입니다.</td>
+                <td>3/4 정족수·60초 배치 프로토콜을 단일 운영자 모의 시험으로 검증했습니다. 독립 다기관 증인망은 외부 3개 이상 기관 참여가 필요합니다.</td>
               </tr>
               <tr>
-                <td>양자내성 혼합 서명 · 제3자 감사</td>
-                <td><span class="cv-chip err">미구현</span></td>
-                <td><code>ML-DSA-65</code> 혼합 서명은 후속 단계 유보. 규제 인허가 0건, 외부 병원 실운영 배치 0건입니다.</td>
+                <td>제3자 감사 · 공인 QTSP · 임상 배치</td>
+                <td><span class="cv-chip err">외부 마일스톤</span></td>
+                <td>독립 제3자 암호 감사 0건, eIDAS 공인 아카이빙 계약 0건, 규제 인허가 0건, 외부 병원 실운영 배치 0건입니다.</td>
               </tr>
             </tbody>
           </table>
@@ -263,8 +270,8 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
     </section>
 
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL 22번째 판 · v0.1.4.0 · 임상 평가 에디션 · 외부 네트워크 전송 0바이트</span>
-      <span><a href="/ko/">Testied 홈</a> · <a href="/verifier/" hreflang="en" lang="en">English</a> · <a href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">wallet.risconlabs.com/clinical</a></span>
+      <span>© 2026 Testied · SIMUL 22번째 판 · v0.1.5.0 · Apache-2.0 · 외부 네트워크 전송 0바이트</span>
+      <span><a href="/ko/">Testied 홈</a> · <a href="/ko/partner-charter/">파트너 헌장</a> · <a href="/verifier/" hreflang="en" lang="en">English</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </main>
 </body>

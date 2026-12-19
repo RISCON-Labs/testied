@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Testied — sealed evidence ledger for medical records</title>
-  <meta name="description" content="Testied seals the medical records of a fall, a restraint or a delivery as they are made, so anyone can later prove the record was never altered.">
+  <title>Testied — cryptographic evidence ledger for all medical records</title>
+  <meta name="description" content="Testied seals every hospital medical record — EHR charts, clinical amendments, diagnostics, labs, imaging, bedside/OR/delivery telemetry, and clinical AI logs — so anyone can verify decades later that nothing was altered.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://testied.risconlabs.com/">
   <link rel="alternate" hreflang="en" href="/">
@@ -18,8 +18,8 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
-  <meta property="og:title" content="Testied — prove your medical records were never altered">
-  <meta property="og:description" content="Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.">
+  <meta property="og:title" content="Testied — prove any medical record was never altered">
+  <meta property="og:description" content="Open-source (Apache-2.0) cryptographic sealing and RFC 4998 archival preservation for all medical records — EHR, diagnostics, FHIR R4, clinical AI, wards, OR, and delivery rooms.">
   <meta property="og:image" content="/scene/ward-room.webp">
 <!-- group-switcher:assets --><link rel="stylesheet" href="assets/group-switcher.40bc00c522e9.css"><script src="assets/group-switcher.d40cf9207b86.js" defer></script><!-- group-switcher:assets:end -->
   <script src="/scripts/lang-switcher.js" defer></script>
@@ -36,10 +36,10 @@
       <nav class="nav" aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#tamper">Tamper test</a>
-        <a href="#scope">What it seals</a>
-        <a href="#status">Measured and planned</a>
+        <a href="#scope">All medical records</a>
+        <a href="/verifier/">Verifier</a>
+        <a href="/partner-charter/">Partner charter</a>
         <a href="#pricing">Sponsorship</a>
-        <a href="#about">About</a>
       </nav>
       <div class="header-right group-switcher-actions">
         <div class="lang-switcher" data-lang-switcher>
@@ -69,6 +69,7 @@
         <a href="#pricing">Sponsorship</a>
         <a href="#intake">Intake desk</a>
         <a href="/verifier/">Clinical verifier</a>
+        <a href="/partner-charter/">Partner charter</a>
         <a href="#about">About</a>
           </nav>
         </details>
@@ -92,8 +93,8 @@
       <div class="hero-bg" aria-hidden="true"><img src="/scene/hero-ward-1280.webp" srcset="/scene/hero-ward-1280.webp 1280w, /scene/hero-ward-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high"></div>
       <div class="wrap">
         <div>
-          <h1 id="hero-title">Prove your medical records were never altered.</h1>
-          <p class="lede">Testied seals the medical record of a fall, a restraint or a delivery as each entry is made, the unfavourable entries included. That is why a court can rely on the favourable ones, and why a fetal monitoring gap stands as exactly 6 minutes, not the worst a court might assume. Years later, any change still shows.</p>
+          <h1 id="hero-title">Prove any medical record was never altered.</h1>
+          <p class="lede">Testied seals every hospital medical record as it is created — EHR orders, clinical notes and amendments, lab, pathology and imaging provenance, clinical AI audit logs, as well as ward, OR and delivery-room events, unfavourable entries included. That is why a court can rely on the complete chart, why a fetal monitoring gap stands as exactly 6 minutes, and why any change still shows decades later.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tamper">Try to alter a sealed record</a>
             <a class="btn btn-secondary" href="#how">How sealing works</a>
@@ -258,14 +259,14 @@
         <p class="intro">Designed as record-sealing software. Its regulatory classification has not yet been confirmed by Korea's Ministry of Food and Drug Safety.</p>
         <div class="two-lists">
           <div>
-            <h3>What Testied seals</h3>
-            <p class="sub">From systems already in the room, in the order things happened.</p>
+            <h3>What Testied seals — all medical records</h3>
+            <p class="sub">From EHR, diagnostics, clinical AI and bedside systems across the hospital, in order.</p>
             <ul class="ticks yes">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sensor events, exactly as the vendor sent them</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Staff arrival at the bedside, how it was verified, and actions taken<small>Badge reads and nurse-call cancels count as evidence; manually entered times are marked as entered.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Restraint orders, consent, observations and release, item by item under Annex 7 of the Enforcement Rule<small><span class="gap-chip">consent document: missing — sealed as a gap</span></small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guardian notifications with their message receipts</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shift handovers and who was on duty</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EHR progress notes, orders, nursing charts and append-only clinical amendments<small>Preserves immutable Historical Evidence View alongside Current Clinical View, including entered-in-error retractions.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diagnostics, laboratory, pathology, imaging and FHIR R4 provenance<small>Partner-keyed HMAC commitments stay inside the hospital enclave; only aggregate tree heads leave the enclave and restricted Track-C categories are blocked.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clinical AI and decision-support governance receipts<small>Machine-verifiable dry-lab evaluation trails, fail-closed HOLD/FAIL preservation, and EU AI Act Art. 12/26(6) role separation.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ward, ICU, OR, delivery-room telemetry and statutory restraint documentation<small><span class="gap-chip">consent document: missing — sealed as a gap</span></small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Multi-decade archival renewals (RFC 4998 §5.2 ERS, Ed25519 + ML-DSA-65 PQC) and FRCP 37(e) legal holds</span></li>
             </ul>
           </div>
           <div>
@@ -281,10 +282,34 @@
           </div>
         </div>
         <div class="scope-coverage">
-          <h3 id="scope-coverage-title">Hospital departments</h3>
+          <h3 id="scope-coverage-title">All medical record domains across the hospital</h3>
           <table class="ledger-table scope-table" aria-labelledby="scope-coverage-title" role="table">
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Department</th><th scope="col" role="columnheader">Records</th><th scope="col" role="columnheader">Related Korean rules</th><th scope="col" role="columnheader">Status</th></tr></thead>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Record domain</th><th scope="col" role="columnheader">Records sealed</th><th scope="col" role="columnheader">Standards &amp; partner-owned rules</th><th scope="col" role="columnheader">Status</th></tr></thead>
             <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="/verifier/">EHR charts &amp; clinical amendments</a></th>
+                <td role="cell">Progress notes, orders, nursing, corrections, addenda and entered-in-error dual views</td>
+                <td role="cell">HIPAA §164.526 · GDPR Art. 16 · Medical Service Act Art. 22<small>Partner-owned local legal mapping</small></td>
+                <td role="cell" class="state-measured">Protocol &amp; Z3 model verified</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="/verifier/">Diagnostics, labs, pathology &amp; imaging (FHIR R4)</a></th>
+                <td role="cell">FHIR R4 AuditEvent, Provenance and Consent HMAC commitments (tree-head-only export; Track-C blocked)</td>
+                <td role="cell">HL7 FHIR R4 · 45 CFR §164.514(c) · 42 CFR Part 2 exclusion<small>Enclave-local hashing</small></td>
+                <td role="cell" class="state-measured">Synthetic FHIR bundle available</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="/verifier/">Clinical AI &amp; decision-support logs</a></th>
+                <td role="cell">Model audit trails, fail-closed HOLD/FAIL verdicts, BURNED holdout locks</td>
+                <td role="cell">Voluntary FAVES (post-HTI-5) · EU AI Act Art. 12 &amp; 26(6)<small>Self-attested reference exemplar</small></td>
+                <td role="cell" class="state-measured">Verified sample available</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="/verifier/">Multi-decade archive &amp; legal hold</a></th>
+                <td role="cell">RFC 4998 §5.2 ERS renewals (SHA-256 → SHA-384), Ed25519 + ML-DSA-65 PQC hybrid, FRCP 37(e) destruction gate</td>
+                <td role="cell">IETF RFC 4998 · NIST FIPS 204/205 · FRCP 37(e)<small>Independent Exit Bundle</small></td>
+                <td role="cell" class="state-measured">Verified offline (DER + PQC)</td>
+              </tr>
               <tr role="row">
                 <th scope="row" role="rowheader"><a href="#tamper">Ward fall response</a></th>
                 <td role="cell">Bed-exit alarm, nurse arrival and response</td>
@@ -391,8 +416,8 @@
 
     <section class="section section-soft" id="rooms" aria-labelledby="rooms-title">
       <div class="wrap">
-        <h2 id="rooms-title">Four more rooms with sealed records.</h2>
-        <p class="intro">Explore a long-term care ward, an observation room, an operating room and a psychiatric seclusion room. The cases are synthetic. Your browser checks the sealed records and displays their status on each room's pins.</p>
+        <h2 id="rooms-title">Four live bedside and surgical demonstrations.</h2>
+        <p class="intro">Alongside hospital-wide EHR, diagnostic, and AI records above, these four 3D rooms demonstrate bedside and surgical sealing in a long-term care ward, observation room, operating room and psychiatric seclusion room. The cases are synthetic. Your browser checks the sealed records and displays their status on each room's pins.</p>
         <div class="rooms-grid">
           <article class="incident room-card" aria-labelledby="rooms-ltc-title">
             <div class="incident-head">
@@ -556,12 +581,12 @@
         <p class="intro">Testied takes no private dividend and issues no commercial license bill. Hospitals participate through a per-bed or per-delivery-room compute sponsorship pledge covering only actual AI orchestration cost and actual compute cost. Smaller hospitals (up to 300 beds) substitute a sponsorship request and recommendation letter from a tertiary hospital. Sealed requests draw first from RISCON Labs' self-staked compute pool; when that pool is full, they queue automatically for institutional compute grant requests.</p>
         <div class="plans">
           <article class="plan" aria-labelledby="plan-care">
-            <h3 id="plan-care">Care Ledger</h3>
-            <p class="plan-for">Wards, long-term care and tertiary hospitals</p>
+            <h3 id="plan-care">Hospital-Wide Medical Record Ledger</h3>
+            <p class="plan-for">EHR, diagnostics, clinical AI, wards and tertiary hospitals</p>
             <p class="price"><span class="amount">At cost</span><span class="per">per bed · AI orchestration + compute</span></p>
             <p class="price-local">Zero private dividend · zero commercial markup (1 bed = 1 compute unit)</p>
             <ul class="ticks yes">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bed-exit, nurse-call, badge and EMR events, sealed as sent<small>Connecting each hospital system is scoped at actual AI orchestration and compute cost.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EHR notes, clinical amendments, FHIR R4 diagnostics/labs, AI logs and ward events, sealed as sent<small>Connecting each hospital system is scoped at actual AI orchestration and compute cost.</small></span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Restraint orders, consent, observations and release under Annex 7</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guardian notifications with message receipts and outside checkpoints</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledger on your hospital server; signing key kept apart in a separate key service<small>Only record hashes go out to be signed. Remote signing is planned; the demo signs with a public demo key file.</small></span></li>
@@ -609,7 +634,7 @@
         <h2 id="intake-title">Autonomous sponsorship and endorsement closed loop.</h2>
         <p class="intro">Every request runs end to end without manual mediation: intake, automated AI reply, PII-free SHA-256 sealing in Sillok, pledge convergence or tertiary recommendation collection, immediate draw from RISCON's self-staked compute pool when available, and automated institutional compute grant requests when the pool is full. The founder audits only the hash-chained ledger and Sillok receipts.</p>
         <div class="intake-drylab-callout" id="intake-drylab-note">
-          <strong>External dry-lab research evaluation (Stage 1 and Stage 2):</strong> International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the <a href="/verifier/">Offline Clinical Verifier</a> or correspond asynchronously in writing via the <a href="https://galenos.risconlabs.com/partner-charter/" target="_blank" rel="noopener noreferrer">GALENOS Partner Charter</a>.
+          <strong>External dry-lab research evaluation (Stage 1 and Stage 2):</strong> International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open Apache-2.0 verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the <a href="/verifier/">Offline Clinical Verifier</a>, read the <a href="/partner-charter/">Testied Partner Charter</a>, inspect the <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">public Apache-2.0 repository</a>, or correspond via <a href="https://galenos.risconlabs.com/partner-charter/" target="_blank" rel="noopener noreferrer">GALENOS Partner Charter</a>.
         </div>
 
         <ol class="loop-rail" aria-label="Closed-loop workflow">
@@ -894,7 +919,7 @@
           </div>
           <div>
             <h3>Who it is for</h3>
-            <p>Quality and patient-safety directors, nursing leadership, health-information, legal and risk-management staff, and heads of obstetrics who need records that hold up years later, without adding a single click for the nurses who write them.</p>
+            <p>Hospital CIOs, CMIOs, health-information (HIM) directors, pathology, laboratory and imaging leads, clinical AI governance committees, legal and risk-management counsel, and quality, nursing and obstetrics directors who need every medical record to hold up decades later without adding clicks for clinicians.</p>
           </div>
         </div>
       </div>

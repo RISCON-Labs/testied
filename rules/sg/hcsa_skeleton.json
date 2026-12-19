@@ -1,0 +1,20 @@
+{
+  "schema": "testied-jurisdiction-rulepack/v1",
+  "rulepack_id": "sg-hcsa-partner-skeleton-v1",
+  "authority_status": "NON_AUTHORITATIVE_SKELETON_PARTNER_MUST_AUTHOR",
+  "partner_approval_status": "UNAPPROVED_SKELETON",
+  "jurisdiction": "SG-NATIONAL-PARTNER-DEFINED",
+  "statute_ref": "Singapore Healthcare Services Act (HCSA) · Personal Data Protection Act (PDPA) · MOH HealthTech Cyber & Data Governance",
+  "verified_date_utc": "2026-12-19",
+  "ownership_boundary": "PARTNER_OWNED_JURISDICTION_ADAPTER",
+  "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+  "drylab_notice": "Structural skeleton only. Singapore partner healthcare clusters directly populate MOH/HCSA retention schedules and institutional governance parameters.",
+  "record_types": ["ALL_CLINICAL_RECORDS", "AI_GOVERNANCE_LOG", "CLINICAL_AMENDMENT"],
+  "modes": {
+    "SG_HCSA_SKELETON": {
+      "statute_clause": "HCSA Electronic Health Record Retention",
+      "renewal_governed_by": "HOSPITAL_POLICY",
+      "partner_retention_policy_ref": null
+    }
+  }
+}

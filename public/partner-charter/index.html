@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testied Partner Charter &amp; Responsibility Boundary (v1.0)</title>
+  <meta name="description" content="Peer-to-peer dry-lab responsibility boundary for all medical records: Apache-2.0 open specs, institution-owned jurisdiction and PHI, zero commercial license billing, and independent exit bundles." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://testied.risconlabs.com/partner-charter/" />
+  <link rel="alternate" hreflang="en" href="/partner-charter/" />
+  <link rel="alternate" hreflang="ko" href="/ko/partner-charter/" />
+  <link rel="stylesheet" href="/styles/verifier.css" />
+</head>
+<body class="clinical-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-brand" href="/" aria-label="Testied home">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="6.5" fill="#222f30" stroke="#4d5757"/><path d="M10.6 15.6 8.4 23.6l3.1-1.4 1.6 2.7 1.4-8.1z" fill="#cef79e"/><path d="M17.4 15.6l2.2 8-3.1-1.4-1.6 2.7-1.4-8.1z" fill="#cef79e"/><circle cx="14" cy="11.4" r="6.6" fill="#fff"/><circle cx="14" cy="11.4" r="5.2" fill="none" stroke="#222f30" stroke-width=".9" stroke-dasharray="1.2 1.05"/><path d="M11.4 9.3h5.2M14 9.3v5" stroke="#222f30" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Testied · Partner Charter</span>
+      </a>
+      <nav class="nav-links" aria-label="Charter Navigation">
+        <a class="nav-link active" href="/partner-charter/">Partner Charter</a>
+        <a class="nav-link" href="/verifier/">Clinical Verifier</a>
+        <a class="nav-link" href="/">Back to Testied</a>
+        <a class="nav-link" href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub (Apache-2.0)</a>
+      </nav>
+      <div class="nav-right">
+        <span class="status-readout"><span class="status-dot"></span><span>Apache-2.0 · v1.0</span></span>
+        <a class="lang-btn" href="/ko/partner-charter/" hreflang="ko" lang="ko">한국어</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cv-synth-bar" aria-label="Charter legal boundary disclosure">
+      <span class="cv-chip ok">PEER-TO-PEER CO-PROTOCOL · FOUNDER APPROVED 2026-12-19</span>
+      <p class="cv-synth-text">This charter specifies an engineering and governance Responsibility Boundary between RISCON Labs (dry-lab protocol producer) and independent partner healthcare or research institutions. It is not a vendor SaaS contract, not a Business Associate Agreement, and not legal advice.</p>
+    </section>
+
+    <section class="console-head">
+      <div>
+        <div class="cv-eyebrow mono">RESPONSIBILITY BOUNDARY v1.0 · ALL MEDICAL RECORDS · APACHE-2.0</div>
+        <h1>Testied Partner Charter</h1>
+        <p class="console-sub">Equal partners · Institution-owned data and jurisdiction · Zero commercial license billing · No dependency on RISCON servers</p>
+      </div>
+      <div>
+        <a class="btn ivory" href="/verifier/">Open Offline Verifier</a>
+      </div>
+    </section>
+
+    <section class="account-strip" aria-label="Charter Key Commitments">
+      <div class="proof-cell">
+        <div class="proof-lbl">Open-Source License</div>
+        <div class="proof-val mono">Apache-2.0</div>
+        <div class="proof-sub">Explicit patent grant · SBOM · CVD</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl">Patient PHI Handled by RISCON</div>
+        <div class="proof-val mono">0 records</div>
+        <div class="proof-sub">Enclave-local hashing · tree head only</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl">Formal Safety Models (Z3)</div>
+        <div class="proof-val mono">16 / 16</div>
+        <div class="proof-sub">INV-01..16 UNSAT + non-vacuity checks</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl">Continuity Guarantee</div>
+        <div class="proof-val mono">Exit Bundle</div>
+        <div class="proof-sub">Verifies offline without RISCON</div>
+      </div>
+    </section>
+
+    <section class="card cv-section-gap" aria-labelledby="all-records-title">
+      <h2 id="all-records-title">1. Scope: All Medical Records Across the Hospital Lifecycle</h2>
+      <p class="cv-sub-copy">Testied is a universal cryptographic evidence and multi-decade archival protocol covering every medical record domain — not only ward or delivery sensors:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Domain</th>
+              <th scope="col">Covered Records</th>
+              <th scope="col">Cryptographic &amp; Protocol Mechanism</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Core EHR &amp; Clinical Care</td>
+              <td>Progress notes, orders, nursing, BCMA medication, ICU/ward, OR, obstetrics (CTG/DDI), restraints, seclusion</td>
+              <td>Append-only hash chain + dual-view clinical amendments (Historical Evidence View + Current Clinical View)</td>
+            </tr>
+            <tr>
+              <td>Diagnostics, Labs, Pathology &amp; Imaging</td>
+              <td>HL7 FHIR R4 <code>AuditEvent</code>, <code>Provenance</code>, <code>Consent</code> and diagnostic file digests</td>
+              <td>Partner-enclave HMAC commitments (tree-head-only external export; Track-C hard-blocked for psychotherapy/42 CFR Part 2/raw genomics)</td>
+            </tr>
+            <tr>
+              <td>Clinical AI &amp; Decision Support</td>
+              <td>Model evaluation trails, drift/hold gates, sealed holdout registries</td>
+              <td><code>galenos-dsi-assurance-evidence/v1</code> (voluntary FAVES post-HTI-5, EU AI Act Art. 12 vs Art. 26(6) separation, BURNED lock)</td>
+            </tr>
+            <tr>
+              <td>Multi-Decade Preservation &amp; Legal Hold</td>
+              <td>Permanent medical records, litigation holds, controlled archival disposal</td>
+              <td>RFC 4998 §5.2 Timestamp + SHA-384 Hash-Tree Renewal, Ed25519 + ML-DSA-65 (FIPS 204) + SLH-DSA (FIPS 205), FRCP 37(e) 7-guard gate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card cv-section-gap" aria-labelledby="matrix-title">
+      <h2 id="matrix-title">2. Three-Way Responsibility Matrix (Dry-Lab Producer vs. Partner Institution)</h2>
+      <p class="cv-sub-copy">Legal roles under HIPAA, GDPR, EU AI Act, UK NHS DCB0160, KR Medical Service Act, JP 3M2G, and SG HCSA belong by statute to the operating healthcare institution and cannot be transferred by vendor marketing. Conversely, software producer obligations remain strictly with RISCON Labs.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">RISCON Labs (Dry-Lab Producer)</th>
+              <th scope="col">Partner Institution (Jurisdiction Owner)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PHI &amp; Architectural Condition</td>
+              <td>Does not create, receive, maintain, or transmit PHI. Workflows requiring RISCON to hold PHI are outside this co-protocol.</td>
+              <td>Hosts hospital enclave, owns all patient data and HSM/KMS keys, retains HMAC commitments internally, exports aggregate tree heads only.</td>
+            </tr>
+            <tr>
+              <td>Intended-Use &amp; Safety Hygiene</td>
+              <td>Declares non-SaMD / non-CDS intended use; publishes Apache-2.0 source, <code>SBOM.spdx.json</code>, <code>SECURITY.md</code> (CVD), and producer-side safety boundary notes (e.g., UK DCB0129 scope).</td>
+              <td>Conducts internal security reviews (HECVAT/DPIA), EHR interface work, wet-lab validation, clinical deployment, and deployer safety cases (e.g., UK DCB0160).</td>
+            </tr>
+            <tr>
+              <td>Jurisdiction Rulepacks</td>
+              <td>Supplies schema, conformance validator, and <code>NON_AUTHORITATIVE</code> reference skeletons only.</td>
+              <td>Directly authors, reviews with local counsel/HIM, signs, and owns hospital policy parameters (such as 42 CFR §482.13(e)(8)(iii) non-violent restraint renewal ceilings).</td>
+            </tr>
+            <tr>
+              <td>Witnessing &amp; Continuity</td>
+              <td>Provides C2SP <code>tlog-witness</code> 3-of-4 protocol, offline CLI/browser verifiers, and Independent Exit Bundle so evidence survives without RISCON servers.</td>
+              <td>May operate independent peer <code>tlog-witness</code> cosigner slots; governs long-term retention schedules, FRCP 37(e) legal holds, and judicial certifications (FRE 902(13)/(14)).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2 cv-section-gap">
+      <article class="card">
+        <h2>3. Economic Neutrality &amp; Legal Entrenchment</h2>
+        <ul class="tier2-points">
+          <li>
+            <strong>Zero Commercial License Billing</strong>
+            <span>Protocol code, schemas, offline verifiers, and Exit Bundles are released under <code>Apache-2.0</code>. Hospital infrastructure participation uses at-cost compute sponsorship or tertiary referral only.</span>
+          </li>
+          <li>
+            <strong>0% Private Dividend Status (Honest Disclosure)</strong>
+            <span>Founder-approved 0% private dividend commitment (2026-12-19). Corporate articles amendment and foundation/purpose-trust registration instruments are drafted and pending formal statutory registry filing in the Republic of Korea.</span>
+          </li>
+          <li>
+            <strong>Entity &amp; Founder Identity</strong>
+            <span>RISCON Co., Ltd. (주식회사 리스콘 · Business Registration No. 578-88-03643 · CEO Yoon Jeong (Claire) Kang · Busan, Republic of Korea). Founder: Byung Chul (Alex) Lee (ORCID: <code>0009-0009-6157-1839</code>).</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>4. Joint Governance &amp; Four-Tier Verdict Contract</h2>
+        <ul class="tier2-points">
+          <li>
+            <strong>Four-Tier Verdict Separation</strong>
+            <span>All Testied verifiers report <code>INTEGRITY_VALID</code>, <code>TRUST_VALIDATED</code>, <code>POLICY_SATISFIED</code>, and <code>EVIDENCE_INCOMPLETE</code> separately so hash integrity is never confused with legal compliance or clinical approval.</span>
+          </li>
+          <li>
+            <strong>Partner-as-Witness Co-Protocol</strong>
+            <span>Peer institutions can cosign checkpoint tree heads via C2SP <code>tlog-cosignature/v1</code> (3-of-4 quorum proved safe under b ≤ 1 in Z3 INV-06), replacing vendor trust with peer protocol verification.</span>
+          </li>
+          <li>
+            <strong>Open Scientific Attribution</strong>
+            <span>Joint dry-lab reproduction studies, negative-result disclosure, semantic schema versioning, and shared security contacts via <code>SECURITY.md</code>.</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>© 2026 Testied · RISCON Co., Ltd. · Partner Charter v1.0 · Apache-2.0</span>
+      <span><a href="/">Testied Home</a> · <a href="/verifier/">Offline Verifier</a> · <a href="/ko/partner-charter/" hreflang="ko" lang="ko">한국어</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </footer>
+  </main>
+</body>
+</html>

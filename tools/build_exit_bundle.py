@@ -27,6 +27,13 @@ EXIT_ALLOWLIST = [
     ("tools/build_dsi_assurance_pack.py", "verifiers/build_dsi_assurance_pack.py"),
     ("tools/clinical_protocol_v1.py", "verifiers/clinical_protocol_v1.py"),
     ("tools/fhir_r4_adapter.py", "verifiers/fhir_r4_adapter.py"),
+    ("tools/pqc_hybrid_signer.py", "verifiers/pqc_hybrid_signer.py"),
+    ("tools/rulepack_conformance.py", "verifiers/rulepack_conformance.py"),
+    ("LICENSE", "governance/LICENSE"),
+    ("SBOM.spdx.json", "governance/SBOM.spdx.json"),
+    ("SECURITY.md", "governance/SECURITY.md"),
+    ("docs/RESPONSIBILITY_BOUNDARY_v1.md", "governance/RESPONSIBILITY_BOUNDARY_v1.md"),
+    ("public/data/pqc/pqc-hybrid-demo-receipt.json", "evidence/pqc-hybrid-demo-receipt.json"),
     ("public/data/sample-ledger.json", "evidence/sample-ledger.json"),
     ("public/data/delivery-sample.json", "evidence/delivery-sample.json"),
     ("public/data/clinical-sandbox-checkpoint.json", "evidence/clinical-sandbox-checkpoint.json"),
@@ -150,5 +157,5 @@ def build_exit_bundle(out_dir: Path) -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "data/exit-bundle-v0.1.4.0")
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "data/exit-bundle-v0.1.5.0")
     print(json.dumps(build_exit_bundle(target), indent=2, ensure_ascii=False))

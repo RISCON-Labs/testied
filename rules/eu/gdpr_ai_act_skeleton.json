@@ -1,0 +1,22 @@
+{
+  "schema": "testied-jurisdiction-rulepack/v1",
+  "rulepack_id": "eu-gdpr-ai-act-partner-skeleton-v1",
+  "authority_status": "NON_AUTHORITATIVE_SKELETON_PARTNER_MUST_AUTHOR",
+  "partner_approval_status": "UNAPPROVED_SKELETON",
+  "jurisdiction": "EU-MEMBER-STATE-PARTNER-DEFINED",
+  "statute_ref": "GDPR (Reg. (EU) 2016/679) Art. 16/17(3)/89 · EU AI Act (Reg. (EU) 2024/1689) Art. 12 & Art. 26(6) · EHDS (Reg. (EU) 2025/327) · eIDAS 2.0 (Reg. (EU) 2024/1183)",
+  "verified_date_utc": "2026-12-19",
+  "ownership_boundary": "PARTNER_OWNED_JURISDICTION_ADAPTER",
+  "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+  "drylab_notice": "Structural skeleton only. EU partner institutions directly populate Member State retention periods, QTSP selection, DPIA controls, and Art. 26(6) deployer log retention parameters.",
+  "record_types": ["ALL_CLINICAL_RECORDS", "AI_DEPLOYER_AUDIT_LOG", "CLINICAL_AMENDMENT"],
+  "modes": {
+    "EU_DEPLOYER_LOGGING_SKELETON": {
+      "statute_clause": "Reg. (EU) 2024/1689 Art. 26(6)",
+      "renewal_governed_by": "HOSPITAL_POLICY",
+      "minimum_deployer_log_retention_months_reference": 6,
+      "partner_member_state_retention_override_years": null,
+      "partner_selected_eidas_qtsp_url": null
+    }
+  }
+}

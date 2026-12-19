@@ -148,7 +148,7 @@ for (const [lang, html] of Object.entries(pages)) {
 for (const edgeLang of ["fr", "es", "de", "zh", "ja"]) {
   check(!OVERCLAIM_RE.test(read(`i18n/${edgeLang}.json`)), `i18n/${edgeLang}.json: zero legal/regulatory overclaims`);
 }
-for (const optRel of ["verifier/index.html", "ko/verifier/index.html"]) {
+for (const optRel of ["verifier/index.html", "ko/verifier/index.html", "partner-charter/index.html", "ko/partner-charter/index.html"]) {
   if (existsSync(join(PUB, optRel))) {
     const optHtml = read(optRel);
     check(!OVERCLAIM_RE.test(optHtml), `${optRel}: zero legal/regulatory overclaims`);
@@ -172,9 +172,15 @@ for (const rel of [
   "data/ers/delivery-sample-renewal.ers",
   "data/dsi/galenos-dsi-assurance-evidence-v1.json",
   "data/verification-corpus/synthetic-fhir-r4-bundle.json",
+  "data/verification-corpus/z3-invariants-receipt.json",
+  "data/pqc/pqc-hybrid-demo-receipt.json",
+  "partner-charter/index.html",
+  "ko/partner-charter/index.html",
 ]) {
-  check(existsSync(join(PUB, rel)), `public v0.1.4.0 artifact exists: ${rel}`);
+  check(existsSync(join(PUB, rel)), `public v0.1.5.0 artifact exists: ${rel}`);
 }
+check(existsSync(join(SITE, "LICENSE")) && readFileSync(join(SITE, "LICENSE"), "utf8").includes("Apache License"), "Apache-2.0 LICENSE present at repo root");
+check(existsSync(join(SITE, "SECURITY.md")) && existsSync(join(SITE, "SBOM.spdx.json")), "SECURITY.md (CVD) and SBOM.spdx.json present");
 const sandboxRootBytes = readFileSync(join(PUB, "data/clinical-sandbox-root.json"));
 const sandboxBundle = json("data/clinical-sandbox-checkpoint.json");
 check(

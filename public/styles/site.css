@@ -99,7 +99,7 @@
 /* Subset to the Korean page's own characters (tools/subset_font.py); anything else falls back. */
 @font-face {
   font-family: "Pretendard";
-  src: url("/fonts/pretendard-ko-b6f9a7b7ca.woff2") format("woff2-variations");
+  src: url("/fonts/pretendard-ko-ca862c6409.woff2") format("woff2-variations");
   font-weight: 45 920;
   font-style: normal;
   font-display: swap;

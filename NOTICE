@@ -1,0 +1,8 @@
+Testied — Universal Cryptographic Evidence & Multi-Decade Preservation Protocol for All Medical Records
+Copyright 2026 RISCON Co., Ltd. (RISCON Labs)
+
+This product includes software developed by RISCON Co., Ltd. / RISCON Labs (https://testied.risconlabs.com).
+Founder: Byung Chul (Alex) Lee (ORCID: 0009-0009-6157-1839).
+
+Third-party bundled static assets under `public/vendor/` are enumerated with exact SHA-256 digests
+and upstream licenses in `public/vendor/manifest.json` and `SBOM.spdx.json`.

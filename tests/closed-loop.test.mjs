@@ -769,7 +769,7 @@ test("R2-07: SSRF guard blocks IPv4-mapped IPv6, 0.0.0.0, Tailscale 100.64/10, h
     "https://0.1.2.3/hook",
     "https://10.0.0.5/hook",
     "https://100.64.0.1/hook",
-    "https://100.120.162.86/hook", // Tailscale CGNAT
+    "https://100.64.0.42/hook", // RFC 6598 CGNAT test address
     "https://169.254.169.254/latest/meta-data",
     "https://172.16.0.1/hook",
     "https://192.168.1.1/hook",

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testied 파트너 헌장 및 책임 경계 (v1.0)</title>
+  <meta name="description" content="모든 의료기록을 위한 대등 파트너 드라이랩 책임 경계: Apache-2.0 공개 규격, 파트너 기관의 데이터·관할권 소유, 상업적 라이선스 청구 없음, 독립 이탈 번들." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://testied.risconlabs.com/ko/partner-charter/" />
+  <link rel="alternate" hreflang="en" href="/partner-charter/" />
+  <link rel="alternate" hreflang="ko" href="/ko/partner-charter/" />
+  <link rel="preload" href="/fonts/pretendard-ko-ca862c6409.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/verifier.css" />
+</head>
+<body class="clinical-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-brand" href="/ko/" aria-label="Testied 홈">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="6.5" fill="#222f30" stroke="#4d5757"/><path d="M10.6 15.6 8.4 23.6l3.1-1.4 1.6 2.7 1.4-8.1z" fill="#cef79e"/><path d="M17.4 15.6l2.2 8-3.1-1.4-1.6 2.7-1.4-8.1z" fill="#cef79e"/><circle cx="14" cy="11.4" r="6.6" fill="#fff"/><circle cx="14" cy="11.4" r="5.2" fill="none" stroke="#222f30" stroke-width=".9" stroke-dasharray="1.2 1.05"/><path d="M11.4 9.3h5.2M14 9.3v5" stroke="#222f30" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Testied · 파트너 헌장</span>
+      </a>
+      <nav class="nav-links" aria-label="헌장 메뉴">
+        <a class="nav-link active" href="/ko/partner-charter/">파트너 헌장</a>
+        <a class="nav-link" href="/ko/verifier/">임상 검증기</a>
+        <a class="nav-link" href="/ko/">Testied 홈으로</a>
+        <a class="nav-link" href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub (Apache-2.0)</a>
+      </nav>
+      <div class="nav-right">
+        <span class="status-readout"><span class="status-dot"></span><span>Apache-2.0 · v1.0</span></span>
+        <a class="lang-btn" href="/partner-charter/" hreflang="en" lang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cv-synth-bar" aria-label="헌장 법적 경계 고지">
+      <span class="cv-chip ok">대등 파트너 공동 프로토콜 · 설립자 승인 2026-12-19</span>
+      <p class="cv-synth-text">이 헌장은 드라이랩 검증 프로토콜 제작자(RISCON Labs)와 독립 의료·연구기관 간의 엔지니어링·거버넌스 책임 경계를 명시합니다. 상업용 SaaS 공급 계약이나 업무위탁계약(BAA), 법률 자문이 아닙니다.</p>
+    </section>
+
+    <section class="console-head">
+      <div>
+        <div class="cv-eyebrow mono">책임 경계 v1.0 · 모든 의료기록 대상 · APACHE-2.0 오픈소스</div>
+        <h1>Testied 파트너 헌장</h1>
+        <p class="console-sub">대등한 파트너 관계 · 기관 소유의 데이터와 관할권 · 상업적 라이선스 청구 없음 · RISCON 서버 종속 없음</p>
+      </div>
+      <div>
+        <a class="btn ivory" href="/ko/verifier/">오프라인 검증기 열기</a>
+      </div>
+    </section>
+
+    <section class="account-strip" aria-label="헌장 핵심 원칙">
+      <div class="proof-cell">
+        <div class="proof-lbl">오픈소스 라이선스</div>
+        <div class="proof-val mono">Apache-2.0</div>
+        <div class="proof-sub">명시적 특허 허여 · SBOM · 취약점 공개</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl">RISCON 취급 환자 의료정보</div>
+        <div class="proof-val mono">0건</div>
+        <div class="proof-sub">기관 내부망 해싱 · 트리 루트만 송출</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl">형식 안전 모델 (Z3)</div>
+        <div class="proof-val mono">16 / 16</div>
+        <div class="proof-sub">INV-01..16 증명 및 비공허 반례 확인</div>
+      </div>
+      <div class="proof-cell">
+        <div class="proof-lbl">장기 지속성 보장 수단</div>
+        <div class="proof-val mono">독립 이탈 번들</div>
+        <div class="proof-sub">RISCON 서버 없이도 오프라인 검증</div>
+      </div>
+    </section>
+
+    <section class="card cv-section-gap" aria-labelledby="all-records-title">
+      <h2 id="all-records-title">1. 적용 범위: 병원 전체 수명주기의 모든 의료기록</h2>
+      <p class="cv-sub-copy">Testied는 병실이나 분만실 센서에만 국한되지 않으며, 병원에서 생성되는 모든 의료기록을 위한 범용 암호학적 증거·장기 보존 프로토콜입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">기록 영역</th>
+              <th scope="col">대상 의료기록</th>
+              <th scope="col">암호학·프로토콜 메커니즘</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>핵심 EMR · 임상 진료</td>
+              <td>경과기록, 처방, 간호기록, 투약(BCMA), 중환자실·병동, 수술·마취, 분만(CTG/DDI), 신체보호대, 격리</td>
+              <td>추가 전용 해시 사슬 및 임상 정정 이중 뷰(역사적 증거 뷰 + 현재 임상 뷰)</td>
+            </tr>
+            <tr>
+              <td>진단검사 · 병리 · 영상</td>
+              <td>HL7 FHIR R4 <code>AuditEvent</code>, <code>Provenance</code>, <code>Consent</code> 및 진단 파일 해시</td>
+              <td>파트너 내부망 HMAC 커밋먼트(외부는 집계 트리 루트만 송출, 정신과·약물남용·원시 유전체 Track-C 원천 차단)</td>
+            </tr>
+            <tr>
+              <td>임상 AI · 의사결정지원</td>
+              <td>모델 평가 이력, 성능 저하·보류 게이트, 봉인 홀드아웃 레지스트리</td>
+              <td><code>galenos-dsi-assurance-evidence/v1</code> (HTI-5 이후 자율 FAVES 어휘, EU AI법 제12조·제26조 6항 분리, BURNED 잠금)</td>
+            </tr>
+            <tr>
+              <td>장기 보존 · 소송 보류</td>
+              <td>영구 보존 의무기록, 소송 보류(Legal Hold), 통제된 만료 파기</td>
+              <td>RFC 4998 §5.2 시점·SHA-384 해시트리 갱신, Ed25519 + ML-DSA-65(FIPS 204) + SLH-DSA(FIPS 205), FRCP 37(e) 7조건 게이트</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card cv-section-gap" aria-labelledby="matrix-title">
+      <h2 id="matrix-title">2. 3자 책임 경계표 (드라이랩 제작자 대 파트너 기관)</h2>
+      <p class="cv-sub-copy">HIPAA, GDPR, EU AI법, 영국 NHS DCB0160, 한국 의료법·개인정보보호법, 일본 3성2가이드라인, 싱가포르 HCSA의 운영자 의무는 법령상 의료기관에 귀속됩니다. 반대로 소프트웨어 제작자의 고유 위생 의무는 RISCON Labs가 직접 부담합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">RISCON Labs (드라이랩 제작자)</th>
+              <th scope="col">파트너 의료기관 (관할권 주체)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PHI 및 아키텍처 조건</td>
+              <td>환자 의료정보(PHI)를 생성·수신·보관·전송하지 않습니다. RISCON의 PHI 취급이 필요한 범위는 본 공동 프로토콜 밖입니다.</td>
+              <td>병원 내부망을 운영하며 모든 환자 데이터와 HSM/KMS 키를 보유하고, HMAC 커밋먼트를 내부에 보관한 채 집계 트리 루트만 외부에 송출합니다.</td>
+            </tr>
+            <tr>
+              <td>의도된 사용 및 보안 위생</td>
+              <td>비의료기기·비임상판단(non-SaMD/non-CDS) 경계를 고지하고 Apache-2.0 소스, <code>SBOM.spdx.json</code>, <code>SECURITY.md</code>(취약점 공개 정책), 제작자 측 안전 경계(DCB0129 범위)를 제공합니다.</td>
+              <td>기관 보안심사(HECVAT/DPIA), EHR 연동, 습식 실험 검증, 실제 임상 배치 및 도입기관 안전 문서(DCB0160)를 수행합니다.</td>
+            </tr>
+            <tr>
+              <td>관할권 규칙팩</td>
+              <td>개방형 스키마, 적합성 검증기, 비권위(<code>NON_AUTHORITATIVE</code>) 참조 골격만 제공합니다.</td>
+              <td>현지 법무·의무기록 검토를 거쳐 병원 자체 정책 수치(예: 42 CFR §482.13(e)(8)(iii) 비폭력 신체보호대 갱신 주기)를 직접 작성·서명·소유합니다.</td>
+            </tr>
+            <tr>
+              <td>증인 참여 및 장기 지속성</td>
+              <td>C2SP <code>tlog-witness</code> 3/4 정족수 프로토콜, 오프라인 CLI·브라우저 검증기, 독립 이탈 번들(Exit Bundle)을 제공해 RISCON 서버가 없어도 재검증되도록 합니다.</td>
+              <td>독립 피어 <code>tlog-witness</code> 공동서명 노드로 참여할 수 있으며, 장기 보존 기간·소송 보류(FRCP 37(e))·법정 진정성립 확인(FRE 902(13)/(14))을 결정합니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2 cv-section-gap">
+      <article class="card">
+        <h2>3. 경제적 중립성 및 법적 고정 현황</h2>
+        <ul class="tier2-points">
+          <li>
+            <strong>상업적 라이선스 청구 없음</strong>
+            <span>프로토콜 코드, 스키마, 오프라인 검증기, 독립 이탈 번들은 <code>Apache-2.0</code>으로 공개합니다. 병원 인프라 참여는 AI 오케스트레이션·컴퓨팅 실비 후원약정 또는 상급병원 추천서로만 운영합니다.</span>
+          </li>
+          <li>
+            <strong>사적 배당 0% 정관·신탁 고정 현황 (정직한 고지)</strong>
+            <span>사적 배당 0% 원칙은 설립자 승인(2026-12-19)을 완료했습니다. 법인 정관 변경안 및 재단·목적신탁 설립 문안 작성을 마쳤으며, 대한민국 법원 등기소·주무관청의 공식 등기 절차를 앞두고 있습니다.</span>
+          </li>
+          <li>
+            <strong>법인 및 설립자 정보</strong>
+            <span>주식회사 리스콘 (RISCON Co., Ltd. · 사업자등록번호 578-88-03643 · 대표이사 강윤정 · 대한민국 부산). 설립자: 이병철 Byung Chul (Alex) Lee (ORCID: <code>0009-0009-6157-1839</code>).</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>4. 공동 거버넌스 및 4단계 판정 기준</h2>
+        <ul class="tier2-points">
+          <li>
+            <strong>4단계 검증 판정 분리</strong>
+            <span>모든 Testied 검증기는 <code>INTEGRITY_VALID</code>, <code>TRUST_VALIDATED</code>, <code>POLICY_SATISFIED</code>, <code>EVIDENCE_INCOMPLETE</code>를 분리 보고해 해시 무결성을 규제 인증이나 임상 승인으로 오인하지 않도록 합니다.</span>
+          </li>
+          <li>
+            <strong>파트너 증인 참여 (Partner-as-Witness)</strong>
+            <span>파트너 기관은 C2SP <code>tlog-cosignature/v1</code> 3/4 정족수(Z3 INV-06 증명)의 독립 증인으로 참여해, 단일 공급자 신뢰 대신 대등한 프로토콜 상호 검증을 구현합니다.</span>
+          </li>
+          <li>
+            <strong>열린 학술 기여 및 보안 연락</strong>
+            <span>드라이랩 공동 재현 연구, 부정적 결과의 투명 공개, 시맨틱 스키마 버전 관리, <code>SECURITY.md</code> 기반 취약점 공조를 원칙으로 합니다.</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>© 2026 Testied · 주식회사 리스콘 · 파트너 헌장 v1.0 · Apache-2.0</span>
+      <span><a href="/ko/">Testied 홈</a> · <a href="/ko/verifier/">오프라인 검증기</a> · <a href="/partner-charter/" hreflang="en" lang="en">English</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </footer>
+  </main>
+</body>
+</html>

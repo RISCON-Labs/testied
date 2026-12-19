@@ -473,7 +473,7 @@ server.listen(0, "127.0.0.1", () => {{
             "https://[::127.0.0.1]/hook",
             "https://[2002:7f00:1::1]/hook",
             "https://[64:ff9b::127.0.0.1]/hook",
-            "https://100.120.162.86/hook",
+            "https://100.64.0.42/hook",
         ]:
             self.assertFalse(ORCH_MOD.is_allowed_public_https_url(bad, resolve_dns=False), f"must block {bad}")
         self.assertFalse(ORCH_MOD.is_allowed_public_https_url("https://fdbank.com/webhook", allow_hosts_env="", resolve_dns=False, require_allowlist=True))

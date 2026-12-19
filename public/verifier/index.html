@@ -21,9 +21,9 @@
       </a>
       <nav class="nav-links" aria-label="Verifier Navigation">
         <a class="nav-link active" href="/verifier/">Clinical Verifier</a>
+        <a class="nav-link" href="/partner-charter/">Partner Charter</a>
         <a class="nav-link" href="/" data-cv-i18n="navBackTestied">Back to Testied</a>
-        <a class="nav-link" href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">Sillok Clinical Mirror</a>
-        <a class="nav-link" href="https://galenos.risconlabs.com/" target="_blank" rel="noopener noreferrer">GALENOS Audit</a>
+        <a class="nav-link" href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub (Apache-2.0)</a>
       </nav>
       <div class="nav-right">
         <span class="status-readout"><span class="status-dot"></span><span>CSP connect-src 'none'</span></span>
@@ -161,6 +161,8 @@
         <a class="cv-corpus-link" href="/data/verification-corpus/neg02-truncated-chain1.ers" download>neg02-truncated.ers</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>neg04-dsi-upgrade.json</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>synthetic-fhir-r4.json</a>
+        <a class="cv-corpus-link" href="/data/pqc/pqc-hybrid-demo-receipt.json" download>pqc-hybrid-mldsa65-slhdsa.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>z3-invariants-16of16.json</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>digicert_root_g4.pem</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>certum_ca.pem</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>freetsa_ca.pem</a>
@@ -177,7 +179,7 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
 
     <section class="grid-2 cv-section-gap">
       <article class="card">
-        <h2>Implementation Status (v0.1.4.0 — Verified vs. Not Yet Built)</h2>
+        <h2>Implementation Status (v0.1.5.0 — Verified vs. External Milestones)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -199,24 +201,29 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
                 <td>FreeTSA → DigiCert + Certum SHA-384 cross-checked with <code>asn1crypto</code>; non-qualified TSAs; no historical FreeTSA CRL/OCSP archived.</td>
               </tr>
               <tr>
-                <td>GALENOS DSI Exemplar</td>
+                <td>Post-Quantum Hybrid (<code>ML-DSA-65</code> + <code>SLH-DSA</code>)</td>
                 <td><span class="cv-chip ok">Implemented</span></td>
-                <td>Self-attested dry-lab exemplar (voluntary FAVES vocabulary post-HTI-5; EU AI Act Art. 12 vs Art. 26(6)); mapping ≠ compliance.</td>
+                <td>Real OpenSSL 4.1.0 FIPS 204 <code>ML-DSA-65</code> + FIPS 205 <code>SLH-DSA-SHA2-128s</code> + <code>Ed25519</code> dual-unforgeability engine &amp; demo receipt.</td>
               </tr>
               <tr>
-                <td>Z3 SMT Core Invariants</td>
-                <td><span class="cv-chip amber">Partial (6/16)</span></td>
-                <td><code>INV-01..06</code> proved in Z3 with non-vacuity checks; <code>INV-07..16</code> not yet proved.</td>
+                <td>Z3 SMT Formal Safety Models</td>
+                <td><span class="cv-chip ok">Implemented (16/16)</span></td>
+                <td><code>INV-01..16</code> proved UNSAT with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>); abstract models paired with runtime tests.</td>
+              </tr>
+              <tr>
+                <td>GALENOS DSI &amp; FHIR R4 Enclave</td>
+                <td><span class="cv-chip ok">Implemented</span></td>
+                <td>Self-attested exemplar (voluntary FAVES post-HTI-5, EU AI Act Art. 12 vs 26(6)) + FHIR R4 synthetic adapter + US/KR/EU/JP/SG rulepack conformance kit.</td>
               </tr>
               <tr>
                 <td>C2SP <code>tlog-witness</code> 3-of-4</td>
                 <td><span class="cv-chip amber">Protocol Only</span></td>
-                <td>3-of-4 quorum + ≤60s batch protocol tested in single-operator simulation; independent multi-institution witnesses not yet deployed.</td>
+                <td>3-of-4 quorum + ≤60s batch protocol verified in single-operator simulation; independent multi-institution witnesses require ≥3 external partners.</td>
               </tr>
               <tr>
-                <td>PQC Hybrid (<code>ML-DSA-65</code>) &amp; 3rd-Party Audit</td>
-                <td><span class="cv-chip err">Not Yet Built</span></td>
-                <td>Deferred to subsequent sprint; 0 regulatory clearances; 0 external hospital production deployments.</td>
+                <td>3rd-Party Audit, QTSP &amp; Clinical Deployment</td>
+                <td><span class="cv-chip err">External Milestone</span></td>
+                <td>0 independent 3rd-party cryptographic audits, 0 eIDAS QTSP contracts, 0 regulatory clearances, 0 hospital production deployments.</td>
               </tr>
             </tbody>
           </table>
@@ -262,8 +269,8 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
     </section>
 
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL edition 22 · v0.1.4.0 · Clinical Evaluation Edition · Zero Outbound Egress</span>
-      <span><a href="/">Testied Home</a> · <a href="/ko/verifier/" hreflang="ko" lang="ko">한국어</a> · <a href="https://wallet.risconlabs.com/clinical/" target="_blank" rel="noopener noreferrer">wallet.risconlabs.com/clinical</a></span>
+      <span>© 2026 Testied · SIMUL edition 22 · v0.1.5.0 · Apache-2.0 · Zero Outbound Egress</span>
+      <span><a href="/">Testied Home</a> · <a href="/partner-charter/">Partner Charter</a> · <a href="/ko/verifier/" hreflang="ko" lang="ko">한국어</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </main>
 </body>
