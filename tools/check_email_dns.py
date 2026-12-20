@@ -25,32 +25,50 @@ def main():
         if recs:
             dkim_found[sel] = recs
 
+    dmarc_policy = None
+    for rec in dmarc_records:
+        low = rec.lower()
+        for pol in ("reject", "quarantine", "none"):
+            if f"p={pol}" in low:
+                dmarc_policy = pol
+                break
+
+    custom_outbound_dkim = any(sel in dkim_found for sel in ("google", "resend", "selector1", "s1", "k1"))
     report = {
         "domain": domain,
         "spf_ok": len(spf_records) == 1,
         "spf_records": spf_records,
         "dmarc_ok": len(dmarc_records) >= 1,
+        "dmarc_policy": dmarc_policy,
         "dmarc_records": dmarc_records,
         "dkim_selectors_found": list(dkim_found.keys()),
         "google_workspace_dkim_ok": "google" in dkim_found,
-        "ready_for_hospital_outreach": len(spf_records) == 1 and len(dmarc_records) >= 1 and ("google" in dkim_found or len(dkim_found) >= 2),
+        "custom_outbound_dkim_ok": custom_outbound_dkim,
+        "safe_monitoring_dmarc_ok": len(spf_records) == 1 and len(dmarc_records) >= 1 and dmarc_policy in ("none", "quarantine", "reject"),
+        "ready_for_hospital_outreach": len(spf_records) == 1 and len(dmarc_records) >= 1 and custom_outbound_dkim,
+        "alignment_warning": (
+            "Outbound custom-domain DKIM is not active yet (cf2024-1 covers Cloudflare Email Routing only). "
+            "Keep _dmarc at p=none while relaying via personal smtp.gmail.com; upgrade to p=quarantine ONLY "
+            "after migrating outbound SMTP to a d=risconlabs.com DKIM-signing provider (Google Workspace / AWS SES / Resend)."
+            if not custom_outbound_dkim else None
+        ),
         "recommended_cloudflare_records": [
             {
                 "type": "TXT",
                 "name": f"_dmarc.{domain}",
-                "content": f"v=DMARC1; p=quarantine; pct=100; rua=mailto:alex@{domain}; adkim=r; aspf=r;",
-                "note": "Required by hospital enterprise gateways (Proofpoint / Microsoft Defender) so cold academic emails are not quarantined.",
+                "content": f"v=DMARC1; p={'quarantine' if custom_outbound_dkim else 'none'}; pct=100; rua=mailto:alex@{domain}; adkim=r; aspf=r;",
+                "note": "Start at p=none until outbound custom-domain DKIM is live; upgrade to p=quarantine once DKIM d=risconlabs.com passes.",
             },
             {
                 "type": "TXT",
                 "name": f"google._domainkey.{domain}",
-                "content": "<Paste RSA 2048-bit public key generated in Google Workspace Admin -> Apps -> Gmail -> Authenticate email>",
-                "note": "Required if sending outbound mail from alex@risconlabs.com via Google Workspace / Gmail SMTP (cf2024-1 only covers Cloudflare inbound routing).",
+                "content": "<Paste RSA 2048-bit public key generated in Google Workspace Admin or custom outbound SMTP provider DKIM records>",
+                "note": "Required for aligned DKIM (d=risconlabs.com) before enforcing DMARC p=quarantine.",
             },
         ],
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    return 0 if report["ready_for_hospital_outreach"] else 2
+    return 0 if report["safe_monitoring_dmarc_ok"] else 2
 
 
 if __name__ == "__main__":

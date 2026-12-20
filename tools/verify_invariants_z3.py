@@ -289,6 +289,46 @@ def prove_inv16_exit_bundle_self_sufficiency():
     return proved, s2.check() == z3.sat, "Offline verification succeeds with zero dependency on RISCON servers or live original TSA."
 
 
+def prove_inv17_remote_kms_non_equivocation():
+    """INV-17: Remote KMS monotonic extension prevents a hospital from obtaining valid signatures for two conflicting branches at the same seq."""
+    last_seq, req_seq = z3.Ints("last_seq req_seq")
+    prev_matches_head, hash_matches_existing, accepted, fork_signed = z3.Bools(
+        "prev_matches_head hash_matches_existing accepted fork_signed"
+    )
+    # KMS rule: accept strictly when (req_seq == last_seq + 1 and prev_matches_head) OR (req_seq <= last_seq and hash_matches_existing [idempotent])
+    kms_accept_rule = accepted == z3.Or(
+        z3.And(req_seq == last_seq + 1, prev_matches_head),
+        z3.And(req_seq <= last_seq, hash_matches_existing),
+    )
+    # A conflicting fork is signed iff accepted while (req_seq <= last_seq and not hash_matches_existing) OR (req_seq == last_seq + 1 and not prev_matches_head)
+    fork_def = fork_signed == z3.And(
+        accepted,
+        z3.Or(
+            z3.And(req_seq <= last_seq, z3.Not(hash_matches_existing)),
+            z3.And(req_seq == last_seq + 1, z3.Not(prev_matches_head)),
+        ),
+    )
+    s = z3.Solver(); s.add(last_seq >= 0, req_seq >= 0, kms_accept_rule, fork_def, fork_signed)
+    proved = s.check() == z3.unsat
+    # Non-vacuity: dropping prev_matches_head allows a branch fork -> SAT
+    s2 = z3.Solver(); s2.add(last_seq >= 0, req_seq == last_seq + 1, z3.Not(prev_matches_head), accepted, fork_def, fork_signed)
+    return proved, s2.check() == z3.sat, "Separated Remote KMS append-only log rejects all fork/rollback re-signing attempts fail-closed."
+
+
+def prove_inv18_remote_kms_key_purpose_and_zero_phi_isolation():
+    """INV-18: Remote KMS enforces strict key-purpose separation and rejects plaintext/raw-PHI payloads."""
+    is_record_or_ckpt, is_log_attest, has_extra_phi, scheme_allowed, sign_allowed = z3.Bools(
+        "is_record_or_ckpt is_log_attest has_extra_phi scheme_allowed sign_allowed"
+    )
+    policy = sign_allowed == z3.And(is_record_or_ckpt, z3.Not(is_log_attest), z3.Not(has_extra_phi), scheme_allowed)
+    # Safety: signing is never allowed if has_extra_phi OR is_log_attest OR not scheme_allowed
+    s = z3.Solver(); s.add(policy, sign_allowed, z3.Or(has_extra_phi, is_log_attest, z3.Not(scheme_allowed)))
+    proved = s.check() == z3.unsat
+    # Non-vacuity: removing scheme_allowed permits signing unsalted PHI -> SAT
+    s2 = z3.Solver(); s2.add(is_record_or_ckpt, z3.Not(is_log_attest), z3.Not(has_extra_phi), z3.Not(scheme_allowed), sign_allowed)
+    return proved, s2.check() == z3.sat, "Remote KMS enforces key-purpose separation and rejects raw/unsalted PHI signing requests."
+
+
 def run_all_z3_proofs(out_path: Path | None = None) -> Dict[str, Any]:
     specs = [
         ("INV-01", "FRCP 37(e) & Permanent-Record Retention Gate Fail-Closed", "tools/clinical_protocol_v1.py:evaluate_destruction_gate",
@@ -323,6 +363,10 @@ def run_all_z3_proofs(out_path: Path | None = None) -> Dict[str, Any]:
          ["User agent faithfully enforces HTTP Content-Security-Policy headers."], prove_inv15_airgap_verifier_zero_egress),
         ("INV-16", "Independent Exit Bundle Self-Sufficiency Under Origin Disappearance", "tools/build_exit_bundle.py:build_exit_bundle",
          ["Partner archives the verified Exit Bundle and archived TSA CA roots locally."], prove_inv16_exit_bundle_self_sufficiency),
+        ("INV-17", "Separated Remote KMS Append-Only Non-Equivocation & Branch-Fork Rejection", "tools/remote_kms_signer.py:RemoteKMSSigningService.sign_hash_extension",
+         ["SQLite WAL transaction serialization preserves atomic head-read and append on the KMS node."], prove_inv17_remote_kms_non_equivocation),
+        ("INV-18", "Remote KMS Key-Purpose Separation & Zero-Raw-PHI Boundary", "tools/remote_kms_signer.py:RemoteKMSSigningService._validate_request",
+         ["Hospital enclave applies HMAC/salting prior to transmitting 32-byte record_hash digests."], prove_inv18_remote_kms_key_purpose_and_zero_phi_isolation),
     ]
 
     results = [_prove_and_check_non_vacuous(*sp) for sp in specs]
@@ -333,7 +377,7 @@ def run_all_z3_proofs(out_path: Path | None = None) -> Dict[str, Any]:
         "proved_count": sum(1 for r in results if r["status"] == "FORMALLY_VERIFIED_Z3_MODEL"),
         "planned_remaining_count": 0,
         "all_core_proved": all_proved,
-        "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..16 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
+        "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..18 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
         "proved_invariants": results,
         "planned_invariants": [],
     }

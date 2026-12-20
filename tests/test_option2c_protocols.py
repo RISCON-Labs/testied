@@ -24,10 +24,10 @@ import build_exit_bundle as eb  # noqa: E402
 
 
 class TestZ3FormalInvariants(unittest.TestCase):
-    def test_inv01_to_inv16_proved_and_non_vacuous(self):
+    def test_inv01_to_inv18_proved_and_non_vacuous(self):
         rep = z3v.run_all_z3_proofs()
         self.assertTrue(rep["all_core_proved"])
-        self.assertEqual(rep["proved_count"], 16)
+        self.assertEqual(rep["proved_count"], 18)
         self.assertEqual(rep["planned_remaining_count"], 0)
         for inv in rep["proved_invariants"]:
             self.assertEqual(inv["status"], "FORMALLY_VERIFIED_Z3_MODEL", msg=inv)

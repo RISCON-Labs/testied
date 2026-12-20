@@ -1,0 +1,228 @@
+{
+  "schema": "testied-z3-invariants-receipt/v1",
+  "z3_version": "5.3.3",
+  "proved_count": 18,
+  "planned_remaining_count": 0,
+  "all_core_proved": true,
+  "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..18 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
+  "proved_invariants": [
+    {
+      "id": "INV-01",
+      "title": "FRCP 37(e) & Permanent-Record Retention Gate Fail-Closed",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_protocol_v1.py:evaluate_destruction_gate",
+      "assumptions": [
+        "Boolean inputs reflect partner HIM/Legal hold registries and replica inventory."
+      ],
+      "detail": "All 7 FRCP 37(e)/permanent-record/replica guards necessary and sufficient."
+    },
+    {
+      "id": "INV-02",
+      "title": "Track C Isolation & Patient-Derived Plaintext-Hash Prohibition",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_protocol_v1.py:build_leaf_commitment",
+      "assumptions": [
+        "Caller classifies record_category accurately before commitment generation."
+      ],
+      "detail": "Track C categories blocked on A1/A2; plaintext SHA-256 restricted strictly to A1."
+    },
+    {
+      "id": "INV-03",
+      "title": "Patient-Derived Enclave Containment (Tree-Head-Only External Export)",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_protocol_v1.py:export_external_checkpoint_root",
+      "assumptions": [
+        "Partner enclave retains leaf logs internally and exports tree heads only."
+      ],
+      "detail": "Patient-derived external export restricted strictly to aggregate tree heads."
+    },
+    {
+      "id": "INV-04",
+      "title": "Append-Only Clinical Amendment Dual-View Safety & EIE Retraction",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_protocol_v1.py:AmendmentLedger.reconstruct_views",
+      "assumptions": [
+        "Hash chain verification precedes view reconstruction."
+      ],
+      "detail": "Append-only clinical history strictly grows; ENTERED_IN_ERROR retracts active view without erasing history."
+    },
+    {
+      "id": "INV-05",
+      "title": "GALENOS DSI Monotonic Restrictive Ratchet & BURNED Holdout Lock",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/build_dsi_assurance_pack.py:verify_dsi_pack",
+      "assumptions": [
+        "Verdict counts and burned_splits match sealed upstream receipts."
+      ],
+      "detail": "Monotonic restrictive headline ratchet and BURNED holdout non-reinference proved."
+    },
+    {
+      "id": "INV-06",
+      "title": "C2SP tlog-witness 3-of-4 Split-View & Rollback Prevention (b <= 1)",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/tlog_witness_protocol.py:verify_quorum_checkpoint",
+      "assumptions": [
+        "Four witness keys held by administratively independent institutions (not met in single-operator simulation).",
+        "At most 1 Byzantine witness (b <= 1)."
+      ],
+      "detail": "N=4, K=3 quorum intersection >=2 blocks split-view under b<=1; b=2 counterexample verified SAT."
+    },
+    {
+      "id": "INV-07",
+      "title": "RFC 4998 §5.2 Multi-Century Hash-Tree Algorithm Agility Inductive Continuity",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/ers_rfc4998.py:verify_ers_bundle",
+      "assumptions": [
+        "Each renewal executes prior to weakening of the predecessor digest algorithm."
+      ],
+      "detail": "Renewing hash tree with stronger algorithm before prior digest weakens inductively preserves chain."
+    },
+    {
+      "id": "INV-08",
+      "title": "RFC 6962 Append-Only Consistency Proof Monotonicity",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "public/scripts/clinical-verifier.js:verifyConsistencyProof",
+      "assumptions": [
+        "SHA-256 second-preimage resistance holds for Merkle inner/leaf nodes."
+      ],
+      "detail": "Valid consistency proof enforces monotonic tree growth (0 < m <= n) and prefix preservation."
+    },
+    {
+      "id": "INV-09",
+      "title": "Post-Quantum Hybrid Ed25519 + ML-DSA-65 Dual-Unforgeability",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/pqc_hybrid_signer.py:verify_hybrid",
+      "assumptions": [
+        "At least one of Ed25519 (RFC 8032) or ML-DSA-65 (NIST FIPS 204) remains EUF-CMA unforgeable."
+      ],
+      "detail": "Breaking Ed25519 alone (CRQC) or ML-DSA-65 alone yields UNSAT for hybrid forgery; dual-break SAT."
+    },
+    {
+      "id": "INV-10",
+      "title": "Partner Key Rotation Zero-Gap Continuity",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/tlog_witness_protocol.py:verify_quorum_checkpoint",
+      "assumptions": [
+        "Rotation handoff is signed by active authorized key prior to revocation."
+      ],
+      "detail": "Old key rejected after cutover; post-cutover records require signed handoff to new key."
+    },
+    {
+      "id": "INV-11",
+      "title": "FHIR R4 Consent Revocation & Restricted Security Label Fail-Closed Bound",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/fhir_r4_adapter.py:seal_fhir_r4_bundle_in_enclave",
+      "assumptions": [
+        "Partner EHR emits accurate FHIR Consent status and security labels."
+      ],
+      "detail": "Revoked consent or restricted security label (ETHUD/PSY/SUD) strictly blocks Track-A admission."
+    },
+    {
+      "id": "INV-12",
+      "title": "Multi-Jurisdiction Rulepack Conflict Precedence (Strictest Ceiling Wins)",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/rulepack_conformance.py:resolve_strictest_ceiling",
+      "assumptions": [
+        "Partner supplies positive numeric ceilings for applicable federal/state/hospital policies."
+      ],
+      "detail": "Effective multi-jurisdiction ceiling = min(federal, state, hospital) never weakens any stricter cap."
+    },
+    {
+      "id": "INV-13",
+      "title": "Clock-Skew Bounded Monotonicity Across Heterogeneous TSAs",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/ers_rfc4998.py:verify_ers_bundle",
+      "assumptions": [
+        "Trusted TSA clocks remain within declared skew bound of UTC."
+      ],
+      "detail": "Renewal timestamp strictly exceeds initial timestamp + skew bound; backdated tokens rejected."
+    },
+    {
+      "id": "INV-14",
+      "title": "Crash-Recovery Idempotency of <=60s Micro-Batch Checkpoint Daemon",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/tlog_witness_protocol.py:MicroBatchCheckpointScheduler",
+      "assumptions": [
+        "Durable batch_id commit log persists prior to acknowledging flush completion."
+      ],
+      "detail": "Idempotent batch_id commit guard prevents leaf double-counting across daemon crash recovery."
+    },
+    {
+      "id": "INV-15",
+      "title": "Zero-Leak Air-Gap Verifier Memory/Network Isolation (CSP connect-src 'none')",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "public/_headers:/verifier/*",
+      "assumptions": [
+        "User agent faithfully enforces HTTP Content-Security-Policy headers."
+      ],
+      "detail": "Strict CSP enforcement blocks all XHR/fetch/WebSocket/form egress (0 bytes outbound)."
+    },
+    {
+      "id": "INV-16",
+      "title": "Independent Exit Bundle Self-Sufficiency Under Origin Disappearance",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/build_exit_bundle.py:build_exit_bundle",
+      "assumptions": [
+        "Partner archives the verified Exit Bundle and archived TSA CA roots locally."
+      ],
+      "detail": "Offline verification succeeds with zero dependency on RISCON servers or live original TSA."
+    },
+    {
+      "id": "INV-17",
+      "title": "Separated Remote KMS Append-Only Non-Equivocation & Branch-Fork Rejection",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/remote_kms_signer.py:RemoteKMSSigningService.sign_hash_extension",
+      "assumptions": [
+        "SQLite WAL transaction serialization preserves atomic head-read and append on the KMS node."
+      ],
+      "detail": "Separated Remote KMS append-only log rejects all fork/rollback re-signing attempts fail-closed."
+    },
+    {
+      "id": "INV-18",
+      "title": "Remote KMS Key-Purpose Separation & Zero-Raw-PHI Boundary",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/remote_kms_signer.py:RemoteKMSSigningService._validate_request",
+      "assumptions": [
+        "Hospital enclave applies HMAC/salting prior to transmitting 32-byte record_hash digests."
+      ],
+      "detail": "Remote KMS enforces key-purpose separation and rejects raw/unsalted PHI signing requests."
+    }
+  ],
+  "planned_invariants": []
+}

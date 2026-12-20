@@ -161,9 +161,38 @@ def verify_stamp(label, entry, digest, ca_file, errors, incomplete):
     return gen_ms
 
 
+MAX_JSON_DEPTH = 128
+
+
+def _check_json_depth(raw_text, max_depth=MAX_JSON_DEPTH):
+    depth = 0
+    in_str = False
+    escape = False
+    for ch in raw_text:
+        if in_str:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "{[":
+            depth += 1
+            if depth > max_depth:
+                raise ValueError(f"JSON nesting depth exceeds maximum allowed ({max_depth})")
+        elif ch in "}]":
+            if depth > 0:
+                depth -= 1
+
+
 def read_json(path):
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        raw = f.read()
+    _check_json_depth(raw)
+    return json.loads(raw)
 
 
 def merkle_node_hash(left_bytes, right_bytes):

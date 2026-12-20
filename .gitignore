@@ -22,3 +22,5 @@ tools/run_closed_loop_tick.sh
 tools/provision_closed_loop.sh
 # Large World Labs illustrative 3D splat binaries kept locally for static asset deploy
 public/scene/*.spz
+# Compiled native SOTA benchmark binaries (rebuilt deterministically from source)
+tools/sota/bin/

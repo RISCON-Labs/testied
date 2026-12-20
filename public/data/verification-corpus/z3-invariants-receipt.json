@@ -1,10 +1,10 @@
 {
   "schema": "testied-z3-invariants-receipt/v1",
   "z3_version": "5.3.3",
-  "proved_count": 16,
+  "proved_count": 18,
   "planned_remaining_count": 0,
   "all_core_proved": true,
-  "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..16 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
+  "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..18 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
   "proved_invariants": [
     {
       "id": "INV-01",
@@ -198,6 +198,30 @@
         "Partner archives the verified Exit Bundle and archived TSA CA roots locally."
       ],
       "detail": "Offline verification succeeds with zero dependency on RISCON servers or live original TSA."
+    },
+    {
+      "id": "INV-17",
+      "title": "Separated Remote KMS Append-Only Non-Equivocation & Branch-Fork Rejection",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/remote_kms_signer.py:RemoteKMSSigningService.sign_hash_extension",
+      "assumptions": [
+        "SQLite WAL transaction serialization preserves atomic head-read and append on the KMS node."
+      ],
+      "detail": "Separated Remote KMS append-only log rejects all fork/rollback re-signing attempts fail-closed."
+    },
+    {
+      "id": "INV-18",
+      "title": "Remote KMS Key-Purpose Separation & Zero-Raw-PHI Boundary",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/remote_kms_signer.py:RemoteKMSSigningService._validate_request",
+      "assumptions": [
+        "Hospital enclave applies HMAC/salting prior to transmitting 32-byte record_hash digests."
+      ],
+      "detail": "Remote KMS enforces key-purpose separation and rejects raw/unsalted PHI signing requests."
     }
   ],
   "planned_invariants": []

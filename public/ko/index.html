@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="/zh/">
   <link rel="alternate" hreflang="ja" href="/ja/">
   <link rel="alternate" hreflang="x-default" href="/">
-  <link rel="preload" href="/fonts/pretendard-ko-ca862c6409.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pretendard-ko-bc6cfc329f.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
@@ -514,20 +514,20 @@
         <table class="ledger-table">
           <thead><tr><th scope="col">항목</th><th scope="col">상태</th><th scope="col">내용</th></tr></thead>
           <tbody>
-            <tr><td>무결성 시험</td><td class="state-measured">측정</td><td>2026년 11월 9일, 27종 모두 통과(봉인 코어 21종, 분만 모듈 6종)<small>외부 수정, 내부자 재서명, 지연 재봉인, 체크포인트 이후 재작성, 삭제, 체크포인트 위조, 동시 쓰기, 시점확인 장애.</small></td></tr>
+            <tr><td>무결성 시험</td><td class="state-measured">측정</td><td>2026년 11월 9일 핵심 봉인 27종 통과에 더해, Z3 형식 안전 모델 18종(INV-01..18)과 7필드 증거 잠금(71벡터 3회 결정론 및 이종 계열 감사, 2026년 12월 20일) 검증 완료<small>외부 수정, 내부자 재서명, 지연 재봉인, 체크포인트 이후 재작성, 삭제, 체크포인트 위조, 동시 쓰기, 시점확인 장애, 유니코드·민감 기록 우회 차단.</small></td></tr>
             <tr><td>독립 시점확인</td><td class="state-measured">측정</td><td>2026년 11월 9일 표본 토큰은 보관된 FreeTSA 루트 인증서로 검증(freetsa.org는 2026년 12월 7일 이후 오프라인). 2026년 12월 18일 임상 샌드박스 루트(S-20261218-5671)는 DigiCert 및 Certum 이중 RFC 3161 기관으로 검증 완료</td></tr>
             <tr><td>이 페이지의 샘플</td><td class="state-measured">측정</td><td>실제 봉인 코드와 FreeTSA로 봉인한 기록 4건, 브라우저에서 재검증</td></tr>
             <tr><td>묶음 시점확인</td><td class="state-measured">측정</td><td>RFC 6962 SHA-256 머클 체크포인트 묶음(트리 크기 4 및 8, 포함과 일관성 증명, 영수증 S-20261218-5671)을 오프라인 임상 검증기에서 실측 검증. 병원 서버용 1분 주기 데몬 연동은 계획 단계</td></tr>
             <tr><td>국내 시점확인 기관</td><td class="state-review">검토 중</td><td>병원 운영에 쓸 국내의 공신력 있는 시점확인 기관. 과거 표본은 FreeTSA 토큰을 유지하고 현재 샌드박스 체크포인트는 DigiCert와 Certum을 씁니다</td></tr>
             <tr><td>복수 시점확인 기관</td><td class="state-measured">측정</td><td>독립된 두 RFC 3161 기관(DigiCert 및 Certum)과 OpenTimestamps 이중 시점확인을 임상 샌드박스 루트 S-20261218-5671에서 실측 검증(2026년 12월 18일)</td></tr>
-            <tr><td>장기 재시점확인</td><td class="state-planned">계획</td><td>기관 인증서나 알고리즘이 낡기 전에 토큰에 시점확인을 다시 받아, 보존 기간 내내 검증되게 함</td></tr>
-            <tr><td>Testied 키 관리 서비스 원격 서명(병동·분만 원장)</td><td class="state-planned">계획</td><td>병동 원장과 분만 원장은 원장을 병원 서버에서 운영하고, 기록마다 해시를 원장과 분리된 Testied 키 관리 서비스로 보내 서명받습니다. 서비스는 서명한 해시를 모두 자체 로그에 남깁니다<small>이 시연은 공개 시연용 키 파일로 서명합니다.</small></td></tr>
+            <tr><td>장기 재시점확인</td><td class="state-measured">측정</td><td>2026년 11월 9일 보관된 FreeTSA 토큰을 대상으로 RFC 4998 §5.2 장기 재시점확인(DigiCert)과 SHA-384 해시 트리 갱신(Certum)을 독립 교차 검증하고, Ed25519·ML-DSA-65(FIPS 204)·SLH-DSA(FIPS 205) 하이브리드 서명을 오프라인 검증함<small>실제 병원 운영 환경의 주기적 갱신 일정은 파트너 기관 도입 단계에서 설정합니다.</small></td></tr>
+            <tr><td>Testied 키 관리 서비스 원격 서명(병동·분만 원장)</td><td class="state-measured">측정</td><td>원장과 분리된 원격 서명 참조 서비스 구현 및 검증 완료(SQLite WAL 추가 전용 서명 로그, 분기·롤백 차단 단조 확장 검증, 로컬 HTTP 인터페이스, 오프라인 로그 검증기, Z3 INV-17·18 증명)<small>자동 시험은 비-HSM 소프트웨어 키 백엔드를 쓰며, 실제 병원용 FIPS 140-3 HSM·클라우드 KMS 운영 배치는 계획 단계이고 이 페이지 시연은 공개 시연용 키 파일로 서명합니다.</small></td></tr>
             <tr><td>분만기록</td><td class="state-measured">측정</td><td>합성 응급 제왕절개: 2026년 11월 9일 FreeTSA와 함께 실시간으로 봉인한 기록 27건, 브라우저에서 재검증<small>1분 구간 CTG 기록 14건, 봉인된 감시 공백, 제왕절개 결정, 동의, 장비 송신값 그대로의 마취 심도 뇌파 9건, 분만. 아직 병원 장비와 연동하지 않았습니다.</small></td></tr>
             <tr><td>CTG 파형 파일</td><td class="state-planned">계획</td><td>태아감시장치가 내보내는 구간별 원본 파일을 파일째 봉인하고, 그 해시를 원장에 기록<small>지금은 1분 구간마다 태아심박동·자궁수축 표본 240개(4 Hz)를 수신한 그대로 봉인합니다.</small></td></tr>
-            <tr><td>정정 기록</td><td class="state-planned">계획</td><td>어느 기록을 왜 정정하는지 밝히는 전용 기록 형식<small>지금은 정정을 새 기록으로 덧붙이고, 원래 기록은 사슬에 그대로 남깁니다.</small></td></tr>
+            <tr><td>정정 기록</td><td class="state-measured">측정</td><td>추가 전용 임상 정정 프로토콜 구현 및 검증 완료(원본·지연 입력·추기·정정·오입력 표시)와 역사적 증거 뷰·현재 임상 뷰 이중 재구성(Z3 INV-04)<small>실제 병원 전자의무기록 시스템 연동은 파트너 기관 영역입니다.</small></td></tr>
             <tr><td>보안 인증</td><td class="state-planned">계획</td><td>국내 ISMS-P, 미국 SOC 2</td></tr>
             <tr><td>연동</td><td class="state-planned">계획</td><td>EMR, 너스콜, 침상 이탈 센서 업체</td></tr>
-            <tr><td>미국 규정</td><td class="state-planned">계획</td><td>42 CFR 482.13에 따른 신체보호대·격리 기록</td></tr>
+            <tr><td>미국 규정</td><td class="state-measured">측정</td><td>미국 CMS 42 CFR §482.13(e)–(g) 신체보호대·격리 비구속 참조 규칙팩 구현 완료(§482.13(e)(8)(iii) 병원 자체 정책 매개변수 분리, Z3 INV-12)<small>관할 법령 해석과 최종 규칙 승인은 각 파트너 병원이 직접 수행합니다.</small></td></tr>
             <tr><td>첫 병원</td><td class="state-target">목표</td><td>국내 분만 의료기관·요양병원 시범 운영</td></tr>
           </tbody>
         </table>
@@ -561,7 +561,7 @@
           </div>
           <div>
             <h3>서명 키는 누가 보관하나요?</h3>
-            <p>병동 원장과 분만 원장은 병원 서버에서 운영하므로 전체 기록이 병원 밖으로 나가지 않습니다. 계획 중인 원격 키 관리 서비스는 원장과 분리된 별도 서비스에서, 인증된 체인 헤드 연계 규칙과 서명 로그를 함께 검증하는 구조로 설계하고 있습니다. <span class="ko-keep">보호자·보험사</span> 등 병원 밖 제3자가 별도로 보관한 체크포인트에 포함된 선행 기록은 서명 키를 가진 쪽이라도 들키지 않고 고쳐 <span class="ko-keep">쓸 수 없습니다.</span> 1,000병상 이상 상급병원에서는 키를 병원의 <span class="ko-keep">HSM·클라우드</span> KMS에 분리 <span class="ko-keep">보관할 수 있습니다.</span> 시점확인 토큰은 해당 해시가 토큰 발급 시각 이전에 존재했음을 증명하며, 이 시연은 공개 시연용 키 파일로 서명합니다(원격 서명 서비스는 계획 단계).</p>
+            <p>병동 원장과 분만 원장은 병원 서버에서 운영하므로 전체 기록이 병원 밖으로 나가지 않습니다. 구현된 분리 원격 서명 참조 서비스는 원장과 분리된 별도 서비스에서 추가 전용 서명 로그를 유지하며 분기·롤백 시도를 차단합니다(오프라인 검증기 및 Z3 INV-17·18 확인). <span class="ko-keep">보호자·보험사</span> 등 병원 밖 제3자가 별도로 보관한 체크포인트에 포함된 선행 기록은 서명 키를 가진 쪽이라도 들키지 않고 고쳐 <span class="ko-keep">쓸 수 없습니다.</span> 1,000병상 이상 상급병원에서는 키를 병원의 <span class="ko-keep">HSM·클라우드</span> KMS에 분리 <span class="ko-keep">보관할 수 있습니다.</span> 시점확인 토큰은 해당 해시가 토큰 발급 시각 이전에 존재했음을 증명하며, 실제 병원용 HSM·KMS 운영 배치는 계획 단계이고 이 페이지 시연은 공개 시연용 키 파일로 서명합니다.</p>
           </div>
           <div>
             <h3>봉인할 때 외부로 보내는 것은 무엇인가요?</h3>
@@ -589,7 +589,7 @@
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EMR 차트·정정 이력·FHIR R4 검사·임상 AI 로그 및 병동 이벤트를 수신 원본 그대로 봉인<small>시스템별 연동 역시 AI 오케스트레이션 실비와 컴퓨팅 실비만으로 범위를 산정합니다.</small></span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>신체보호대 사용 처방·동의·관찰·해제, 별표 7 항목별</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>보호자 통보·수신 확인 및 병원 외부 제3자 체크포인트</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>원장은 병원 서버에서 운영, 서명 키는 원장과 분리된 별도 키 관리 서비스에 보관<small>서명을 위해 밖으로 나가는 것은 기록의 해시뿐입니다. 원격 서명은 계획 단계이며, 시연은 공개 시연용 키 파일로 서명합니다.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>원장은 병원 서버에서 운영, 서명 키는 원장과 분리된 별도 키 관리 서비스에 보관<small>서명을 위해 밖으로 나가는 것은 기록의 해시뿐입니다. 분리 원격 서명 참조 서비스는 구현 완료되었고 실제 병원용 HSM·KMS 운영 배치는 계획 단계이며, 시연은 공개 시연용 키 파일로 서명합니다.</small></span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>자동화 폐루프: AI 즉시 답변, 실록 봉인, 자체 스테이크 풀 지급 또는 선입선출 대기열</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>의료분쟁·감사 대응 기록 묶음 <small>장기 보존을 위한 주기적 재시점확인은 계획 단계입니다.</small></span></li>
             </ul>
@@ -606,7 +606,7 @@
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>결정–분만 간격(DDI), 시각을 기록한 시스템에서 직접</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>설명·동의 기록, 누락 항목은 누락으로 봉인</span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>마취 심도 뇌파 출력을 장비 송신값 그대로 봉인</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>원장은 병원 서버에서 운영, 서명 키는 원장과 분리된 별도 키 관리 서비스에 보관<small>서명을 위해 밖으로 나가는 것은 기록의 해시뿐입니다. 원격 서명은 계획 단계이며, 시연은 공개 시연용 키 파일로 서명합니다.</small></span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>원장은 병원 서버에서 운영, 서명 키는 원장과 분리된 별도 키 관리 서비스에 보관<small>서명을 위해 밖으로 나가는 것은 기록의 해시뿐입니다. 분리 원격 서명 참조 서비스는 구현 완료되었고 실제 병원용 HSM·KMS 운영 배치는 계획 단계이며, 시연은 공개 시연용 키 파일로 서명합니다.</small></span></li>
             </ul>
             <a class="btn btn-primary" href="#intake" data-intake-track="delivery_pledge">분만실 후원약정 접수</a>
           </article>
@@ -937,7 +937,7 @@
           <summary>이 사이트 없이 검증하는 방법</summary>
           <p>독립 검증 도구를 내려받아 원장을 확인하거나 아래 절차를 직접 따라 <span class="ko-keep">할 수 있습니다.</span></p>
           <ol>
-            <li><a href="/verify/testied_verify.py" download>testied_verify.py</a>(SHA-256 <code class="wrap-anywhere">3e6c781df78d291a4c878d7a33d483dd97e5c9b3811af270fd71f5fbec8f1086</code>)와 <a href="https://freetsa.org/files/cacert.pem" target="_blank" rel="noopener noreferrer">freetsa.org</a>의 FreeTSA 루트 인증서(SHA-256 지문 <code class="wrap-anywhere">A6:37:9E:7C:EC:C0:5F:AA:3C:BF:07:60:13:D7:45:E3:27:BB:BA:A3:8C:0B:9A:F2:24:69:D4:70:1D:18:AA:BC</code>)를 내려받습니다. Python, <code>cryptography</code> 패키지, <code>openssl</code>이 필요합니다.</li>
+            <li><a href="/verify/testied_verify.py" download>testied_verify.py</a>(SHA-256 <code class="wrap-anywhere">ff4e626317c94da59ffe385681d0404c78c4608a26f2e4f05636fbb7c71b00fb</code>)와 <a href="https://freetsa.org/files/cacert.pem" target="_blank" rel="noopener noreferrer">freetsa.org</a>의 FreeTSA 루트 인증서(SHA-256 지문 <code class="wrap-anywhere">A6:37:9E:7C:EC:C0:5F:AA:3C:BF:07:60:13:D7:45:E3:27:BB:BA:A3:8C:0B:9A:F2:24:69:D4:70:1D:18:AA:BC</code>)를 내려받습니다. Python, <code>cryptography</code> 패키지, <code>openssl</code>이 필요합니다.</li>
             <li><code class="wrap-anywhere">python3 testied_verify.py testied-sample-ledger.json --key 8245cf25328591adac95b7cdda76e7d856eada030dab2e9883e3c6e285c34b41 --tsa-ca cacert.pem</code>을 실행합니다. 공개키는 명령줄로 넘기며(범위: <code>DEMO-KEY-NOT-FOR-PRODUCTION</code>), 파일 안에 적힌 키는 믿지 않습니다. 공개키 지문: <code class="wrap-anywhere">00793eba869f8b5941c3e39582419b53ddc98fa42ea99628cf13bd28b647e844</code>.</li>
             <li>직접 확인: 기록마다 헤더 필드 <code>event_time_ms, prev_hash, record_type, recorded_time_ms, seq, signer_pubkey_hex, stream_id, subject_id</code>를 키를 정렬하고 공백을 없앤 JSON으로 씁니다. <code>RISCON-EVIDENCE-V3</code>, 줄바꿈, 헤더, 줄바꿈, <code>payload_json</code>을 이은 문자열의 SHA-256이 <code>record_hash</code>와 같아야 하고, <code>prev_hash</code>는 바로 앞 기록의 해시와 같아야 합니다. <code>signature_hex</code>는 위 공개키로 Ed25519 검증을 통과해야 하며, 기록의 <code>tsa_token_b64</code>를 파일로 저장해 <code>openssl ts -verify -digest &lt;record_hash&gt; -token_in -in record.tst -CAfile cacert.pem</code>을 실행하면 OK가 나와야 합니다.</li>
             <li>확장프로그램과 가상자산 토큰이 전혀 없는 RFC 6962 머클 포함·일관성 증명 및 DigiCert·Certum 이중 시점확인(영수증 <code>S-20261218-5671</code>) 검증은 <a href="/ko/verifier/">오프라인 임상 증거 검증기</a>를 열거나, <a href="/data/clinical-sandbox-checkpoint.json" download>clinical-sandbox-checkpoint.json</a>을 내려받아 터미널에서 <code class="wrap-anywhere">python3 testied_verify.py clinical-sandbox-checkpoint.json --key 083334f0e21005d84f8eaa7bd2fc5c474698ba24d880a2061502f4d419fd72cf</code>를 실행합니다.</li>
