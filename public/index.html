@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Testied — cryptographic evidence ledger for all medical records</title>
-  <meta name="description" content="Testied seals every hospital medical record — EHR charts, clinical amendments, diagnostics, labs, imaging, bedside/OR/delivery telemetry, and clinical AI logs — so anyone can verify decades later that nothing was altered.">
+  <meta name="description" content="Testied is an open-source (Apache-2.0) cryptographic sealing and RFC 4998 archival verification protocol designed to detect post-seal changes across medical records, labs, imaging provenance, and clinical AI audit logs offline.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://testied.risconlabs.com/">
   <link rel="alternate" hreflang="en" href="/">
@@ -18,7 +18,7 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
-  <meta property="og:title" content="Testied — prove any medical record was never altered">
+  <meta property="og:title" content="Testied — if a sealed medical record changes, it shows">
   <meta property="og:description" content="Open-source (Apache-2.0) cryptographic sealing and RFC 4998 archival preservation for all medical records — EHR, diagnostics, FHIR R4, clinical AI, wards, OR, and delivery rooms.">
   <meta property="og:image" content="/scene/ward-room.webp">
 <!-- group-switcher:assets --><link rel="stylesheet" href="assets/group-switcher.40bc00c522e9.css"><script src="assets/group-switcher.d40cf9207b86.js" defer></script><!-- group-switcher:assets:end -->
@@ -38,6 +38,7 @@
         <a href="#tamper">Tamper test</a>
         <a href="#scope">All medical records</a>
         <a href="/verifier/">Verifier</a>
+        <a href="#drylab-eval">Dry-lab eval</a>
         <a href="/partner-charter/">Partner charter</a>
         <a href="#pricing">Sponsorship</a>
       </nav>
@@ -66,6 +67,7 @@
         <a href="#scope">What it seals</a>
         <a href="#status">Measured and planned</a>
         <a href="#proves">What it proves</a>
+        <a href="#drylab-eval">Dry-lab evaluation</a>
         <a href="#pricing">Sponsorship</a>
         <a href="#intake">Intake desk</a>
         <a href="/verifier/">Clinical verifier</a>
@@ -85,7 +87,7 @@
           <span class="synth-badge">SYNTHETIC DEMO DATA — ZERO REAL PATIENT PHI</span>
           <p class="synth-text">Every incident, waveform, 3D room, and SIMUL staff profile on this site is 100% synthetic (0 custodial hospital records). Stage-2 dry-lab protocol evaluation requires no fee, zero medical-record custody, and zero network egress.</p>
         </div>
-        <a class="synth-link" href="/verifier/">Open Offline Clinical Verifier</a>
+        <a class="synth-link" href="#drylab-eval">Free dry-lab evaluation</a>
       </div>
     </section>
 
@@ -93,8 +95,8 @@
       <div class="hero-bg" aria-hidden="true"><img src="/scene/hero-ward-1280.webp" srcset="/scene/hero-ward-1280.webp 1280w, /scene/hero-ward-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high"></div>
       <div class="wrap">
         <div>
-          <h1 id="hero-title">Prove any medical record was never altered.</h1>
-          <p class="lede">Testied seals every hospital medical record as it is created — EHR orders, clinical notes and amendments, lab, pathology and imaging provenance, clinical AI audit logs, as well as ward, OR and delivery-room events, unfavourable entries included. That is why a court can rely on the complete chart, why a fetal monitoring gap stands as exactly 6 minutes, and why any change still shows decades later.</p>
+          <h1 id="hero-title">If a sealed medical record changes, it shows.</h1>
+          <p class="lede">Testied is designed to seal each chart entry at creation and verify it against its sealed reference — covering EHR orders, clinical notes and amendments, lab, pathology and imaging provenance, clinical AI audit logs, and ward, OR and delivery-room events, unfavourable entries included. Any post-seal edit breaks offline verification; detecting omitted, truncated or re-signed entries requires an independent reference checkpoint. In our synthetic demo chart, a fetal monitoring gap remains fixed at its sealed span of exactly 6 minutes. Clinical meaning belongs to clinicians, and legal admissibility belongs to the courts. No hospital EHR is connected today; every screen on this site runs on synthetic data.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tamper">Try to alter a sealed record</a>
             <a class="btn btn-secondary" href="#how">How sealing works</a>
@@ -168,7 +170,7 @@
 
     <section class="section section-soft" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <h2 id="how-title">Sealed when it happens. Proven from outside the hospital.</h2>
+        <h2 id="how-title">Designed to seal at creation. Verified from outside the hospital.</h2>
         <p class="intro">Testied makes no sensors and interprets no clinical data. It takes events from the systems already at the bedside and seals them in the order they occurred. The values below are from the sample incident.</p>
         <ol class="pipeline">
           <li>
@@ -575,6 +577,31 @@
       </div>
     </section>
 
+    <section class="section" id="drylab-eval" aria-labelledby="drylab-eval-title">
+      <div class="wrap">
+        <h2 id="drylab-eval-title">Free dry-lab protocol evaluation (separate from hospital sponsorship).</h2>
+        <p class="intro">Academic researchers, clinical auditors, and institutional IT/legal reviewers can verify Testied offline at $0 without filling out the hospital bed-sponsorship form below, without sharing patient PHI, and without connecting a live EHR.</p>
+        <ol class="loop-rail" aria-label="Dry-lab evaluation steps">
+          <li><span class="loop-step-num">Step 01</span><span class="loop-step-title">Run offline verifier</span><span class="loop-step-desc">Inspect RFC 6962 proofs and negative vectors in browser (connect-src 'none')</span></li>
+          <li><span class="loop-step-num">Step 02</span><span class="loop-step-title">Verify CLI &amp; bundle</span><span class="loop-step-desc">Check testied_verify.py and Apache-2.0 exit bundle locally on synthetic data</span></li>
+          <li><span class="loop-step-num">Step 03</span><span class="loop-step-title">Send zero-PHI critique</span><span class="loop-step-desc">Email hello@risconlabs.com ([TESTIED review] role / topic); attach no patient files</span></li>
+        </ol>
+        <div class="hero-actions" style="margin: 20px 0 28px;">
+          <a class="btn btn-primary" href="/verifier/">Open Offline Clinical Verifier</a>
+          <a class="btn btn-secondary" href="/partner-charter/">Read Testied Partner Charter</a>
+          <a class="btn btn-secondary" href="mailto:hello@risconlabs.com?subject=%5BTESTIED%20review%5D%20role%20%2F%20topic">Email zero-PHI protocol feedback</a>
+        </div>
+        <table class="ledger-table" aria-label="Operating modes and egress boundaries">
+          <thead><tr><th scope="col">Operating mode</th><th scope="col">Status</th><th scope="col">Network egress &amp; data boundary</th></tr></thead>
+          <tbody>
+            <tr><td>Offline verification (/verifier/, testied_verify.py, exit bundle)</td><td class="state-measured">Available now</td><td>0 B external network egress (CSP connect-src 'none'; form-action 'none'). Operates strictly on 100% synthetic fixtures and public demo keys.</td></tr>
+            <tr><td>Separated remote signing reference service</td><td class="state-planned">Planned (hospital HSM/KMS)</td><td>Record hashes only (never full charts). Loopback reference service + Z3 INV-17/18 implemented for non-HSM tests; production hospital HSM/KMS deployment is planned.</td></tr>
+            <tr><td>On-premise hospital EHR, bed-exit &amp; CTG integration</td><td class="state-target">Not connected</td><td>Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="section" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <h2 id="pricing-title">Per-bed at-cost compute sponsorship, zero private dividend.</h2>
@@ -919,7 +946,7 @@
           </div>
           <div>
             <h3>Who it is for</h3>
-            <p>Hospital CIOs, CMIOs, health-information (HIM) directors, pathology, laboratory and imaging leads, clinical AI governance committees, legal and risk-management counsel, and quality, nursing and obstetrics directors who need every medical record to hold up decades later without adding clicks for clinicians.</p>
+            <p>Hospital CIOs, CMIOs, health-information (HIM) directors, pathology, laboratory and imaging leads, clinical AI governance committees, legal and risk-management counsel, and quality, nursing and obstetrics directors who need verifiable post-seal integrity across long-term archival review without adding clicks for clinicians.</p>
           </div>
         </div>
       </div>

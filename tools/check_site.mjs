@@ -129,10 +129,11 @@ for (const edgeLang of ["fr", "es", "de", "zh", "ja"]) {
 }
 
 // P0-1 / P0-3 / P0-4 / P0-5 clinical sandbox & evidentiary-boundary fail-closed checks.
-const OVERCLAIM_RE = /\btamper-proof\b|\bcourt-proof\b|\bhipaa[\s-]+exempt\b|\bhipaa[\s-]+compliant\b|\beidas[\s-]+qualified\b|\bonc[\s-]+certified\b|\bno\s+baa\s+required\b|위변조\s*불가|증거능력\s*자동/i;
+const OVERCLAIM_RE = /\btamper-proof\b|\bcourt-proof\b|\bhipaa[\s-]+exempt\b|\bhipaa[\s-]+compliant\b|\beidas[\s-]+qualified\b|\bonc[\s-]+certified\b|\bno\s+baa\s+required\b|\bnever\s+altered\b|\bcourt\s+can\s+rely\b|\bdecades\s+later\b|seals every hospital medical record as it is created|위변조\s*불가|증거능력\s*자동|법정은\s*전체\s*차트를\s*신뢰/i;
 const THIRD_PARTY_HOSPITAL_RE = /\bMayo\s+Clinic\b|\bJohns\s+Hopkins\b|\bCleveland\s+Clinic\b/i;
 for (const [lang, html] of Object.entries(pages)) {
   check(html.includes('id="synthetic-boundary-banner"'), `${lang}: top-level synthetic PHI=0 boundary banner present`);
+  check(html.includes('id="drylab-eval"'), `${lang}: standalone #drylab-eval section separates free protocol review from hospital sponsorship`);
   check(html.includes('id="intake-drylab-note"'), `${lang}: #intake non-custodial dry-lab research evaluation note present`);
   check(
     html.includes("DigiCert") &&

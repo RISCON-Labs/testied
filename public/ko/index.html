@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Testied — 모든 의료기록을 위한 암호학적 증거 원장</title>
-  <meta name="description" content="Testied는 전자의무기록(EMR), 진료 정정 이력, 검사·병리·영상, 병동·수술·분만 기록, 임상 AI 감사 로그까지 병원의 모든 의료기록을 발생 즉시 봉인해 수십 년 뒤에도 위변조 여부를 독립 검증하게 합니다.">
+  <meta name="description" content="Testied는 전자의무기록(EMR), 진료 정정 이력, 검사·병리·영상, 병동·수술·분만 기록, 임상 AI 감사 로그의 봉인 이후 변경 여부를 오프라인으로 검증하도록 설계한 오픈소스(Apache-2.0) 암호학적 증거 프로토콜입니다.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://testied.risconlabs.com/ko/">
   <link rel="alternate" hreflang="en" href="/">
@@ -19,7 +19,7 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/site.css">
-  <meta property="og:title" content="Testied — 모든 의료기록이 바뀌지 않았음을 증명합니다">
+  <meta property="og:title" content="Testied — 봉인한 의료기록이 나중에 바뀌면 드러납니다">
   <meta property="og:description" content="EMR, 검사·병리·영상(FHIR R4), 임상 AI, 병동·수술·분만까지 모든 의료기록의 오픈소스(Apache-2.0) 암호학적 봉인과 RFC 4998 장기 보존 프로토콜.">
   <meta property="og:image" content="/scene/ward-room.webp">
 <!-- group-switcher:assets --><link rel="stylesheet" href="../assets/group-switcher.40bc00c522e9.css"><script src="../assets/group-switcher.d40cf9207b86.js" defer></script><!-- group-switcher:assets:end -->
@@ -39,6 +39,7 @@
         <a href="#tamper">위변조 시험</a>
         <a href="#scope">전체 의료기록</a>
         <a href="/ko/verifier/">검증기</a>
+        <a href="#drylab-eval">드라이랩 평가</a>
         <a href="/ko/partner-charter/">파트너 헌장</a>
         <a href="#pricing">후원약정</a>
       </nav>
@@ -67,6 +68,7 @@
         <a href="#scope">봉인 범위</a>
         <a href="#status">측정과 계획</a>
         <a href="#proves">증명 범위</a>
+        <a href="#drylab-eval">드라이랩 평가</a>
         <a href="#pricing">후원약정</a>
         <a href="#intake">접수창구</a>
         <a href="/ko/verifier/">임상 검증기</a>
@@ -86,7 +88,7 @@
           <span class="synth-badge">합성 시연 데이터 — 실제 환자 의료정보(PHI) 0건</span>
           <p class="synth-text">이 사이트의 사건과 파형, 3D 병실, SIMUL 조직 구성원은 전량 합성 데이터이며 실제 병원 수탁 기록은 0건입니다. 외부 연구진의 2단계 드라이랩 프로토콜 검증은 비용 없음, 의무기록 수탁 0건, 외부 네트워크 전송 0바이트 조건으로 진행합니다.</p>
         </div>
-        <a class="synth-link" href="/ko/verifier/">오프라인 임상 검증기 열기</a>
+        <a class="synth-link" href="#drylab-eval">무료 드라이랩 평가</a>
       </div>
     </section>
 
@@ -94,8 +96,8 @@
       <div class="hero-bg" aria-hidden="true"><img src="/scene/hero-ward-1280.webp" srcset="/scene/hero-ward-1280.webp 1280w, /scene/hero-ward-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high"></div>
       <div class="wrap">
         <div>
-          <h1 id="hero-title">모든 의료기록이 바뀌지 않았음을 증명하세요.</h1>
-          <p class="lede">Testied는 전자의무기록(EMR) 처방과 경과기록·정정 이력, 진단검사·병리·영상 출처, 임상 AI 감사 로그부터 병동·수술실·분만실 기록까지 병원의 모든 의료기록을 불리한 항목까지 포함해 발생 즉시 봉인합니다. 그래서 법정은 전체 차트를 신뢰할 수 있고, 분만실 시연에서 태아감시 공백은 최악으로 추정되는 대신 '정확히 6분'으로 확정되며, 수십 년 <span class="ko-keep">뒤에 수정해도</span> 그 사실이 드러납니다.</p>
+          <h1 id="hero-title">봉인한 의료기록이 나중에 바뀌면 드러납니다.</h1>
+          <p class="lede">Testied는 전자의무기록(EMR) 처방과 경과기록·정정 이력, 진단검사·병리·영상 출처, 임상 AI 감사 로그, 병동·수술실·분만실 기록까지 불리한 항목을 포함해 작성 시점에 봉인하고 기준 봉인과 대조해 오프라인으로 검증하도록 설계되었습니다. 봉인 뒤에 내용을 고치면 검증이 깨지며, 항목 누락·삭제·재서명을 식별하려면 독립적인 기준 체크포인트가 필요합니다. 합성 시연 차트에서 태아감시 공백은 봉인된 정확히 6분 그대로 남습니다. 기록의 임상적 의미는 의료진이, 증거 채택 여부는 법원이 판단합니다. 현재 연결된 병원 EHR은 없으며 이 사이트의 모든 화면은 합성 데이터로 동작합니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tamper">봉인된 기록 수정해 보기</a>
             <a class="btn btn-secondary" href="#how">봉인 방식 보기</a>
@@ -168,7 +170,7 @@
 
     <section class="section section-soft" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <h2 id="how-title">발생 즉시 봉인하고, 병원 밖에서 입증합니다.</h2>
+        <h2 id="how-title">작성 시점에 봉인하도록 설계했고, 병원 밖에서 검증합니다.</h2>
         <p class="intro">Testied는 센서를 만들지 않고 임상 정보를 해석하지 않습니다. 병실에 이미 설치된 시스템에서 이벤트를 받아 발생 순서대로 봉인합니다. 아래 값은 샘플 사건의 실제 값입니다.</p>
         <ol class="pipeline">
           <li>
@@ -266,7 +268,7 @@
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>진단검사·병리·영상 및 FHIR R4 출처 기록<small>파트너 키 기반 HMAC 커밋먼트는 병원 내부망에 머물고 외부로는 집계 트리 루트만 송출하며, 민감 Track-C 기록은 원천 차단합니다.</small></span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>임상 AI·의사결정지원 감사 로그 및 평가 영수증<small>실패·보류(HOLD/FAIL) 판정 보존, 봉인 홀드아웃 재추론 차단, EU AI법 제12조·제26조 6항 역할 분리를 지원합니다.</small></span></li>
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>병동·중환자실·수술실·분만실 계측과 법정 신체보호대 기록<small><span class="gap-chip">서면 동의서: 누락 (누락 상태로 봉인)</span></small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>수십 년 장기 보존 갱신(RFC 4998 §5.2 ERS, Ed25519 + ML-DSA-65 양자내성 서명)과 소송 보류(FRCP 37(e))</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>장기 보존 갱신(RFC 4998 §5.2 ERS, Ed25519 + ML-DSA-65 양자내성 서명)과 소송 보류(FRCP 37(e))</span></li>
             </ul>
           </div>
           <div>
@@ -572,6 +574,31 @@
             <p>2026년 11월 9일에 봉인한 병동과 분만 표본은 보관된 FreeTSA 루트 인증서로 검증하는 역사적 FreeTSA 토큰을 유지합니다(freetsa.org는 2026년 12월 7일 이후 오프라인). 현재 체크포인트와 2026년 12월 18일 임상 샌드박스 묶음(S-20261218-5671)은 독립된 두 RFC 3161 기관(DigiCert 및 Certum)과 OpenTimestamps 이중 시점확인을 사용합니다. 모든 공개 시연 키에는 DEMO-KEY-NOT-FOR-PRODUCTION 도메인 분리 표지가 붙어 있으며, 실제 병원 운영 키는 분리된 KMS 또는 병원 자체 HSM에 보관합니다.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="drylab-eval" aria-labelledby="drylab-eval-title">
+      <div class="wrap">
+        <h2 id="drylab-eval-title">무료 드라이랩 프로토콜 평가 (병원 후원약정과 분리).</h2>
+        <p class="intro">학술 연구진, 임상 감사자, 기관 IT·법무 검토자는 아래 병원 병상 후원약정 폼을 작성하지 않고도 비용 0원, 환자 개인정보(PHI) 0바이트, 병원 EHR 미연결 상태에서 Testied 규격을 오프라인으로 직접 검증할 수 있습니다.</p>
+        <ol class="loop-rail" aria-label="드라이랩 평가 절차">
+          <li><span class="loop-step-num">01 오프라인 검증</span><span class="loop-step-title">브라우저 검증기 실행</span><span class="loop-step-desc">외부 전송 차단(connect-src 'none') 상태에서 RFC 6962 증명·반례 확인</span></li>
+          <li><span class="loop-step-num">02 로컬 재현</span><span class="loop-step-title">CLI·이탈 번들 대조</span><span class="loop-step-desc">합성 데이터와 testied_verify.py·Apache-2.0 이탈 번들을 로컬에서 검산</span></li>
+          <li><span class="loop-step-num">03 무PHI 회신</span><span class="loop-step-title">서면 비평·의견 전달</span><span class="loop-step-desc">hello@risconlabs.com ([TESTIED review] 역할 / 주제) · 환자 파일 첨부 금지</span></li>
+        </ol>
+        <div class="hero-actions" style="margin: 20px 0 28px;">
+          <a class="btn btn-primary" href="/ko/verifier/">오프라인 임상 검증기 열기</a>
+          <a class="btn btn-secondary" href="/ko/partner-charter/">Testied 파트너 헌장 읽기</a>
+          <a class="btn btn-secondary" href="mailto:hello@risconlabs.com?subject=%5BTESTIED%20review%5D%20role%20%2F%20topic">무PHI 프로토콜 의견 보내기</a>
+        </div>
+        <table class="ledger-table" aria-label="운영 모드별 구현 상태와 반출 경계">
+          <thead><tr><th scope="col">운영 모드</th><th scope="col">상태</th><th scope="col">네트워크 반출 및 데이터 경계</th></tr></thead>
+          <tbody>
+            <tr><td>오프라인 검증 (/ko/verifier/, testied_verify.py, 이탈 번들)</td><td class="state-measured">지금 됨</td><td>외부 네트워크 반출 0 B (CSP connect-src 'none'; form-action 'none'). 100% 합성 시연 픽스처와 공개 시연 키만 사용합니다.</td></tr>
+            <tr><td>분리 원격 서명 참조 서비스</td><td class="state-planned">계획 (병원 HSM·KMS)</td><td>기록의 해시만 전송(차트 원문 미전송). 비-HSM 로컬 참조 서비스·Z3 INV-17·18은 구현 완료되었으며 실제 병원용 HSM·KMS 배치는 계획 단계입니다.</td></tr>
+            <tr><td>기관 내부망 병원 EHR·센서·CTG 연동</td><td class="state-target">미연결</td><td>의료기록 원문은 병원 자체 서버에 유지됩니다. 현재 연결된 실제 병원 EHR·장비는 없으며, 도입에는 기관 IT·IRB·법무 검토와 DUA/BAA가 필요합니다.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -919,7 +946,7 @@
           </div>
           <div>
             <h3>도입 대상</h3>
-            <p>병원 정보화(CIO)·의료정보(CMIO)·의무기록(HIM) 책임자, 진단검사·병리·영상의학 책임자, 임상 AI 거버넌스 위원회, 법무·위험관리 담당자, 그리고 <span class="ko-keep">환자안전·간호·산과</span> 책임자가 대상입니다. 의료진의 클릭을 <span class="ko-keep">한 번도</span> 늘리지 않으면서 모든 의료기록이 <span class="ko-keep">수십 년 뒤에</span>도 입증력을 유지하도록 하려는 기관을 위해 설계했습니다.</p>
+            <p>병원 정보화(CIO)·의료정보(CMIO)·의무기록(HIM) 책임자, 진단검사·병리·영상의학 책임자, 임상 AI 거버넌스 위원회, 법무·위험관리 담당자, 그리고 <span class="ko-keep">환자안전·간호·산과</span> 책임자가 대상입니다. 의료진의 클릭을 <span class="ko-keep">한 번도</span> 늘리지 않으면서 장기 보존 검토에서도 봉인 이후 무결성을 검증할 수 있도록 설계했습니다.</p>
           </div>
         </div>
       </div>
