@@ -30,6 +30,7 @@ EXIT_ALLOWLIST = [
     ("tools/pqc_hybrid_signer.py", "verifiers/pqc_hybrid_signer.py"),
     ("tools/rulepack_conformance.py", "verifiers/rulepack_conformance.py"),
     ("tools/evidence_lock_v1.py", "verifiers/evidence_lock_v1.py"),
+    ("tools/remote_kms_signer.py", "verifiers/remote_kms_signer.py"),
     ("LICENSE", "governance/LICENSE"),
     ("SBOM.spdx.json", "governance/SBOM.spdx.json"),
     ("SECURITY.md", "governance/SECURITY.md"),
@@ -164,6 +165,31 @@ res = elock.verify_evidence_lock(
 )
 assert res["valid"] and res["verdict"] == "PASS", res["errors"]
 print("EVIDENCE_LOCK_V1_OK:", res["lock_sha256"][:16])
+PY
+
+echo "--- 4. Verify Separated Remote KMS Non-Equivocating Signing Log Offline ---"
+python3 - "$HERE" <<'PY'
+import hashlib, sys, tempfile
+from pathlib import Path
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root / "verifiers"))
+import remote_kms_signer as rkms
+with tempfile.TemporaryDirectory() as td:
+    svc = rkms.RemoteKMSSigningService(Path(td) / "kms.db", rkms.LocalSoftwareKeyBackend(seed_material=b"exit-bundle-seed"))
+    h0 = hashlib.sha256(b"ward-rec-0").hexdigest()
+    h1 = hashlib.sha256(b"ward-rec-1").hexdigest()
+    svc.sign_hash_extension({"tenant_id": "hosp-exit", "ledger_id": "ward-1", "seq": 0, "prev_record_hash": rkms.ZERO_HASH, "record_hash": h0, "commitment_scheme": "HMAC_SHA256_ENCLAVE_SALTED", "key_purpose": "RECORD_SIGNING", "timestamp_utc": "2026-12-20T00:00:00Z"})
+    svc.sign_hash_extension({"tenant_id": "hosp-exit", "ledger_id": "ward-1", "seq": 1, "prev_record_hash": h0, "record_hash": h1, "commitment_scheme": "HMAC_SHA256_ENCLAVE_SALTED", "key_purpose": "RECORD_SIGNING", "timestamp_utc": "2026-12-20T00:01:00Z"})
+    fork_blocked = False
+    try:
+        svc.sign_hash_extension({"tenant_id": "hosp-exit", "ledger_id": "ward-1", "seq": 1, "prev_record_hash": h0, "record_hash": hashlib.sha256(b"fork").hexdigest(), "commitment_scheme": "HMAC_SHA256_ENCLAVE_SALTED", "key_purpose": "RECORD_SIGNING", "timestamp_utc": "2026-12-20T00:01:00Z"})
+    except rkms.RemoteKMSError as exc:
+        fork_blocked = exc.code == "FORK_EQUIVOCATION_REJECTED"
+    assert fork_blocked, "Fork attempt MUST be blocked"
+    ver = rkms.verify_remote_signing_log(svc.export_signing_log_bundle())
+    svc.close()
+    assert ver["valid"] and ver["equivocation_alerts_in_log"] == 1, ver
+    print("REMOTE_KMS_OFFLINE_OK:", ver["signed_extensions"], "signed,", ver["equivocation_alerts_in_log"], "fork alert")
 PY
 
 echo "EXIT_BUNDLE_ALL_CHECKS_PASS"

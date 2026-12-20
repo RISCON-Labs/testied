@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you cite or evaluate the Testied protocol, verifier, or formal safety models, please cite this software release."
 type: software
 title: "Testied: Universal Cryptographic Evidence, Multi-Decade Archival Renewal, and Offline Verification Protocol for Hospital Medical Records"
-version: "0.1.5.1"
-date-released: "2026-12-19"
+version: "0.1.6.0"
+date-released: "2026-12-20"
 doi: "10.5281/zenodo.25403850"
 identifiers:
   - type: doi

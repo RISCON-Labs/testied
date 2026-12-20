@@ -1,0 +1,104 @@
+{
+  "schema": "testied-verification-corpus/v1",
+  "contains_phi": false,
+  "contains_secrets": false,
+  "attestation_mode": "SYNTHETIC_AND_PUBLIC_DRYLAB_VECTORS",
+  "positive_vectors": [
+    {
+      "id": "POS-01-WARD-ERS",
+      "type": "RFC4998_ERS",
+      "ledger": "/data/sample-ledger.json",
+      "ers": "/data/ers/sample-ledger-renewal.ers",
+      "ers_sha256": "a26cb5344e8321d3aee12e0a07b5802f59d0905afd13a5ccffd802a04974a0bb",
+      "expected_integrity_valid": true,
+      "expected_trust_validated": "PARTIAL_HISTORICAL_REVOCATION_UNVERIFIED",
+      "expected_policy_satisfied": "NON_QUALIFIED_DRYLAB_ONLY",
+      "expected_evidence_incomplete": true
+    },
+    {
+      "id": "POS-02-DELIVERY-ERS",
+      "type": "RFC4998_ERS",
+      "ledger": "/data/delivery-sample.json",
+      "ers": "/data/ers/delivery-sample-renewal.ers",
+      "ers_sha256": "1faf838ff30ce9d28dc84513bf03de756440f26e66dddac49ee66f1928018fee",
+      "expected_integrity_valid": true,
+      "expected_trust_validated": "PARTIAL_HISTORICAL_REVOCATION_UNVERIFIED",
+      "expected_policy_satisfied": "NON_QUALIFIED_DRYLAB_ONLY",
+      "expected_evidence_incomplete": true
+    },
+    {
+      "id": "POS-03-GALENOS-DSI-EXEMPLAR",
+      "type": "GALENOS_DSI_EXEMPLAR",
+      "bundle": "/data/dsi/galenos-dsi-assurance-evidence-v1.json",
+      "bundle_sha256": "6c4272a9256c9d87f6f34adce6ef2c248770d453800f103f948d6e4ef8d087fc",
+      "merkle_root": "173bbed4111be498888608fdab323ae59029249012bc482241b6fa7a58598ac2",
+      "expected_integrity_valid": true,
+      "expected_trust_validated": "SELF_ATTESTED_DRYLAB_ONLY",
+      "expected_policy_satisfied": "HOLD_WITH_FAIL_GATES_PRESERVED",
+      "expected_evidence_incomplete": true
+    }
+  ],
+  "negative_vectors": [
+    {
+      "id": "NEG-01-LEDGER-1BYTE-TAMPER",
+      "type": "RFC4998_ERS",
+      "ledger": "/data/verification-corpus/neg01-tampered-ward-ledger.json",
+      "ers": "/data/ers/sample-ledger-renewal.ers",
+      "expected_integrity_valid": false,
+      "expected_errors": [
+        "chain0_ats1_missing_leaf:source_ledger_bytes",
+        "chain1_ats0_missing_leaf:source_ledger_bytes_sha384"
+      ]
+    },
+    {
+      "id": "NEG-02-TRUNCATED-ERS-CHAIN",
+      "type": "RFC4998_ERS",
+      "ledger": "/data/sample-ledger.json",
+      "ers": "/data/verification-corpus/neg02-truncated-chain1.ers",
+      "expected_integrity_valid": false,
+      "expected_errors": [
+        "expected_at_least_2_chains_got_1"
+      ]
+    },
+    {
+      "id": "NEG-03-WRONG-TRUST-ANCHOR",
+      "type": "RFC4998_ERS",
+      "ledger": "/data/sample-ledger.json",
+      "ers": "/data/ers/sample-ledger-renewal.ers",
+      "wrong_digicert_ca": "/data/keys/tsa/certum_trusted_network_ca.pub.pem",
+      "expected_integrity_valid": false,
+      "expected_errors": [
+        "chain0_ats1_digicert_verify_failed: Verification: FAILED\nUsing configuration from /opt/homebrew/etc/openssl@4/openssl.cnf\n0093CAF501000000:error:17800064:time stamp routines:ts_verify_cert:certificate verify error:crypto/ts/ts_rsp_verify.c:190:Verify error:unable to get local issuer certificate",
+        "chain1_ats0_missing_leaf:digicert_ca_cert_sha384"
+      ]
+    },
+    {
+      "id": "NEG-04-DSI-HEADLINE-UPGRADE",
+      "type": "GALENOS_DSI_EXEMPLAR",
+      "bundle": "/data/verification-corpus/neg04-dsi-headline-upgrade.json",
+      "expected_integrity_valid": false,
+      "expected_errors": [
+        "HEADLINE_UPGRADE_VIOLATION:B03",
+        "merkle_root_mismatch",
+        "leaf_hash_mismatch:0",
+        "inclusion_proof_failed:0",
+        "inclusion_proof_failed:1",
+        "inclusion_proof_failed:2"
+      ]
+    },
+    {
+      "id": "NEG-05-DSI-BURNED-REINFERENCE",
+      "type": "GALENOS_DSI_EXEMPLAR",
+      "bundle": "/data/verification-corpus/neg05-dsi-burned-reinference.json",
+      "expected_integrity_valid": false,
+      "expected_errors": [
+        "BURNED_REINFERENCE_VIOLATION:B03",
+        "merkle_root_mismatch",
+        "leaf_hash_mismatch:0",
+        "inclusion_proof_failed:0",
+        "inclusion_proof_failed:1",
+        "inclusion_proof_failed:2"
+      ]
+    }
+  ]
+}

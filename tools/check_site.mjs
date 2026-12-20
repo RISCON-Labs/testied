@@ -401,7 +401,7 @@ if (existsSync(join(SITE, "tests/ledger-core.test.mjs"))) {
     { name: "internal-ai-audit-log", rx: new RegExp("\\b(?:mool" + "leeg|Opus\\s+5\\.5|Astra\\s+6\\.2)\\b") },
   ];
   const testHospitalRx = new RegExp("@(?:snuh\\.org|snubh\\.org|amc\\.seoul\\.kr)|세브" + "란스", "i");
-  const textExts = new Set([".html", ".js", ".mjs", ".css", ".json", ".md", ".py", ".sh", ".txt", ".cff", ".sql", ".yml", ".yaml", ".toml", ""]);
+  const textExts = new Set([".html", ".js", ".mjs", ".css", ".json", ".md", ".py", ".sh", ".txt", ".cff", ".sql", ".yml", ".yaml", ".toml", ".c", ".h", ".go", ".mod", ""]);
   const leakHits = [];
   for (const rel of tracked) {
     // Frozen historical release exit bundles keep immutable SHA-256 manifests.

@@ -22,7 +22,10 @@ Testied is a **non-custodial, dry-lab cryptographic evidence and archival-preser
 4. **Multi-Decade Preservation & Legal Hold:**
    - **IETF RFC 4998 §5.2 ERS Renewal:** Live Timestamp Renewal (DigiCert) + SHA-384 Hash-Tree Renewal (Certum) over archived FreeTSA ledgers, independently cross-verified via `asn1crypto`.
    - **Post-Quantum Hybrid Signatures:** Native OpenSSL 4.1.0 **Ed25519 (RFC 8032) + ML-DSA-65 (NIST FIPS 204) + SLH-DSA-SHA2-128s (NIST FIPS 205)** dual-unforgeability engine (`tools/pqc_hybrid_signer.py`).
-   - **Z3 SMT Formal Safety Models (`16/16`):** `INV-01..16` proved UNSAT with non-vacuous counterexamples (`tools/verify_invariants_z3.py`, `data/formal/z3-invariants-receipt.json`).
+   - **Z3 SMT Formal Safety Models (`18/18`):** `INV-01..18` proved UNSAT with non-vacuous counterexamples (`tools/verify_invariants_z3.py`, `data/formal/z3-invariants-receipt.json`).
+   - **Separated Remote Key-Custody Signing Service:** Crash-safe SQLite WAL append-only signing log enforcing monotonic hash-extension, fork/rollback rejection with signed equivocation alerts, loopback HTTP API, and pluggable PKCS#11 HSM / Cloud KMS adapter contracts (`tools/remote_kms_signer.py`).
+   - **Fail-Closed 7-Field Evidence Lock v1:** Raw/metadata dual-hash separation, verbatim byte-range quote check, duplicate-key-rejecting strict JSON parser, and post-decode NFKC Track-C hard block (`tools/evidence_lock_v1.py`).
+   - **High-Throughput C11 ZIP-215 / RFC 6962 Clinical Audit Verifier:** Streaming `O(log N)` Merkle frontier and Pippenger-batched Ed25519 verification with fail-closed bisection (`tools/sota/testied_fast_verifier.c`), measured on an independent 8,287-record multi-hospital holdout (`data/formal/sota-verifier-holdout-receipt.json`: `3.16×` vs upstream `ed25519consensus v0.2.0`, `5.98×` vs Go 1.27.3, `11.93×` vs OpenSSL 4.1.0 hash-map, `0` parity errors across 17 adversarial fault classes × 3 repeats and 2 ZIP-215 re-signed torsion conformance blocks).
    - **C2SP `tlog-witness` 3-of-4 & `<=60s` Micro-Batch Protocol:** Peer cosigning protocol (`tools/tlog_witness_protocol.py`, single-operator simulation honestly disclosed until ≥3 independent external partner institutions deploy witness nodes).
    - **Independent Exit Bundle:** Air-gapped reproduction archive (`tools/build_exit_bundle.py`) enabling offline verification with zero dependency on RISCON servers.
 
@@ -63,7 +66,10 @@ uv run --offline --python 3.11 --with cryptography --with asn1crypto --with z3-s
 | `public/verify/testied_verify.py` | Standalone zero-trust CLI verifier (ledger, clinical sandbox, RFC 4998 ERS, GALENOS DSI) |
 | `tools/ers_rfc4998.py` & `tools/verify_ers_independent.py` | Primary and independent 2nd-implementation (`asn1crypto`) RFC 4998 ERS verifiers |
 | `tools/pqc_hybrid_signer.py` | Real OpenSSL 4.1.0 Ed25519 + ML-DSA-65 (FIPS 204) + SLH-DSA-SHA2-128s (FIPS 205) hybrid signer/verifier |
-| `tools/verify_invariants_z3.py` | Z3 SMT formal safety verification suite (`INV-01..16`) |
+| `tools/verify_invariants_z3.py` | Z3 SMT formal safety verification suite (`INV-01..18`) |
+| `tools/remote_kms_signer.py` | Separated remote key-custody signing service (SQLite WAL append-only log, fork/rollback guard, HSM/Cloud KMS adapters, offline verifier) |
+| `tools/evidence_lock_v1.py` | Fail-closed 7-field Evidence Lock v1 & strict JSON/Track-C verifier |
+| `tools/sota/` | High-throughput C11 ZIP-215 / RFC 6962 verifier & external strong-baseline benchmark harness |
 | `tools/tlog_witness_protocol.py` | C2SP `tlog-witness` 3-of-4 cosigner & `<=60s` micro-batch protocol |
 | `tools/clinical_protocol_v1.py` & `tools/fhir_r4_adapter.py` | Enclave HMAC commitments, dual-view clinical amendments, FRCP 37(e) legal hold gate, FHIR R4 adapter |
 | `rules/` & `tools/rulepack_conformance.py` | Non-authoritative jurisdiction templates/skeletons (US/KR/EU/JP/SG) & partner conformance validator |

@@ -1,0 +1,326 @@
+{
+  "schema": "testied-sota-eval-result/v3",
+  "protocol_standard": "Normative IETF RFC 6962 + IETF RFC 8032 §5.1.7 / ZIP-215 Cofactored Ed25519 (candidate & upstream ed25519consensus v0.2.0); cofactorless legacy Go/OpenSSL baselines compared strictly on prime-order & 17 rejection faults",
+  "base_seed": 1738492651,
+  "total_clean_records": 8287,
+  "total_adversarial_records": 4352,
+  "total_candidate_cpu_ms": 81.5265,
+  "total_go_batch_cpu_ms": 257.4905,
+  "total_go_cpu_ms": 487.1785,
+  "total_openssl_cpu_ms": 972.9545,
+  "aggregate_speedup_vs_go_batch": 3.1584,
+  "aggregate_speedup_vs_go": 5.9757,
+  "aggregate_speedup_vs_openssl": 11.9342,
+  "os_rusage_crosscheck_speedup": {
+    "vs_go_batch": 2.7683,
+    "vs_go": 5.1262,
+    "vs_openssl": 10.1325
+  },
+  "min_block_speedup_vs_go_batch": 1.7817,
+  "min_block_speedup_vs_go": 3.4676,
+  "min_block_speedup_vs_openssl": 6.6864,
+  "gates": {
+    "G1_clean_4engine_bit_exact_parity": true,
+    "G2_adversarial_17faults_3x_zero_false_accept": true,
+    "G3_beat_go_single_all_blocks_and_agg_ge_2x": true,
+    "G4_beat_openssl_hashmap_all_blocks_and_agg_ge_2x": true,
+    "G5_beat_upstream_ed25519consensus_batch_all_blocks": true,
+    "G6_worst_case_all_distinct_keys_shift": true,
+    "G7_determinism_clean_and_adv_zero_errors": true,
+    "G8_os_rusage_crosscheck_speedup": true
+  },
+  "all_gates_pass": true,
+  "parity_errors": [],
+  "zip215_resigned_conformance": [
+    {
+      "variant": "ZIP215_RESIGNED_TORSIONED_R",
+      "repeats": 3,
+      "candidate_and_ed25519consensus_agree_valid": true
+    },
+    {
+      "variant": "ZIP215_RESIGNED_MIXED_ORDER_A",
+      "repeats": 3,
+      "candidate_and_ed25519consensus_agree_valid": true
+    }
+  ],
+  "clean_blocks": [
+    {
+      "block_id": "H01-WARD",
+      "num_records": 1436,
+      "num_keys": 3,
+      "bytes": 860975,
+      "merkle_root_hex": "f40e5c0ba9ff873c0aea758952f0621705f6b69009e8b48de3ed31448decbc35",
+      "candidate_cpu_ms": 8.6275,
+      "go_batch_cpu_ms": 32.401,
+      "go_cpu_ms": 61.535,
+      "openssl_cpu_ms": 124.2265,
+      "os_rusage_cpu_ms": {
+        "candidate": 11.3065,
+        "go_batch": 34.6485,
+        "go": 63.333,
+        "openssl": 127.019
+      },
+      "speedup_vs_go_batch": 3.7555,
+      "speedup_vs_go": 7.1324,
+      "speedup_vs_openssl": 14.3989,
+      "parity_ok": true
+    },
+    {
+      "block_id": "H01-HOSPITAL",
+      "num_records": 1872,
+      "num_keys": 17,
+      "bytes": 1578972,
+      "merkle_root_hex": "881022f32a15118bf02d849516c7f28d704309b4b70e8baba4292aed94e0c243",
+      "candidate_cpu_ms": 17.437,
+      "go_batch_cpu_ms": 61.4375,
+      "go_cpu_ms": 109.2,
+      "openssl_cpu_ms": 224.4735,
+      "os_rusage_cpu_ms": {
+        "candidate": 20.964,
+        "go_batch": 64.021,
+        "go": 111.85,
+        "openssl": 227.8055
+      },
+      "speedup_vs_go_batch": 3.5234,
+      "speedup_vs_go": 6.2625,
+      "speedup_vs_openssl": 12.8734,
+      "parity_ok": true
+    },
+    {
+      "block_id": "H01-CONSORTIUM",
+      "num_records": 2214,
+      "num_keys": 97,
+      "bytes": 2375513,
+      "merkle_root_hex": "d9bbcf593031305a4e531b54ec6a8a3b0638c2a901461169a64f09ab1b03e777",
+      "candidate_cpu_ms": 19.3275,
+      "go_batch_cpu_ms": 67.536,
+      "go_cpu_ms": 131.8255,
+      "openssl_cpu_ms": 263.8145,
+      "os_rusage_cpu_ms": {
+        "candidate": 22.661,
+        "go_batch": 69.8325,
+        "go": 134.8525,
+        "openssl": 267.2855
+      },
+      "speedup_vs_go_batch": 3.4943,
+      "speedup_vs_go": 6.8206,
+      "speedup_vs_openssl": 13.6497,
+      "parity_ok": true
+    },
+    {
+      "block_id": "H01-ALL-DISTINCT",
+      "num_records": 1186,
+      "num_keys": 1186,
+      "bytes": 1042811,
+      "merkle_root_hex": "92b7ab978a8bdd952c5951a15b1632e7cf8205670fb5c3141ebf11c3414c13ac",
+      "candidate_cpu_ms": 22.4605,
+      "go_batch_cpu_ms": 40.0185,
+      "go_cpu_ms": 77.8835,
+      "openssl_cpu_ms": 150.179,
+      "os_rusage_cpu_ms": {
+        "candidate": 25.8465,
+        "go_batch": 42.4105,
+        "go": 81.063,
+        "openssl": 153.732
+      },
+      "speedup_vs_go_batch": 1.7817,
+      "speedup_vs_go": 3.4676,
+      "speedup_vs_openssl": 6.6864,
+      "parity_ok": true
+    },
+    {
+      "block_id": "H01-ODD",
+      "num_records": 1579,
+      "num_keys": 43,
+      "bytes": 1250889,
+      "merkle_root_hex": "3a1ff11f78b51875cc0cedf07c1b96f226ef8d089e28c1bc44062b6f853339f1",
+      "candidate_cpu_ms": 13.674,
+      "go_batch_cpu_ms": 56.0975,
+      "go_cpu_ms": 106.7345,
+      "openssl_cpu_ms": 210.261,
+      "os_rusage_cpu_ms": {
+        "candidate": 16.851,
+        "go_batch": 59.3495,
+        "go": 109.372,
+        "openssl": 213.3805
+      },
+      "speedup_vs_go_batch": 4.1025,
+      "speedup_vs_go": 7.8057,
+      "speedup_vs_openssl": 15.3767,
+      "parity_ok": true
+    }
+  ],
+  "adversarial_blocks": [
+    {
+      "block_id": "ADV01_SIG_S_BITFLIP",
+      "fault": "ADV01_SIG_S_BITFLIP",
+      "repeats": 3,
+      "expected_fail_index": 141,
+      "expected_error": "ED25519_SIG_INVALID",
+      "candidate_cpu_ms": 7.907,
+      "go_batch_cpu_ms": 14.135,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV02_DUAL_SIG_LOWEST_INDEX",
+      "fault": "ADV02_DUAL_SIG_LOWEST_INDEX",
+      "repeats": 3,
+      "expected_fail_index": 148,
+      "expected_error": "ED25519_SIG_INVALID",
+      "candidate_cpu_ms": 3.338,
+      "go_batch_cpu_ms": 5.434,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV03_NONCANONICAL_S_GE_L",
+      "fault": "ADV03_NONCANONICAL_S_GE_L",
+      "repeats": 3,
+      "expected_fail_index": 164,
+      "expected_error": "ED25519_SIG_INVALID",
+      "candidate_cpu_ms": 3.553,
+      "go_batch_cpu_ms": 6.025,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV04_SMALL_ORDER_ECFF7F",
+      "fault": "ADV04_SMALL_ORDER_ECFF7F",
+      "repeats": 3,
+      "expected_fail_index": 133,
+      "expected_error": "SMALL_ORDER_OR_NONCANONICAL_PUBKEY",
+      "candidate_cpu_ms": 2.76,
+      "go_batch_cpu_ms": 3.726,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV05_SMALL_ORDER_0080",
+      "fault": "ADV05_SMALL_ORDER_0080",
+      "repeats": 3,
+      "expected_fail_index": 68,
+      "expected_error": "SMALL_ORDER_OR_NONCANONICAL_PUBKEY",
+      "candidate_cpu_ms": 2.374,
+      "go_batch_cpu_ms": 2.413,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV06_NONCANONICAL_PUBKEY_Y_GE_P",
+      "fault": "ADV06_NONCANONICAL_PUBKEY_Y_GE_P",
+      "repeats": 3,
+      "expected_fail_index": 189,
+      "expected_error": "SMALL_ORDER_OR_NONCANONICAL_PUBKEY",
+      "candidate_cpu_ms": 4.579,
+      "go_batch_cpu_ms": 4.824,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV07_NONCANONICAL_PUBKEY_NEG0",
+      "fault": "ADV07_NONCANONICAL_PUBKEY_NEG0",
+      "repeats": 3,
+      "expected_fail_index": 105,
+      "expected_error": "SMALL_ORDER_OR_NONCANONICAL_PUBKEY",
+      "candidate_cpu_ms": 3.296,
+      "go_batch_cpu_ms": 2.801,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV08_NONCANONICAL_ECFFFF_NEG0",
+      "fault": "ADV08_NONCANONICAL_ECFFFF_NEG0",
+      "repeats": 3,
+      "expected_fail_index": 170,
+      "expected_error": "SMALL_ORDER_OR_NONCANONICAL_PUBKEY",
+      "candidate_cpu_ms": 4.316,
+      "go_batch_cpu_ms": 4.536,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV09_OFF_CURVE_PUBKEY",
+      "fault": "ADV09_OFF_CURVE_PUBKEY",
+      "repeats": 3,
+      "expected_fail_index": 152,
+      "expected_error": "ED25519_SIG_INVALID",
+      "candidate_cpu_ms": 4.26,
+      "go_batch_cpu_ms": 7.26,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV10_BOUNDARY_INDEX_0_SIG",
+      "fault": "ADV10_BOUNDARY_INDEX_0_SIG",
+      "repeats": 3,
+      "expected_fail_index": 0,
+      "expected_error": "ED25519_SIG_INVALID",
+      "candidate_cpu_ms": 7.653,
+      "go_batch_cpu_ms": 13.389,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV11_BOUNDARY_LAST_INDEX_SIG",
+      "fault": "ADV11_BOUNDARY_LAST_INDEX_SIG",
+      "repeats": 3,
+      "expected_fail_index": 255,
+      "expected_error": "ED25519_SIG_INVALID",
+      "candidate_cpu_ms": 10.428,
+      "go_batch_cpu_ms": 19.161,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV12_TORSIONED_R_FORGED_PAIR",
+      "fault": "ADV12_TORSIONED_R_FORGED_PAIR",
+      "repeats": 3,
+      "expected_fail_index": 92,
+      "expected_error": "ED25519_SIG_INVALID",
+      "candidate_cpu_ms": 13.775,
+      "go_batch_cpu_ms": 18.801,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV13_MIXED_ORDER_A_FORGED",
+      "fault": "ADV13_MIXED_ORDER_A_FORGED",
+      "repeats": 3,
+      "expected_fail_index": 194,
+      "expected_error": "ED25519_SIG_INVALID",
+      "candidate_cpu_ms": 9.842,
+      "go_batch_cpu_ms": 21.63,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV14_PAYLOAD_TAMPER",
+      "fault": "ADV14_PAYLOAD_TAMPER",
+      "repeats": 3,
+      "expected_fail_index": 149,
+      "expected_error": "PAYLOAD_HASH_MISMATCH",
+      "candidate_cpu_ms": 0.129,
+      "go_batch_cpu_ms": 0.082,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV15_CHAIN_FORK",
+      "fault": "ADV15_CHAIN_FORK",
+      "repeats": 3,
+      "expected_fail_index": 108,
+      "expected_error": "CHAIN_FORK_MISMATCH",
+      "candidate_cpu_ms": 0.119,
+      "go_batch_cpu_ms": 0.084,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV16_TIMESTAMP_ROLLBACK",
+      "fault": "ADV16_TIMESTAMP_ROLLBACK",
+      "repeats": 3,
+      "expected_fail_index": 156,
+      "expected_error": "TIMESTAMP_ROLLBACK",
+      "candidate_cpu_ms": 0.145,
+      "go_batch_cpu_ms": 0.093,
+      "exact_parity_all_repeats": true
+    },
+    {
+      "block_id": "ADV17_MERKLE_ROOT_TAMPER",
+      "fault": "ADV17_MERKLE_ROOT_TAMPER",
+      "repeats": 3,
+      "expected_fail_index": -1,
+      "expected_error": "MERKLE_ROOT_MISMATCH",
+      "candidate_cpu_ms": 0.245,
+      "go_batch_cpu_ms": 0.15,
+      "exact_parity_all_repeats": true
+    }
+  ],
+  "mode": "holdout"
+}

@@ -1,5 +1,13 @@
 # Testied 사이트 변경 기록
 
+## 0.1.6.0 (2026-12-20)
+
+- `feat/evidence-lock-core-20261220`의 7필드 실패-차단 증거 잠금(`tools/evidence_lock_v1.py`, 71벡터 3회 결정론 및 이종 계열 적대 감사 통과)을 본관(`main`)에 편입했습니다.
+- 원장과 분리된 원격 서명 키 관리 참조 서비스(`tools/remote_kms_signer.py`: SQLite WAL 추가 전용 서명 로그, 분기·롤백 차단 단조 확장 검증, 로컬 HTTP 인터페이스, 오프라인 로그 검증기, PKCS#11 HSM/클라우드 KMS 어댑터 계약)와 Z3 형식 안전성 모델 `INV-17·18`(`18/18` 증명)을 추가했습니다.
+- 고처리량 C11 ZIP-215 / RFC 6962 임상 증거 감사 검증 엔진(`tools/sota/testied_fast_verifier.c`)과 업스트림 외부 기준선(`ed25519consensus v0.2.0` · Go 1.27.3 · OpenSSL 4.1.0 해시맵) 벤치마크 하네스를 추가했습니다. 독립 미공개 홀드아웃 8,287건 실측 결과 8/8 전 관문 통과(`ed25519consensus` 대비 `3.16×`, Go 대비 `5.98×`, OpenSSL 해시맵 대비 `11.93×`, OS `RUSAGE_CHILDREN` 교차검증 `2.77×/5.13×/10.13×`, 17종 적대결함×3 및 ZIP-215 2종×3 오차 0, `data/formal/sota-verifier-holdout-receipt.json`).
+- `public/verify/testied_verify.py`에 Python 3.15+ 대응 깊은 JSON 중첩(`MAX_JSON_DEPTH=128`) 차단 가드를 추가하고, `tools/check_email_dns.py`에 커스텀 도메인 DKIM 정렬 경고를 반영했습니다.
+- `testied.risconlabs.com` EN/KO 및 5개 엣지 언어의 `#status`·FAQ·`/partner-charter/` 표기를 최신 구현·검증 상태에 맞게 동기화하고 독립 이탈 번들 `data/exit-bundle-v0.1.6.0/`(`36`파일)을 생성했습니다.
+
 ## 0.1.5.1 (2026-12-19)
 
 - 공개 저장소 보안·개인정보·엠바고 3모델 합동 감사 결과(F1·F2·F4·F6)를 HEAD에 전면 반영했습니다.
