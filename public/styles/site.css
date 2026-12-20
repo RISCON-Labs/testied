@@ -261,6 +261,10 @@ code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .site-header .wrap { gap: 16px; }
   .nav a { padding: 0 8px; }
 }
+:is(html:lang(fr), html:lang(es), html:lang(de)) .site-header .wrap { gap: 12px; }
+:is(html:lang(fr), html:lang(es), html:lang(de)) .nav a { padding: 0 8px; font-size: 12px; }
+:is(html:lang(fr), html:lang(es), html:lang(de)) .header-right { gap: 8px; }
+:is(html:lang(fr), html:lang(es), html:lang(de)) .header-cta { padding: 0 11px; font-size: 12px; }
 .lang-switcher { position: relative; flex: none; }
 .lang-trigger {
   min-height: 34px; height: 34px; padding: 0 10px;
