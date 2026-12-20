@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://testied.risconlabs.com/ko/verifier/" />
   <link rel="alternate" hreflang="en" href="/verifier/" />
   <link rel="alternate" hreflang="ko" href="/ko/verifier/" />
-  <link rel="preload" href="/fonts/pretendard-ko-bc6cfc329f.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pretendard-ko-1c540a160d.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles/verifier.css" />
   <script src="/scripts/clinical-verifier.js" defer></script>
 </head>
@@ -163,7 +163,7 @@
         <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>반례04 DSI 임의 상향</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>합성 FHIR R4 묶음</a>
         <a class="cv-corpus-link" href="/data/pqc/pqc-hybrid-demo-receipt.json" download>양자내성 ML-DSA-65 영수증</a>
-        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>Z3 불변식 16/16 영수증</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>Z3 불변식 18/18 영수증</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>DigiCert 루트 인증서</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>Certum 루트 인증서</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>FreeTSA 보관 인증서</a>
@@ -180,7 +180,7 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
 
     <section class="grid-2 cv-section-gap">
       <article class="card">
-        <h2>구현 현황표 (v0.1.5.1 — 구현 완료 대 외부 마일스톤)</h2>
+        <h2>구현 현황표 (v0.1.6.0 — 구현 완료 대 외부 마일스톤)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -208,8 +208,8 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
               </tr>
               <tr>
                 <td>Z3 SMT 형식 안전 모델</td>
-                <td><span class="cv-chip ok">구현 완료 (16/16)</span></td>
-                <td><code>INV-01..16</code> 전량 UNSAT 증명 및 비공허 반례 확인 완료(<code>z3-invariants-receipt.json</code>). 추상 모델 증명과 별도로 런타임 테스트 병행.</td>
+                <td><span class="cv-chip ok">구현 완료 (18/18)</span></td>
+                <td><code>INV-01..18</code> 전량 UNSAT 증명 및 비공허 반례 확인 완료(<code>z3-invariants-receipt.json</code>). 분리 원격 서명 비이중서명 및 무PHI 키 격리 불변식 포함.</td>
               </tr>
               <tr>
                 <td>GALENOS DSI · FHIR R4 · 규칙팩</td>
@@ -270,7 +270,7 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
     </section>
 
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL 22번째 판 · v0.1.5.1 · Apache-2.0 · 외부 네트워크 전송 0바이트</span>
+      <span>© 2026 Testied · SIMUL 22번째 판 · v0.1.6.0 · Apache-2.0 · 외부 네트워크 전송 0바이트</span>
       <span><a href="/ko/">Testied 홈</a> · <a href="/ko/partner-charter/">파트너 헌장</a> · <a href="/verifier/" hreflang="en" lang="en">English</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </main>

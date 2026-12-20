@@ -162,7 +162,7 @@
         <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>neg04-dsi-upgrade.json</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>synthetic-fhir-r4.json</a>
         <a class="cv-corpus-link" href="/data/pqc/pqc-hybrid-demo-receipt.json" download>pqc-hybrid-mldsa65-slhdsa.json</a>
-        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>z3-invariants-16of16.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>z3-invariants-18of18.json</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>digicert_root_g4.pem</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>certum_ca.pem</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>freetsa_ca.pem</a>
@@ -179,7 +179,7 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
 
     <section class="grid-2 cv-section-gap">
       <article class="card">
-        <h2>Implementation Status (v0.1.5.1 — Verified vs. External Milestones)</h2>
+        <h2>Implementation Status (v0.1.6.0 — Verified vs. External Milestones)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -207,8 +207,8 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
               </tr>
               <tr>
                 <td>Z3 SMT Formal Safety Models</td>
-                <td><span class="cv-chip ok">Implemented (16/16)</span></td>
-                <td><code>INV-01..16</code> proved UNSAT with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>); abstract models paired with runtime tests.</td>
+                <td><span class="cv-chip ok">Implemented (18/18)</span></td>
+                <td><code>INV-01..18</code> proved UNSAT with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>); includes separated remote KMS non-equivocation &amp; zero-PHI key isolation.</td>
               </tr>
               <tr>
                 <td>GALENOS DSI &amp; FHIR R4 Enclave</td>
@@ -269,7 +269,7 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
     </section>
 
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL edition 22 · v0.1.5.1 · Apache-2.0 · Zero Outbound Egress</span>
+      <span>© 2026 Testied · SIMUL edition 22 · v0.1.6.0 · Apache-2.0 · Zero Outbound Egress</span>
       <span><a href="/">Testied Home</a> · <a href="/partner-charter/">Partner Charter</a> · <a href="/ko/verifier/" hreflang="ko" lang="ko">한국어</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </main>
