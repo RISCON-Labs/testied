@@ -1,6 +1,6 @@
 {
   "lang": "fr",
-  "count": 679,
+  "count": 780,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied — registre de preuves scellées pour dossiers médicaux",
     "Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.": "Dossiers scellés, signés et horodatés de manière indépendante pour les chutes, les contentions et les accouchements. Essayez d'en modifier un dans votre navigateur.",
@@ -780,6 +780,7 @@
     "Separated remote signing reference service": "Service de référence de signature distante séparée",
     "Record hashes only (never full charts). Loopback reference service + Z3 INV-17/18 implemented for non-HSM tests; production hospital HSM/KMS deployment is planned.": "Empreintes uniquement (jamais les dossiers complets). Service de référence local + Z3 INV-17/18 implémentés pour tests non-HSM ; déploiement HSM/KMS hospitalier prévu.",
     "On-premise hospital EHR, bed-exit & CTG integration": "Intégration sur site DPI hospitalier, capteur de lit et CTG",
-    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "Les dossiers médicaux complets restent sur le serveur de l’hôpital. Aucun DPI ou dispositif réel n’est connecté aujourd’hui ; exige revue IT, comité d’éthique/juridique et DUA/BAA."
+    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "Les dossiers médicaux complets restent sur le serveur de l’hôpital. Aucun DPI ou dispositif réel n’est connecté aujourd’hui ; exige revue IT, comité d’éthique/juridique et DUA/BAA.",
+    "© 2026 Testied · SIMUL edition 22 · Authored 2026-11-25 · Evaluation as of 2026-12-19 · Updated 2026-12-21 · sample data is synthetic": "© 2026 Testied · SIMUL édition 22 · Rédigé le 2026-11-25 · Évaluation au 2026-12-19 · Mis à jour le 2026-12-21 · données d’exemple synthétiques"
   }
 }

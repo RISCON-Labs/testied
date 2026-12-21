@@ -1,6 +1,6 @@
 {
   "lang": "zh",
-  "count": 679,
+  "count": 780,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied｜医疗记录封存存证账本",
     "Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.": "对跌倒、身体约束及分娩记录进行封存、签名并加盖独立时间戳。欢迎在浏览器中尝试篡改其中一条记录。",
@@ -780,6 +780,7 @@
     "Separated remote signing reference service": "分离式远程签名参考服务",
     "Record hashes only (never full charts). Loopback reference service + Z3 INV-17/18 implemented for non-HSM tests; production hospital HSM/KMS deployment is planned.": "仅传输记录哈希（从不传输完整病历）。已完成非 HSM 测试用本地参考服务与 Z3 INV-17/18；医院生产环境 HSM/KMS 部署尚在计划中。",
     "On-premise hospital EHR, bed-exit & CTG integration": "院内本地部署 EHR、离床传感器与 CTG 集成",
-    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "完整病历始终保留在医院自有服务器内。目前未接入任何真实医院 EHR 或医疗设备；落地需经机构 IT、伦理/法务审查及 DUA/BAA。"
+    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "完整病历始终保留在医院自有服务器内。目前未接入任何真实医院 EHR 或医疗设备；落地需经机构 IT、伦理/法务审查及 DUA/BAA。",
+    "© 2026 Testied · SIMUL edition 22 · Authored 2026-11-25 · Evaluation as of 2026-12-19 · Updated 2026-12-21 · sample data is synthetic": "© 2026 Testied · SIMUL 第 22 版 · 撰写日期 2026-11-25 · 评估基准日 2026-12-19 · 更新日期 2026-12-21 · 示例数据均为合成数据"
   }
 }

@@ -1,6 +1,6 @@
 {
   "lang": "es",
-  "count": 679,
+  "count": 780,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied — registro probatorio sellado para historias clínicas",
     "Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.": "Registros sellados, firmados y con marca de tiempo independiente de caídas, uso de sujeciones físicas y partos. Intente alterar uno en su navegador.",
@@ -780,6 +780,7 @@
     "Separated remote signing reference service": "Servicio de referencia de firma remota separada",
     "Record hashes only (never full charts). Loopback reference service + Z3 INV-17/18 implemented for non-HSM tests; production hospital HSM/KMS deployment is planned.": "Solo hashes de registro (nunca historias completas). Servicio de referencia local + Z3 INV-17/18 implementados para pruebas sin HSM; el despliegue HSM/KMS hospitalario está planificado.",
     "On-premise hospital EHR, bed-exit & CTG integration": "Integración local con HCE hospitalaria, sensor de cama y CTG",
-    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "Las historias clínicas completas permanecen en el servidor del hospital. Hoy no hay ninguna HCE ni equipo médico conectado; requiere revisión de TI, comité ético/legal y DUA/BAA."
+    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "Las historias clínicas completas permanecen en el servidor del hospital. Hoy no hay ninguna HCE ni equipo médico conectado; requiere revisión de TI, comité ético/legal y DUA/BAA.",
+    "© 2026 Testied · SIMUL edition 22 · Authored 2026-11-25 · Evaluation as of 2026-12-19 · Updated 2026-12-21 · sample data is synthetic": "© 2026 Testied · SIMUL edición 22 · Redactado 2026-11-25 · Evaluación al 2026-12-19 · Actualizado 2026-12-21 · datos de muestra sintéticos"
   }
 }

@@ -1,6 +1,6 @@
 {
   "lang": "ja",
-  "count": 679,
+  "count": 780,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied｜医療記録のための封印証拠台帳",
     "Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.": "転倒、身体拘束、分娩の記録を封印・署名し、独立したタイムスタンプを付与します。ブラウザ上で改ざんを試してみてください。",
@@ -780,6 +780,7 @@
     "Separated remote signing reference service": "分離リモート署名リファレンスサービス",
     "Record hashes only (never full charts). Loopback reference service + Z3 INV-17/18 implemented for non-HSM tests; production hospital HSM/KMS deployment is planned.": "記録ハッシュのみ送信（カルテ本文は非送信）。非 HSM テスト向けローカル参照サービスと Z3 INV-17/18 は実装済みで、実病院向け HSM/KMS 配備は計画段階です。",
     "On-premise hospital EHR, bed-exit & CTG integration": "院内サーバーでの電子カルテ・離床センサー・CTG 連携",
-    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "診療録の原本は病院自身のサーバーに留まります。現在、実病院の電子カルテや医療機器は未接続であり、導入には機関 IT・倫理/法務審査と DUA/BAA が必要です。"
+    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "診療録の原本は病院自身のサーバーに留まります。現在、実病院の電子カルテや医療機器は未接続であり、導入には機関 IT・倫理/法務審査と DUA/BAA が必要です。",
+    "© 2026 Testied · SIMUL edition 22 · Authored 2026-11-25 · Evaluation as of 2026-12-19 · Updated 2026-12-21 · sample data is synthetic": "© 2026 Testied · SIMUL 第22版 · 作成日 2026-11-25 · 評価基準日 2026-12-19 · 更新日 2026-12-21 · サンプルデータは合成データです"
   }
 }

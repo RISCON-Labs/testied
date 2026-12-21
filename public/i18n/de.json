@@ -1,6 +1,6 @@
 {
   "lang": "de",
-  "count": 679,
+  "count": 780,
   "strings": {
     "Testied — sealed evidence ledger for medical records": "Testied – versiegeltes Beweisregister für medizinische Aufzeichnungen",
     "Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.": "Versiegelte, signierte und unabhängig zeitgestempelte Aufzeichnungen von Stürzen, Fixierungen und Entbindungen. Versuchen Sie im Browser, einen Eintrag zu verändern.",
@@ -780,6 +780,7 @@
     "Separated remote signing reference service": "Getrennter Referenzdienst für Fernsignatur",
     "Record hashes only (never full charts). Loopback reference service + Z3 INV-17/18 implemented for non-HSM tests; production hospital HSM/KMS deployment is planned.": "Nur Datensatz-Hashes (niemals vollständige Akten). Lokaler Referenzdienst + Z3 INV-17/18 für Nicht-HSM-Tests implementiert; produktive Krankenhaus-HSM/KMS-Einbindung geplant.",
     "On-premise hospital EHR, bed-exit & CTG integration": "Lokale Krankenhaus-KIS-, Bettausstiegs- und CTG-Integration",
-    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "Vollständige Krankenakten verbleiben auf dem Server des Krankenhauses. Heute ist kein produktives KIS oder Medizingerät angebunden; erfordert IT-, Ethik-/Rechtsprüfung und DUA/BAA."
+    "Full medical records remain on the hospital's own server. No live hospital EHR or medical device is connected today; requires institutional IT, IRB/legal review and DUA/BAA.": "Vollständige Krankenakten verbleiben auf dem Server des Krankenhauses. Heute ist kein produktives KIS oder Medizingerät angebunden; erfordert IT-, Ethik-/Rechtsprüfung und DUA/BAA.",
+    "© 2026 Testied · SIMUL edition 22 · Authored 2026-11-25 · Evaluation as of 2026-12-19 · Updated 2026-12-21 · sample data is synthetic": "© 2026 Testied · SIMUL Ausgabe 22 · Verfasst 2026-11-25 · Bewertung Stand 2026-12-19 · Aktualisiert 2026-12-21 · Beispieldaten sind synthetisch"
   }
 }
