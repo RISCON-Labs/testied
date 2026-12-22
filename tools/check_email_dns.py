@@ -20,10 +20,12 @@ def main():
     spf_records = [r for r in dig_txt(domain) if "v=spf1" in r.lower()]
     dmarc_records = [r for r in dig_txt(f"_dmarc.{domain}") if "v=dmarc1" in r.lower()]
     dkim_found = {}
-    for sel in ("google", "cf2024-1", "default", "selector1", "selector2", "s1", "k1", "resend", "mail"):
+    for sel in ("cf-bounce", "google", "cf2024-1", "default", "selector1", "selector2", "s1", "k1", "resend", "mail"):
         recs = dig_txt(f"{sel}._domainkey.{domain}")
         if recs:
             dkim_found[sel] = recs
+
+    bounce_spf_records = [r for r in dig_txt(f"cf-bounce.{domain}") if "v=spf1" in r.lower()]
 
     dmarc_policy = None
     for rec in dmarc_records:
@@ -33,24 +35,30 @@ def main():
                 dmarc_policy = pol
                 break
 
-    custom_outbound_dkim = any(sel in dkim_found for sel in ("google", "resend", "selector1", "s1", "k1"))
+    custom_outbound_dkim = any(sel in dkim_found for sel in ("cf-bounce", "google", "resend", "selector1", "s1", "k1"))
     report = {
         "domain": domain,
         "spf_ok": len(spf_records) == 1,
         "spf_records": spf_records,
-        "dmarc_ok": len(dmarc_records) >= 1,
+        "bounce_spf_ok": len(bounce_spf_records) == 1,
+        "bounce_spf_records": bounce_spf_records,
+        "dmarc_ok": len(dmarc_records) == 1,
         "dmarc_policy": dmarc_policy,
         "dmarc_records": dmarc_records,
         "dkim_selectors_found": list(dkim_found.keys()),
+        "cloudflare_email_sending_dkim_ok": "cf-bounce" in dkim_found,
         "google_workspace_dkim_ok": "google" in dkim_found,
         "custom_outbound_dkim_ok": custom_outbound_dkim,
-        "safe_monitoring_dmarc_ok": len(spf_records) == 1 and len(dmarc_records) >= 1 and dmarc_policy in ("none", "quarantine", "reject"),
-        "ready_for_hospital_outreach": len(spf_records) == 1 and len(dmarc_records) >= 1 and custom_outbound_dkim,
+        "safe_monitoring_dmarc_ok": len(spf_records) == 1 and len(dmarc_records) == 1 and dmarc_policy in ("none", "quarantine", "reject"),
+        "ready_for_hospital_outreach": len(spf_records) == 1 and len(dmarc_records) == 1 and custom_outbound_dkim and dmarc_policy in ("quarantine", "reject"),
         "alignment_warning": (
             "Outbound custom-domain DKIM is not active yet (cf2024-1 covers Cloudflare Email Routing only). "
             "Keep _dmarc at p=none while relaying via personal smtp.gmail.com; upgrade to p=quarantine ONLY "
-            "after migrating outbound SMTP to a d=risconlabs.com DKIM-signing provider (Google Workspace / AWS SES / Resend)."
-            if not custom_outbound_dkim else None
+            "after migrating outbound SMTP to a d=risconlabs.com DKIM-signing provider (Cloudflare Email Sending / Google Workspace / AWS SES / Resend)."
+            if not custom_outbound_dkim else (
+                "Custom outbound DKIM is active; upgrade _dmarc from p=none to p=quarantine or p=reject to enforce DMARC."
+                if dmarc_policy == "none" else None
+            )
         ),
         "recommended_cloudflare_records": [
             {
