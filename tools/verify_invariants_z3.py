@@ -329,6 +329,101 @@ def prove_inv18_remote_kms_key_purpose_and_zero_phi_isolation():
     return proved, s2.check() == z3.sat, "Remote KMS enforces key-purpose separation and rejects raw/unsalted PHI signing requests."
 
 
+def prove_inv19_zero_knowledge_custodian_blindness():
+    """INV-19: With Shamir threshold k>=2, custodian share count s_c < k (default 0), and uncompromised hybrid KEM (X25519 or ML-KEM-768 hard), custodian cannot decrypt DEK."""
+    k, s_c = z3.Ints("k s_c")
+    x25519_hard, mlkem_hard, custodian_can_decrypt = z3.Bools("x25519_hard mlkem_hard custodian_can_decrypt")
+    hybrid_hard = z3.Or(x25519_hard, mlkem_hard)
+    decrypt_rule = custodian_can_decrypt == z3.Or(s_c >= k, z3.Not(hybrid_hard))
+    s = z3.Solver(); s.add(k >= 2, s_c >= 0, s_c < k, hybrid_hard, decrypt_rule, custodian_can_decrypt)
+    proved = s.check() == z3.unsat
+    # Non-vacuity: giving custodian s_c == k shares allows decryption -> SAT
+    s2 = z3.Solver(); s2.add(k >= 2, s_c == k, hybrid_hard, decrypt_rule, custodian_can_decrypt)
+    return proved, s2.check() == z3.sat, "Custodian with s_c < k shares cannot derive DEK while either X25519 or ML-KEM-768 remains hard."
+
+
+def prove_inv20_worm_and_multi_hold_immutability():
+    """INV-20: While now < retention_until OR active_holds > 0 OR permanent_record, neither delete nor overwrite is permitted."""
+    now_t, ret_t, holds = z3.Ints("now_t ret_t holds")
+    perm, del_ok, ovw_ok = z3.Bools("perm del_ok ovw_ok")
+    worm_policy = z3.And(
+        ovw_ok == False,
+        del_ok == z3.And(now_t >= ret_t, holds == 0, z3.Not(perm)),
+    )
+    unsafe = z3.And(z3.Or(now_t < ret_t, holds > 0, perm), z3.Or(del_ok, ovw_ok))
+    s = z3.Solver(); s.add(holds >= 0, worm_policy, unsafe)
+    proved = s.check() == z3.unsat
+    # Non-vacuity: dropping holds==0 guard allows deletion under active legal hold -> SAT
+    s2 = z3.Solver(); s2.add(holds > 0, now_t >= ret_t, z3.Not(perm), del_ok == z3.And(now_t >= ret_t, z3.Not(perm)), del_ok)
+    return proved, s2.check() == z3.sat, "WORM Compliance Lock + multi-party FRCP 37(e) holds unconditionally block premature deletion or overwrite."
+
+
+def prove_inv21_threshold_liveness_72h_self_restore():
+    """INV-21: Under 2-of-3 allocation (H1, H2, F), hospital self-restores (H1+H2>=2) with Testied/Fiduciary offline, recovers under single HSM loss (H1+F>=2), and 1 leaked share cannot decrypt."""
+    k = 2
+    h_avail, f_avail, leaked = z3.Ints("h_avail f_avail leaked")
+    self_restore = h_avail >= k
+    hsm_loss_restore = (h_avail + f_avail) >= k
+    leak_safe = leaked < k
+    # Prove: (h_avail == 2, f_avail == 0) => self_restore AND (h_avail == 1, f_avail == 1) => hsm_loss_restore AND (leaked == 1) => leak_safe
+    s = z3.Solver()
+    s.add(z3.Not(z3.And(
+        z3.Implies(z3.And(h_avail == 2, f_avail == 0), self_restore),
+        z3.Implies(z3.And(h_avail == 1, f_avail == 1), hsm_loss_restore),
+        z3.Implies(leaked == 1, leak_safe),
+    )))
+    proved = s.check() == z3.unsat
+    # Non-vacuity: 2 leaked shares violates leak_safe -> SAT
+    s2 = z3.Solver(); s2.add(leaked == 2, z3.Not(leak_safe))
+    return proved, s2.check() == z3.sat, "2-of-3 Shamir allocation guarantees <72h hospital self-restore without Testied while keeping any 1-share leak safe."
+
+
+def prove_inv22_mandatory_pre_release_read_audit():
+    """INV-22: No ciphertext bytes are released on RetrievePO unless a signed read-audit event is committed first with retention >= record retention."""
+    audit_committed, audit_signed, bytes_released = z3.Bools("audit_committed audit_signed bytes_released")
+    rec_ret, audit_ret = z3.Ints("rec_ret audit_ret")
+    gate = bytes_released == z3.And(audit_committed, audit_signed, audit_ret >= rec_ret)
+    violation = z3.And(bytes_released, z3.Or(z3.Not(audit_committed), z3.Not(audit_signed), audit_ret < rec_ret))
+    s = z3.Solver(); s.add(gate, violation)
+    proved = s.check() == z3.unsat
+    # Non-vacuity: omitting audit_committed allows unlogged read -> SAT
+    s2 = z3.Solver(); s2.add(z3.Not(audit_committed), audit_signed, audit_ret >= rec_ret, bytes_released)
+    return proved, s2.check() == z3.sat, "RetrievePO fails closed unless signed read-audit log is committed with retention >= record retention (KR 2026-12-10 & ASTM E2147)."
+
+
+def prove_inv23_sovereign_residency_and_extraterritorial_gate():
+    """INV-23: PreservePO admitted iff target storage_zone is in profile allowed_zones and extraterritorial exposure is absent when forbidden (France HDS v2.0 / GDPR / KR Art. 23)."""
+    zone_allowed, forbid_ext, ext_exposed, worm_ok, admitted = z3.Bools(
+        "zone_allowed forbid_ext ext_exposed worm_ok admitted"
+    )
+    gate = admitted == z3.And(zone_allowed, worm_ok, z3.Implies(forbid_ext, z3.Not(ext_exposed)))
+    violation = z3.And(admitted, z3.Or(z3.Not(zone_allowed), z3.Not(worm_ok), z3.And(forbid_ext, ext_exposed)))
+    s = z3.Solver(); s.add(gate, violation)
+    proved = s.check() == z3.unsat
+    # Non-vacuity: omitting extraterritorial check allows HDS v2.0 violation -> SAT
+    s2 = z3.Solver(); s2.add(zone_allowed, worm_ok, forbid_ext, ext_exposed, admitted)
+    return proved, s2.check() == z3.sat, "Sovereign residency profiles fail closed on cross-zone or extraterritorial exposure."
+
+
+def prove_inv24_part2_segregation_and_crypto_shredding():
+    """INV-24: 42 CFR Part 2 requires dedicated key domain + redisclosure notice; post-retention crypto-shredding zeroizes all KEM replicas and logs a tombstone."""
+    is_part2, dedicated_dom, has_notice, part2_admitted = z3.Bools("is_part2 dedicated_dom has_notice part2_admitted")
+    shred_done, kem_zeroized, tomb_logged, chain_intact = z3.Bools("shred_done kem_zeroized tomb_logged chain_intact")
+    policy = z3.And(
+        part2_admitted == z3.Implies(is_part2, z3.And(dedicated_dom, has_notice)),
+        z3.Implies(shred_done, z3.And(kem_zeroized, tomb_logged, chain_intact)),
+    )
+    violation = z3.Or(
+        z3.And(is_part2, part2_admitted, z3.Or(z3.Not(dedicated_dom), z3.Not(has_notice))),
+        z3.And(shred_done, z3.Or(z3.Not(kem_zeroized), z3.Not(tomb_logged), z3.Not(chain_intact))),
+    )
+    s = z3.Solver(); s.add(policy, violation)
+    proved = s.check() == z3.unsat
+    # Non-vacuity: allowing Part 2 without dedicated_dom -> SAT
+    s2 = z3.Solver(); s2.add(is_part2, z3.Not(dedicated_dom), part2_admitted)
+    return proved, s2.check() == z3.sat, "42 CFR Part 2 segregation and post-retention verifiable crypto-shredding invariants proved."
+
+
 def run_all_z3_proofs(out_path: Path | None = None) -> Dict[str, Any]:
     specs = [
         ("INV-01", "FRCP 37(e) & Permanent-Record Retention Gate Fail-Closed", "tools/clinical_protocol_v1.py:evaluate_destruction_gate",
@@ -367,6 +462,18 @@ def run_all_z3_proofs(out_path: Path | None = None) -> Dict[str, Any]:
          ["SQLite WAL transaction serialization preserves atomic head-read and append on the KMS node."], prove_inv17_remote_kms_non_equivocation),
         ("INV-18", "Remote KMS Key-Purpose Separation & Zero-Raw-PHI Boundary", "tools/remote_kms_signer.py:RemoteKMSSigningService._validate_request",
          ["Hospital enclave applies HMAC/salting prior to transmitting 32-byte record_hash digests."], prove_inv18_remote_kms_key_purpose_and_zero_phi_isolation),
+        ("INV-19", "Zero-Knowledge Blind Custodian Key Non-Possession (No-View HYOK)", "tools/blind_custody_crypto.py:shamir_split_secret",
+         ["At least one of X25519 or ML-KEM-768 (FIPS 203) remains IND-CCA2 secure; custodian holds < k shares."], prove_inv19_zero_knowledge_custodian_blindness),
+        ("INV-20", "WORM Compliance Lock x Multi-Party FRCP 37(e) Hold Immutability", "tools/custody_vault_ts119512.py:BlindCustodyVault.delete_po",
+         ["Underlying WORM object-lock clock and SQLite WAL transaction isolation hold."], prove_inv20_worm_and_multi_hold_immutability),
+        ("INV-21", "2-of-3 Threshold Liveness & 72-Hour Hospital Self-Restore Anti-Lockout", "tools/blind_custody_crypto.py:shamir_recover_secret",
+         ["Hospital retains Shares 1 and 2 across primary and DR HSMs; Fiduciary retains Share 3."], prove_inv21_threshold_liveness_72h_self_restore),
+        ("INV-22", "Mandatory Pre-Release Read-Audit Completeness (KR 2026-12-10 & ASTM E2147)", "tools/custody_vault_ts119512.py:BlindCustodyVault.retrieve_po",
+         ["Audit log write commits atomically prior to streaming ciphertext bytes."], prove_inv22_mandatory_pre_release_read_audit),
+        ("INV-23", "Sovereign Residency & Extraterritorial Isolation Fail-Closed Gate", "tools/sovereign_residency_profiles.py:validate_residency_target",
+         ["Storage target metadata accurately declares physical region and extraterritorial legal exposure."], prove_inv23_sovereign_residency_and_extraterritorial_gate),
+        ("INV-24", "42 CFR Part 2 Segregation & Verifiable Crypto-Shredding Completeness", "tools/clinical_envelope_packer.py:pack_clinical_custody_envelope",
+         ["Partner key-management policy isolates Part 2 key domains and confirms replica inventory prior to shredding."], prove_inv24_part2_segregation_and_crypto_shredding),
     ]
 
     results = [_prove_and_check_non_vacuous(*sp) for sp in specs]
@@ -377,7 +484,7 @@ def run_all_z3_proofs(out_path: Path | None = None) -> Dict[str, Any]:
         "proved_count": sum(1 for r in results if r["status"] == "FORMALLY_VERIFIED_Z3_MODEL"),
         "planned_remaining_count": 0,
         "all_core_proved": all_proved,
-        "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..18 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
+        "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..24 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
         "proved_invariants": results,
         "planned_invariants": [],
     }

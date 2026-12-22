@@ -1,0 +1,135 @@
+{
+  "schema": "testied-sovereign-residency-profiles/v1",
+  "verified_date_utc": "2026-12-22",
+  "authority_status": "NON_AUTHORITATIVE_REFERENCE_POLICY_TEMPLATES",
+  "note": "Partner institutions review, approve, and bind their own cloud/on-prem sovereign WORM storage targets (Partner-BYOS). These profiles enforce fail-closed residency, extraterritoriality, WORM, and retention floors at the protocol layer.",
+  "profiles": {
+    "US-HIPAA-NO-VIEW": {
+      "jurisdiction": "US",
+      "statutes": [
+        "HIPAA Security Rule (45 CFR §164.312 & 2025/2026 NPRM 90 FR 898)",
+        "HHS OCR Cloud Computing No-View BA Guidance",
+        "42 CFR Part 2 (Feb 16, 2026 compliance)",
+        "ONC 45 CFR §170.315(b)(10) EHI Export",
+        "FRE 902(13)/(14) & FRCP 37(e)"
+      ],
+      "allowed_storage_zones": ["us-sovereign-east", "us-sovereign-west", "us-govcloud-west", "us-partner-onprem"],
+      "forbid_extraterritorial_control": false,
+      "baa_or_co_custody_addendum_required": true,
+      "worm_lock_mode_required": "COMPLIANCE",
+      "min_geo_replicas": 2,
+      "max_rto_hours": 72,
+      "mandatory_read_audit_log": true,
+      "read_audit_retention_matches_record": true,
+      "min_retention_years": 6,
+      "part2_segregation_required": true
+    },
+    "EU-EEA-EIDAS2-HDS-V2": {
+      "jurisdiction": "EU-EEA",
+      "statutes": [
+        "GDPR Art. 28 & Art. 32 (EDPB 01/2020 HYOK Supplementary Measures)",
+        "eIDAS 2.0 (Reg. (EU) 2024/1183) Qualified Electronic Archiving",
+        "ETSI TS 119 511 & ETSI TS 119 512",
+        "EHDS (Reg. (EU) 2025/327)",
+        "France HDS v2.0/v2.1 (mandatory since 2026-05-16; EEA-only hosting & extraterritorial law disclosure)"
+      ],
+      "allowed_storage_zones": ["eu-eea-france-hds", "eu-eea-germany-sovereign", "eu-eea-sweden-sovereign", "eu-eea-partner-onprem"],
+      "forbid_extraterritorial_control": true,
+      "baa_or_co_custody_addendum_required": true,
+      "worm_lock_mode_required": "COMPLIANCE",
+      "min_geo_replicas": 2,
+      "max_rto_hours": 72,
+      "mandatory_read_audit_log": true,
+      "read_audit_retention_matches_record": true,
+      "min_retention_years": 10,
+      "part2_segregation_required": false
+    },
+    "KR-MOHW-ART23-2026": {
+      "jurisdiction": "KR",
+      "statutes": [
+        "의료법 제23조 제2항 (전자의무기록 외부보관)",
+        "보건복지부 고시 전자의무기록의 관리·보존에 필요한 시설과 장비에 관한 기준",
+        "개정 의료법 접속기록(기재·추가기재·수정·열람) 전수 보관 의무 (2026-12-10 시행)",
+        "개인정보보호법(PIPA)"
+      ],
+      "allowed_storage_zones": ["kr-domestic-seoul-primary", "kr-domestic-busan-dr", "kr-partner-onprem"],
+      "forbid_extraterritorial_control": true,
+      "baa_or_co_custody_addendum_required": true,
+      "worm_lock_mode_required": "COMPLIANCE",
+      "min_geo_replicas": 2,
+      "max_rto_hours": 24,
+      "mandatory_read_audit_log": true,
+      "read_audit_retention_matches_record": true,
+      "min_retention_years": 10,
+      "part2_segregation_required": false
+    },
+    "CA-ON-PHIPA": {
+      "jurisdiction": "CA-ON",
+      "statutes": [
+        "Ontario PHIPA (Health Information Network Provider / Electronic Service Provider)"
+      ],
+      "allowed_storage_zones": ["ca-central-sovereign", "ca-partner-onprem"],
+      "forbid_extraterritorial_control": true,
+      "baa_or_co_custody_addendum_required": true,
+      "worm_lock_mode_required": "COMPLIANCE",
+      "min_geo_replicas": 2,
+      "max_rto_hours": 72,
+      "mandatory_read_audit_log": true,
+      "read_audit_retention_matches_record": true,
+      "min_retention_years": 10,
+      "part2_segregation_required": false
+    },
+    "UK-NHS-DSPT": {
+      "jurisdiction": "UK",
+      "statutes": [
+        "UK GDPR & Data Protection Act 2018",
+        "NHS Data Security and Protection Toolkit (DSPT)",
+        "DCB0129 (Producer) / DCB0160 (Deployer)"
+      ],
+      "allowed_storage_zones": ["uk-london-sovereign", "uk-partner-onprem"],
+      "forbid_extraterritorial_control": true,
+      "baa_or_co_custody_addendum_required": true,
+      "worm_lock_mode_required": "COMPLIANCE",
+      "min_geo_replicas": 2,
+      "max_rto_hours": 72,
+      "mandatory_read_audit_log": true,
+      "read_audit_retention_matches_record": true,
+      "min_retention_years": 8,
+      "part2_segregation_required": false
+    },
+    "JP-3M2G-ISMAP": {
+      "jurisdiction": "JP",
+      "statutes": [
+        "3省2ガイドライン (医療情報システムの安全管理に関するガイドライン)",
+        "ISMAP / APPI"
+      ],
+      "allowed_storage_zones": ["jp-tokyo-sovereign", "jp-osaka-dr", "jp-partner-onprem"],
+      "forbid_extraterritorial_control": true,
+      "baa_or_co_custody_addendum_required": true,
+      "worm_lock_mode_required": "COMPLIANCE",
+      "min_geo_replicas": 2,
+      "max_rto_hours": 72,
+      "mandatory_read_audit_log": true,
+      "read_audit_retention_matches_record": true,
+      "min_retention_years": 5,
+      "part2_segregation_required": false
+    },
+    "SG-HCSA-PDPA": {
+      "jurisdiction": "SG",
+      "statutes": [
+        "Singapore Healthcare Services Act (HCSA — lifetime + 6 years electronic retention)",
+        "Personal Data Protection Act (PDPA)"
+      ],
+      "allowed_storage_zones": ["sg-sovereign-primary", "sg-partner-onprem"],
+      "forbid_extraterritorial_control": true,
+      "baa_or_co_custody_addendum_required": true,
+      "worm_lock_mode_required": "COMPLIANCE",
+      "min_geo_replicas": 2,
+      "max_rto_hours": 72,
+      "mandatory_read_audit_log": true,
+      "read_audit_retention_matches_record": true,
+      "min_retention_years": 30,
+      "part2_segregation_required": false
+    }
+  }
+}

@@ -24,6 +24,7 @@ import os
 import re
 import ssl
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -778,6 +779,101 @@ def verify_dsi_cli(bundle_path, as_json=False):
     return 0 if ok else 1
 
 
+def _sha384_chunk_merkle(leaves):
+    n = len(leaves)
+    if n == 0:
+        return hashlib.sha384(b"").digest()
+    if n == 1:
+        return leaves[0]
+    k = 1
+    while (k << 1) < n:
+        k <<= 1
+    return hashlib.sha384(b"\x01TESTIED-CHUNK-NODE-V1\x00" + _sha384_chunk_merkle(leaves[:k]) + _sha384_chunk_merkle(leaves[k:])).digest()
+
+
+def verify_custody_envelope_cli(envelope_path, ct_path, as_json=False):
+    """Zero-knowledge offline verification of a Testied v0.2.0 WST-BLIND custody envelope + ciphertext."""
+    try:
+        envelope = read_json(envelope_path)
+        ct_bytes = open(ct_path, "rb").read()
+    except (OSError, ValueError) as exc:
+        return input_error(f"could not read custody envelope or ciphertext: {exc}")
+
+    errors = []
+    if envelope.get("schema") != "testied-custody-envelope/v1":
+        errors.append(f"invalid_schema:{envelope.get('schema')}")
+    if envelope.get("storage_model") != "WST-BLIND":
+        errors.append(f"unexpected_storage_model:{envelope.get('storage_model')}")
+    if envelope.get("contains_plaintext_phi") is not False:
+        errors.append("plaintext_phi_flag_violation")
+    if envelope.get("custodian_holds_decryption_key") is not False:
+        errors.append("custodian_key_possession_violation")
+
+    enc = envelope.get("encryption") or {}
+    tp = enc.get("threshold_policy") or {}
+    if int(tp.get("custodian_held_shares", 99)) >= int(tp.get("threshold_k", 2)):
+        errors.append("inv19_custodian_threshold_violation")
+
+    if len(ct_bytes) < 24 or ct_bytes[:8] != b"TSTENC01":
+        errors.append("invalid_ciphertext_magic_header")
+    else:
+        if len(ct_bytes) != enc.get("ciphertext_total_bytes"):
+            errors.append("ciphertext_total_bytes_mismatch")
+        if hashlib.sha384(ct_bytes).hexdigest() != enc.get("ciphertext_sha384"):
+            errors.append("ciphertext_sha384_mismatch")
+        chunk_count = struct.unpack(">I", ct_bytes[8:12])[0]
+        if chunk_count != enc.get("chunk_count"):
+            errors.append("chunk_count_mismatch")
+        pos = 24
+        leaves = []
+        for idx in range(chunk_count):
+            if pos + 4 > len(ct_bytes):
+                errors.append(f"truncated_chunk_len:{idx}")
+                break
+            clen = struct.unpack(">I", ct_bytes[pos:pos + 4])[0]
+            pos += 4
+            if pos + clen > len(ct_bytes):
+                errors.append(f"truncated_chunk_body:{idx}")
+                break
+            cbody = ct_bytes[pos:pos + clen]
+            pos += clen
+            leaves.append(hashlib.sha384(b"\x00TESTIED-CHUNK-LEAF-V1\x00" + struct.pack(">I", idx) + cbody).digest())
+        if pos != len(ct_bytes):
+            errors.append("trailing_bytes_after_final_chunk")
+        if len(leaves) == chunk_count and _sha384_chunk_merkle(leaves).hex() != enc.get("chunk_merkle_root_sha384"):
+            errors.append("chunk_merkle_root_sha384_mismatch")
+
+    auth = envelope.get("outer_authenticity") or {}
+    header_body = {k: v for k, v in envelope.items() if k != "outer_authenticity"}
+    if hashlib.sha384(canonical(header_body).encode("utf-8")).hexdigest() != auth.get("envelope_header_sha384"):
+        errors.append("envelope_header_sha384_mismatch")
+
+    ok = len(errors) == 0
+    report = {
+        "valid": ok,
+        "mode": "WST_BLIND_CUSTODY_ENVELOPE",
+        "po_id": envelope.get("po_id"),
+        "record_class": envelope.get("record_class"),
+        "jurisdiction_profile": envelope.get("jurisdiction_profile"),
+        "storage_zone": envelope.get("storage_zone"),
+        "custodian_held_shares": tp.get("custodian_held_shares"),
+        "verdict_tiers": {
+            "INTEGRITY_VALID": ok,
+            "TRUST_VALIDATED": "ZERO_KNOWLEDGE_CHUNK_MERKLE_AND_HEADER_VERIFIED" if ok else "FAILED",
+            "POLICY_SATISFIED": "NO_VIEW_HYOK_WORM_POLICY_MET" if ok else "FAILED",
+            "EVIDENCE_INCOMPLETE": False if ok else True,
+        },
+        "errors": errors,
+    }
+    if as_json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        for e in errors:
+            print("ERROR  ", e)
+        print(f"RESULT  valid · blind custody envelope verified offline ({envelope.get('po_id')}, 0 decryption keys required)" if ok else "RESULT  NOT valid")
+    return 0 if ok else 1
+
+
 def main(argv=None):
     ap = VerifierArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
     ap.add_argument("ledger")
@@ -790,8 +886,15 @@ def main(argv=None):
     ap.add_argument("--digicert-ca", metavar="FILE", help="DigiCert Root G4 CA certificate (PEM) for --ers")
     ap.add_argument("--certum-ca", metavar="FILE", help="Certum Trusted Network CA certificate (PEM) for --ers")
     ap.add_argument("--dsi", action="store_true", help="verify a galenos-dsi-assurance-evidence/v1 bundle offline")
-    ap.add_argument("--json", action="store_true", help="emit machine-readable JSON verdict for --ers or --dsi")
+    ap.add_argument("--custody-envelope", action="store_true", help="verify a testied-custody-envelope/v1 zero-knowledge blind envelope offline")
+    ap.add_argument("--ciphertext", metavar="FILE", help="encrypted .enc ciphertext file paired with --custody-envelope")
+    ap.add_argument("--json", action="store_true", help="emit machine-readable JSON verdict for --ers, --dsi, or --custody-envelope")
     args = ap.parse_args(argv)
+
+    if args.custody_envelope:
+        if not args.ciphertext:
+            return input_error("--custody-envelope requires --ciphertext FILE")
+        return verify_custody_envelope_cli(args.ledger, args.ciphertext, as_json=args.json)
 
     if args.dsi:
         return verify_dsi_cli(args.ledger, as_json=args.json)

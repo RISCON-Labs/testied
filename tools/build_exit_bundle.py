@@ -31,10 +31,21 @@ EXIT_ALLOWLIST = [
     ("tools/rulepack_conformance.py", "verifiers/rulepack_conformance.py"),
     ("tools/evidence_lock_v1.py", "verifiers/evidence_lock_v1.py"),
     ("tools/remote_kms_signer.py", "verifiers/remote_kms_signer.py"),
+    ("tools/blind_custody_crypto.py", "verifiers/blind_custody_crypto.py"),
+    ("tools/sovereign_residency_profiles.py", "verifiers/sovereign_residency_profiles.py"),
+    ("tools/clinical_envelope_packer.py", "verifiers/clinical_envelope_packer.py"),
+    ("tools/custody_vault_ts119512.py", "verifiers/custody_vault_ts119512.py"),
+    ("tools/witness_node_server.py", "verifiers/witness_node_server.py"),
     ("LICENSE", "governance/LICENSE"),
     ("SBOM.spdx.json", "governance/SBOM.spdx.json"),
     ("SECURITY.md", "governance/SECURITY.md"),
     ("docs/RESPONSIBILITY_BOUNDARY_v1.md", "governance/RESPONSIBILITY_BOUNDARY_v1.md"),
+    ("docs/THIRD_PARTY_CUSTODIAN_ARCHITECTURE_v1.md", "governance/THIRD_PARTY_CUSTODIAN_ARCHITECTURE_v1.md"),
+    ("docs/NO_VIEW_CO_CUSTODY_ADDENDUM_v1.md", "governance/NO_VIEW_CO_CUSTODY_ADDENDUM_v1.md"),
+    ("data/procurement/ciso-custody-readiness-v0.2.0.json", "governance/ciso-custody-readiness-v0.2.0.json"),
+    ("data/custody/residency_profiles.json", "rulepacks-non-authoritative/residency_profiles.json"),
+    ("public/data/verification-corpus/synthetic-blind-custody-envelope.json", "corpus/synthetic-blind-custody-envelope.json"),
+    ("public/data/verification-corpus/synthetic-blind-custody.enc", "corpus/synthetic-blind-custody.enc"),
     ("public/data/pqc/pqc-hybrid-demo-receipt.json", "evidence/pqc-hybrid-demo-receipt.json"),
     ("public/data/sample-ledger.json", "evidence/sample-ledger.json"),
     ("public/data/delivery-sample.json", "evidence/delivery-sample.json"),
@@ -231,5 +242,5 @@ def build_exit_bundle(out_dir: Path) -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "data/exit-bundle-v0.1.6.0")
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "data/exit-bundle-v0.2.0.0")
     print(json.dumps(build_exit_bundle(target), indent=2, ensure_ascii=False))

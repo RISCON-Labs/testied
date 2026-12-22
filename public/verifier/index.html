@@ -162,7 +162,10 @@
         <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>neg04-dsi-upgrade.json</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>synthetic-fhir-r4.json</a>
         <a class="cv-corpus-link" href="/data/pqc/pqc-hybrid-demo-receipt.json" download>pqc-hybrid-mldsa65-slhdsa.json</a>
-        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>z3-invariants-18of18.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>z3-invariants-24of24.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-blind-custody-envelope.json" download>blind-custody-envelope.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-blind-custody.enc" download>blind-custody.enc</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/ciso-custody-readiness-v0.2.0.json" download>ciso-custody-readiness.json</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>digicert_root_g4.pem</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>certum_ca.pem</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>freetsa_ca.pem</a>
@@ -174,12 +177,15 @@ python3 testied_verify.py sample-ledger.json --ers sample-ledger-renewal.ers \
   --digicert-ca digicert_root_g4.pub.pem --certum-ca certum_trusted_network_ca.pub.pem --json
 
 # 2. Verify GALENOS DSI self-attested reference exemplar (and test neg04-dsi-upgrade.json failure)
-python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</pre>
+python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json
+
+# 3. Verify ETSI TS 119 512 WST-BLIND zero-knowledge custody envelope offline (0 decryption keys required)
+python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelope --ciphertext synthetic-blind-custody.enc --json</pre>
     </section>
 
     <section class="grid-2 cv-section-gap">
       <article class="card">
-        <h2>Implementation Status (v0.1.6.0: Verified vs. External Milestones)</h2>
+        <h2>Implementation Status (v0.2.0.0: Verified vs. External Milestones)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -207,8 +213,13 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
               </tr>
               <tr>
                 <td>Z3 SMT Formal Safety Models</td>
-                <td><span class="cv-chip ok">Implemented (18/18)</span></td>
-                <td><code>INV-01..18</code> proved UNSAT with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>); includes separated remote KMS non-equivocation &amp; zero-PHI key isolation.</td>
+                <td><span class="cv-chip ok">Implemented (24/24)</span></td>
+                <td><code>INV-01..24</code> proved UNSAT with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>), covering Remote KMS, blind HYOK custody, WORM holds, pre-release read-audit, and sovereign residency.</td>
+              </tr>
+              <tr>
+                <td>ETSI TS 119 512 Blind Custody (<code>WST-BLIND</code>)</td>
+                <td><span class="cv-chip ok">Implemented</span></td>
+                <td><code>X25519 + ML-KEM-768</code> (FIPS 203) + 4MiB chunked <code>AES-256-GCM</code> + <code>2-of-3</code> Shamir HYOK (0 custodian shares), pre-release read-audit gate, 7-region sovereign residency profiles, and CISO dossier.</td>
               </tr>
               <tr>
                 <td>GALENOS DSI &amp; FHIR R4 Enclave</td>
@@ -269,7 +280,7 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
     </section>
 
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL edition 22 · v0.1.6.0 · Apache-2.0 · Zero Outbound Egress</span>
+      <span>© 2026 Testied · SIMUL edition 22 · v0.2.0.0 · Apache-2.0 · Zero Outbound Egress</span>
       <span><a href="/">Testied Home</a> · <a href="/partner-charter/">Partner Charter</a> · <a href="/ko/verifier/" hreflang="ko" lang="ko">한국어</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </main>

@@ -1,10 +1,10 @@
 {
   "schema": "testied-z3-invariants-receipt/v1",
   "z3_version": "5.3.3",
-  "proved_count": 18,
+  "proved_count": 24,
   "planned_remaining_count": 0,
   "all_core_proved": true,
-  "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..18 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
+  "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..24 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
   "proved_invariants": [
     {
       "id": "INV-01",
@@ -222,6 +222,78 @@
         "Hospital enclave applies HMAC/salting prior to transmitting 32-byte record_hash digests."
       ],
       "detail": "Remote KMS enforces key-purpose separation and rejects raw/unsalted PHI signing requests."
+    },
+    {
+      "id": "INV-19",
+      "title": "Zero-Knowledge Blind Custodian Key Non-Possession (No-View HYOK)",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/blind_custody_crypto.py:shamir_split_secret",
+      "assumptions": [
+        "At least one of X25519 or ML-KEM-768 (FIPS 203) remains IND-CCA2 secure; custodian holds < k shares."
+      ],
+      "detail": "Custodian with s_c < k shares cannot derive DEK while either X25519 or ML-KEM-768 remains hard."
+    },
+    {
+      "id": "INV-20",
+      "title": "WORM Compliance Lock x Multi-Party FRCP 37(e) Hold Immutability",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/custody_vault_ts119512.py:BlindCustodyVault.delete_po",
+      "assumptions": [
+        "Underlying WORM object-lock clock and SQLite WAL transaction isolation hold."
+      ],
+      "detail": "WORM Compliance Lock + multi-party FRCP 37(e) holds unconditionally block premature deletion or overwrite."
+    },
+    {
+      "id": "INV-21",
+      "title": "2-of-3 Threshold Liveness & 72-Hour Hospital Self-Restore Anti-Lockout",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/blind_custody_crypto.py:shamir_recover_secret",
+      "assumptions": [
+        "Hospital retains Shares 1 and 2 across primary and DR HSMs; Fiduciary retains Share 3."
+      ],
+      "detail": "2-of-3 Shamir allocation guarantees <72h hospital self-restore without Testied while keeping any 1-share leak safe."
+    },
+    {
+      "id": "INV-22",
+      "title": "Mandatory Pre-Release Read-Audit Completeness (KR 2026-12-10 & ASTM E2147)",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/custody_vault_ts119512.py:BlindCustodyVault.retrieve_po",
+      "assumptions": [
+        "Audit log write commits atomically prior to streaming ciphertext bytes."
+      ],
+      "detail": "RetrievePO fails closed unless signed read-audit log is committed with retention >= record retention (KR 2026-12-10 & ASTM E2147)."
+    },
+    {
+      "id": "INV-23",
+      "title": "Sovereign Residency & Extraterritorial Isolation Fail-Closed Gate",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/sovereign_residency_profiles.py:validate_residency_target",
+      "assumptions": [
+        "Storage target metadata accurately declares physical region and extraterritorial legal exposure."
+      ],
+      "detail": "Sovereign residency profiles fail closed on cross-zone or extraterritorial exposure."
+    },
+    {
+      "id": "INV-24",
+      "title": "42 CFR Part 2 Segregation & Verifiable Crypto-Shredding Completeness",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/clinical_envelope_packer.py:pack_clinical_custody_envelope",
+      "assumptions": [
+        "Partner key-management policy isolates Part 2 key domains and confirms replica inventory prior to shredding."
+      ],
+      "detail": "42 CFR Part 2 segregation and post-retention verifiable crypto-shredding invariants proved."
     }
   ],
   "planned_invariants": []

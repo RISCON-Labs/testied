@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://testied.risconlabs.com/ko/verifier/" />
   <link rel="alternate" hreflang="en" href="/verifier/" />
   <link rel="alternate" hreflang="ko" href="/ko/verifier/" />
-  <link rel="preload" href="/fonts/pretendard-ko-1c540a160d.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pretendard-ko-dbdb4a67f7.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles/verifier.css" />
   <script src="/scripts/clinical-verifier.js" defer></script>
 </head>
@@ -163,7 +163,10 @@
         <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>반례04 DSI 임의 상향</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>합성 FHIR R4 묶음</a>
         <a class="cv-corpus-link" href="/data/pqc/pqc-hybrid-demo-receipt.json" download>양자내성 ML-DSA-65 영수증</a>
-        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>Z3 불변식 18/18 영수증</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>Z3 불변식 24/24 영수증</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-blind-custody-envelope.json" download>영지식 수탁 봉투 (.json)</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-blind-custody.enc" download>영지식 암호문 (.enc)</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/ciso-custody-readiness-v0.2.0.json" download>CISO 수탁 준비도 팩</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>DigiCert 루트 인증서</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>Certum 루트 인증서</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>FreeTSA 보관 인증서</a>
@@ -175,12 +178,15 @@ python3 testied_verify.py sample-ledger.json --ers sample-ledger-renewal.ers \
   --digicert-ca digicert_root_g4.pub.pem --certum-ca certum_trusted_network_ca.pub.pem --json
 
 # 2. GALENOS DSI 자체 선언 참조 예시 검증 (반례04 실패 재현 포함)
-python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</pre>
+python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json
+
+# 3. ETSI TS 119 512 영지식 중간 수탁 봉투 오프라인 검증 (복호화 키 0건)
+python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelope --ciphertext synthetic-blind-custody.enc --json</pre>
     </section>
 
     <section class="grid-2 cv-section-gap">
       <article class="card">
-        <h2>구현 현황표 (v0.1.6.0 — 구현 완료 대 외부 마일스톤)</h2>
+        <h2>구현 현황표 (v0.2.0.0 — 구현 완료 대 외부 마일스톤)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -208,8 +214,13 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
               </tr>
               <tr>
                 <td>Z3 SMT 형식 안전 모델</td>
-                <td><span class="cv-chip ok">구현 완료 (18/18)</span></td>
-                <td><code>INV-01..18</code> 전량 UNSAT 증명 및 비공허 반례 확인 완료(<code>z3-invariants-receipt.json</code>). 분리 원격 서명 비이중서명 및 무PHI 키 격리 불변식 포함.</td>
+                <td><span class="cv-chip ok">구현 완료 (24/24)</span></td>
+                <td><code>INV-01..24</code> 전량 UNSAT 증명 및 비공허 반례 확인 완료(<code>z3-invariants-receipt.json</code>). 원격 KMS, 영지식 수탁, WORM 보류, 열람 로그 선봉인, 주권 권역 불변식 포함.</td>
+              </tr>
+              <tr>
+                <td>ETSI TS 119 512 영지식 수탁 (<code>WST-BLIND</code>)</td>
+                <td><span class="cv-chip ok">구현 완료</span></td>
+                <td><code>X25519 + ML-KEM-768</code>(FIPS 203), 4MiB 청크 <code>AES-256-GCM</code>, <code>2-of-3</code> Shamir 키 분할(수탁자 지분 0), 열람 감사 선봉인 게이트 및 7대 주권 권역 프로파일 구현 완료.</td>
               </tr>
               <tr>
                 <td>GALENOS DSI · FHIR R4 · 규칙팩</td>
@@ -270,7 +281,7 @@ python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</p
     </section>
 
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL 22번째 판 · v0.1.6.0 · Apache-2.0 · 외부 네트워크 전송 0바이트</span>
+      <span>© 2026 Testied · SIMUL 22번째 판 · v0.2.0.0 · Apache-2.0 · 외부 네트워크 전송 0바이트</span>
       <span><a href="/ko/">Testied 홈</a> · <a href="/ko/partner-charter/">파트너 헌장</a> · <a href="/verifier/" hreflang="en" lang="en">English</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </main>
