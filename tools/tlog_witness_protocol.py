@@ -64,6 +64,263 @@ def cosignature_v1_signing_message(timestamp_sec: int, note_body: str) -> bytes:
     return f"cosignature/v1\ntime {timestamp_sec}\n".encode("utf-8") + note_body.encode("utf-8")
 
 
+# ---------------------------------------------------------------------------
+# RFC 6962 §2.1 Merkle Tree Hash & §2.1.2 Consistency Proofs + C2SP Wire Format
+# ---------------------------------------------------------------------------
+
+def rfc6962_leaf_hash(leaf_bytes: bytes) -> bytes:
+    """RFC 6962 §2.1: MTH({d(0)}) = SHA-256(0x00 || d(0))."""
+    return hashlib.sha256(b"\x00" + leaf_bytes).digest()
+
+
+def rfc6962_node_hash(left: bytes, right: bytes) -> bytes:
+    """RFC 6962 §2.1: SHA-256(0x01 || left || right)."""
+    if len(left) != 32 or len(right) != 32:
+        raise ValueError("MERKLE_NODE_MUST_BE_32_BYTES")
+    return hashlib.sha256(b"\x01" + left + right).digest()
+
+
+def _largest_power_of_two_less_than(n: int) -> int:
+    if n <= 1:
+        return 0
+    k = 1
+    while (k << 1) < n:
+        k <<= 1
+    return k
+
+
+def rfc6962_mth(leaf_hashes: List[bytes]) -> bytes:
+    """Compute RFC 6962 Merkle Tree Hash over pre-hashed 32-byte leaves."""
+    n = len(leaf_hashes)
+    if n == 0:
+        return hashlib.sha256(b"").digest()
+    if n == 1:
+        return leaf_hashes[0]
+    k = _largest_power_of_two_less_than(n)
+    return rfc6962_node_hash(rfc6962_mth(leaf_hashes[:k]), rfc6962_mth(leaf_hashes[k:]))
+
+
+def _rfc6962_subproof(m: int, leaf_hashes: List[bytes], b: bool) -> List[bytes]:
+    """RFC 6962 §2.1.2 SUBPROOF(m, D[n], b)."""
+    n = len(leaf_hashes)
+    if m == n:
+        return [] if b else [rfc6962_mth(leaf_hashes)]
+    k = _largest_power_of_two_less_than(n)
+    if m <= k:
+        return _rfc6962_subproof(m, leaf_hashes[:k], b) + [rfc6962_mth(leaf_hashes[k:])]
+    return _rfc6962_subproof(m - k, leaf_hashes[k:], False) + [rfc6962_mth(leaf_hashes[:k])]
+
+
+def prove_rfc6962_consistency(leaf_hashes: List[bytes], old_size: int, new_size: int) -> List[bytes]:
+    """Generate RFC 6962 §2.1.2 consistency proof from tree size `old_size` to `new_size`."""
+    if old_size < 0 or new_size < old_size or new_size > len(leaf_hashes):
+        raise ValueError("INVALID_CONSISTENCY_BOUNDS")
+    if old_size == 0 or old_size == new_size:
+        return []
+    return _rfc6962_subproof(old_size, leaf_hashes[:new_size], True)
+
+
+def verify_rfc6962_consistency(
+    old_size: int,
+    old_root: bytes,
+    new_size: int,
+    new_root: bytes,
+    proof: List[bytes],
+) -> bool:
+    """Verify RFC 6962 §2.1.2 / C2SP tlog-witness consistency proof (fail-closed)."""
+    if len(old_root) != 32 or len(new_root) != 32:
+        return False
+    if old_size < 0 or new_size < old_size or len(proof) > 63:
+        return False
+    if any(len(h) != 32 for h in proof):
+        return False
+    if old_size == 0:
+        return len(proof) == 0
+    if old_size == new_size:
+        return len(proof) == 0 and old_root == new_root
+    if not proof:
+        return False
+
+    # Standard RFC 6962 / Trillian / C2SP bit-decomposition consistency verification
+    fn = old_size - 1
+    sn = new_size - 1
+    while fn & 1:
+        fn >>= 1
+        sn >>= 1
+
+    # If old_size is an exact power of two, old_root is the first implicit node;
+    # otherwise proof[0] is the starting subtree hash.
+    idx = 0
+    if (old_size & (old_size - 1)) == 0:
+        fr = old_root
+        sr = old_root
+    else:
+        fr = proof[0]
+        sr = proof[0]
+        idx = 1
+
+    for p in proof[idx:]:
+        if sn == 0:
+            return False
+        if (fn & 1) or (fn == sn):
+            fr = rfc6962_node_hash(p, fr)
+            sr = rfc6962_node_hash(p, sr)
+            while fn > 0 and (fn & 1) == 0:
+                fn >>= 1
+                sn >>= 1
+        else:
+            sr = rfc6962_node_hash(sr, p)
+        fn >>= 1
+        sn >>= 1
+
+    return sn == 0 and fr == old_root and sr == new_root
+
+
+def sign_log_checkpoint_note(
+    origin: str,
+    tree_size: int,
+    root_hash_bytes: bytes,
+    log_key_name: str,
+    log_priv_key: Ed25519PrivateKey,
+) -> str:
+    """Create a C2SP signed-note checkpoint signed by the transparency log key (type 0x01)."""
+    body = format_checkpoint_note_body(origin, tree_size, root_hash_bytes)
+    pub = ed25519_pubkey_bytes(log_priv_key)
+    kid = c2sp_key_hash_v1(log_key_name, 0x01, pub)
+    sig = log_priv_key.sign(body.encode("utf-8"))
+    sig_b64 = base64.b64encode(kid + sig).decode("ascii")
+    return f"{body}\n\u2014 {log_key_name} {sig_b64}\n"
+
+
+def log_vkey_string(log_key_name: str, log_pubkey_bytes: bytes) -> str:
+    kid = c2sp_key_hash_v1(log_key_name, 0x01, log_pubkey_bytes)
+    return f"{log_key_name}+{kid.hex()}+{base64.b64encode(bytes([0x01]) + log_pubkey_bytes).decode('ascii')}"
+
+
+def parse_and_verify_checkpoint_note(
+    note_text: str,
+    trusted_logs: Dict[str, Tuple[str, bytes]],
+) -> Tuple[str, int, bytes, str]:
+    """Parse C2SP signed-note checkpoint and verify at least one trusted origin log signature."""
+    if "\n\n" not in note_text:
+        raise ValueError("MALFORMED_SIGNED_NOTE_NO_SEPARATOR")
+    body_part, sig_part = note_text.split("\n\n", 1)
+    note_body = body_part + "\n"
+    body_lines = body_part.split("\n")
+    if len(body_lines) < 3:
+        raise ValueError("MALFORMED_CHECKPOINT_BODY")
+    origin = body_lines[0]
+    try:
+        tree_size = int(body_lines[1])
+    except ValueError as exc:
+        raise ValueError("INVALID_CHECKPOINT_TREE_SIZE") from exc
+    if tree_size < 0 or str(tree_size) != body_lines[1]:
+        raise ValueError("NONCANONICAL_CHECKPOINT_TREE_SIZE")
+    try:
+        root_bytes = base64.b64decode(body_lines[2], validate=True)
+    except Exception as exc:
+        raise ValueError("INVALID_CHECKPOINT_ROOT_B64") from exc
+    if len(root_bytes) != 32:
+        raise ValueError("CHECKPOINT_ROOT_MUST_BE_32_BYTES")
+
+    if origin not in trusted_logs:
+        raise PermissionError(f"UNKNOWN_LOG_ORIGIN:{origin}")
+    expected_name, expected_pub = trusted_logs[origin]
+    expected_kid = c2sp_key_hash_v1(expected_name, 0x01, expected_pub)
+
+    verified = False
+    for raw_line in sig_part.splitlines():
+        if not raw_line.startswith("\u2014 "):
+            continue
+        rest = raw_line[2:]
+        parts = rest.split(" ", 1)
+        if len(parts) != 2:
+            continue
+        signer_name, sig_b64 = parts
+        if signer_name != expected_name:
+            continue
+        try:
+            raw_sig = base64.b64decode(sig_b64, validate=True)
+        except Exception:
+            continue
+        if len(raw_sig) != 68 or raw_sig[:4] != expected_kid:
+            continue
+        try:
+            Ed25519PublicKey.from_public_bytes(expected_pub).verify(raw_sig[4:], note_body.encode("utf-8"))
+            verified = True
+            break
+        except InvalidSignature:
+            continue
+
+    if not verified:
+        raise PermissionError(f"INVALID_OR_MISSING_LOG_SIGNATURE:{origin}")
+    return origin, tree_size, root_bytes, note_body
+
+
+def format_c2sp_add_checkpoint_request(
+    old_size: int,
+    proof_hashes: List[bytes],
+    signed_checkpoint_note: str,
+) -> str:
+    """Format standard c2sp.org/tlog-witness POST /add-checkpoint ASCII body."""
+    if old_size < 0 or len(proof_hashes) > 63:
+        raise ValueError("INVALID_C2SP_REQUEST_PARAMS")
+    lines = [f"old {old_size}"]
+    for h in proof_hashes:
+        if len(h) != 32:
+            raise ValueError("PROOF_HASH_MUST_BE_32_BYTES")
+        lines.append(base64.b64encode(h).decode("ascii"))
+    return "\n".join(lines) + "\n\n" + signed_checkpoint_note
+
+
+def parse_c2sp_add_checkpoint_request(raw_text: str) -> Tuple[int, List[bytes], str]:
+    """Parse standard c2sp.org/tlog-witness POST /add-checkpoint ASCII body."""
+    if "\n\n" not in raw_text:
+        raise ValueError("MALFORMED_C2SP_ADD_CHECKPOINT_BODY")
+    header_part, note_part = raw_text.split("\n\n", 1)
+    header_lines = header_part.split("\n")
+    if not header_lines or not header_lines[0].startswith("old "):
+        raise ValueError("MISSING_OLD_SIZE_LINE")
+    old_str = header_lines[0][4:]
+    if not old_str.isdigit() or (len(old_str) > 1 and old_str.startswith("0")):
+        raise ValueError("NONCANONICAL_OLD_SIZE")
+    old_size = int(old_str)
+    proof_lines = header_lines[1:]
+    if len(proof_lines) > 63:
+        raise ValueError("CONSISTENCY_PROOF_EXCEEDS_63_HASHES")
+    proof_hashes: List[bytes] = []
+    for pl in proof_lines:
+        try:
+            hb = base64.b64decode(pl, validate=True)
+        except Exception as exc:
+            raise ValueError("INVALID_PROOF_HASH_B64") from exc
+        if len(hb) != 32:
+            raise ValueError("PROOF_HASH_MUST_BE_32_BYTES")
+        proof_hashes.append(hb)
+    return old_size, proof_hashes, note_part
+
+
+def parse_cosignature_line(line: str) -> Dict[str, Any]:
+    """Parse a c2sp.org/tlog-cosignature signature line (`— <name> <b64>`)."""
+    s = line.strip()
+    if not s.startswith("\u2014 "):
+        raise ValueError("INVALID_COSIGNATURE_LINE_PREFIX")
+    parts = s[2:].split(" ", 1)
+    if len(parts) != 2:
+        raise ValueError("INVALID_COSIGNATURE_LINE_FORMAT")
+    name, b64_payload = parts
+    raw = base64.b64decode(b64_payload, validate=True)
+    if len(raw) != 76:
+        raise ValueError("INVALID_COSIGNATURE_PAYLOAD_LEN")
+    return {
+        "witness_name": name,
+        "key_id_hex": raw[:4].hex(),
+        "timestamp_sec": struct.unpack(">Q", raw[4:12])[0],
+        "cosignature_b64": b64_payload,
+        "signature_line": s,
+    }
+
+
 @dataclass
 class WitnessSlot:
     slot_id: str

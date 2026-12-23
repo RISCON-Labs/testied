@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://testied.risconlabs.com/ko/verifier/" />
   <link rel="alternate" hreflang="en" href="/verifier/" />
   <link rel="alternate" hreflang="ko" href="/ko/verifier/" />
-  <link rel="preload" href="/fonts/pretendard-ko-dbdb4a67f7.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/pretendard-ko-fe7efee76a.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles/verifier.css" />
   <script src="/scripts/clinical-verifier.js" defer></script>
 </head>
@@ -163,10 +163,15 @@
         <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>반례04 DSI 임의 상향</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>합성 FHIR R4 묶음</a>
         <a class="cv-corpus-link" href="/data/pqc/pqc-hybrid-demo-receipt.json" download>양자내성 ML-DSA-65 영수증</a>
-        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>Z3 불변식 24/24 영수증</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>Z3 불변식 28/28 영수증</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-blind-custody-envelope.json" download>영지식 수탁 봉투 (.json)</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-blind-custody.enc" download>영지식 암호문 (.enc)</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/ciso-custody-readiness-v0.2.0.json" download>CISO 수탁 준비도 팩</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/oscal-component-definition-v0.3.0.json" download>OSCAL 1.1.3 구성 명세</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/oscal-assessment-results-v0.3.0.json" download>OSCAL 1.1.3 평가 결과</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/bitcoin-anchor-headers.json" download>비트코인 헤더 981148</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/s-20261222-6732-v0.2.0.0-btc981148.ots" download>비트코인 OTS 증명 (.ots)</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/s-20261222-6732-target-hash.txt" download>OTS 대상 해시 (.txt)</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>DigiCert 루트 인증서</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>Certum 루트 인증서</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>FreeTSA 보관 인증서</a>
@@ -181,12 +186,16 @@ python3 testied_verify.py sample-ledger.json --ers sample-ledger-renewal.ers \
 python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json
 
 # 3. ETSI TS 119 512 영지식 중간 수탁 봉투 오프라인 검증 (복호화 키 0건)
-python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelope --ciphertext synthetic-blind-custody.enc --json</pre>
+python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelope --ciphertext synthetic-blind-custody.enc --json
+
+# 4. 비트코인 메인넷 블록 #981,148 확정 OpenTimestamps 작업증명 완전 에어갭 검증
+python3 testied_verify.py s-20261222-6732-target-hash.txt --ots s-20261222-6732-v0.2.0.0-btc981148.ots \
+  --btc-headers bitcoin-anchor-headers.json --json</pre>
     </section>
 
     <section class="grid-2 cv-section-gap">
       <article class="card">
-        <h2>구현 현황표 (v0.2.0.0 — 구현 완료 대 외부 마일스톤)</h2>
+        <h2>구현 현황표 (v0.3.0.0 — 구현 완료 대 외부 마일스톤)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -214,13 +223,18 @@ python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelo
               </tr>
               <tr>
                 <td>Z3 SMT 형식 안전 모델</td>
-                <td><span class="cv-chip ok">구현 완료 (24/24)</span></td>
-                <td><code>INV-01..24</code> 전량 UNSAT 증명 및 비공허 반례 확인 완료(<code>z3-invariants-receipt.json</code>). 원격 KMS, 영지식 수탁, WORM 보류, 열람 로그 선봉인, 주권 권역 불변식 포함.</td>
+                <td><span class="cv-chip ok">구현 완료 (28/28)</span></td>
+                <td><code>INV-01..28</code> 전량 UNSAT 증명 및 비공허 반례 확인 완료(<code>z3-invariants-receipt.json</code>). 원격 KMS, 영지식 수탁, WORM 보류, 열람 로그 선봉인, RFC 6962 증인 일관성, 무평문 SMART 대량추출, HSM 키 래핑 및 비트코인 작업증명 불변식을 포함합니다.</td>
               </tr>
               <tr>
-                <td>ETSI TS 119 512 영지식 수탁 (<code>WST-BLIND</code>)</td>
+                <td>ETSI TS 119 512 영지식 수탁 · BYOS WORM</td>
                 <td><span class="cv-chip ok">구현 완료</span></td>
-                <td><code>X25519 + ML-KEM-768</code>(FIPS 203), 4MiB 청크 <code>AES-256-GCM</code>, <code>2-of-3</code> Shamir 키 분할(수탁자 지분 0), 열람 감사 선봉인 게이트 및 7대 주권 권역 프로파일 구현 완료.</td>
+                <td><code>X25519 + ML-KEM-768</code>(FIPS 203), 4MiB 청크 <code>AES-256-GCM</code>, <code>RFC 5649</code> HSM 래핑 <code>2-of-3</code> Shamir 분할(수탁자 지분 0), HL7 <code>SMART Backend Services</code> 대량추출 커넥터, 파트너 주권 WORM 드라이버 및 <code>NIST OSCAL v1.1.3</code> 증적 번들을 제공합니다.</td>
+              </tr>
+              <tr>
+                <td>에어갭 비트코인 OTS 작업증명 앵커</td>
+                <td><span class="cv-chip ok">구현 완료</span></td>
+                <td>표준 라이브러리 기반 OpenTimestamps v1 및 80바이트 비트코인 블록헤더 작업증명 검증기(<code>--ots</code>)를 내재화했으며, X.509 인증기관과 독립된 확정 블록 <code>#981,142</code>·<code>#981,148</code> 헤더를 탑재했습니다.</td>
               </tr>
               <tr>
                 <td>GALENOS DSI · FHIR R4 · 규칙팩</td>
@@ -228,9 +242,9 @@ python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelo
                 <td>자체 선언 드라이랩 예시(HTI-5 이후 자율 FAVES, EU AI법 제12조·제26조 6항 분리), FHIR R4 합성 어댑터, US·KR·EU·JP·SG 규칙팩 적합성 키트 포함.</td>
               </tr>
               <tr>
-                <td>C2SP <code>tlog-witness</code> 3/4 정족수</td>
-                <td><span class="cv-chip amber">프로토콜만</span></td>
-                <td>3/4 정족수·60초 배치 프로토콜을 단일 운영자 모의 시험으로 검증했습니다. 독립 다기관 증인망은 외부 3개 이상 기관 참여가 필요합니다.</td>
+                <td>C2SP <code>tlog-witness</code> RFC 6962 · 시드 노드</td>
+                <td><span class="cv-chip amber">시드 노드 (1/4)</span></td>
+                <td>표준 <code>c2sp.org/tlog-witness</code> ASCII 규격 및 RFC 6962 일관성 증명(OmniWitness 호환), 실서버 D1 시드 API(<code>/api/witness/status</code>), 5분 배포 키트를 제공합니다. 독립 다기관 정족수는 외부 3개 이상 기관 합류가 필요합니다.</td>
               </tr>
               <tr>
                 <td>제3자 감사 · 공인 QTSP · 임상 배치</td>
@@ -281,7 +295,7 @@ python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelo
     </section>
 
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL 22번째 판 · v0.2.0.0 · Apache-2.0 · 외부 네트워크 전송 0바이트</span>
+      <span>© 2026 Testied · SIMUL 22번째 판 · v0.3.0.0 · Apache-2.0 · 외부 네트워크 전송 0바이트</span>
       <span><a href="/ko/">Testied 홈</a> · <a href="/ko/partner-charter/">파트너 헌장</a> · <a href="/verifier/" hreflang="en" lang="en">English</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </main>

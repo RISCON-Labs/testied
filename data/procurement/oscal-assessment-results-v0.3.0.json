@@ -1,0 +1,401 @@
+{
+  "assessment-results": {
+    "uuid": "309b2d55-a345-5d74-b6c9-9bdb8851e143",
+    "metadata": {
+      "title": "Testied v0.3.0.0 Automated Dry-Lab Control Assessment Results",
+      "last-modified": "2026-12-23T03:53:19Z",
+      "version": "0.3.0.0",
+      "oscal-version": "1.1.3",
+      "props": [
+        {
+          "name": "assessor-independence",
+          "value": "SELF_ATTESTED_AUTOMATED_NOT_THIRD_PARTY_CPA"
+        },
+        {
+          "name": "z3-proved-invariants",
+          "value": "28"
+        },
+        {
+          "name": "bitcoin-mainnet-anchors",
+          "value": "981142,981148"
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "https://testied.risconlabs.com/data/verification-corpus/oscal-component-definition-v0.3.0.json"
+    },
+    "results": [
+      {
+        "uuid": "4ec442d0-2192-503d-8e85-13429c96eaa2",
+        "title": "Deterministic Test, Z3 Formal Proof (28/28) & Bitcoin OTS Verification Run",
+        "description": "Machine-verifiable control evidence emitted directly from repository module SHA-256 digests and Z3 formal receipt. External third-party audits remain NOT_YET_CERTIFIED.",
+        "start": "2026-12-23T03:53:19Z",
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": "hipaa-164.312-a2iv-encryption"
+                },
+                {
+                  "control-id": "hipaa-nprm-72h-restore"
+                },
+                {
+                  "control-id": "soc2-cc6-cc7-integrity-witness"
+                },
+                {
+                  "control-id": "iso27001-hds-v2-sovereign-worm"
+                },
+                {
+                  "control-id": "kr-mohw-art23-2026-read-audit"
+                },
+                {
+                  "control-id": "hl7-smart-bulk-zero-disk-plaintext"
+                },
+                {
+                  "control-id": "dual-time-anchor-rfc3161-bitcoin-pow"
+                }
+              ]
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "e2943acf-04ca-54ed-b193-c8679c76500b",
+            "title": "Automated Control Evidence: hipaa-164.312-a2iv-encryption",
+            "description": "X25519 + ML-KEM-768 hybrid KEM with 4MiB chunked AES-256-GCM and 2-of-3 RFC 5649 HSM-wrapped Shamir shares (0 custodian shares; INV-19, INV-27).",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "collected": "2026-12-23T03:53:19Z",
+            "props": [
+              {
+                "name": "framework-reference",
+                "value": "HIPAA 45 CFR §164.312(a)(2)(iv) / NIST SP 800-111 / FIPS 203"
+              },
+              {
+                "name": "attestation-mode",
+                "value": "SELF_ATTESTED_AUTOMATED_TECHNICAL_CONTROL"
+              },
+              {
+                "name": "module-sha256:tools/blind_custody_crypto.py",
+                "value": "7ad280e8e67c88c5a6a5c06dc95a1b85b3afdcf24e18425939ae62495b0726fc"
+              },
+              {
+                "name": "module-sha256:tools/hsm_share_provider.py",
+                "value": "3fa0fb8fb23992b15d9b78637908033307b4f69900440aa5af525b9c1cdc131b"
+              }
+            ]
+          },
+          {
+            "uuid": "c564a765-5ac1-5eff-a1fd-1c29d85bb34c",
+            "title": "Automated Control Evidence: hipaa-nprm-72h-restore",
+            "description": "Hospital self-restores within <72h using Primary+DR HSM wrapped Shares 1+2 and Partner-BYOS WORM ciphertext with zero dependency on Testied (INV-21).",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "collected": "2026-12-23T03:53:19Z",
+            "props": [
+              {
+                "name": "framework-reference",
+                "value": "HIPAA Security Rule NPRM 72-Hour Restoration & Anti-Lockout"
+              },
+              {
+                "name": "attestation-mode",
+                "value": "SELF_ATTESTED_AUTOMATED_TECHNICAL_CONTROL"
+              },
+              {
+                "name": "module-sha256:tools/custody_vault_ts119512.py",
+                "value": "72811ebef784b44cedc01e8722a0a7372c3e57e5776f59d2b29ef0e828ac945e"
+              },
+              {
+                "name": "module-sha256:tools/hsm_share_provider.py",
+                "value": "3fa0fb8fb23992b15d9b78637908033307b4f69900440aa5af525b9c1cdc131b"
+              },
+              {
+                "name": "module-sha256:tools/partner_byos_worm.py",
+                "value": "0cdfa9b647c2c30400ebbbb3be0dabd0a1d5b6697cde7068d6b80a7e7881cc35"
+              }
+            ]
+          },
+          {
+            "uuid": "770aa4b4-bb81-53bb-a982-4ca398e5f0cd",
+            "title": "Automated Control Evidence: soc2-cc6-cc7-integrity-witness",
+            "description": "Monotonic non-equivocating Remote KMS + standard C2SP tlog-witness verifying RFC 6962 §2.1.2 Merkle consistency proofs and blocking split-view/historical rewrite (INV-06, INV-25). External SOC 2 Type II CPA audit status: NOT_YET_CERTIFIED.",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "collected": "2026-12-23T03:53:19Z",
+            "props": [
+              {
+                "name": "framework-reference",
+                "value": "AICPA SOC 2 TSC CC6.1 / CC7.2 & C2SP tlog-witness RFC 6962"
+              },
+              {
+                "name": "attestation-mode",
+                "value": "SELF_ATTESTED_AUTOMATED_TECHNICAL_CONTROL"
+              },
+              {
+                "name": "module-sha256:tools/witness_node_server.py",
+                "value": "74aebf64ef3a5d63b1512f988049d738a47272f6b2f0cab9587e97fcd72f069c"
+              }
+            ]
+          },
+          {
+            "uuid": "ca40396c-2e92-5c06-a022-6c7415c4937e",
+            "title": "Automated Control Evidence: iso27001-hds-v2-sovereign-worm",
+            "description": "Fail-closed 7-jurisdiction residency gate blocking extraterritorial exposure and mounting Partner-BYOS certified WORM Object Lock COMPLIANCE targets (INV-20, INV-23, INV-27). RISCON direct hosting cert status: NOT_YET_CERTIFIED.",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "collected": "2026-12-23T03:53:19Z",
+            "props": [
+              {
+                "name": "framework-reference",
+                "value": "ISO/IEC 27001:2022 A.8 / France HDS v2.0 EEA Residency / Partner-BYOS"
+              },
+              {
+                "name": "attestation-mode",
+                "value": "SELF_ATTESTED_AUTOMATED_TECHNICAL_CONTROL"
+              },
+              {
+                "name": "module-sha256:tools/sovereign_residency_profiles.py",
+                "value": "ffdf8709f4ec9728448918437201f053fa37716ebb250e9803f685139c576377"
+              },
+              {
+                "name": "module-sha256:tools/partner_byos_worm.py",
+                "value": "0cdfa9b647c2c30400ebbbb3be0dabd0a1d5b6697cde7068d6b80a7e7881cc35"
+              }
+            ]
+          },
+          {
+            "uuid": "4d35a84f-d226-5dc3-9afc-bfe0d52dc3bd",
+            "title": "Automated Control Evidence: kr-mohw-art23-2026-read-audit",
+            "description": "RetrievePO fail-closed pre-release CUSTODY_READ_AUDIT logging with retention >= medical record retention before releasing 1 byte (INV-22).",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "collected": "2026-12-23T03:53:19Z",
+            "props": [
+              {
+                "name": "framework-reference",
+                "value": "Korea Medical Service Act Art. 23 (2026-12-10 Read-Audit Mandate) & ASTM E2147"
+              },
+              {
+                "name": "attestation-mode",
+                "value": "SELF_ATTESTED_AUTOMATED_TECHNICAL_CONTROL"
+              },
+              {
+                "name": "module-sha256:tools/custody_vault_ts119512.py",
+                "value": "72811ebef784b44cedc01e8722a0a7372c3e57e5776f59d2b29ef0e828ac945e"
+              }
+            ]
+          },
+          {
+            "uuid": "da930d29-92a7-5d91-8e5e-99250b8182b5",
+            "title": "Automated Control Evidence: hl7-smart-bulk-zero-disk-plaintext",
+            "description": "Asymmetric ES384 private_key_jwt (<=300s, single-use jti, system/*.read) streaming NDJSON directly in RAM into blind envelopes with 0 plaintext bytes on disk (INV-26).",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "collected": "2026-12-23T03:53:19Z",
+            "props": [
+              {
+                "name": "framework-reference",
+                "value": "HL7 SMART Backend Services (RFC 7523 ES384) & FHIR Bulk Data $export v2.0"
+              },
+              {
+                "name": "attestation-mode",
+                "value": "SELF_ATTESTED_AUTOMATED_TECHNICAL_CONTROL"
+              },
+              {
+                "name": "module-sha256:tools/smart_fhir_bulk_connector.py",
+                "value": "0d007a441b5716fe3e1020115e633d11d7a7a2f80c2746369b215667300ee4f2"
+              },
+              {
+                "name": "module-sha256:tools/clinical_envelope_packer.py",
+                "value": "f0305096e9e9060e422ac99a3ad3dd45d2e973b9c402dda51a52a7aeb01905b2"
+              }
+            ]
+          },
+          {
+            "uuid": "b38ec4dd-420c-5cab-8dd7-e423f20b66a1",
+            "title": "Automated Control Evidence: dual-time-anchor-rfc3161-bitcoin-pow",
+            "description": "Independent dual-system time anchoring pairing RFC 3161 Dual-TSA with air-gapped 80-byte Bitcoin block-header SHA256d PoW & Merkle-root verification (INV-28).",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "types": [
+              "finding"
+            ],
+            "collected": "2026-12-23T03:53:19Z",
+            "props": [
+              {
+                "name": "framework-reference",
+                "value": "ETSI TS 119 512 / RFC 4998 §5.2 & Air-Gapped OpenTimestamps Bitcoin PoW"
+              },
+              {
+                "name": "attestation-mode",
+                "value": "SELF_ATTESTED_AUTOMATED_TECHNICAL_CONTROL"
+              },
+              {
+                "name": "module-sha256:tools/ots_bitcoin_anchor.py",
+                "value": "203d32558209dbb4f162153bd80bca3d624ffd2291e6edcdea1d385c737e8dd6"
+              },
+              {
+                "name": "module-sha256:tools/custody_vault_ts119512.py",
+                "value": "72811ebef784b44cedc01e8722a0a7372c3e57e5776f59d2b29ef0e828ac945e"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "47e5336b-5c86-549f-86c9-940916b94ab6",
+            "title": "Technical Control Satisfied (Dry-Lab Verified): hipaa-164.312-a2iv-encryption",
+            "description": "HIPAA 45 CFR §164.312(a)(2)(iv) / NIST SP 800-111 / FIPS 203 — verified by deterministic unit tests and Z3 SMT proofs; external CPA/QTSP certification remains NOT_YET_CERTIFIED unless paired with Partner-BYOS certified storage.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "hipaa-164.312-a2iv-encryption",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "e2943acf-04ca-54ed-b193-c8679c76500b"
+              }
+            ]
+          },
+          {
+            "uuid": "621d5a3f-a850-50a7-9d2e-fc205c5b871a",
+            "title": "Technical Control Satisfied (Dry-Lab Verified): hipaa-nprm-72h-restore",
+            "description": "HIPAA Security Rule NPRM 72-Hour Restoration & Anti-Lockout — verified by deterministic unit tests and Z3 SMT proofs; external CPA/QTSP certification remains NOT_YET_CERTIFIED unless paired with Partner-BYOS certified storage.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "hipaa-nprm-72h-restore",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "c564a765-5ac1-5eff-a1fd-1c29d85bb34c"
+              }
+            ]
+          },
+          {
+            "uuid": "38ee485c-613f-5ef2-938f-ec437b0081ba",
+            "title": "Technical Control Satisfied (Dry-Lab Verified): soc2-cc6-cc7-integrity-witness",
+            "description": "AICPA SOC 2 TSC CC6.1 / CC7.2 & C2SP tlog-witness RFC 6962 — verified by deterministic unit tests and Z3 SMT proofs; external CPA/QTSP certification remains NOT_YET_CERTIFIED unless paired with Partner-BYOS certified storage.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "soc2-cc6-cc7-integrity-witness",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "770aa4b4-bb81-53bb-a982-4ca398e5f0cd"
+              }
+            ]
+          },
+          {
+            "uuid": "a40f4e42-372c-55e8-84a8-f7d5c21375c2",
+            "title": "Technical Control Satisfied (Dry-Lab Verified): iso27001-hds-v2-sovereign-worm",
+            "description": "ISO/IEC 27001:2022 A.8 / France HDS v2.0 EEA Residency / Partner-BYOS — verified by deterministic unit tests and Z3 SMT proofs; external CPA/QTSP certification remains NOT_YET_CERTIFIED unless paired with Partner-BYOS certified storage.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "iso27001-hds-v2-sovereign-worm",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "ca40396c-2e92-5c06-a022-6c7415c4937e"
+              }
+            ]
+          },
+          {
+            "uuid": "954f860b-88d0-566f-a8f7-d90ac3a8a50b",
+            "title": "Technical Control Satisfied (Dry-Lab Verified): kr-mohw-art23-2026-read-audit",
+            "description": "Korea Medical Service Act Art. 23 (2026-12-10 Read-Audit Mandate) & ASTM E2147 — verified by deterministic unit tests and Z3 SMT proofs; external CPA/QTSP certification remains NOT_YET_CERTIFIED unless paired with Partner-BYOS certified storage.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "kr-mohw-art23-2026-read-audit",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "4d35a84f-d226-5dc3-9afc-bfe0d52dc3bd"
+              }
+            ]
+          },
+          {
+            "uuid": "bf322e67-e4c3-5bfe-a714-ff997b0dbc98",
+            "title": "Technical Control Satisfied (Dry-Lab Verified): hl7-smart-bulk-zero-disk-plaintext",
+            "description": "HL7 SMART Backend Services (RFC 7523 ES384) & FHIR Bulk Data $export v2.0 — verified by deterministic unit tests and Z3 SMT proofs; external CPA/QTSP certification remains NOT_YET_CERTIFIED unless paired with Partner-BYOS certified storage.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "hl7-smart-bulk-zero-disk-plaintext",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "da930d29-92a7-5d91-8e5e-99250b8182b5"
+              }
+            ]
+          },
+          {
+            "uuid": "6259e46d-4d47-5126-9f21-de313e2ecf39",
+            "title": "Technical Control Satisfied (Dry-Lab Verified): dual-time-anchor-rfc3161-bitcoin-pow",
+            "description": "ETSI TS 119 512 / RFC 4998 §5.2 & Air-Gapped OpenTimestamps Bitcoin PoW — verified by deterministic unit tests and Z3 SMT proofs; external CPA/QTSP certification remains NOT_YET_CERTIFIED unless paired with Partner-BYOS certified storage.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "dual-time-anchor-rfc3161-bitcoin-pow",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "b38ec4dd-420c-5cab-8dd7-e423f20b66a1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

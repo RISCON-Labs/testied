@@ -162,10 +162,15 @@
         <a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>neg04-dsi-upgrade.json</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-fhir-r4-bundle.json" download>synthetic-fhir-r4.json</a>
         <a class="cv-corpus-link" href="/data/pqc/pqc-hybrid-demo-receipt.json" download>pqc-hybrid-mldsa65-slhdsa.json</a>
-        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>z3-invariants-24of24.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/z3-invariants-receipt.json" download>z3-invariants-28of28.json</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-blind-custody-envelope.json" download>blind-custody-envelope.json</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/synthetic-blind-custody.enc" download>blind-custody.enc</a>
         <a class="cv-corpus-link" href="/data/verification-corpus/ciso-custody-readiness-v0.2.0.json" download>ciso-custody-readiness.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/oscal-component-definition-v0.3.0.json" download>oscal-v1.1.3-component.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/oscal-assessment-results-v0.3.0.json" download>oscal-v1.1.3-results.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/bitcoin-anchor-headers.json" download>bitcoin-headers-981148.json</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/s-20261222-6732-v0.2.0.0-btc981148.ots" download>s-20261222-6732-btc981148.ots</a>
+        <a class="cv-corpus-link" href="/data/verification-corpus/s-20261222-6732-target-hash.txt" download>s-20261222-6732-target.txt</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/digicert_root_g4.pub.pem" download>digicert_root_g4.pem</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/certum_trusted_network_ca.pub.pem" download>certum_ca.pem</a>
         <a class="cv-corpus-link" href="/data/keys/tsa/freetsa_cacert.pub.pem" download>freetsa_ca.pem</a>
@@ -180,12 +185,16 @@ python3 testied_verify.py sample-ledger.json --ers sample-ledger-renewal.ers \
 python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json
 
 # 3. Verify ETSI TS 119 512 WST-BLIND zero-knowledge custody envelope offline (0 decryption keys required)
-python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelope --ciphertext synthetic-blind-custody.enc --json</pre>
+python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelope --ciphertext synthetic-blind-custody.enc --json
+
+# 4. Verify finalized Bitcoin Mainnet Block #981,148 OpenTimestamps PoW proof completely air-gapped
+python3 testied_verify.py s-20261222-6732-target-hash.txt --ots s-20261222-6732-v0.2.0.0-btc981148.ots \
+  --btc-headers bitcoin-anchor-headers.json --json</pre>
     </section>
 
     <section class="grid-2 cv-section-gap">
       <article class="card">
-        <h2>Implementation Status (v0.2.0.0: Verified vs. External Milestones)</h2>
+        <h2>Implementation Status (v0.3.0.0: Verified vs. External Milestones)</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -213,13 +222,18 @@ python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelo
               </tr>
               <tr>
                 <td>Z3 SMT Formal Safety Models</td>
-                <td><span class="cv-chip ok">Implemented (24/24)</span></td>
-                <td><code>INV-01..24</code> proved UNSAT with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>), covering Remote KMS, blind HYOK custody, WORM holds, pre-release read-audit, and sovereign residency.</td>
+                <td><span class="cv-chip ok">Implemented (28/28)</span></td>
+                <td><code>INV-01..28</code> proved UNSAT with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>), covering Remote KMS, blind HYOK custody, WORM holds, pre-release read-audit, RFC 6962 witness consistency, SMART Bulk FHIR zero-disk-plaintext, RFC 5649 HSM wrapping, and Bitcoin PoW time survival.</td>
               </tr>
               <tr>
-                <td>ETSI TS 119 512 Blind Custody (<code>WST-BLIND</code>)</td>
+                <td>ETSI TS 119 512 Blind Custody &amp; BYOS WORM</td>
                 <td><span class="cv-chip ok">Implemented</span></td>
-                <td><code>X25519 + ML-KEM-768</code> (FIPS 203) + 4MiB chunked <code>AES-256-GCM</code> + <code>2-of-3</code> Shamir HYOK (0 custodian shares), pre-release read-audit gate, 7-region sovereign residency profiles, and CISO dossier.</td>
+                <td><code>X25519 + ML-KEM-768</code> (FIPS 203), 4MiB chunked <code>AES-256-GCM</code>, <code>RFC 5649 AES-256-KWP</code> HSM-wrapped <code>2-of-3</code> Shamir shares (0 custodian shares), HL7 <code>SMART Backend Services</code> Bulk <code>$export</code> connector, Partner-BYOS WORM driver, and <code>NIST OSCAL v1.1.3</code> bundle.</td>
+              </tr>
+              <tr>
+                <td>Air-Gapped Bitcoin OTS PoW Anchor</td>
+                <td><span class="cv-chip ok">Implemented</span></td>
+                <td>Pure-stdlib OpenTimestamps v1 + 80-byte Bitcoin block-header SHA256d PoW verifier (<code>--ots</code>), anchored to finalized mainnet blocks <code>#981,142</code> &amp; <code>#981,148</code> independent of X.509 CAs.</td>
               </tr>
               <tr>
                 <td>GALENOS DSI &amp; FHIR R4 Enclave</td>
@@ -227,9 +241,9 @@ python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelo
                 <td>Self-attested exemplar (voluntary FAVES post-HTI-5, EU AI Act Art. 12 vs 26(6)) + FHIR R4 synthetic adapter + US/KR/EU/JP/SG rulepack conformance kit.</td>
               </tr>
               <tr>
-                <td>C2SP <code>tlog-witness</code> 3-of-4</td>
-                <td><span class="cv-chip amber">Protocol Only</span></td>
-                <td>3-of-4 quorum + ≤60s batch protocol verified in single-operator simulation; independent multi-institution witnesses require ≥3 external partners.</td>
+                <td>C2SP <code>tlog-witness</code> RFC 6962 &amp; Live Seed</td>
+                <td><span class="cv-chip amber">Seed Node (1/4)</span></td>
+                <td>Standard <code>c2sp.org/tlog-witness</code> ASCII wire + RFC 6962 consistency proofs (OmniWitness compatible), live D1 seed API (<code>/api/witness/status</code>), and 5-minute Docker/systemd turnkey kit; multi-institution quorum awaits ≥3 external partner nodes.</td>
               </tr>
               <tr>
                 <td>3rd-Party Audit, QTSP &amp; Clinical Deployment</td>
@@ -280,7 +294,7 @@ python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelo
     </section>
 
     <footer class="foot">
-      <span>© 2026 Testied · SIMUL edition 22 · v0.2.0.0 · Apache-2.0 · Zero Outbound Egress</span>
+      <span>© 2026 Testied · SIMUL edition 22 · v0.3.0.0 · Apache-2.0 · Zero Outbound Egress</span>
       <span><a href="/">Testied Home</a> · <a href="/partner-charter/">Partner Charter</a> · <a href="/ko/verifier/" hreflang="ko" lang="ko">한국어</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </main>

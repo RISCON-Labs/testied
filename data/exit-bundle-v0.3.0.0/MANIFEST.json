@@ -1,0 +1,330 @@
+{
+  "schema": "testied-independent-exit-bundle/v1",
+  "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+  "requires_riscon_servers": false,
+  "contains_phi": false,
+  "contains_secrets": false,
+  "purpose": "One-Day Institutional Reproduction Kit & Independent Exit Bundle — verify all positive/negative clinical evidence offline with zero dependency on RISCON Labs.",
+  "files": [
+    {
+      "path": "verifiers/testied_verify.py",
+      "bytes": 52766,
+      "sha256": "d186646b98d78c3c0f9425526b427edc6c6678990351cf85aca77d6c10f539fa"
+    },
+    {
+      "path": "verifiers/ers_rfc4998.py",
+      "bytes": 41526,
+      "sha256": "ffb4ded636c2a6adaeb009a20bb0d158586548b7e2b3e469f7af3e987113c30a"
+    },
+    {
+      "path": "verifiers/verify_ers_independent.py",
+      "bytes": 14562,
+      "sha256": "3faae789fc7062c00b19d92f0b642e5177f92e570af4f0c69bf7f2c40e066255"
+    },
+    {
+      "path": "verifiers/build_dsi_assurance_pack.py",
+      "bytes": 25270,
+      "sha256": "2ce620496e43cce91c5f8e6590bcdbe9f852f0934b177249f302916b12aff2fb"
+    },
+    {
+      "path": "verifiers/clinical_protocol_v1.py",
+      "bytes": 24738,
+      "sha256": "83430067850b47459dfc4478d75da05d1e36cfbeadb8ec8d54ab618a194b0a7f"
+    },
+    {
+      "path": "verifiers/fhir_r4_adapter.py",
+      "bytes": 9198,
+      "sha256": "3aacf912f7ce75b4213afc03bab012487a5d7a07dc192bb42bd19cf8506a973c"
+    },
+    {
+      "path": "verifiers/pqc_hybrid_signer.py",
+      "bytes": 11512,
+      "sha256": "f865ce67e17978279ee60f361cdf22c1a569d0c3c3d3cbd67f80ee5ce9c83f88"
+    },
+    {
+      "path": "verifiers/rulepack_conformance.py",
+      "bytes": 4118,
+      "sha256": "62a838bb257ee3ead03d2ce4f445832c50ea73b5cb8eee087246d2f0afaafc9d"
+    },
+    {
+      "path": "verifiers/evidence_lock_v1.py",
+      "bytes": 25107,
+      "sha256": "be0d5bab64feea1e3a7aaadc5f5827abbaeaab65f9eaf3447882e4de67375a05"
+    },
+    {
+      "path": "verifiers/remote_kms_signer.py",
+      "bytes": 53505,
+      "sha256": "3403370a301a82b4f785a076fbf5b6eb47de26e7139cf4ca82ed8093592a689c"
+    },
+    {
+      "path": "verifiers/blind_custody_crypto.py",
+      "bytes": 20363,
+      "sha256": "7ad280e8e67c88c5a6a5c06dc95a1b85b3afdcf24e18425939ae62495b0726fc"
+    },
+    {
+      "path": "verifiers/sovereign_residency_profiles.py",
+      "bytes": 2713,
+      "sha256": "ffdf8709f4ec9728448918437201f053fa37716ebb250e9803f685139c576377"
+    },
+    {
+      "path": "verifiers/clinical_envelope_packer.py",
+      "bytes": 11800,
+      "sha256": "f0305096e9e9060e422ac99a3ad3dd45d2e973b9c402dda51a52a7aeb01905b2"
+    },
+    {
+      "path": "verifiers/custody_vault_ts119512.py",
+      "bytes": 24412,
+      "sha256": "72811ebef784b44cedc01e8722a0a7372c3e57e5776f59d2b29ef0e828ac945e"
+    },
+    {
+      "path": "verifiers/tlog_witness_protocol.py",
+      "bytes": 21627,
+      "sha256": "95ab003c1e547c51b10b1ed638d352d479fa818798350f7355c8ae56b403cb57"
+    },
+    {
+      "path": "verifiers/witness_node_server.py",
+      "bytes": 16314,
+      "sha256": "74aebf64ef3a5d63b1512f988049d738a47272f6b2f0cab9587e97fcd72f069c"
+    },
+    {
+      "path": "verifiers/verify_witness_federation.py",
+      "bytes": 4833,
+      "sha256": "2ec027ce95aaacde7fe58256e69a81e73b02bc2fbf870076d11afa0e238d72a0"
+    },
+    {
+      "path": "verifiers/partner_byos_worm.py",
+      "bytes": 11145,
+      "sha256": "0cdfa9b647c2c30400ebbbb3be0dabd0a1d5b6697cde7068d6b80a7e7881cc35"
+    },
+    {
+      "path": "verifiers/hsm_share_provider.py",
+      "bytes": 7594,
+      "sha256": "3fa0fb8fb23992b15d9b78637908033307b4f69900440aa5af525b9c1cdc131b"
+    },
+    {
+      "path": "verifiers/smart_fhir_bulk_connector.py",
+      "bytes": 19390,
+      "sha256": "0d007a441b5716fe3e1020115e633d11d7a7a2f80c2746369b215667300ee4f2"
+    },
+    {
+      "path": "verifiers/ots_bitcoin_anchor.py",
+      "bytes": 11280,
+      "sha256": "203d32558209dbb4f162153bd80bca3d624ffd2291e6edcdea1d385c737e8dd6"
+    },
+    {
+      "path": "verifiers/build_oscal_assurance_bundle.py",
+      "bytes": 12591,
+      "sha256": "9492d954ca5f9b8dd43b156f69bbdb977170fe470a8721cbf733e20231352c38"
+    },
+    {
+      "path": "governance/witness-turnkey/Dockerfile",
+      "bytes": 844,
+      "sha256": "b6ce4ecd0d0f1b58c9f91d45cef942232e279df1c3fc2bd9b10086e43a55d56b"
+    },
+    {
+      "path": "governance/witness-turnkey/docker-compose.witness.yml",
+      "bytes": 779,
+      "sha256": "f08e6f6e3552236a40873db130fe9f928e601f3d464223fdb1dd6bf1b78b77de"
+    },
+    {
+      "path": "governance/witness-turnkey/testied-witness.service",
+      "bytes": 814,
+      "sha256": "b0f92253e064db03263524d7afdeda5d09bcab575769f348bb47fb109e32a252"
+    },
+    {
+      "path": "governance/witness-turnkey/README.md",
+      "bytes": 1282,
+      "sha256": "347a7e6f47daf7100338e9618a907fc6d45cfb69e27ea73f6174044ad93e4dbc"
+    },
+    {
+      "path": "governance/LICENSE",
+      "bytes": 10748,
+      "sha256": "051ef82a6458733ddb2af4be16d990f260c6ba5ad04bfe69b8abbcfe579da25e"
+    },
+    {
+      "path": "governance/SBOM.spdx.json",
+      "bytes": 2309,
+      "sha256": "41aaa15980bc73df8b998557e33f5d482f9537ba9e80532ee5adbcdbca9d9b32"
+    },
+    {
+      "path": "governance/SECURITY.md",
+      "bytes": 1402,
+      "sha256": "41d6cfb277757e85a01e7df158d5e5774849bfc18ec08b3e77efabd2291d82cf"
+    },
+    {
+      "path": "governance/RESPONSIBILITY_BOUNDARY_v1.md",
+      "bytes": 7121,
+      "sha256": "c2bf3f4511f61cbc7eadb2e5171e4172ded5d87d6720fdb0e03a784c5d95e8ac"
+    },
+    {
+      "path": "governance/THIRD_PARTY_CUSTODIAN_ARCHITECTURE_v1.md",
+      "bytes": 21544,
+      "sha256": "2c1922f8abe9de8165942a2ec051918ec6b3dbcacb0c3a153226350742c37b70"
+    },
+    {
+      "path": "governance/CUSTODIAN_LAST_MILE_V0_3_SPEC.md",
+      "bytes": 11074,
+      "sha256": "44f7b111fa85f1fea10ea8bfbec08a9dbfe42964b6dbdf8da51971a5af98f747"
+    },
+    {
+      "path": "governance/NO_VIEW_CO_CUSTODY_ADDENDUM_v1.md",
+      "bytes": 4689,
+      "sha256": "e5762b113168d926a89334c90968af85506d7cd573da8d92e1a56e93c9b9ca02"
+    },
+    {
+      "path": "governance/ciso-custody-readiness-v0.2.0.json",
+      "bytes": 4388,
+      "sha256": "14fe8d16714eea20dbb86abc976a688873998b858009ce1e60abb77092a75a54"
+    },
+    {
+      "path": "governance/oscal-component-definition-v0.3.0.json",
+      "bytes": 10293,
+      "sha256": "e2292486e9c96b1ea250e1951436a38f31f99a9405556c7ada2d47b473095c03"
+    },
+    {
+      "path": "governance/oscal-assessment-results-v0.3.0.json",
+      "bytes": 17022,
+      "sha256": "9e4148d8d847fb466467af86048333be13e205e6fda5491266f71074e3ad6ab5"
+    },
+    {
+      "path": "rulepacks-non-authoritative/residency_profiles.json",
+      "bytes": 5791,
+      "sha256": "8a232ce2cb1f5ab61305c70f680427b091740213673478368c537544598d039f"
+    },
+    {
+      "path": "corpus/synthetic-blind-custody-envelope.json",
+      "bytes": 12850,
+      "sha256": "8b0a33e4080ed9538b2cec24ec04623277e94068275cbbb9076f2dbb270bb1f3"
+    },
+    {
+      "path": "corpus/synthetic-blind-custody.enc",
+      "bytes": 294,
+      "sha256": "6d8e7f6043d86946e1a3587fcc41645bc2da4d27f73f9241a77cac00a0185f77"
+    },
+    {
+      "path": "corpus/bitcoin-anchor-headers.json",
+      "bytes": 1803,
+      "sha256": "c2cfe5aeedba1a7b66a77e3b7eba4434220bf87ec4ee1eb4e30e96647cc2de38"
+    },
+    {
+      "path": "corpus/s-20261222-6732-v0.2.0.0-btc981148.ots",
+      "bytes": 1200,
+      "sha256": "d71cc2b530d43695da9971ddd20ed2dc8f1c613733122486c8497091eac5dcd6"
+    },
+    {
+      "path": "corpus/s-20261222-6732-target-hash.txt",
+      "bytes": 64,
+      "sha256": "8f7737c4d40d0771ebda19d4f36c126c3b09811ed020411a79ee3731801501db"
+    },
+    {
+      "path": "evidence/pqc-hybrid-demo-receipt.json",
+      "bytes": 19418,
+      "sha256": "e1bf4d20dc7e425dc6e216567708f232599d8de440fa08c32ea475e13278cfa1"
+    },
+    {
+      "path": "evidence/sample-ledger.json",
+      "bytes": 36908,
+      "sha256": "43a3d9540d5b2bdb87da494a3464d33b77b9d3220c627e50ec9e6bb05bdd9430"
+    },
+    {
+      "path": "evidence/delivery-sample.json",
+      "bytes": 226146,
+      "sha256": "aa6a7b3d8cf43178e22613ac58e1c29683ced26180e0ef5305d3ae0998456a2d"
+    },
+    {
+      "path": "evidence/clinical-sandbox-checkpoint.json",
+      "bytes": 11294,
+      "sha256": "c81bc64b5071fce26ef3a6216acf5c61f40f5a6ba48ca27266576d790fe3b359"
+    },
+    {
+      "path": "evidence/sample-ledger-renewal.ers",
+      "bytes": 17397,
+      "sha256": "a26cb5344e8321d3aee12e0a07b5802f59d0905afd13a5ccffd802a04974a0bb"
+    },
+    {
+      "path": "evidence/sample-ledger-renewal.ers.json",
+      "bytes": 7325,
+      "sha256": "b4198a9ee01eac2e56ab1c489fdda260118cc24bfaf1e5153d0ee2fca34fe54e"
+    },
+    {
+      "path": "evidence/delivery-sample-renewal.ers",
+      "bytes": 18178,
+      "sha256": "1faf838ff30ce9d28dc84513bf03de756440f26e66dddac49ee66f1928018fee"
+    },
+    {
+      "path": "evidence/delivery-sample-renewal.ers.json",
+      "bytes": 14733,
+      "sha256": "38a22eb5bd5e94f8a613569e89c6ca1221555591aced9f48c8b772033bd3f460"
+    },
+    {
+      "path": "evidence/galenos-dsi-assurance-evidence-v1.json",
+      "bytes": 25962,
+      "sha256": "6c4272a9256c9d87f6f34adce6ef2c248770d453800f103f948d6e4ef8d087fc"
+    },
+    {
+      "path": "corpus/corpus-manifest.json",
+      "bytes": 4100,
+      "sha256": "efcd1b49bd95e3ab245608c351b371267c9f1f72fc7618d4118736c11dc0d888"
+    },
+    {
+      "path": "corpus/neg01-tampered-ward-ledger.json",
+      "bytes": 36908,
+      "sha256": "de4f2d48cd6c1093e545d1f0b796fbf182e297e4c97134dbfd36cdf3f94f4a9f"
+    },
+    {
+      "path": "corpus/neg02-truncated-chain1.ers",
+      "bytes": 10966,
+      "sha256": "9e63f653e069a60644f39befac16fb13a61ed81d9a184f370c428a995776fa11"
+    },
+    {
+      "path": "corpus/neg04-dsi-headline-upgrade.json",
+      "bytes": 25962,
+      "sha256": "640787e772437e305b45f9c003eb589da445bf8040b52c3071ceebedaab890cd"
+    },
+    {
+      "path": "corpus/neg05-dsi-burned-reinference.json",
+      "bytes": 25961,
+      "sha256": "75ae1ea2582b7ff5b8917dacdcd280596a9f680dd6a37f24fe681479e2f87f02"
+    },
+    {
+      "path": "corpus/synthetic-fhir-r4-bundle.json",
+      "bytes": 2856,
+      "sha256": "36e5e8277345e2415a1f6a22bc08c8e253c8e024aa6e8c7eab3fbaba8ef61223"
+    },
+    {
+      "path": "trust-anchors/freetsa_cacert.pub.pem",
+      "bytes": 2833,
+      "sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438"
+    },
+    {
+      "path": "trust-anchors/freetsa_tsa.crt",
+      "bytes": 2273,
+      "sha256": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467"
+    },
+    {
+      "path": "trust-anchors/digicert_root_g4.pub.pem",
+      "bytes": 1988,
+      "sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee"
+    },
+    {
+      "path": "trust-anchors/certum_trusted_network_ca.pub.pem",
+      "bytes": 1354,
+      "sha256": "43f1bade6454349c258017cc99113f8b6a5712e3807e82ad9371348d52d60190"
+    },
+    {
+      "path": "formal/z3-invariants-receipt.json",
+      "bytes": 16245,
+      "sha256": "5b6dd259d761f56806cde30b36ee9ee17407536e6cb9aac9c56f0fc972591fc6"
+    },
+    {
+      "path": "rulepacks-non-authoritative/us-cms-42cfr482_13.json",
+      "bytes": 3163,
+      "sha256": "e8b4df7240b33e31e486e9614293bae33cbcb565d230e713f691d2fecc2dacaa"
+    },
+    {
+      "path": "rulepacks-non-authoritative/kr-mohw-annex7.json",
+      "bytes": 1628,
+      "sha256": "d0a03ae369055b02e18464d6abefdaa7ffb522455a90f76c8fedbf817b5690aa"
+    }
+  ]
+}

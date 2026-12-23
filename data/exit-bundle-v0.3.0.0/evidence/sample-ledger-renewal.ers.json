@@ -1,0 +1,152 @@
+{
+  "schema": "testied-ers-rfc4998/v1",
+  "standard": "IETF RFC 4998 (Evidence Record Syntax)",
+  "governance_model": {
+    "relationship": "PEER_TO_PEER_CO_PROTOCOL_NOT_VENDOR_CLIENT",
+    "riscon_drylab_scope": "Neutral cryptographic preservation protocol, RFC 4998 ASN.1 DER engine, offline verifier, zero-private-dividend independent witnessing (0 wet-lab operations, 0 legal custody of raw hospital PHI).",
+    "partner_jurisdiction_scope": "Partner institution directly resolves local jurisdiction law (HIPAA/MHRA/GDPR/eIDAS/HCSA/domestic law), patient consent, legal retention schedules, enclave hosting, and regulatory filings."
+  },
+  "global_applicability": [
+    "US: Minn. Stat. §145.32 / Minn. R. 4642.1000 permanent retention & FRE 902(13)/(14) authentication support",
+    "EU: RFC 4998 structural alignment with eIDAS 2.0 (Reg. (EU) 2024/1183) archiving concepts (non-qualified public TSAs; partner selects QTSP)",
+    "JP: 3 Ministries 2 Guidelines (authenticity, readability, preservability)",
+    "SG: Healthcare Services Act (HCSA) lifetime + 6 years electronic retention",
+    "KR: Medical Service Act Art. 22/23 long-term clinical evidence integrity"
+  ],
+  "generated_at_utc": "2026-12-18T22:22:23Z",
+  "source_ledger": {
+    "path": "public/data/sample-ledger.json",
+    "bytes": 36908,
+    "sha256": "43a3d9540d5b2bdb87da494a3464d33b77b9d3220c627e50ec9e6bb05bdd9430",
+    "sha384": "8b78b65a15d22d4ece0a0faff22a81c30fdcf7697f9d3e6bd9ec4e6ca7adc6a42fb3d7733991198a249f342a4b6803e7",
+    "checkpoint_head_seq": 4,
+    "checkpoint_head_hash": "baf6e020068f8efd4c42d76443eef0594d2ff218066a576cf763dbd71ce32dcf",
+    "historical_freetsa_records_verified": 4
+  },
+  "ers_der_file": {
+    "path": "data/ers/sample-ledger-renewal.ers",
+    "bytes": 17397,
+    "sha256": "a26cb5344e8321d3aee12e0a07b5802f59d0905afd13a5ccffd802a04974a0bb",
+    "openssl_asn1parse_ok": true
+  },
+  "renewal_chains": [
+    {
+      "chain_index": 0,
+      "digest_algorithm": "sha256",
+      "renewal_type": "INITIAL_PLUS_TIMESTAMP_RENEWAL_RFC4998_S5_2",
+      "stamps": [
+        {
+          "ats_index": 0,
+          "role": "HISTORICAL_INITIAL_FREETSA_CHECKPOINT",
+          "authority": "FreeTSA (offline since 2026-12-07; verified via archived CA; no historical CRL/OCSP archived)",
+          "ca_file": "data/keys/tsa/freetsa_cacert.pub.pem",
+          "untrusted_tsa_cert": "data/keys/tsa/freetsa_tsa.crt",
+          "gen_time_utc": "2026-11-09T12:35:54Z",
+          "message_imprint_hex": "27a8fe3efa3c37b140213af9902ff40f6a082117eee7d63e92bb43e3eb86a18c",
+          "token_sha256": "7ef6408ce5538042c7919340dee1bd1bc00be2864d70187b940bb20428edb5f4"
+        },
+        {
+          "ats_index": 1,
+          "role": "TIMESTAMP_RENEWAL_RFC4998_S5_2",
+          "authority": "DigiCert RFC 3161 TSA (public non-qualified)",
+          "tsa_url": "http://timestamp.digicert.com",
+          "ca_file": "data/keys/tsa/digicert_root_g4.pub.pem",
+          "gen_time_utc": "2026-12-18T22:22:22Z",
+          "policy_oid": "2.16.840.1.114412.7.1",
+          "serial_hex": "DC103E09AE6F317790D893B62805BAB1",
+          "nonce": 4319157226665641859,
+          "reduced_hashtree_leaf_count": 8,
+          "root_digest_hex": "2834d260e1b2a22304b6d3abb7df70db3ec701c90e81ae89f3f32ef3b5209e26",
+          "token_sha256": "eeec72e3aa3085d8c8a273ca99fa01d344d006ea87af797d8b633f9ad4f0f55c"
+        }
+      ],
+      "chain_der_sha384": "d70971e9ecfecdc3c603943213e0e05036026ea0234a7d1e88b0f15cd8f09c176fe9c47d0c2babe0fce80291112224d3",
+      "rfc4998_syntax_ref": "RFC 4998 §5.1 ArchiveTimeStampChain"
+    },
+    {
+      "chain_index": 1,
+      "digest_algorithm": "sha384",
+      "renewal_type": "HASH_TREE_RENEWAL_ALGO_UPGRADE_SHA256_TO_SHA384_RFC4998_S5_2",
+      "stamps": [
+        {
+          "ats_index": 0,
+          "role": "HASH_TREE_RENEWAL_RFC4998_S5_2",
+          "authority": "Certum RFC 3161 TSA (public non-qualified)",
+          "tsa_url": "http://time.certum.pl",
+          "ca_file": "data/keys/tsa/certum_trusted_network_ca.pub.pem",
+          "gen_time_utc": "2026-12-18T22:22:23Z",
+          "policy_oid": "1.2.616.1.113527.2.5.1.11",
+          "serial_hex": "0AA87C79D84F37",
+          "nonce": 16339632514582264230,
+          "reduced_hashtree_leaf_count": 4,
+          "root_digest_hex": "e32054b7a8aaef194ad5ac4fb01a16b50bb93c8220636888d0aadbb601f5d7302d5111993ab797b50afbdc7c677c804b",
+          "token_sha256": "49d4860392addf0c503922ce7b61121d5f9fe6e3ef052af1054d47a087c6093e"
+        }
+      ],
+      "rfc4998_syntax_ref": "RFC 4998 §5.1 ArchiveTimeStampSequence"
+    }
+  ],
+  "historical_record_tokens": [
+    {
+      "seq": 1,
+      "record_hash": "cdc44d7606e14166bc7132884913c3e98a24c180dc733c7d93ca6d92daa9e71a",
+      "freetsa_gen_time_utc": "2026-11-09T12:34:53Z",
+      "token_sha256": "a219a53d7918062b3eb669a17226e168ef35c312f776466c1836ff88c100fa12",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 2,
+      "record_hash": "7b451afdc0eb83c99d567b684f448e2dad42ee4803f3c87ad3a5890cf37dd627",
+      "freetsa_gen_time_utc": "2026-11-09T12:35:13Z",
+      "token_sha256": "06a808e04d2330c23956e29a675e4d8eff1d97b9cae8c7ca6a9d04ec7fadbe31",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 3,
+      "record_hash": "f6fdd5cd106c523c1677b142589f3f4bd39782d9cf804b2c92d2d129142cf61e",
+      "freetsa_gen_time_utc": "2026-11-09T12:35:38Z",
+      "token_sha256": "160cee8e8476fafd95bd0cc5997d1c87f92d979cdf70c10f7746642eb5c779c6",
+      "openssl_verified_against_archived_freetsa_ca": true
+    },
+    {
+      "seq": 4,
+      "record_hash": "baf6e020068f8efd4c42d76443eef0594d2ff218066a576cf763dbd71ce32dcf",
+      "freetsa_gen_time_utc": "2026-11-09T12:35:54Z",
+      "token_sha256": "3ea43ca4ba7051cacb202b0fdb1bd26827cfdb303c7a659332be86e3de1b8b8c",
+      "openssl_verified_against_archived_freetsa_ca": true
+    }
+  ],
+  "validation_material_pins": {
+    "freetsa_cacert_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+    "freetsa_tsa_crt_sha256": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467",
+    "digicert_root_g4_sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee",
+    "certum_trusted_network_ca_sha256": "43f1bade6454349c258017cc99113f8b6a5712e3807e82ad9371348d52d60190"
+  },
+  "preservation_health": {
+    "freetsa_ca": {
+      "ok": true,
+      "not_after_utc": "2041-03-07T01:52:13Z",
+      "days_remaining": 5192,
+      "status": "HEALTHY"
+    },
+    "digicert_ca": {
+      "ok": true,
+      "not_after_utc": "2038-01-15T12:00:00Z",
+      "days_remaining": 4045,
+      "status": "HEALTHY"
+    },
+    "certum_ca": {
+      "ok": true,
+      "not_after_utc": "2029-12-31T12:07:37Z",
+      "days_remaining": 1108,
+      "status": "HEALTHY"
+    },
+    "overall_status": "HEALTHY"
+  },
+  "trust_and_revocation_disclosure": {
+    "tsa_qualification_scope": "PUBLIC_RFC3161_NON_QUALIFIED_NOT_EIDAS_QTSP",
+    "initial_tsa_revocation_status": "FREETSA_OFFLINE_2026_12_07_NO_HISTORICAL_CRL_OCSP_ARCHIVED",
+    "renewal_cures_unverified_initial_revocation": false,
+    "partner_hash_tree_renewal_boundary": "RFC 4998 §5.2 Hash-Tree Renewal requires original archived objects; for partner-keyed commitments, renewal executes inside the partner enclave."
+  }
+}

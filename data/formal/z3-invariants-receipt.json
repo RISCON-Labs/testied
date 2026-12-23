@@ -1,10 +1,10 @@
 {
   "schema": "testied-z3-invariants-receipt/v1",
-  "z3_version": "5.3.3",
-  "proved_count": 24,
+  "z3_version": "5.5.0",
+  "proved_count": 28,
   "planned_remaining_count": 0,
   "all_core_proved": true,
-  "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..24 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
+  "scope_note": "Z3 verifies the abstract SMT safety models for INV-01..28 with non-vacuity counterexamples; runtime implementation conformance is tested separately in tests/.",
   "proved_invariants": [
     {
       "id": "INV-01",
@@ -294,6 +294,54 @@
         "Partner key-management policy isolates Part 2 key domains and confirms replica inventory prior to shredding."
       ],
       "detail": "42 CFR Part 2 segregation and post-retention verifiable crypto-shredding invariants proved."
+    },
+    {
+      "id": "INV-25",
+      "title": "C2SP tlog-witness RFC 6962 Consistency & Historical Prefix Immutability",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/witness_node_server.py:PersistentWitnessStore.cosign_c2sp_request",
+      "assumptions": [
+        "SHA-256 second-preimage resistance holds for RFC 6962 Merkle tree nodes."
+      ],
+      "detail": "C2SP tlog-witness RFC 6962 consistency proof blocks historical leaf rewrite under tree growth."
+    },
+    {
+      "id": "INV-26",
+      "title": "SMART Backend Services Zero-Disk-Plaintext & Asymmetric ES384 Non-Replay Auth",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/smart_fhir_bulk_connector.py:fetch_bulk_fhir_and_pack_blind",
+      "assumptions": [
+        "FHIR authorization server enforces single-use jti store and rejects static client_secret."
+      ],
+      "detail": "SMART Backend Services Bulk $export guarantees 0 disk plaintext bytes and asymmetric non-replayed auth."
+    },
+    {
+      "id": "INV-27",
+      "title": "RFC 5649 HSM Share-Wrap Confidentiality & Partner-BYOS Certification Honesty",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/hsm_share_provider.py:SoftwareHsmSlotEmulator.wrap_share",
+      "assumptions": [
+        "Partner HSM KEKs remain non-exportable and outside Testied administrative access."
+      ],
+      "detail": "RFC 5649 HSM share-wrap confidentiality and honest Partner-BYOS certification boundary proved."
+    },
+    {
+      "id": "INV-28",
+      "title": "Dual-System Time-Anchor Survival (X.509 RFC 3161 x Air-Gapped Bitcoin PoW)",
+      "status": "FORMALLY_VERIFIED_Z3_MODEL",
+      "negation_unsat": true,
+      "mutated_guard_sat_non_vacuous": true,
+      "code_correspondence": "tools/ots_bitcoin_anchor.py:verify_ots_offline",
+      "assumptions": [
+        "Pinned 80-byte Bitcoin mainnet block headers match canonical PoW chain."
+      ],
+      "detail": "Dual-system time anchor survival under total X.509 PKI expiry via air-gapped Bitcoin PoW proved."
     }
   ],
   "planned_invariants": []

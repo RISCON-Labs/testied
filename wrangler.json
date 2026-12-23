@@ -35,6 +35,8 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": [
+      "/api/witness",
+      "/api/witness/*",
       "/api/intake/*",
       "/api/sillok/*",
       "/fr",

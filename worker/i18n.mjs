@@ -76,7 +76,7 @@ const SECURITY_HEADERS = Object.freeze({
     "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; worker-src 'none'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
   "referrer-policy": "no-referrer",
   "x-content-type-options": "nosniff",
-  "x-testied-version": "0.2.0.0",
+  "x-testied-version": "0.3.0.0",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
   "strict-transport-security": "max-age=31536000",
   "cross-origin-opener-policy": "same-origin",

@@ -1,7 +1,7 @@
 {
   "schema": "testied-ciso-procurement-readiness/v1",
   "version": "0.2.0.0",
-  "generated_at_utc": "2026-12-22T06:37:45Z",
+  "generated_at_utc": "2026-12-23T03:49:57Z",
   "attestation_mode": "SELF_ATTESTED_TECHNICAL_CONTROLS_NOT_EXTERNAL_CERTIFICATION",
   "external_certifications_status": {
     "SOC_2_TYPE_II": "NOT_YET_CERTIFIED",
@@ -12,8 +12,8 @@
     "CLINICAL_REGULATORY_CLEARANCES": 0
   },
   "formal_verification_summary": {
-    "z3_version": "5.3.3",
-    "proved_invariants_count": 24,
+    "z3_version": "5.5.0",
+    "proved_invariants_count": 28,
     "planned_remaining_count": 0,
     "all_proved": true
   },
@@ -88,7 +88,7 @@
     "MULTI_INSTITUTION_PEER_WITNESSING": {
       "status": "DAEMON_IMPLEMENTED_PENDING_EXTERNAL_PARTNER_DEPLOYMENT",
       "module": "tools/witness_node_server.py",
-      "sha256": "fb8758a3e7c44378e43f215360f1c3f27aacd715e11bbb6fb02d84183d344489",
+      "sha256": "74aebf64ef3a5d63b1512f988049d738a47272f6b2f0cab9587e97fcd72f069c",
       "quorum_policy": "C2SP tlog-cosignature/v1 3-of-4 (INV-06)"
     }
   },
@@ -104,7 +104,7 @@
     },
     "architecture_spec": {
       "path": "docs/THIRD_PARTY_CUSTODIAN_ARCHITECTURE_v1.md",
-      "sha256": "c5314aaccb16bc800e4acc1a09c56be289a112d5b19af916684f03d1eb2fed4a"
+      "sha256": "2c1922f8abe9de8165942a2ec051918ec6b3dbcacb0c3a153226350742c37b70"
     }
   }
 }

@@ -888,8 +888,15 @@ def main(argv=None):
     ap.add_argument("--dsi", action="store_true", help="verify a galenos-dsi-assurance-evidence/v1 bundle offline")
     ap.add_argument("--custody-envelope", action="store_true", help="verify a testied-custody-envelope/v1 zero-knowledge blind envelope offline")
     ap.add_argument("--ciphertext", metavar="FILE", help="encrypted .enc ciphertext file paired with --custody-envelope")
-    ap.add_argument("--json", action="store_true", help="emit machine-readable JSON verdict for --ers, --dsi, or --custody-envelope")
+    ap.add_argument("--ots", metavar="FILE", help="OpenTimestamps v1 (.ots) proof file to verify air-gapped against target file + Bitcoin headers")
+    ap.add_argument("--btc-headers", metavar="FILE", help="Pinned 80-byte Bitcoin block headers JSON file paired with --ots")
+    ap.add_argument("--json", action="store_true", help="emit machine-readable JSON verdict for --ers, --dsi, --custody-envelope, or --ots")
     args = ap.parse_args(argv)
+
+    if args.ots:
+        if not args.btc_headers:
+            return input_error("--ots requires --btc-headers FILE for air-gapped 80-byte Bitcoin PoW verification")
+        return verify_ots_cli(args.ledger, args.ots, args.btc_headers, as_json=args.json)
 
     if args.custody_envelope:
         if not args.ciphertext:
@@ -1040,6 +1047,161 @@ def main(argv=None):
     timing = "record time-stamp timing deviations" if late else "all records time-stamped in time"
     print(f"RESULT  valid · {timing}")
     return 0
+
+
+def _ots_varuint_decode(buf, pos):
+    val, shift = 0, 0
+    while True:
+        if pos >= len(buf):
+            raise ValueError("OTS_VARUINT_TRUNCATED")
+        b = buf[pos]
+        pos += 1
+        val |= (b & 0x7F) << shift
+        if (b & 0x80) == 0:
+            return val, pos
+        shift += 7
+        if shift > 63:
+            raise ValueError("OTS_VARUINT_OVERFLOW")
+
+
+def _ots_parse_tree(buf, pos, msg, out, depth, budget):
+    if depth > 256:
+        raise ValueError("OTS_MAX_DEPTH_EXCEEDED")
+    while True:
+        if budget[0] <= 0 or pos >= len(buf):
+            raise ValueError("OTS_TREE_INVALID")
+        budget[0] -= 1
+        tag = buf[pos]
+        pos += 1
+        if tag == 0xFF:
+            pos = _ots_parse_tree(buf, pos, msg, out, depth + 1, budget)
+            continue
+        if tag == 0x00:
+            att_tag = buf[pos : pos + 8]
+            pos += 8
+            plen, pos = _ots_varuint_decode(buf, pos)
+            payload = buf[pos : pos + plen]
+            pos += plen
+            if att_tag == bytes.fromhex("0588960d73d71901"):
+                height, pend = _ots_varuint_decode(payload, 0)
+                if pend != len(payload):
+                    raise ValueError("OTS_BTC_HEIGHT_TRAILING")
+                out.append({"type": "bitcoin", "height": height, "merkle_root_le_hex": msg.hex(), "merkle_root_be_hex": msg[::-1].hex()})
+            elif att_tag == bytes.fromhex("83dfe30d2ef90c8e"):
+                out.append({"type": "pending"})
+            return pos
+        if tag == 0x08:
+            msg = hashlib.sha256(msg).digest()
+        elif tag == 0x02:
+            msg = hashlib.sha1(msg).digest()
+        elif tag == 0x03:
+            h = hashlib.new("ripemd160")
+            h.update(msg)
+            msg = h.digest()
+        elif tag == 0xF0:
+            n, pos = _ots_varuint_decode(buf, pos)
+            msg = msg + buf[pos : pos + n]
+            pos += n
+        elif tag == 0xF1:
+            n, pos = _ots_varuint_decode(buf, pos)
+            msg = buf[pos : pos + n] + msg
+            pos += n
+        elif tag == 0xF2:
+            msg = msg[::-1]
+        elif tag == 0xF3:
+            msg = msg.hex().encode("ascii")
+        else:
+            raise ValueError(f"UNSUPPORTED_OTS_OP:0x{tag:02x}")
+
+
+def verify_ots_cli(target_path, ots_path, btc_headers_path, as_json=False):
+    """Air-gapped OpenTimestamps v1 + 80-byte Bitcoin block-header SHA256d PoW verifier (zero network)."""
+    import struct as _struct
+    magic = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94"
+    errors = []
+    verified_blocks = []
+    try:
+        target_bytes = open(target_path, "rb").read()
+        ots_bytes = open(ots_path, "rb").read()
+        hdr_doc = read_json(btc_headers_path)
+    except Exception as exc:
+        return input_error(f"failed reading --ots inputs: {exc}")
+
+    target_sha = hashlib.sha256(target_bytes).digest()
+    try:
+        if not ots_bytes.startswith(magic):
+            raise ValueError("OTS_MAGIC_MISMATCH")
+        pos = len(magic)
+        ver, pos = _ots_varuint_decode(ots_bytes, pos)
+        if ver != 1 or ots_bytes[pos] != 0x08:
+            raise ValueError("OTS_VERSION_OR_HASH_UNSUPPORTED")
+        pos += 1
+        ots_digest = ots_bytes[pos : pos + 32]
+        pos += 32
+        atts = []
+        end_pos = _ots_parse_tree(ots_bytes, pos, ots_digest, atts, 0, [4096])
+        if end_pos != len(ots_bytes):
+            raise ValueError("OTS_TRAILING_BYTES")
+    except Exception as exc:
+        errors.append(str(exc))
+        atts = []
+        ots_digest = b""
+
+    if not errors and ots_digest != target_sha:
+        errors.append("ots_target_digest_mismatch")
+
+    blocks_map = {int(k): v for k, v in (hdr_doc.get("blocks") or {}).items()}
+    btc_atts = [a for a in atts if a.get("type") == "bitcoin"]
+    if not errors and not btc_atts:
+        errors.append("no_finalized_bitcoin_attestation")
+
+    for att in btc_atts:
+        h = int(att["height"])
+        rec = blocks_map.get(h)
+        if not rec:
+            errors.append(f"missing_pinned_header:{h}")
+            continue
+        raw = bytes.fromhex(str(rec["header_hex"]).strip())
+        if len(raw) != 80:
+            errors.append(f"invalid_header_len:{h}")
+            continue
+        ts, bits, _nonce = _struct.unpack_from("<III", raw, 68)
+        exp, mant = bits >> 24, bits & 0x007FFFFF
+        target = (mant >> (8 * (3 - exp))) if exp <= 3 else (mant << (8 * (exp - 3)))
+        h_le = hashlib.sha256(hashlib.sha256(raw).digest()).digest()
+        h_be = h_le[::-1].hex()
+        if (bits & 0x00800000) != 0 or mant == 0 or int.from_bytes(h_le, "little") > target:
+            errors.append(f"bitcoin_pow_failed:{h}")
+            continue
+        if rec.get("hash") and h_be != str(rec["hash"]).lower():
+            errors.append(f"bitcoin_block_hash_mismatch:{h}")
+            continue
+        if raw[36:68].hex() != att["merkle_root_le_hex"]:
+            errors.append(f"bitcoin_merkle_root_mismatch:{h}")
+            continue
+        verified_blocks.append({"height": h, "block_hash": h_be, "merkle_root": raw[36:68][::-1].hex(), "timestamp_unix": ts, "pow_valid": True})
+
+    ok = len(errors) == 0 and len(verified_blocks) >= 1
+    out = {
+        "valid": ok,
+        "schema": "testied-ots-bitcoin-verification/v1",
+        "target_sha256": target_sha.hex(),
+        "verified_bitcoin_blocks": verified_blocks,
+        "verdict_tiers": {
+            "INTEGRITY_VALID": ok,
+            "TRUST_VALIDATED": "AIR_GAPPED_BITCOIN_POW_MERKLE_VERIFIED" if ok else "FAILED",
+            "POLICY_SATISFIED": "DUAL_TIME_ANCHOR_PKI_INDEPENDENT" if ok else "FAILED",
+            "EVIDENCE_INCOMPLETE": not ok,
+        },
+        "errors": errors,
+    }
+    if as_json:
+        print(json.dumps(out, indent=2, ensure_ascii=False))
+    else:
+        print(f"RESULT  {'valid' if ok else 'NOT valid'} (Bitcoin PoW blocks: {[b['height'] for b in verified_blocks]})")
+        for e in errors:
+            print("ERROR  ", e)
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

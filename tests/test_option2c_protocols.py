@@ -27,7 +27,7 @@ class TestZ3FormalInvariants(unittest.TestCase):
     def test_inv01_to_inv18_proved_and_non_vacuous(self):
         rep = z3v.run_all_z3_proofs()
         self.assertTrue(rep["all_core_proved"])
-        self.assertEqual(rep["proved_count"], 24)
+        self.assertEqual(rep["proved_count"], 28)
         self.assertEqual(rep["planned_remaining_count"], 0)
         for inv in rep["proved_invariants"]:
             self.assertEqual(inv["status"], "FORMALLY_VERIFIED_Z3_MODEL", msg=inv)

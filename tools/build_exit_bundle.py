@@ -35,17 +35,34 @@ EXIT_ALLOWLIST = [
     ("tools/sovereign_residency_profiles.py", "verifiers/sovereign_residency_profiles.py"),
     ("tools/clinical_envelope_packer.py", "verifiers/clinical_envelope_packer.py"),
     ("tools/custody_vault_ts119512.py", "verifiers/custody_vault_ts119512.py"),
+    ("tools/tlog_witness_protocol.py", "verifiers/tlog_witness_protocol.py"),
     ("tools/witness_node_server.py", "verifiers/witness_node_server.py"),
+    ("tools/verify_witness_federation.py", "verifiers/verify_witness_federation.py"),
+    ("tools/partner_byos_worm.py", "verifiers/partner_byos_worm.py"),
+    ("tools/hsm_share_provider.py", "verifiers/hsm_share_provider.py"),
+    ("tools/smart_fhir_bulk_connector.py", "verifiers/smart_fhir_bulk_connector.py"),
+    ("tools/ots_bitcoin_anchor.py", "verifiers/ots_bitcoin_anchor.py"),
+    ("tools/build_oscal_assurance_bundle.py", "verifiers/build_oscal_assurance_bundle.py"),
+    ("deploy/witness/Dockerfile", "governance/witness-turnkey/Dockerfile"),
+    ("deploy/witness/docker-compose.witness.yml", "governance/witness-turnkey/docker-compose.witness.yml"),
+    ("deploy/witness/testied-witness.service", "governance/witness-turnkey/testied-witness.service"),
+    ("deploy/witness/README.md", "governance/witness-turnkey/README.md"),
     ("LICENSE", "governance/LICENSE"),
     ("SBOM.spdx.json", "governance/SBOM.spdx.json"),
     ("SECURITY.md", "governance/SECURITY.md"),
     ("docs/RESPONSIBILITY_BOUNDARY_v1.md", "governance/RESPONSIBILITY_BOUNDARY_v1.md"),
     ("docs/THIRD_PARTY_CUSTODIAN_ARCHITECTURE_v1.md", "governance/THIRD_PARTY_CUSTODIAN_ARCHITECTURE_v1.md"),
+    ("docs/CUSTODIAN_LAST_MILE_V0_3_SPEC.md", "governance/CUSTODIAN_LAST_MILE_V0_3_SPEC.md"),
     ("docs/NO_VIEW_CO_CUSTODY_ADDENDUM_v1.md", "governance/NO_VIEW_CO_CUSTODY_ADDENDUM_v1.md"),
     ("data/procurement/ciso-custody-readiness-v0.2.0.json", "governance/ciso-custody-readiness-v0.2.0.json"),
+    ("data/procurement/oscal-component-definition-v0.3.0.json", "governance/oscal-component-definition-v0.3.0.json"),
+    ("data/procurement/oscal-assessment-results-v0.3.0.json", "governance/oscal-assessment-results-v0.3.0.json"),
     ("data/custody/residency_profiles.json", "rulepacks-non-authoritative/residency_profiles.json"),
     ("public/data/verification-corpus/synthetic-blind-custody-envelope.json", "corpus/synthetic-blind-custody-envelope.json"),
     ("public/data/verification-corpus/synthetic-blind-custody.enc", "corpus/synthetic-blind-custody.enc"),
+    ("public/data/verification-corpus/bitcoin-anchor-headers.json", "corpus/bitcoin-anchor-headers.json"),
+    ("public/data/verification-corpus/s-20261222-6732-v0.2.0.0-btc981148.ots", "corpus/s-20261222-6732-v0.2.0.0-btc981148.ots"),
+    ("public/data/verification-corpus/s-20261222-6732-target-hash.txt", "corpus/s-20261222-6732-target-hash.txt"),
     ("public/data/pqc/pqc-hybrid-demo-receipt.json", "evidence/pqc-hybrid-demo-receipt.json"),
     ("public/data/sample-ledger.json", "evidence/sample-ledger.json"),
     ("public/data/delivery-sample.json", "evidence/delivery-sample.json"),
@@ -203,6 +220,13 @@ with tempfile.TemporaryDirectory() as td:
     print("REMOTE_KMS_OFFLINE_OK:", ver["signed_extensions"], "signed,", ver["equivocation_alerts_in_log"], "fork alert")
 PY
 
+echo "--- 5. Verify Air-Gapped Bitcoin Mainnet Block #981,148 OpenTimestamps PoW Anchor ---"
+python3 "$HERE/verifiers/testied_verify.py" \
+  "$HERE/corpus/s-20261222-6732-target-hash.txt" \
+  --ots "$HERE/corpus/s-20261222-6732-v0.2.0.0-btc981148.ots" \
+  --btc-headers "$HERE/corpus/bitcoin-anchor-headers.json" \
+  --json
+
 echo "EXIT_BUNDLE_ALL_CHECKS_PASS"
 """
 
@@ -242,5 +266,5 @@ def build_exit_bundle(out_dir: Path) -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "data/exit-bundle-v0.2.0.0")
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / "data/exit-bundle-v0.3.0.0")
     print(json.dumps(build_exit_bundle(target), indent=2, ensure_ascii=False))

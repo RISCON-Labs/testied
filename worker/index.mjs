@@ -1,9 +1,13 @@
 import { handleLocalizedRequest } from "./i18n.mjs";
 import { handleIntakeApiRequest } from "./api-intake.mjs";
+import { handleWitnessApiRequest } from "./api-witness.mjs";
 import { runScheduledClosedLoopTick, processVerifiedInboundEmail } from "./closed-loop.mjs";
 
 export default {
   async fetch(request, env) {
+    const witnessResponse = await handleWitnessApiRequest(request, env);
+    if (witnessResponse) return witnessResponse;
+
     const apiResponse = await handleIntakeApiRequest(request, env);
     if (apiResponse) return apiResponse;
 

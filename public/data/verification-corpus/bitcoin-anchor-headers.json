@@ -1,0 +1,36 @@
+{
+  "schema": "testied-bitcoin-anchor-headers/v1",
+  "network": "bitcoin-mainnet",
+  "purpose": "Pinned 80-byte Bitcoin mainnet block headers for air-gapped offline OpenTimestamps v1 Proof-of-Work and Merkle-root verification (INV-28). Zero private data or secrets.",
+  "verified_date_utc": "2026-12-23",
+  "anchors": {
+    "S-20261222-6711": {
+      "description": "Testied v0.2.0.0 Third-Party Custodian Architecture Blueprint commitment hash",
+      "line_sha256_ascii": "4785b2917cb9c940452cbb9d53cff3db33270bbaae040399ecb8f45d247ebad9",
+      "made_at_utc": "2026-12-22T06:04:46Z",
+      "bitcoin_height": 981142
+    },
+    "S-20261222-6732": {
+      "description": "Testied v0.2.0.0 Release & Exit Bundle MANIFEST commitment hash",
+      "line_sha256_ascii": "aca48d49f10bbc8f3ce39f41bdfb8546b28b91eebaf5cc59a304dad03d38992c",
+      "made_at_utc": "2026-12-22T06:58:18Z",
+      "bitcoin_height": 981148
+    }
+  },
+  "blocks": {
+    "981142": {
+      "height": 981142,
+      "hash": "000000000000000000008a530ae7d547761fb6bffec2d5ddb868ffe6ced1e5fc",
+      "merkle_root": "d46a9dd7d818cb928a548eab6f2fedc5a123dcd871c2c3a8996a3dc8fc5c60ed",
+      "timestamp": 1797922400,
+      "header_hex": "00405626eb6e7824a6b3b74db6d2946d8f6987f63df49da7d4cf01000000000000000000ed605cfcc83d6a99a8c3c271d8dc23a1c5ed2f6fab8e548a92cb18d8d79d6ad4601e2a6b09170217461d1d1f"
+    },
+    "981148": {
+      "height": 981148,
+      "hash": "0000000000000000000149272081ebdf1cfa87d74fc87c239035beae04617b00",
+      "merkle_root": "ffd5907d5e5c515164cf0e5c88353018bcd83f5bb56fe56ddd03ea524c596ec2",
+      "timestamp": 1797929120,
+      "header_hex": "006012247bbe4b83003b419e0d18b3d00f9f608a0ae6cbef2bc600000000000000000000c26e594c52ea03dd6de56fb55b3fd8bc183035885c0ecf6451515c5e7d90d5ffa0382a6b091702171775eab6"
+    }
+  }
+}

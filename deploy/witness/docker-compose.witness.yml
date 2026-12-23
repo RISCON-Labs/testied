@@ -1,0 +1,27 @@
+services:
+  testied-witness:
+    build:
+      context: ../..
+      dockerfile: deploy/witness/Dockerfile
+    image: testied-c2sp-witness:0.3.0.0
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - witness_state:/var/lib/testied-witness
+    command:
+      - "--host=0.0.0.0"
+      - "--port=8787"
+      - "--db=/var/lib/testied-witness/witness.sqlite3"
+      - "--key=/var/lib/testied-witness/witness_ed25519.pem"
+      - "--slot-id=${WITNESS_SLOT_ID:-partner-witness-01}"
+      - "--witness-name=${WITNESS_NAME:-witness.partner.example/testied}"
+      - "--operator-org=${WITNESS_ORG:-Partner Academic Medical Center}"
+
+volumes:
+  witness_state:

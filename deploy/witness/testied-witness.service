@@ -1,0 +1,29 @@
+[Unit]
+Description=Testied C2SP tlog-witness Peer Node (RFC 6962 Consistency Enforced)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=testied-witness
+WorkingDirectory=/opt/testied-witness
+ExecStart=/usr/bin/python3 /opt/testied-witness/tools/witness_node_server.py \
+  --host 127.0.0.1 \
+  --port 8787 \
+  --db /var/lib/testied-witness/witness.sqlite3 \
+  --key /var/lib/testied-witness/witness_ed25519.pem \
+  --slot-id partner-witness-01 \
+  --witness-name witness.partner.example/testied \
+  --operator-org "Partner Institution Security"
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

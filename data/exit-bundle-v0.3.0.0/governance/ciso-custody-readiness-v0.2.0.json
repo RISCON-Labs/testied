@@ -1,0 +1,110 @@
+{
+  "schema": "testied-ciso-procurement-readiness/v1",
+  "version": "0.2.0.0",
+  "generated_at_utc": "2026-12-23T03:49:57Z",
+  "attestation_mode": "SELF_ATTESTED_TECHNICAL_CONTROLS_NOT_EXTERNAL_CERTIFICATION",
+  "external_certifications_status": {
+    "SOC_2_TYPE_II": "NOT_YET_CERTIFIED",
+    "ISO_IEC_27001_2022_CERT": "NOT_YET_CERTIFIED",
+    "FRANCE_HDS_V2_HOST_CERT": "NOT_YET_CERTIFIED (use Partner-BYOS HDS-certified EEA WORM bucket)",
+    "EU_EIDAS2_QTSP_DESIGNATION": "NOT_YET_CERTIFIED (partner selects QTSP TSA)",
+    "KR_CSAP_ISMS_P": "NOT_YET_CERTIFIED (use Partner-BYOS domestic compliant storage)",
+    "CLINICAL_REGULATORY_CLEARANCES": 0
+  },
+  "formal_verification_summary": {
+    "z3_version": "5.5.0",
+    "proved_invariants_count": 28,
+    "planned_remaining_count": 0,
+    "all_proved": true
+  },
+  "framework_control_mapping": {
+    "US_HIPAA_SECURITY_RULE_2025_2026_NPRM": {
+      "encryption_at_rest_and_transit": {
+        "status": "IMPLEMENTED_VERIFIED",
+        "module": "tools/blind_custody_crypto.py",
+        "sha256": "7ad280e8e67c88c5a6a5c06dc95a1b85b3afdcf24e18425939ae62495b0726fc",
+        "detail": "AES-256-GCM 4MiB chunked AEAD + X25519+ML-KEM-768 (FIPS 203) hybrid KEM; 0 custodian key shares (INV-19)."
+      },
+      "restore_72h_contingency": {
+        "status": "IMPLEMENTED_VERIFIED",
+        "module": "tools/custody_vault_ts119512.py:export_dr_manifest",
+        "sha256": "72811ebef784b44cedc01e8722a0a7372c3e57e5776f59d2b29ef0e828ac945e",
+        "detail": "Hospital self-restores via Shares 1+2 (INV-21) with deterministic <72h DR restore manifest."
+      },
+      "no_view_baa_addendum": {
+        "status": "TEMPLATE_READY_FOR_COUNSEL_REVIEW",
+        "document": "docs/NO_VIEW_CO_CUSTODY_ADDENDUM_v1.md",
+        "sha256": "e5762b113168d926a89334c90968af85506d7cd573da8d92e1a56e93c9b9ca02"
+      },
+      "part2_42cfr_segregation": {
+        "status": "IMPLEMENTED_VERIFIED",
+        "module": "tools/clinical_envelope_packer.py",
+        "sha256": "f0305096e9e9060e422ac99a3ad3dd45d2e973b9c402dda51a52a7aeb01905b2",
+        "detail": "Dedicated Part 2 key domain + redisclosure prohibition notice + commingling hard-block (INV-24)."
+      }
+    },
+    "EU_EIDAS2_ETSI_TS_119_511_512_AND_FRANCE_HDS_V2": {
+      "etsi_ts_119_512_api": {
+        "status": "IMPLEMENTED_VERIFIED",
+        "profiles": [
+          "WOS",
+          "WTS",
+          "WST-BLIND"
+        ],
+        "operations": [
+          "GetPreservationProfile",
+          "PreservePO",
+          "VerifyPO",
+          "RetrievePO",
+          "RenewPO",
+          "HoldPO",
+          "DeletePO",
+          "ExportDRManifest"
+        ]
+      },
+      "eea_residency_and_extraterritorial_gate": {
+        "status": "IMPLEMENTED_VERIFIED",
+        "module": "tools/sovereign_residency_profiles.py",
+        "sha256": "ffdf8709f4ec9728448918437201f053fa37716ebb250e9803f685139c576377",
+        "supported_profiles": [
+          "CA-ON-PHIPA",
+          "EU-EEA-EIDAS2-HDS-V2",
+          "JP-3M2G-ISMAP",
+          "KR-MOHW-ART23-2026",
+          "SG-HCSA-PDPA",
+          "UK-NHS-DSPT",
+          "US-HIPAA-NO-VIEW"
+        ]
+      }
+    },
+    "KR_MOHW_ART23_EXTERNAL_EMR_AND_2026_12_10_READ_AUDIT": {
+      "pre_release_read_audit_gate": {
+        "status": "IMPLEMENTED_VERIFIED",
+        "invariant": "INV-22",
+        "detail": "RetrievePO commits & signs CUSTODY_READ_AUDIT with retention >= record retention before releasing 1 byte."
+      },
+      "domestic_residency_profile": "KR-MOHW-ART23-2026"
+    },
+    "MULTI_INSTITUTION_PEER_WITNESSING": {
+      "status": "DAEMON_IMPLEMENTED_PENDING_EXTERNAL_PARTNER_DEPLOYMENT",
+      "module": "tools/witness_node_server.py",
+      "sha256": "74aebf64ef3a5d63b1512f988049d738a47272f6b2f0cab9587e97fcd72f069c",
+      "quorum_policy": "C2SP tlog-cosignature/v1 3-of-4 (INV-06)"
+    }
+  },
+  "software_supply_chain_artifacts": {
+    "license": "Apache-2.0",
+    "sbom": {
+      "path": "SBOM.spdx.json",
+      "sha256": "41aaa15980bc73df8b998557e33f5d482f9537ba9e80532ee5adbcdbca9d9b32"
+    },
+    "security_policy": {
+      "path": "SECURITY.md",
+      "sha256": "41d6cfb277757e85a01e7df158d5e5774849bfc18ec08b3e77efabd2291d82cf"
+    },
+    "architecture_spec": {
+      "path": "docs/THIRD_PARTY_CUSTODIAN_ARCHITECTURE_v1.md",
+      "sha256": "2c1922f8abe9de8165942a2ec051918ec6b3dbcacb0c3a153226350742c37b70"
+    }
+  }
+}
