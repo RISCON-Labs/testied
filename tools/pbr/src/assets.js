@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { inTurn } from "./frame.js";
 
 const BASE = "/assets/pbr/";
 // The decoder keeps its file name and is cached for a year, so its address carries its own hash.
@@ -37,7 +38,8 @@ async function loadHardware(url) {
   return parts;
 }
 
-// Everything the scanned look needs. Nothing here is requested before the page asks for that look.
+// Everything the scanned look needs, one file after another, so the bench keeps moving. Nothing here is
+// requested before the page asks for that look.
 export async function loadScans(renderer, manifest) {
   const loader = new KTX2Loader(manager).setTranscoderPath(`${BASE}basis/`).detectSupport(renderer);
   // The loader does not report a decoder worker that cannot start or breaks off: its textures would be
@@ -53,25 +55,27 @@ export async function loadScans(renderer, manifest) {
     return worker;
   });
   const jobs = [];
-  const get = (f, repeat) => {
+  const map = (f, repeat) => {
     const job = Promise.race([loader.loadAsync(`${BASE}${f.url}`), halted]).then((t) => {
-      if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.needsUpdate = true; }
+      if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; }
+      else t.mapping = THREE.EquirectangularReflectionMapping;
+      t.needsUpdate = true;
       return t;
     });
     jobs.push(job);
     return job;
   };
-  const slot = async ([id, { files }]) => {
-    const [albedo, normal, orm] = await Promise.all([get(files.albedo, true), get(files.normal, true), get(files.orm, true)]);
-    return [id, { albedo, normal, orm }];
+  // Each map goes to the graphics card as it arrives, not all of them in the first scanned frame.
+  const upload = async (f, repeat) => {
+    const t = await map(f, repeat);
+    renderer.initTexture(t);
+    return t;
   };
   try {
-    const [sky, parts, ...slots] = await Promise.all([get(manifest.environment.files.map), loadHardware(manifest.hardware.url), ...Object.entries(manifest.slots).map(slot)]);
-    sky.mapping = THREE.EquirectangularReflectionMapping;
-    return { textures: Object.fromEntries(slots), sky, parts };
+    return await inTurn(manifest, { map: upload, hardware: loadHardware });
   } catch (e) {
-    // Let the other downloads end before their decoder goes away, but not for ever, and keep nothing of
-    // a failed try.
+    // Let a download still under way end before its decoder goes away, but not for ever, and keep
+    // nothing of a failed try.
     setTimeout(() => halt(e), 20000);
     for (const r of await Promise.allSettled(jobs)) r.value?.dispose();
     throw e;

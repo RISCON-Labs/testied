@@ -5,6 +5,7 @@
 // scanned maps and is built by prepareScans while the bench stays in use. Built into
 // public/scripts/bench-stage.js; bench3d.js decides when the scans are fetched.
 import { THREE, createStage, ease } from "./stage.js";
+import { yieldFrame } from "./frame.js";
 import { flat, scanSet, uniform } from "./surfaces.js";
 import { hardwareShapes } from "./hardware-shapes.js";
 import { loadScans } from "./assets.js";
@@ -222,12 +223,13 @@ function drawTab(tex, info, mask = null) {
 }
 async function main(p, onLost) {
   const stage = await createStage({ canvas, host, soft: p.soft, backend: p.backend, fov: 22, onResize: fit, onFrame, onLost });
+  await yieldFrame();
   const { scene, camera } = stage;
   const cam = { x: 0, yaw: 0, pitch: 0, px: 0 };
   const view = { x: 0, yaw: 0, pitch: 0, px: 0, dist: 20, narrow: false };
   const rack = new THREE.Group();
   scene.add(rack);
-  let state = window.__twBench; // read after the renderer is up, so no change made meanwhile is lost
+  let state = window.__twBench; // read again at the start, once changes are listened for
   let sel = 1;
   let inspect = null;
   let held = null;
@@ -356,6 +358,7 @@ async function main(p, onLost) {
   }
   const blocks = [0, 1, 2, 3].map((id) => makeBlock(id));
   const foil = makeBlock(9, true);
+  await yieldFrame();
 
   // ---------- layout ----------
   const onRail = () => state.rail.filter((id) => id !== held?.b.id);
@@ -691,7 +694,9 @@ async function main(p, onLost) {
     for (const id of e.detail.rail) if (!before.includes(id) || before.indexOf(id) !== e.detail.rail.indexOf(id)) blocks[id].seated = false;
     apply(e.detail);
   });
-  apply(state);
+  apply(window.__twBench); // no change made while the renderer and the parts were built is lost
+  await yieldFrame();
+  await stage.compileInitial();
   stage.begin();
   layout();
   for (const b of [...blocks, foil]) {
@@ -722,10 +727,14 @@ async function main(p, onLost) {
   // Fetches the scans, builds the second set of materials and compiles it before it is first shown.
   async function prepareScans(manifest) {
     const { textures, sky, parts } = await loadScans(stage.renderer, manifest);
-    const S = scanSet(manifest, textures, stage.environmentFrom(sky));
+    await yieldFrame();
+    const env = stage.environmentFrom(sky);
     sky.dispose();
+    await yieldFrame();
+    const S = scanSet(manifest, textures, env);
     stage.onScanLight(S.setIntensity);
     for (const s of skins) s.scan = s.make(S);
+    await yieldFrame();
     await stage.compile(skins.map((s) => ({ mesh: s.mesh, material: s.scan, geometry: s.name && parts[s.name] })));
     shapes.scan = parts;
   }

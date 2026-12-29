@@ -13,6 +13,7 @@ const button = document.getElementById("bench-scan-load");
 const note = document.getElementById("bench-scan-status");
 const query = new URLSearchParams(location.search);
 const asked = query.get("renderer");
+const IDLE_MS = 120; // rest between the untextured bench and a download nobody asked for
 const SOFT_RE = /swiftshader|llvmpipe|software|basic render|softpipe/i;
 
 async function probe() {
@@ -118,7 +119,11 @@ async function start() {
   if (lost) return;
   const policy = loadPolicy(navigator, matchMedia("(pointer: coarse)").matches);
   host.dataset.scanPolicy = policy.auto ? "auto" : "ask";
-  if (policy.auto && query.get("mode") !== "flat") { loadScans(); return; }
+  if (policy.auto && query.get("mode") !== "flat") {
+    await new Promise((r) => { setTimeout(r, IDLE_MS); });
+    if (!lost) loadScans();
+    return;
+  }
   // The button states the real size, so the list of files (not the files) is read first.
   const list = await loadManifest().catch(() => null);
   manifest ||= list;
