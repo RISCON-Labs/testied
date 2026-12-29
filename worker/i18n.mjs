@@ -84,7 +84,7 @@ const SECURITY_HEADERS = Object.freeze({
 
 // The home page alone may compile WebAssembly and start a blob worker: its 3D bench unpacks the scanned
 // textures that way. Same policy as the home page rules in public/_headers.
-const HOME_CSP = SECURITY_HEADERS["content-security-policy"]
+export const HOME_CSP = SECURITY_HEADERS["content-security-policy"]
   .replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
   .replace("worker-src 'none'", "worker-src 'self' blob:");
 

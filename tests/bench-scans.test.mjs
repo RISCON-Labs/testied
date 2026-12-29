@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isMobile, loadPolicy, megabytes, scanBytes, scanFiles, withSize } from "../public/scripts/bench-policy.js";
 import { clearDictionaryCache, handleLocalizedRequest, isStaticArtifactPath } from "../worker/i18n.mjs";
+import worker from "../worker/index.mjs";
 
 const PUB = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const read = (p) => readFileSync(join(PUB, p), "utf8");
@@ -151,4 +152,24 @@ test("edge locales: the home page gets the home policy, every other page the str
   assert.equal(isStaticArtifactPath("/textures/a.ktx2"), true);
   const art = await handleLocalizedRequest(new Request("https://testied.risconlabs.com/ja/assets/pbr/manifest.json"), env);
   assert.equal(art.status, 301);
+});
+
+test("worker root /: deduplicates overlapping _headers CSP to a single HOME policy", async () => {
+  const env = {
+    ASSETS: {
+      async fetch() {
+        const headers = new Headers({ "content-type": "text/html; charset=utf-8" });
+        headers.append("content-security-policy", HOME);
+        headers.append("content-security-policy", STRICT);
+        return new Response("ok", { status: 200, headers });
+      },
+    },
+  };
+  const rootRes = await worker.fetch(new Request("https://testied.risconlabs.com/"), env);
+  assert.equal(rootRes.status, 200);
+  assert.equal(rootRes.headers.get("content-security-policy"), HOME);
+  assert.equal(rootRes.headers.getSetCookie?.().length ?? 0, 0);
+
+  const otherRes = await worker.fetch(new Request("https://testied.risconlabs.com/assets/pbr/manifest.json"), env);
+  assert.equal(otherRes.headers.get("content-security-policy"), `${HOME}, ${STRICT}`);
 });

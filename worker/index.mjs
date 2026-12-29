@@ -1,4 +1,4 @@
-import { handleLocalizedRequest } from "./i18n.mjs";
+import { HOME_CSP, handleLocalizedRequest } from "./i18n.mjs";
 import { handleIntakeApiRequest } from "./api-intake.mjs";
 import { handleWitnessApiRequest } from "./api-witness.mjs";
 import { runScheduledClosedLoopTick, processVerifiedInboundEmail } from "./closed-loop.mjs";
@@ -14,7 +14,13 @@ export default {
     const localized = await handleLocalizedRequest(request, env);
     if (localized) return localized;
 
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (new URL(request.url).pathname === "/") {
+      const headers = new Headers(res.headers);
+      headers.set("content-security-policy", HOME_CSP);
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    }
+    return res;
   },
 
   async scheduled(_controller, env, ctx) {
