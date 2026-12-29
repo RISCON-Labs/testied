@@ -25,8 +25,8 @@ WEIGHT = 520
 FAMILY = "Testied KO Serif"
 PS_NAME = "TestiedKOSerif-Regular"
 PATTERN = "testied-ko-serif-520-*.woff2"
-TEXTS = ("ko/index.html", "404.html", "scripts/*.js", "data/*sample*.json")
-REFERENCES = ("styles/site.css", "ko/index.html")
+TEXTS = ("ko/index.html", "ko/verifier/index.html", "ko/partner-charter/index.html", "404.html", "scripts/*.js", "data/*sample*.json")
+REFERENCES = ("styles/site.css", "styles/verifier.css", "ko/index.html", "ko/verifier/index.html", "ko/partner-charter/index.html")
 
 
 def read(path):

@@ -64,7 +64,7 @@ spacing:
 
 # Design System: TESTIED
 
-This file covers the two home pages (`public/index.html`, `public/ko/index.html`), the 404 page and the five languages the Worker produces from the English page. The verifier, partner charter and 3D room pages keep their own stylesheets.
+This file covers the two home pages (`public/index.html`, `public/ko/index.html`), the 404 page, the five languages the Worker produces from the English page, the two verifier pages (`public/verifier/`, `public/ko/verifier/`) and the two partner charter pages (`public/partner-charter/`, `public/ko/partner-charter/`). The verifier and the partner charter share `public/styles/verifier.css`, which repeats the tokens and typefaces of `site.css` so that the air-gapped pages load a single stylesheet. Change a token in both files. The 3D room page keeps its own stylesheet.
 
 ## Idea: the joint
 
@@ -83,6 +83,22 @@ Nothing in the shape is decorative:
 The second scene shows an RFC 4998 evidence record as nested shells. Each shell is one time stamp layer, engraved with its own digest. Moving the year past a root certificate's real expiry date dims that shell.
 
 If a new element cannot name the field it is driven by, leave it out.
+
+### The joint in the verifier
+
+`/verifier/` draws the RFC 6962 tree of the bundle in the same language (`public/scripts/verifier-stage.js`, plain SVG).
+
+| Part | What it is in the tree |
+| :--- | :--- |
+| Teeth on the right edge of a block | first 12 digits of the leaf or node hash computed now |
+| Socket on the left edge of its parent | first 12 digits of the sealed hash of that child |
+| Dark piece on the right | the final checkpoint, cut from the root it declares |
+| Dark piece on top | the earlier checkpoint, seated on the node that covers its records |
+| Brass dot | the two Ed25519 checkpoint signatures, checked together |
+
+- A joint that does not match stands open by the distance at which no tooth collides. Everything below it moves along, so an altered record opens every joint on its own path and no other.
+- The script reads the hashes `clinical-verifier.js` printed and recomputes the nodes above them with WebCrypto. A tree counts as sealed only once its own root equals the declared root. Hashes that a bundle does not supply are drawn dashed.
+- Brass outlines the chosen record's path; pale brass marks the sibling nodes in its audit path. The list below the drawing states the same hashes in full.
 
 ## Colour
 
@@ -107,6 +123,7 @@ Licences are listed in `public/fonts/OFL.txt`.
 One 1440px column with a fluid gutter. The bench comes first, at full width, because it is the product. Sections are divided by space and single hairlines; panels are used only where the reader operates something. No section numbers and no small labels above headings.
 
 - The header is 61px on desktop and stays in view. Below 1280px the links move into the menu (below 1600px in French, Spanish and German, whose labels are longer).
+- The verifier console puts controls and verdicts on the left and the tree on the right, and stacks them below 1100px. Its links move into the menu below 1020px.
 - Below 760px tables become stacked rows, touch targets are at least 44px, and links inside sentences get a taller touch area without moving the lines.
 - No horizontal page scroll at any width from 360px. The delivery chart scrolls inside its own frame.
 
@@ -120,6 +137,10 @@ One 1440px column with a fluid gutter. The bench comes first, at full width, bec
 
 ## Code rules
 
+- The charter pages are served with `script-src 'none'`: no `script` element of any kind, no theme button. They follow the system colour setting through `:root:not([data-theme])` in `verifier.css`, whose tokens must equal the `data-theme="dark"` set. The menu is a plain `details` element, and each table cell carries its `data-label` in the HTML.
+- Clause numbers in the charter's headings stay, because the charter is cited by clause.
+- Leaf hashes put a separator after the domain name: `\n` for `TESTIED-CLINICAL-LEAF-V1`, `\x00` for `GALENOS-DSI-ASSURANCE-LEAF-V1`. `public/verify/testied_verify.py` is the reference.
+- The verifier pages are served with `connect-src 'none'`. Their scripts must not call the network in any form.
 - No inline script, style element, `style` attribute or event attribute. JSON data blocks are the only inline scripts.
 - `public/vendor/` is shared and stays unchanged.
 - Scene code reads its data from the page or from `public/data/`; no figure is typed into a script.

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Rebuild the Korean subset of Wanted Sans for the main pages.
+"""Rebuild the Korean subset of Wanted Sans for the home, verifier and charter pages.
 
 Usage: python3 tools/subset_wanted_sans.py <WantedSansVariable.ttf>
 Needs fontTools and brotli. Run it after the Korean copy changes; the file name carries
-the content hash because /fonts/* is served as immutable.
+the content hash because /fonts/* is served as immutable. The same source and copy give
+the same bytes.
 Upstream: https://github.com/wanteddev/wanted-sans (SIL OFL 1.1, no reserved font name)
 """
 import glob
@@ -16,8 +17,9 @@ import tempfile
 
 PUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
 FONTS = os.path.join(PUB, "fonts")
-SCRIPTS = ("verifier.js", "delivery.js", "rooms.js", "room-dialog.js", "intake.js")
-REFERENCES = ("styles/site.css", "ko/index.html")
+PAGES = ("ko/index.html", "ko/verifier/index.html", "ko/partner-charter/index.html")
+SCRIPTS = ("verifier.js", "delivery.js", "rooms.js", "room-dialog.js", "intake.js", "clinical-verifier.js", "verifier-stage.js")
+REFERENCES = ("styles/site.css", "styles/verifier.css", "ko/index.html", "ko/verifier/index.html", "ko/partner-charter/index.html")
 
 
 def read(*parts):
@@ -32,7 +34,7 @@ def is_cjk(c):
 
 
 def main(source):
-    text = read("ko", "index.html") + "".join(read("scripts", s) for s in SCRIPTS)
+    text = "".join(read(*p.split("/")) for p in PAGES) + "".join(read("scripts", s) for s in SCRIPTS)
     for path in glob.glob(os.path.join(PUB, "data", "*sample*.json")):
         with open(path, encoding="utf-8") as f:
             text += f.read()
@@ -44,7 +46,7 @@ def main(source):
         ranged, charset, out = (os.path.join(tmp, n) for n in ("wanted.ttf", "chars.txt", "out.woff2"))
         with open(charset, "w", encoding="utf-8") as f:
             f.write("".join(sorted(chars)))
-        subprocess.run([sys.executable, "-m", "fontTools.varLib.instancer", source, "wght=400:700", "-o", ranged], check=True)
+        subprocess.run([sys.executable, "-m", "fontTools.varLib.instancer", source, "wght=400:700", "--no-recalc-timestamp", "-o", ranged], check=True)
         subprocess.run([sys.executable, "-m", "fontTools.subset", ranged, "--flavor=woff2", "--layout-features=*",
                         f"--text-file={charset}", f"--output-file={out}"], check=True)
         with open(out, "rb") as f:

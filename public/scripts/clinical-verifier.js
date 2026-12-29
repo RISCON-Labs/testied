@@ -306,6 +306,13 @@
       verdictPassTitle: "INTEGRITY VALID (Partial Browser Scope — Demo Sandbox)",
       verdictPassDetail:
         "All 8 RFC 6962 leaf hashes, 8 inclusion paths, the 4-to-8 consistency proof, both Ed25519 demo checkpoint signatures (DEMO-KEY-NOT-FOR-PRODUCTION), and root statement SHA-256 verified in browser RAM. Full RFC 3161/CMS/X.509 and RFC 4998 ERS checks run offline via testied_verify.py.",
+      dsiPassTitle: "INTEGRITY VALID (GALENOS DSI exemplar, self-attested)",
+      dsiPassDetail: (n) =>
+        `All ${n} DSI track leaves, their RFC 6962 inclusion paths and the Merkle root match. No headline verdict was raised and no burned holdout was used again. The file carries no signature or time stamp, so none was checked.`,
+      dsiLeavesLbl: "DSI track leaves and inclusion paths",
+      dsiRootLbl: (n) => `DSI Merkle root (tree_size = ${n})`,
+      dsiRulesLbl: "Verdict, holdout and disclosure rules",
+      dsiRulesOk: "No violations",
       verdictFailTitle: "VERIFICATION FAILED — TAMPER OR ROLLBACK DETECTED",
       verdictWarnTitle: "PARTIAL CHECK — ED25519 NOT SUPPORTED BY BROWSER",
       tblSeq: "Seq",
@@ -333,7 +340,7 @@
       b3Title: "Key Domain Separation & PHI Disclosure Separation",
       b3Body:
         "This sandbox uses a public deterministic key tagged DEMO-KEY-NOT-FOR-PRODUCTION. Production hospital keys belong in an isolated KMS or hospital HSM, and record disclosure remains governed by hospital HIM/Legal under 45 CFR §164.512.",
-      navBackTestied: "Back to Testied",
+      navBackTestied: "Back to TESTIED",
       navBackWallet: "Sillok Portal",
     },
     ko: {
@@ -362,6 +369,13 @@
       verdictPassTitle: "무결성 일치 (브라우저 부분 검증 범위 — 시연 샌드박스)",
       verdictPassDetail:
         "8개 RFC 6962 리프 해시, 8개 머클 포함 경로, 크기 4에서 8 일관성 증명, 시연용 Ed25519 체크포인트 서명 2건(DEMO-KEY-NOT-FOR-PRODUCTION), 루트 성명서 SHA-256이 브라우저 메모리에서 일치합니다. 완전한 RFC 3161/CMS/X.509 및 RFC 4998 ERS 검증은 아래 오프라인 CLI(testied_verify.py)로 실행합니다.",
+      dsiPassTitle: "무결성 일치 (GALENOS DSI 자체 선언 예시)",
+      dsiPassDetail: (n) =>
+        `DSI 트랙 ${n}건의 리프 해시, RFC 6962 포함 경로, 머클 루트가 모두 일치합니다. 대표 판정을 올리거나 이미 쓴 홀드아웃을 다시 추론한 트랙은 없습니다. 이 파일에는 서명과 시점확인이 없어 검사하지 않았습니다.`,
+      dsiLeavesLbl: "DSI 트랙 리프 해시와 포함 경로",
+      dsiRootLbl: (n) => `DSI 머클 루트 (tree_size = ${n})`,
+      dsiRulesLbl: "판정·홀드아웃·고지 규칙",
+      dsiRulesOk: "위반 없음",
       verdictFailTitle: "검증 실패 — 사후 데이터 변조 또는 롤백 탐지",
       verdictWarnTitle: "부분 검증 — 현재 브라우저가 WebCrypto Ed25519를 지원하지 않음",
       tblSeq: "순번",
@@ -389,7 +403,7 @@
       b3Title: "시연 키 도메인 분리 및 의무기록 제출 분리",
       b3Body:
         "이 샌드박스는 DEMO-KEY-NOT-FOR-PRODUCTION 표지가 붙은 공개 결정론 키를 사용합니다. 실제 병원 운영 키는 분리된 KMS나 병원 HSM에 보관하며, 의무기록 열람·제출은 45 CFR §164.512 및 의료법에 따른 병원 의무기록·법무 승인 절차를 따릅니다.",
-      navBackTestied: "Testied 홈으로",
+      navBackTestied: "TESTIED 홈으로",
       navBackWallet: "Sillok 포털",
     },
   };
@@ -471,11 +485,11 @@
     return new Uint8Array(digest);
   }
 
-  async function computeLeafHashHex(leafDomain, eventObj) {
+  async function computeLeafHashHex(leafDomain, eventObj, sep = "\n") {
     const enc = new TextEncoder();
     const payload = concatBytes(
       new Uint8Array([0x00]),
-      enc.encode(leafDomain + "\n"),
+      enc.encode(leafDomain + sep),
       enc.encode(canonicalJson(eventObj))
     );
     return bytesToHex(await sha256Bytes(payload));
@@ -774,7 +788,7 @@
         failures.push("BURNED_REINFERENCE_VIOLATION:" + tid);
         rowOk = false;
       }
-      const leafHex = await computeLeafHashHex("GALENOS-DSI-ASSURANCE-LEAF-V1", tp);
+      const leafHex = await computeLeafHashHex("GALENOS-DSI-ASSURANCE-LEAF-V1", tp, "\x00");
       leafHexes.push(leafHex);
       const pr = proofs[i];
       const leafMatches = Boolean(pr && pr.leaf_hash === leafHex);
@@ -819,6 +833,7 @@
     const isKo = currentLang === "ko";
     return {
       isDsi: true,
+      leavesOk: !failures.some((f) => /^DSI (leaf|inclusion)/.test(f)),
       overallOk: failures.length === 0,
       edSupported: true,
       failures,
@@ -893,8 +908,10 @@
     if (banner && vTitle && vDetail) {
       if (res.overallOk && res.edSupported) {
         banner.className = "cv-verdict ok";
-        vTitle.textContent = t.verdictPassTitle;
-        vDetail.textContent = (activeModeNote ? activeModeNote + " — " : "") + t.verdictPassDetail;
+        vTitle.textContent = res.isDsi ? t.dsiPassTitle : t.verdictPassTitle;
+        vDetail.textContent =
+          (activeModeNote ? activeModeNote + " — " : "") +
+          (res.isDsi ? t.dsiPassDetail(res.totalLeaves) : t.verdictPassDetail);
       } else if (res.overallOk && !res.edSupported) {
         banner.className = "cv-verdict warn";
         vTitle.textContent = t.verdictWarnTitle;
@@ -910,7 +927,12 @@
     const checksList = document.getElementById("cvChecksList");
     if (checksList) {
       clearChildren(checksList);
-      const items = [
+      const ruleFailures = res.failures.filter((f) => !/^DSI /.test(f));
+      const items = res.isDsi ? [
+        [t.dsiLeavesLbl, res.leavesOk, res.leavesOkCount + " / " + res.totalLeaves],
+        [t.dsiRootLbl(res.totalLeaves), res.rootStmtOk, res.root8Hex],
+        [t.dsiRulesLbl, ruleFailures.length === 0, ruleFailures.join(" · ") || t.dsiRulesOk],
+      ] : [
         [t.checkRootLbl, res.rootStmtOk, res.computedRootStmtSha],
         [t.checkRoot8Lbl, res.leavesOkCount === res.totalLeaves, res.root8Hex],
         [t.checkRoot4Lbl, res.consistencyOk, res.root4Hex],
