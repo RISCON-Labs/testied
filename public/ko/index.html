@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Testied — 모든 의료기록을 위한 암호학적 증거 원장</title>
-  <meta name="description" content="Testied는 전자의무기록(EMR), 진료 정정 이력, 검사·병리·영상, 병동·수술·분만 기록, 임상 AI 감사 로그의 봉인 이후 변경 여부를 오프라인으로 검증하도록 설계한 오픈소스(Apache-2.0) 암호학적 증거 프로토콜입니다.">
+  <title>TESTIED: 봉인한 의료기록이 나중에 바뀌면 드러납니다</title>
+  <meta name="description" content="TESTIED는 전자의무기록(EMR), 진료 정정 이력, 검사·병리·영상, 병동·수술·분만 기록, 임상 AI 감사 로그의 봉인 이후 변경 여부를 오프라인으로 검증하도록 설계한 오픈소스(Apache-2.0) 암호학적 증거 프로토콜입니다.">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://testied.risconlabs.com/ko/">
   <link rel="alternate" hreflang="en" href="/">
@@ -15,11 +16,13 @@
   <link rel="alternate" hreflang="zh-Hans" href="/zh/">
   <link rel="alternate" hreflang="ja" href="/ja/">
   <link rel="alternate" hreflang="x-default" href="/">
-  <link rel="preload" href="/fonts/pretendard-ko-fe7efee76a.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/testied-ko-serif-520-e87d551a1e.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/wanted-sans-ko-3f91331826.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="/styles/site.css">
-  <meta property="og:title" content="Testied — 봉인한 의료기록이 나중에 바뀌면 드러납니다">
+  <meta property="og:title" content="TESTIED: 봉인한 의료기록이 나중에 바뀌면 드러납니다">
   <meta property="og:description" content="EMR, 검사·병리·영상(FHIR R4), 임상 AI, 병동·수술·분만까지 모든 의료기록의 오픈소스(Apache-2.0) 암호학적 봉인과 RFC 4998 장기 보존 프로토콜.">
   <meta property="og:image" content="/scene/ward-room.webp">
 <!-- group-switcher:assets --><link rel="stylesheet" href="../assets/group-switcher.40bc00c522e9.css"><script src="../assets/group-switcher.d40cf9207b86.js" defer></script><!-- group-switcher:assets:end -->
@@ -30,14 +33,12 @@
 
   <header class="site-header">
     <div class="wrap group-switcher-header group-switcher-header--testied">
-      <a class="brand" href="/ko/" aria-label="Testied 홈">
-        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" rx="6.5" fill="#222f30" stroke="#4d5757"/><path d="M10.6 15.6 8.4 23.6l3.1-1.4 1.6 2.7 1.4-8.1z" fill="#cef79e"/><path d="M17.4 15.6l2.2 8-3.1-1.4-1.6 2.7-1.4-8.1z" fill="#cef79e"/><circle cx="14" cy="11.4" r="6.6" fill="#fff"/><circle cx="14" cy="11.4" r="5.2" fill="none" stroke="#222f30" stroke-width=".9" stroke-dasharray="1.2 1.05"/><path d="M11.4 9.3h5.2M14 9.3v5" stroke="#222f30" stroke-width="1.9" stroke-linecap="round"/></svg>
-        Testied
-      </a>
+      <a class="brand" href="/ko/" aria-label="TESTIED 홈"><svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M1 5h12v4h-4v4h7v4h-5v4H1z" fill="currentColor"/><path d="M15 5h10v16H13v-2.5h5V11.500h-7V10.500h4z" class="brand-mark-b"/></svg><span>TESTIED</span></a>
       <nav class="nav" aria-label="주 메뉴">
-        <a href="#how">작동 방식</a>
         <a href="#tamper">위변조 시험</a>
+        <a href="#how">작동 방식</a>
         <a href="#scope">전체 의료기록</a>
+        <a href="#archive">장기 보존</a>
         <a href="/ko/verifier/">검증기</a>
         <a href="/ko/partner-charter/">파트너 헌장</a>
         <a href="#pricing">후원약정</a>
@@ -59,196 +60,319 @@
             <a class="lang-option" href="/ja/" hreflang="ja" lang="ja" data-lang-option="ja"><span class="lang-option-name">日本語</span><span class="lang-option-code">JA</span></a>
           </div>
         </div>
-        <!-- group-switcher:start --><details class="group-switcher group-switcher--testied" data-group-switcher data-group-site="testied" data-notr><summary class="group-switcher__summary"><span data-group-label>그룹</span><svg class="group-switcher__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></summary><nav class="group-switcher__panel" data-group-navigation aria-label="의료 연구 패밀리 사이트"><ul class="group-switcher__list"><li class="group-switcher__item"><a class="group-switcher__link" href="https://galenos.risconlabs.com/kr/" data-group-href-en="https://galenos.risconlabs.com/" data-group-href-ko="https://galenos.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="GALENOS" aria-label="GALENOS — 새 탭에서 열림"><span>GALENOS</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://iatheon.risconlabs.com/?lang=ko" data-group-href-en="https://iatheon.risconlabs.com/?lang=en" data-group-href-ko="https://iatheon.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="IATHEON" aria-label="IATHEON — 새 탭에서 열림"><span>IATHEON</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://noematheon.risconlabs.com/kr/" data-group-href-en="https://noematheon.risconlabs.com/" data-group-href-ko="https://noematheon.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="NOEMATHEON" aria-label="NOEMATHEON — 새 탭에서 열림"><span>NOEMATHEON</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://hebe.risconlabs.com/?lang=ko" data-group-href-en="https://hebe.risconlabs.com/?lang=en" data-group-href-ko="https://hebe.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="HEBE" aria-label="HEBE — 새 탭에서 열림"><span>HEBE</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://apostolus.risconlabs.com/kr/" data-group-href-en="https://apostolus.risconlabs.com/" data-group-href-ko="https://apostolus.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="APOSTOLUS" aria-label="APOSTOLUS — 새 탭에서 열림"><span>APOSTOLUS</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="/ko/" data-group-href-en="/" data-group-href-ko="/ko/" aria-current="page"><span>Testied</span><span class="group-switcher__current" data-group-current>현재</span></a></li></ul><a class="group-switcher__directory" href="https://galenos.risconlabs.com/kr/about/#group-map" data-group-href-en="https://galenos.risconlabs.com/about/#group-map" data-group-href-ko="https://galenos.risconlabs.com/kr/about/#group-map" target="_blank" rel="noopener noreferrer" data-group-new-tab aria-label="그룹 전체 지도 — 새 탭에서 열림"><span data-group-directory>그룹 전체 지도</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></nav></details><!-- group-switcher:end --><details class="menu">
+        <!-- group-switcher:start --><details class="group-switcher group-switcher--testied" data-group-switcher data-group-site="testied" data-notr><summary class="group-switcher__summary"><span data-group-label>그룹</span><svg class="group-switcher__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></summary><nav class="group-switcher__panel" data-group-navigation aria-label="의료 연구 패밀리 사이트"><ul class="group-switcher__list"><li class="group-switcher__item"><a class="group-switcher__link" href="https://galenos.risconlabs.com/kr/" data-group-href-en="https://galenos.risconlabs.com/" data-group-href-ko="https://galenos.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="GALENOS" aria-label="GALENOS — 새 탭에서 열림"><span>GALENOS</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://iatheon.risconlabs.com/?lang=ko" data-group-href-en="https://iatheon.risconlabs.com/?lang=en" data-group-href-ko="https://iatheon.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="IATHEON" aria-label="IATHEON — 새 탭에서 열림"><span>IATHEON</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://noematheon.risconlabs.com/kr/" data-group-href-en="https://noematheon.risconlabs.com/" data-group-href-ko="https://noematheon.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="NOEMATHEON" aria-label="NOEMATHEON — 새 탭에서 열림"><span>NOEMATHEON</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://hebe.risconlabs.com/?lang=ko" data-group-href-en="https://hebe.risconlabs.com/?lang=en" data-group-href-ko="https://hebe.risconlabs.com/?lang=ko" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="HEBE" aria-label="HEBE — 새 탭에서 열림"><span>HEBE</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="https://apostolus.risconlabs.com/kr/" data-group-href-en="https://apostolus.risconlabs.com/" data-group-href-ko="https://apostolus.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer" data-group-new-tab data-group-name="APOSTOLUS" aria-label="APOSTOLUS — 새 탭에서 열림"><span>APOSTOLUS</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></li><li class="group-switcher__item"><a class="group-switcher__link" href="/ko/" data-group-href-en="/" data-group-href-ko="/ko/" aria-current="page"><span>TESTIED</span><span class="group-switcher__current" data-group-current>현재</span></a></li></ul><a class="group-switcher__directory" href="https://galenos.risconlabs.com/kr/about/#group-map" data-group-href-en="https://galenos.risconlabs.com/about/#group-map" data-group-href-ko="https://galenos.risconlabs.com/kr/about/#group-map" target="_blank" rel="noopener noreferrer" data-group-new-tab aria-label="그룹 전체 지도 — 새 탭에서 열림"><span data-group-directory>그룹 전체 지도</span><svg class="group-switcher__external" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9 9 3M3.5 3H9v5.5"/></svg></a></nav></details><!-- group-switcher:end -->
+        <button type="button" class="icon-btn theme-btn" data-theme-button aria-pressed="false" aria-label="어두운 화면"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.500" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M9 2.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/></svg></button>
+        <details class="menu">
           <summary>메뉴</summary>
           <nav class="menu-panel" aria-label="메뉴">
+            <a href="#tamper">위변조 시험</a>
             <a href="#how">작동 방식</a>
-        <a href="#tamper">위변조 시험</a>
-        <a href="#scope">봉인 범위</a>
-        <a href="#status">측정과 계획</a>
-        <a href="#proves">증명 범위</a>
-        <a href="#drylab-eval">드라이랩 평가</a>
-        <a href="#pricing">후원약정</a>
-        <a href="#intake">접수창구</a>
-        <a href="/ko/verifier/">임상 검증기</a>
-        <a href="/ko/partner-charter/">파트너 헌장</a>
-        <a href="#about">소개</a>
+            <a href="#scope">봉인 범위</a>
+            <a href="#archive">장기 보존</a>
+            <a href="#status">측정과 계획</a>
+            <a href="#proves">증명 범위</a>
+            <a href="#drylab-eval">드라이랩 평가</a>
+            <a href="#pricing">후원약정</a>
+            <a href="#intake">접수창구</a>
+            <a href="/ko/verifier/">임상 검증기</a>
+            <a href="/ko/partner-charter/">파트너 헌장</a>
+            <a href="#about">소개</a>
           </nav>
         </details>
-        <a class="btn btn-primary btn-small header-cta" href="#tamper">위변조 시험해 보기</a>
       </div>
     </div>
   </header>
 
   <main id="main">
     <section class="synth-banner" id="synthetic-boundary-banner" aria-label="합성 데이터 및 드라이랩 검증 경계">
-      <div class="wrap synth-banner-inner">
-        <div class="synth-banner-copy">
-          <span class="synth-badge">합성 시연 데이터 — 실제 환자 의료정보(PHI) 0건</span>
-          <p class="synth-text">이 사이트의 사건과 파형, 3D 병실, SIMUL 조직 구성원은 전량 합성 데이터이며 실제 병원 수탁 기록은 0건입니다. 외부 연구진의 2단계 드라이랩 프로토콜 검증은 비용 없음, 의무기록 수탁 0건, 외부 네트워크 전송 0바이트 조건으로 진행합니다.</p>
-        </div>
-        <a class="synth-link" href="#drylab-eval">무료 드라이랩 평가</a>
+      <div class="wrap">
+        <p><strong>합성 시연 데이터 · 실제 환자 의료정보(PHI) 0건</strong> 이 사이트의 사건과 파형, 3D 병실, SIMUL 조직 구성원은 전량 합성 데이터이며 실제 병원 수탁 기록은 0건입니다. 외부 연구진의 2단계 드라이랩 프로토콜 검증은 비용 없음, 의무기록 수탁 0건, 외부 네트워크 전송 0바이트 조건으로 진행합니다. <a class="synth-link" href="#drylab-eval">무료 드라이랩 평가</a></p>
       </div>
     </section>
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"><img src="/scene/hero-ward-1280.webp" srcset="/scene/hero-ward-1280.webp 1280w, /scene/hero-ward-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high"></div>
-      <div class="wrap">
-        <div>
-          <h1 id="hero-title">봉인한 의료기록이 나중에 바뀌면 드러납니다.</h1>
-          <p class="lede">Testied는 전자의무기록(EMR) 처방과 경과기록·정정 이력, 진단검사·병리·영상 출처, 임상 AI 감사 로그, 병동·수술실·분만실 기록까지 불리한 항목을 포함해 작성 시점에 봉인하고 기준 봉인과 대조해 오프라인으로 검증하도록 설계되었습니다. 봉인 뒤에 내용을 고치면 검증이 깨지며, 항목 누락·삭제·재서명을 식별하려면 독립적인 기준 체크포인트가 필요합니다. 합성 시연 차트에서 태아감시 공백은 봉인된 정확히 6분 그대로 남습니다. 기록의 임상적 의미는 의료진이, 증거 채택 여부는 법원이 판단합니다. 현재 연결된 병원 EHR은 없으며 이 사이트의 모든 화면은 합성 데이터로 동작합니다.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#tamper">봉인된 기록 수정해 보기</a>
-            <a class="btn btn-secondary" href="#how">봉인 방식 보기</a>
-          </div>
-          <p class="hero-note">이 페이지의 사건은 합성 데이터이며, 시연을 위해 단계 사이의 간격을 줄여 60.8초 동안 실시간으로 봉인했습니다. <span class="ko-keep">해시·서명·FreeTSA</span> 시점확인은 모두 실제 값입니다. <span class="ko-keep">이 브라우저가</span> 모든 해시와 서명, 그리고 각 시점확인이 해당 기록을 가리키는지를 재검증합니다. 시점확인 기관의 서명 자체는 페이지 끝의 절차로 별도 검증합니다.</p>
+    <section class="bench" id="tamper" aria-labelledby="hero-title">
+      <div class="wrap bench-head">
+        <h1 id="hero-title">봉인한 의료기록이 나중에 바뀌면 드러납니다.</h1>
+        <p class="bench-lead">병동의 하룻밤 기록 네 건을 블록 네 개로 봉인했습니다. 블록 사이의 이빨은 각 기록의 SHA‑256 앞 열두 자리를 깎아 만든 것입니다. 기록을 고치면 이빨도 다시 깎입니다.</p>
+      </div>
+      <div class="bench-stage" id="bench-stage" data-state="loading">
+        <canvas id="bench-canvas" tabindex="0" role="application" aria-label="레일 위의 봉인 기록 네 개와 체크포인트 조각 하나. 화살표 키로 기록을 고르고, Enter로 가까이 보고, Space로 빼거나 다시 넣습니다."></canvas>
+        <div class="ward-strip" id="ward-strip"></div>
+        <div class="gl-loader" role="status"><span>봉인된 해시로 이빨을 깎는 중</span><span class="gl-bar" aria-hidden="true"><span></span></span></div>
+      </div>
+      <div class="wrap bench-console">
+        <div class="bench-tools">
+          <button type="button" class="icon-btn" id="bench-prev" aria-label="이전 기록"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.600"/></svg></button>
+          <button type="button" class="icon-btn" id="bench-next" aria-label="다음 기록"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.600"/></svg></button>
+          <button type="button" class="btn-text" id="bench-reset-view">시점 되돌리기</button>
+          <button type="button" class="btn-text" id="bench-sound" aria-pressed="false"><span data-label>소리 끔</span></button>
         </div>
+        <dl class="bench-readout" id="bench-readout">
+          <div class="readout-seq"><dt class="sr-only">다음 기록</dt><dd data-r="seq">1번 기록</dd></div>
+          <div><dt>지금 내용의 SHA-256</dt><dd><code data-r="now"></code></dd></div>
+          <div><dt>기록에 적힌 SHA-256</dt><dd><code data-r="stored"></code></dd></div>
+        </dl>
+        <p class="bench-hint">블록을 끌어 레일에서 빼 보세요. 2번 기록의 황동 다이얼을 돌리고 3번 기록의 레버를 넘길 수 있습니다. 블록을 누르면 가까이 보입니다.</p>
+      </div>
+      <div class="wrap deck">
+        <div class="deck-head">
+          <h2 id="tamper-title">봉인된 기록을 수정해 보세요.</h2>
+          <p>해시와 서명, 시점확인은 모두 실제 값입니다. 여기서 무엇이든 고치면 브라우저가 체인 전체를 다시 검사합니다.</p>
+          <p class="verdict" id="verdict" aria-live="polite">확인 중…</p>
+        </div>
+        <div class="deck-edits" role="group" aria-label="기록 수정">
+          <div class="edit">
+                <label for="edit-arrival">경보 후 간호사 병상 도착 시간</label>
+                <span class="hint" id="hint-arrival">2번 기록. 대응이 더 빨랐던 것처럼 수정해 보세요.</span>
+                <div class="field"><input id="edit-arrival" type="number" inputmode="decimal" step="0.1" min="0" aria-describedby="hint-arrival" disabled><span class="unit">초</span></div>
+              </div>
+          <div class="edit">
+                <span class="label" id="label-restraint">신체보호대 사용 여부</span>
+                <span class="hint">3번 기록. 사용 여부를 바꿔 보세요.</span>
+                <label class="switch"><input id="edit-restraint" type="checkbox" aria-describedby="label-restraint" disabled> 신체보호대를 사용함</label>
+              </div>
+          <div class="edit">
+                <label for="edit-message">보호자 통보 메시지</label>
+                <span class="hint" id="hint-message">4번 기록. 봉인된 원문은 영문 합성 메시지입니다(야간 침상 이탈 감지, 간호사 19.4초 만에 병상 도착, 낙상 없음, 신체보호대 미사용). 보호자에게 통보한 내용을 수정해 보세요.</span>
+                <div class="field"><input id="edit-message" type="text" aria-describedby="hint-message" disabled></div>
+              </div>
+        </div>
+        <div class="deck-actions">
+          <button class="btn btn-secondary btn-small" id="btn-insider" type="button" disabled>키 없이 해시 재계산</button>
+              <button class="btn btn-secondary btn-small" id="btn-keyholder" type="button" disabled>실제 키로 재작성</button>
+              <button class="btn btn-secondary btn-small" id="btn-restore" type="button" disabled>원본으로 복원</button>
+        </div>
+      </div>
+    </section>
 
-        <article class="incident" aria-labelledby="incident-title">
-          <div class="incident-head">
-            <div>
-              <h2 class="incident-title" id="incident-title">사건 INC-SAMPLE-0001</h2>
-              <p class="incident-sub">3병동 · 302B 병상 · 합성 데이터</p>
-            </div>
+    <section class="night" id="incident" aria-labelledby="incident-title">
+      <div class="wrap night-grid">
+        <div class="night-log">
+          <div class="log-head">
+            <div><h2 class="incident-title" id="incident-title">사건 INC-SAMPLE-0001</h2><p class="incident-sub">3병동 · 302B 병상 · 합성 데이터</p></div>
             <span class="ledger-actions">
               <span class="status" id="hero-status" role="status" tabindex="-1">확인 중…</span>
               <span hidden><button class="btn btn-secondary btn-small" id="ward-retry" type="button" aria-describedby="hero-status">다시 불러오기</button></span>
             </span>
           </div>
-          <figure class="scene">
-            <img src="/scene/ward-room.webp" width="1600" height="582" alt="야간의 빈 1인실을 생성한 이미지. 침상 옆 협탁 위에 스탠드가 켜져 있다.">
-            <button class="scene-enter" type="button" data-open-room="ward">병실 안으로 들어가 보기 <span>3D · 약 2.6MB, 이어서 7.7MB 선명하게 <span class="pc-only">(최고 화질 29.3MB는 원할 때만)</span></span></button>
-            <figcaption>합성 병실 · World Labs로 생성</figcaption>
-          </figure>
           <ol class="timeline" id="hero-timeline">
             <li><span class="t">21:34:52<small>+0.0 s</small></span><span class="what">침상 이탈 경보<small>레이더 센서 송신값 그대로</small></span><span class="seal" data-state="pending">확인 중…</span></li>
             <li><span class="t">21:35:12<small>+19.4 s</small></span><span class="what">간호사 병상 도착<small>간호사 · 경보 19.4초 후 도착</small></span><span class="seal" data-state="pending">확인 중…</span></li>
             <li><span class="t">21:35:38<small>+45.4 s</small></span><span class="what">신체보호대 사용 여부<small>미사용 · 대체수단 검토 기록</small></span><span class="seal" data-state="pending">확인 중…</span></li>
             <li><span class="t">21:35:53<small>+60.8 s</small></span><span class="what">보호자 통보<small>수신 확인 봉인</small></span><span class="seal" data-state="pending">확인 중…</span></li>
           </ol>
-          <div class="incident-foot" id="hero-foot"><span>브라우저에서 해시와 서명을 재검증하는 중…</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="measured" aria-labelledby="measured-title">
-      <div class="wrap">
-        <h2 id="measured-title">측정값<span>2026년 11월 9일</span></h2>
-        <p class="fact"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>무결성 시험 <strong>27종 모두 통과</strong>. 탈취한 키로 원장을 재서명하는 내부자 공격도 포함합니다.</span></p>
-        <p class="fact"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>기록마다 <strong>독립 기관의 시점확인</strong>을 받고, 그 기관의 루트 인증서까지 검증합니다.</span></p>
-        <p class="fact"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>원장과 분리된 키로 서명</strong>합니다. 키 파일이 원장과 같은 폴더에 있으면 원장이 열리지 않습니다.</span></p>
-        <p class="fact"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>신체보호대 사용 기록</strong>은 의료법 시행규칙 <span class="ko-keep">제39조의7·별표</span> 7의 기재 항목을 따르고, 누락 항목은 '누락'으로 봉인합니다.</span></p>
-      </div>
-    </section>
-
-    <section class="section" id="why" aria-labelledby="why-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="why-title">차트는 작성된 뒤 수년이 지나 검토됩니다.</h2>
-          <p class="intro">환자 측이 소송을 제기하거나 감사가 진행되면, 쟁점은 대개 '무슨 일이 있었나'가 아닙니다. 무엇이 언제 기록됐고, <span class="ko-keep">그 뒤</span> <span class="ko-keep">누가 수</span>정했는지입니다. 법원은 기록의 공백과 작성 시각을 봅니다.</p>
+          <div class="log-foot" id="hero-foot"><span>브라우저에서 해시와 서명을 재검증하는 중…</span></div>
         </div>
-        <div>
-          <ul class="cases">
-            <li>
-              <span class="court"><strong>서울고등법원</strong>2016년 12월 보도</span>
-              <p>분만실에서 <span class="gap">105분</span> 동안 태아심박동 <span class="ko-keep">감시·간호기록이</span> 없었던 점이 병원 측에 불리하게 작용했습니다. <a href="https://medicaltimes.com/Main/News/NewsView.html?ID=1108835" target="_blank" rel="noopener noreferrer">보도</a></p>
-            </li>
-            <li>
-              <span class="court"><strong>부산지방법원</strong>2022년 12월 보도</span>
-              <p>입원 환자 낙상사고에서 법원은 병원장 책임을 <span class="gap">60%</span>로 제한했습니다. <a href="https://www.newsis.com/view/NISX20221230_0002142929" target="_blank" rel="noopener noreferrer">보도</a></p>
-            </li>
-            <li>
-              <span class="court"><strong>서울중앙지방법원</strong>2025년 11월 보도</span>
-              <p>서맥 기록 후 <span class="kept">25분</span> 만에 시행한 제왕절개를 적정하다고 보고 15억 원 청구를 기각했습니다. 시각<span class="ko-keep">이 기록에</span> 남아 있었습니다. <a href="https://medicaltimes.com/Mobile/News/NewsView.html?ID=1166122" target="_blank" rel="noopener noreferrer">보도</a></p>
-            </li>
-          </ul>
-          <p class="hero-note">국내 <span class="ko-keep">의료·법률</span> 매체 보도 기준입니다. 첫 사례에서는 기록이 없다는 점이 병원에 불리하게 작용했고, 마지막 사례에서는 시각<span class="ko-keep">이 기록에</span> 남아 있었습니다. 봉인하면 모든 차트가 마지막 사례와 같은 조건을 갖춥니다. 모든 기록이 시각과 함께 남고, <span class="ko-keep">그 뒤</span> 바뀌지 않았음을 <span class="ko-keep">증명할 수 있습니다.</span> Testied가 기록을 완전하게 만들어 주지는 않습니다. 누락된 부분까지 포함해 기록을 <span class="ko-keep">입증할 수 있게</span> 합니다.</p>
-        </div>
+        <figure class="room-view ward-door"><img src="/scene/ward-room.webp" width="1600" height="582" alt="야간의 빈 1인실을 생성한 이미지. 침상 옆 협탁 위에 스탠드가 켜져 있다.">
+          <button class="scene-enter" type="button" data-open-room="ward">병실 안으로 들어가 보기 <span>3D · 약 2.6MB, 이어서 7.7MB 선명하게 <span class="pc-only">(최고 화질 29.3MB는 원할 때만)</span></span></button>
+          <figcaption>합성 병실 · World Labs로 생성</figcaption></figure>
       </div>
-    </section>
-
-    <section class="section section-soft" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">작성 시점에 봉인하도록 설계했고, 병원 밖에서 검증합니다.</h2>
-        <p class="intro">Testied는 센서를 만들지 않고 임상 정보를 해석하지 않습니다. 병실에 이미 설치된 시스템에서 이벤트를 받아 발생 순서대로 봉인합니다. 아래 값은 샘플 사건의 실제 값입니다.</p>
-        <ol class="pipeline">
-          <li>
-            <div class="step-mark"><span class="dot">1</span><span class="rail"></span></div>
-            <h3>수집</h3>
-            <p>침상 이탈 센서(레이더), 너스콜, 출입 배지, EMR이 보내는 이벤트를 <span class="ko-keep">즉시 수</span>신합니다. 업체가 보낸 원본을 그대로 보존합니다.</p>
-            <pre class="snippet"><span class="k">event</span>  <span class="v">BED_EXIT_DETECTED</span>
-<span class="k">source</span> 침상 이탈 레이더
-<span class="k">time</span>   <span class="v">21:34:52</span></pre>
-          </li>
-          <li>
-            <div class="step-mark"><span class="dot">2</span><span class="rail"></span></div>
-            <h3>봉인</h3>
-            <p>기록마다 직전 기록과 해시로 사슬을 잇고, 원장과 분리된 Ed25519 키로 서명합니다.</p>
-            <pre class="snippet"><span class="k">prev</span> cdc44d…
-<span class="k">hash</span> <span class="v">7b451a…</span>
-<span class="k">sig</span>  ed25519 715e85f8…</pre>
-          </li>
-          <li>
-            <div class="step-mark"><span class="dot">3</span><span class="rail"></span></div>
-            <h3>시점확인</h3>
-            <p>독립된 RFC 3161 시점확인 기관<span class="ko-keep">이 기록의</span> 해시에 서명합니다. <span class="ko-keep">사후에 수</span>정한 기록은 시점확인이 늦게 찍혀 검증에서 드러납니다.</p>
-            <pre class="snippet"><span class="k">tsa</span>     FreeTSA
-<span class="k">genTime</span> <span class="v">21:35:13</span>
-<span class="k">lag</span>     +0.3 s</pre>
-          </li>
-          <li>
-            <div class="step-mark"><span class="dot">4</span><span class="rail"></span></div>
-            <h3>체크포인트</h3>
-            <p>서명과 시점확인을 받은 사슬의 끝을 병원 밖 제3자에게 전달합니다. 체크포인트 이전 <span class="ko-keep">기록을 수</span>정하면 서명 키 보유자라도 검증에서 드러납니다.</p>
-            <pre class="snippet"><span class="k">head</span> seq 4 · <span class="v">baf6e0…</span>
-<span class="k">sent</span> 보호자, 보험사
-<span class="k">tsa</span>  21:35:54</pre>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="tamper" aria-labelledby="tamper-title">
-      <div class="wrap">
-        <h2 id="tamper-title">봉인된 기록을 수정해 보세요.</h2>
-        <p class="intro">맨 위 사건의 기록 그대로이며, <span class="ko-keep">해시·서명·시점확인</span> 모두 실제 값입니다. 아래에서 어느 <span class="ko-keep">항목이든 수</span>정하면, 감정인이 하듯 브라우저가 사슬 전체를 재검증합니다.</p>
-        <div class="tamper">
-          <div class="panel">
-            <div class="panel-head"><h3>기록 수정</h3></div>
-            <div class="edits">
-              <div class="edit">
-                <label for="edit-arrival">경보 후 간호사 병상 도착 시간</label>
-                <span class="hint" id="hint-arrival">2번 기록. 대응이 더 빨랐던 것처럼 수정해 보세요.</span>
-                <div class="field"><input id="edit-arrival" type="number" inputmode="decimal" step="0.1" min="0" aria-describedby="hint-arrival" disabled><span class="unit">초</span></div>
-              </div>
-              <div class="edit">
-                <span class="label" id="label-restraint">신체보호대 사용 여부</span>
-                <span class="hint">3번 기록. 사용 여부를 바꿔 보세요.</span>
-                <label class="switch"><input id="edit-restraint" type="checkbox" aria-describedby="label-restraint" disabled> 신체보호대를 사용함</label>
-              </div>
-              <div class="edit">
-                <label for="edit-message">보호자 통보 메시지</label>
-                <span class="hint" id="hint-message">4번 기록. 봉인된 원문은 영문 합성 메시지입니다(야간 침상 이탈 감지, 간호사 19.4초 만에 병상 도착, 낙상 없음, 신체보호대 미사용). 보호자에게 통보한 내용을 수정해 보세요.</span>
-                <div class="field"><input id="edit-message" type="text" aria-describedby="hint-message" disabled></div>
-              </div>
-            </div>
-            <div class="edit-actions">
-              <button class="btn btn-secondary btn-small" id="btn-insider" type="button" disabled>키 없이 해시 재계산</button>
-              <button class="btn btn-secondary btn-small" id="btn-keyholder" type="button" disabled>실제 키로 재작성</button>
-              <button class="btn btn-secondary btn-small" id="btn-restore" type="button" disabled>원본으로 복원</button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head"><h3>브라우저 검증 결과</h3></div>
-            <p class="verdict" id="verdict" aria-live="polite">확인 중…</p>
-            <div class="table-scroll">
-              <table class="checks">
+      <div class="wrap checks-block">
+        <h3>브라우저 검증 결과</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="브라우저 검증 결과"><table class="checks" id="ward-checks">
                 <thead><tr><th scope="col">#</th><th scope="col">기록</th><th scope="col">내용 해시</th><th scope="col">직전 기록 연결</th><th scope="col">서명</th><th scope="col">시점확인</th></tr></thead>
                 <tbody id="checks-body"></tbody>
-              </table>
+              </table></div>
+        <div class="two-notes"><p class="note">이 브라우저는 모든 <span class="ko-keep">해시·연결·Ed25519</span> 서명을 검증하고, 각 FreeTSA 토큰이 해당 기록을 가리키는지와 언제 발급됐는지도 확인합니다. 토큰에 붙은 기관의 서명은 OpenSSL로 검증합니다. 토큰을 내려받아 페이지 끝의 절차대로 확인하세요. 시점확인 기관은 시각을 초 단위로 제공하고, 기관의 시계와 병원의 시계도 완전히 같지는 않습니다. 그래서 3번 기록처럼(−0.2초) 시점확인이 입력보다 1초 미만 앞서 <span class="ko-keep">보일 수 있습니다.</span> 이 페이지는 기록된 값을 그대로 보여 줍니다.</p><p class="note">이 페이지의 사건은 합성 데이터이며, 시연을 위해 단계 사이의 간격을 줄여 60.8초 동안 실시간으로 봉인했습니다. <span class="ko-keep">해시·서명·FreeTSA</span> 시점확인은 모두 실제 값입니다. <span class="ko-keep">이 브라우저가</span> 모든 해시와 서명, 그리고 각 시점확인이 해당 기록을 가리키는지를 재검증합니다. 시점확인 기관의 서명 자체는 페이지 끝의 절차로 별도 검증합니다.</p></div>
+      </div>
+      <div class="wrap statement">
+        <h2>TESTIED가 하는 일</h2>
+        <p class="statement-text">TESTIED는 전자의무기록(EMR) 처방과 경과기록·정정 이력, 진단검사·병리·영상 출처, 임상 AI 감사 로그, 병동·수술실·분만실 기록까지 불리한 항목을 포함해 작성 시점에 봉인하고 기준 봉인과 대조해 오프라인으로 검증하도록 설계되었습니다. 봉인 뒤에 내용을 고치면 검증이 깨지며, 항목 누락·삭제·재서명을 식별하려면 독립적인 기준 체크포인트가 필요합니다. 합성 시연 차트에서 태아감시 공백은 봉인된 정확히 6분 그대로 남습니다. 기록의 임상적 의미는 의료진이, 증거 채택 여부는 법원이 판단합니다. 현재 연결된 병원 EHR은 없으며 이 사이트의 모든 화면은 합성 데이터로 동작합니다.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="how-title">작성 시점에 봉인하도록 설계했고, 병원 밖에서 검증합니다.</h2>
+        <p class="intro">TESTIED는 센서를 만들지 않고 임상 정보를 해석하지 않습니다. 병실에 이미 설치된 시스템에서 이벤트를 받아 발생 순서대로 봉인합니다. 아래 값은 샘플 사건의 실제 값입니다.</p></div>
+        <div class="how-grid">
+          <ol class="steps">
+            <li>
+              <div class="step-text"><h3>수집</h3>
+              <p>침상 이탈 센서(레이더), 너스콜, 출입 배지, EMR이 보내는 이벤트를 <span class="ko-keep">즉시 수</span>신합니다. 업체가 보낸 원본을 그대로 보존합니다.</p></div>
+              <pre class="snippet"><span class="k">event</span>  <span class="v">BED_EXIT_DETECTED</span>
+<span class="k">source</span> 침상 이탈 레이더
+<span class="k">time</span>   <span class="v">21:34:52</span></pre>
+            </li>
+            <li>
+              <div class="step-text"><h3>봉인</h3>
+              <p>기록마다 직전 기록과 해시로 사슬을 잇고, 원장과 분리된 Ed25519 키로 서명합니다.</p></div>
+              <pre class="snippet"><span class="k">prev</span> cdc44d…
+<span class="k">hash</span> <span class="v">7b451a…</span>
+<span class="k">sig</span>  ed25519 715e85f8…</pre>
+            </li>
+            <li>
+              <div class="step-text"><h3>시점확인</h3>
+              <p>독립된 RFC 3161 시점확인 기관<span class="ko-keep">이 기록의</span> 해시에 서명합니다. <span class="ko-keep">사후에 수</span>정한 기록은 시점확인이 늦게 찍혀 검증에서 드러납니다.</p></div>
+              <pre class="snippet"><span class="k">tsa</span>     FreeTSA
+<span class="k">genTime</span> <span class="v">21:35:13</span>
+<span class="k">lag</span>     +0.3 s</pre>
+            </li>
+            <li>
+              <div class="step-text"><h3>체크포인트</h3>
+              <p>서명과 시점확인을 받은 사슬의 끝을 병원 밖 제3자에게 전달합니다. 체크포인트 이전 <span class="ko-keep">기록을 수</span>정하면 서명 키 보유자라도 검증에서 드러납니다.</p></div>
+              <pre class="snippet"><span class="k">head</span> seq 4 · <span class="v">baf6e0…</span>
+<span class="k">sent</span> 보호자, 보험사
+<span class="k">tsa</span>  21:35:54</pre>
+            </li>
+          </ol>
+          <div class="cut" id="cut" role="group" aria-labelledby="cut-title">
+            <h3 id="cut-title">직접 쓴 문장으로 이빨 깎아 보기</h3>
+            <p>문장을 봉인한 뒤 한 글자만 바꿔 보세요. SHA‑256의 거의 모든 자리가 달라져 이음매가 맞지 않습니다. 이 페이지 안에서만 계산하며, 입력한 내용은 전송하지 않습니다.</p>
+            <label for="cut-input">문장</label>
+            <input type="text" id="cut-input" maxlength="160" autocomplete="off" value="경보 19.4초 뒤 간호사가 병상에 도착함.">
+            <div class="cut-joint" id="cut-joint"></div>
+            <dl class="cut-hash"><div><dt>봉인할 때</dt><dd><code id="cut-sealed"></code></dd></div><div><dt>지금</dt><dd><code id="cut-now"></code></dd></div></dl>
+            <p class="cut-result" id="cut-result" role="status"></p>
+            <button type="button" class="btn btn-secondary btn-small" id="cut-seal">이 문장으로 봉인</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="why-title">차트는 작성된 뒤 수년이 지나 검토됩니다.</h2>
+        <p class="intro">환자 측이 소송을 제기하거나 감사가 진행되면, 쟁점은 대개 '무슨 일이 있었나'가 아닙니다. 무엇이 언제 기록됐고, <span class="ko-keep">그 뒤</span> <span class="ko-keep">누가 수</span>정했는지입니다. 법원은 기록의 공백과 작성 시각을 봅니다.</p></div>
+        <ol class="cases">
+          <li>
+            <span class="court"><strong>서울고등법원</strong>2016년 12월 보도</span>
+            <div class="case-body"><svg class="case-bar" data-kind="gap" viewBox="0 0 105 4" preserveAspectRatio="none" aria-hidden="true"><rect class="case-track" width="105" height="4"/><rect class="case-fill" width="105" height="4"/></svg>
+            <p>분만실에서 <span class="gap">105분</span> 동안 태아심박동 <span class="ko-keep">감시·간호기록이</span> 없었던 점이 병원 측에 불리하게 작용했습니다. <a href="https://medicaltimes.com/Main/News/NewsView.html?ID=1108835" target="_blank" rel="noopener noreferrer">보도</a></p></div>
+          </li>
+          <li>
+            <span class="court"><strong>부산지방법원</strong>2022년 12월 보도</span>
+            <div class="case-body"><svg class="case-bar" data-kind="share" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="case-track" width="100" height="4"/><rect class="case-fill" width="60" height="4"/></svg>
+            <p>입원 환자 낙상사고에서 법원은 병원장 책임을 <span class="gap">60%</span>로 제한했습니다. <a href="https://www.newsis.com/view/NISX20221230_0002142929" target="_blank" rel="noopener noreferrer">보도</a></p></div>
+          </li>
+          <li>
+            <span class="court"><strong>서울중앙지방법원</strong>2025년 11월 보도</span>
+            <div class="case-body"><svg class="case-bar" data-kind="kept" viewBox="0 0 105 4" preserveAspectRatio="none" aria-hidden="true"><rect class="case-track" width="105" height="4"/><rect class="case-fill" width="25" height="4"/></svg>
+            <p>서맥 기록 후 <span class="kept">25분</span> 만에 시행한 제왕절개를 적정하다고 보고 15억 원 청구를 기각했습니다. 시각<span class="ko-keep">이 기록에</span> 남아 있었습니다. <a href="https://medicaltimes.com/Mobile/News/NewsView.html?ID=1166122" target="_blank" rel="noopener noreferrer">보도</a></p></div>
+          </li>
+        </ol>
+        <p class="note">분 단위 막대는 같은 축척입니다. 백분율 막대는 100을 기준으로 합니다.</p>
+        <div class="two-notes"><p class="note">국내 <span class="ko-keep">의료·법률</span> 매체 보도 기준입니다. 첫 사례에서는 기록이 없다는 점이 병원에 불리하게 작용했고, 마지막 사례에서는 시각<span class="ko-keep">이 기록에</span> 남아 있었습니다. 봉인하면 모든 차트가 마지막 사례와 같은 조건을 갖춥니다. 모든 기록이 시각과 함께 남고, <span class="ko-keep">그 뒤</span> 바뀌지 않았음을 <span class="ko-keep">증명할 수 있습니다.</span> TESTIED가 기록을 완전하게 만들어 주지는 않습니다. 누락된 부분까지 포함해 기록을 <span class="ko-keep">입증할 수 있게</span> 합니다.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="delivery" aria-labelledby="delivery-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="delivery-title">분만 1건, 기록 27건을 발생 즉시 봉인했습니다.</h2>
+        <p class="intro">2026년 11월 9일, 합성 응급 제왕절개 1건을 실제 분만 모듈로 실시간 봉인했습니다. 33분 동안 기록 27건이며, 모든 기록에 FreeTSA 시점확인이 붙어 있습니다. 14건은 4 Hz 표본을 빠짐없이 담은 1분 구간 CTG 기록이고, 나머지는 별도 기록으로 봉인한 감시 공백, 제왕절개 결정, 동의, 마취 심도 뇌파 출력 9건, 분만입니다. 이 브라우저가 기록 27건을 모두 재검증합니다. 2027년 5월 27일부터 「의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률」 제56조(법률 제21694호로 신설)에 따라, 분만을 포함한 고위험 필수의료행위 사고는 손해배상금 전액이 지급되면 보건의료인에게 공소를 <span class="ko-keep">제기할 수 없습니다.</span> 다만 의학적으로 필요한 모니터링을 하지 않았거나, <span class="ko-keep">설명·동의</span> 없이 위험한 의료행위를 했거나, 사고 경위를 환자 측에 설명하지 않은 경우 등에는 적용되지 않습니다. 모두 기록으로 입증해야 하는 사항입니다.</p></div>
+        <div class="log-head">
+          <div><h3 class="incident-title" id="ob-card-title">분만 OB-SAMPLE-0001</h3><p class="incident-sub">LDR-2 분만실 · 응급 제왕절개 · 합성 데이터</p></div>
+          <span class="ledger-actions">
+              <span class="status" id="ob-status" role="status" tabindex="-1">확인 중…</span>
+              <span hidden><button class="btn btn-secondary btn-small" id="ob-retry" type="button" aria-describedby="ob-status">다시 불러오기</button></span>
+            </span>
+        </div>
+        <div class="mini-strip is-wide" data-strip="delivery"></div>
+        <figure class="ctg">
+          <div class="ctg-chart" id="ob-chart"></div>
+          <p class="ob-probe" id="ob-probe">차트 위를 지나가면 기록을 읽을 수 있습니다.</p>
+          <figcaption>차트의 결정 표식을 끌어 원하는 만큼 옮길 수 있습니다. 파형 위를 지나가면 각 기록에 담긴 값을 읽을 수 있습니다. 봉인된 기록만으로 그렸습니다. 결측값은 선을 끊어 표시하고 보간하지 않습니다. 합성 사례입니다.</figcaption>
+        </figure>
+        <div class="ob-facts">
+            <div class="ob-fact" id="ob-ddi" data-state="pending"><h4>결정–분만 간격</h4><p class="v">…</p><p class="d"></p></div>
+            <div class="ob-fact" id="ob-gap" data-state="pending"><h4>태아감시 공백</h4><p class="v">…</p><p class="d"></p></div>
+            <div class="ob-fact" id="ob-consent" data-state="pending"><h4>동의서 서명</h4><p class="v">…</p><p class="d"></p></div>
+          </div>
+        <div class="ob-try">
+            <p><strong>직접 시험해 보세요:</strong> 사후 기재한 기록처럼 결정 시각을 5분 앞당겨 봅니다. 봉인된 해시가 일치하지 않게 되고, 결정–분만 간격(DDI)도 더는 <span class="ko-keep">신뢰할 수 없게</span> 됩니다.</p>
+            <div class="ledger-actions">
+              <button class="btn btn-secondary btn-small" id="ob-backdate" type="button" disabled>결정 시각 5분 앞당기기</button>
+              <button class="btn btn-secondary btn-small" id="ob-restore" type="button" disabled>복원</button>
+              <a class="ob-download" href="/data/delivery-sample.json" download="testied-delivery-sample.json">분만 원장 내려받기</a>
             </div>
-            <p class="panel-note">이 브라우저는 모든 <span class="ko-keep">해시·연결·Ed25519</span> 서명을 검증하고, 각 FreeTSA 토큰이 해당 기록을 가리키는지와 언제 발급됐는지도 확인합니다. 토큰에 붙은 기관의 서명은 OpenSSL로 검증합니다. 토큰을 내려받아 페이지 끝의 절차대로 확인하세요. 시점확인 기관은 시각을 초 단위로 제공하고, 기관의 시계와 병원의 시계도 완전히 같지는 않습니다. 그래서 3번 기록처럼(−0.2초) 시점확인이 입력보다 1초 미만 앞서 <span class="ko-keep">보일 수 있습니다.</span> 이 페이지는 기록된 값을 그대로 보여 줍니다.</p>
+          </div>
+        <div class="delivery-foot">
+          <figure class="room-view"><img src="/scene/delivery-room.webp" width="1600" height="582" loading="lazy" alt="야간의 빈 분만실을 생성한 이미지. 분만대 옆에 태아감시장치(CTG) 카트가 있다.">
+            <button class="scene-enter" type="button" data-open-room="delivery">분만실 안으로 들어가 보기 <span>3D · 약 2.5MB, 이어서 7.4MB 선명하게 <span class="pc-only">(최고 화질 28.3MB는 원할 때만)</span></span></button>
+            <figcaption>합성 분만실 · World Labs로 생성</figcaption></figure>
+          <details class="ob-eeg" open>
+          <summary>마취 심도 뇌파 지수, 장비 송신값 그대로 (9건)</summary>
+          <p><span id="ob-eeg-device"></span></p>
+          <table class="checks"><thead><tr><th scope="col">#</th><th scope="col">시각</th><th scope="col">장비 송신값</th><th scope="col">봉인</th></tr></thead><tbody id="ob-eeg-body"></tbody></table>
+        </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rooms" aria-labelledby="rooms-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="rooms-title">현장 병실·수술실 봉인 시연 4곳.</h2>
+        <p class="intro">요양병동, 관찰실, 수술실, 정신과 격리실을 3D 공간으로 만들어 병상과 수술 현장의 봉인을 보여 줍니다. 사례는 모두 합성입니다. 브라우저가 봉인 기록을 검사하고 그 상태를 각 방의 핀에 표시합니다.</p></div>
+        <div class="room-row">
+          <article class="room-panel" data-open="true" aria-labelledby="rooms-ltc-title">
+            <figure class="room-view"><img src="/scene/ltc-room.webp" width="1600" height="582" loading="lazy" alt="야간의 요양병원 다인실을 생성한 이미지. 커튼으로 구분된 병상 여러 개가 보인다.">
+              <button class="scene-enter" type="button" data-open-room="ltc">다인실 안으로 들어가 보기 <span>3D · 약 2.6MB, 이어서 7.5MB 선명하게 <span class="pc-only">(최고 화질 28.5MB는 원할 때만)</span></span></button>
+              <figcaption>합성 병실 · World Labs로 생성</figcaption></figure>
+            <div class="room-text">
+              <div class="room-line"><h3 class="room-name" id="rooms-ltc-title">405호 다인실</h3><span class="status" id="rooms-ltc-status" role="status">확인 중…</span></div>
+              <p class="incident-sub">요양병원 · 야간 · 합성 데이터</p>
+              <div class="mini-strip" data-strip="ltc"></div>
+              <p class="room-note">야간 인수인계, 침상 이탈 경보, 간병인 <span class="ko-keep">38초·간호사</span> 1분 42초 만에 병상 도착, 보호자 통보.</p>
+            </div>
+          </article>
+          <article class="room-panel" data-open="false" aria-labelledby="rooms-restraint-title">
+            <figure class="room-view"><img src="/scene/restraint-room.webp" width="1600" height="582" loading="lazy" alt="야간의 작은 관찰실을 생성한 이미지. 병상 하나와 시트 위의 손목 신체보호대가 보인다.">
+              <button class="scene-enter" type="button" data-open-room="restraint">관찰실 안으로 들어가 보기 <span>3D · 약 2.6MB, 이어서 7.6MB 선명하게 <span class="pc-only">(최고 화질 28.9MB는 원할 때만)</span></span></button>
+              <figcaption>합성 관찰실 · World Labs로 생성</figcaption></figure>
+            <div class="room-text">
+              <div class="room-line"><h3 class="room-name" id="rooms-restraint-title">관찰실 OBS-1</h3><span class="status" id="rooms-restraint-status" role="status">확인 중…</span></div>
+              <p class="incident-sub">손목 신체보호대 · 31분 · 합성 데이터</p>
+              <div class="mini-strip" data-strip="restraint"></div>
+              <p class="room-note">별표 7 기재 항목을 모두 갖춘 사용 처방, 보호자 동의, 15분 간격 관찰, 해제, 보호자 통보.</p>
+            </div>
+          </article>
+          <article class="room-panel" data-open="false" aria-labelledby="rooms-or-title">
+            <figure class="room-view"><img src="/scene/or-room.webp" width="1600" height="582" loading="lazy" alt="빈 수술실을 생성한 이미지. 수술대, 마취기, 신생아 보온기가 보인다.">
+              <button class="scene-enter" type="button" data-open-room="or">수술실 안으로 들어가 보기 <span>3D · 약 2.6MB, 이어서 7.4MB 선명하게 <span class="pc-only">(최고 화질 28.3MB는 원할 때만)</span></span></button>
+              <figcaption>합성 수술실 · World Labs로 생성</figcaption></figure>
+            <div class="room-text">
+              <div class="room-line"><h3 class="room-name" id="rooms-or-title">수술실 OR-1</h3><span class="status" id="rooms-or-status" role="status">확인 중…</span></div>
+              <p class="incident-sub">응급 제왕절개 · 합성 데이터</p>
+              <div class="mini-strip" data-strip="delivery"></div>
+              <p class="room-note">장비 송신값 그대로 봉인한 마취 심도 뇌파 출력, 결정부터 분만까지 12.8분. <a href="#cctv-sample">별도의 CCTV 파일 봉인 확인</a></p>
+            </div>
+          </article>
+          <article class="room-panel" data-open="false" aria-labelledby="rooms-seclusion-title">
+            <figure class="room-view"><img src="/scene/seclusion-room.webp" width="1600" height="582" loading="lazy" alt="침대와 문이 보이는 빈 정신과 격리실의 생성 이미지.">
+              <button class="scene-enter" type="button" data-open-room="seclusion">격리실 안으로 들어가 보기 <span>3D 장면 · 약 1.1MB, 이어서 7.3MB 선명하게 <span class="pc-only">(최고 화질 27.7MB는 원할 때만)</span></span></button>
+              <figcaption>합성 격리실 · World Labs로 생성</figcaption></figure>
+            <div class="room-text">
+              <div class="room-line"><h3 class="room-name" id="rooms-seclusion-title">정신과 격리실</h3><span class="status" id="rooms-seclusion-status" role="status">확인 중…</span></div>
+              <p class="incident-sub">격리 기록 · 합성 데이터</p>
+              <div class="mini-strip" data-strip="seclusion"></div>
+              <p class="room-note">정신건강의학과 전문의 지시, 격리 <span class="ko-keep">개시·관찰·종료,</span> 보호자 통보. <a href="/data/seclusion-sample.json" download>봉인 표본 받기 (JSON)</a></p>
+            </div>
+          </article>
+        </div>
+        <div class="cctv" id="cctv-sample">
+          <div class="cctv-bench" id="cctv-drop">
+            <div class="cctv-joint" id="cctv-joint" data-state="empty"></div>
+            <p class="note">왼쪽은 봉인된 해시, 오른쪽은 선택한 파일입니다. 파일을 여기에 끌어다 놓아도 됩니다.</p>
+            <div class="cctv-file-check" id="cctv-file-check" hidden>
+              <label for="cctv-file">내려받은 표본 영상 대조</label>
+              <input type="file" id="cctv-file" accept="video/mp4,.mp4" aria-describedby="cctv-file-note">
+              <p id="cctv-file-note">내려받은 합성 MP4의 해시를 봉인 기록과 대조합니다. 선택한 파일은 전송되지 않습니다.</p>
+              <p id="cctv-file-result" role="status"></p>
+            </div>
+          </div>
+          <div class="cctv-text">
+            <h3 id="cctv-sample-title">수술실 CCTV 영상 파일 봉인</h3>
+            <span class="status" id="rooms-cctv-status" role="status">확인 중…</span>
+            <p>가상 촬영의 <span class="ko-keep">시작·종료</span> 시각, MP4 파일의 SHA-256과 재생 길이, 보관 기록 개시를 합성 원장에 봉인했습니다. 파일 해시를 대조해 영상이 봉인 시점의 파일과 같은지 <span class="ko-keep">확인할 수 있습니다.</span></p>
+            <p>원본 영상은 병원에 두고, 해시는 무결성을 확인하는 보조 증거로 씁니다. 법정 보관과 안전조치는 병원이 이행합니다. 이 시연은 내보낸 영상 파일을 대상으로 합니다.</p>
+            <p>브라우저는 기록의 해시와 서명을 검사하고, 시점확인 토큰이 해당 해시를 가리키는지 확인합니다. 시점확인 기관의 서명은 <a href="#offline-verification">독립 검증 도구</a>로 <span class="ko-keep">확인할 수 있습니다.</span></p>
+            <div class="cctv-actions">
+              <a href="/media/or-cctv-sample.mp4" download>합성 영상 받기 (MP4)</a>
+              <a href="/data/cctv-sample.json" download>봉인 원장 받기 (JSON)</a>
+              <button class="btn btn-secondary btn-small" id="cctv-check" type="button" hidden>사이트 표본 해시 확인</button>
+            </div>
+            <code class="wrap-anywhere" id="cctv-sha256"></code>
+            <p id="cctv-check-result" role="status"></p>
           </div>
         </div>
       </div>
@@ -256,29 +380,29 @@
 
     <section class="section section-soft" id="scope" aria-labelledby="scope-title">
       <div class="wrap">
-        <h2 id="scope-title">기록만 합니다. 해석하지 않습니다.</h2>
-        <p class="intro">기록 봉인 소프트웨어로 설계했습니다. 식품의약품안전처의 의료기기 해당 여부 판단은 아직 받지 않았습니다.</p>
+        <div class="sec-head"><h2 id="scope-title">기록만 합니다. 해석하지 않습니다.</h2>
+        <p class="intro">기록 봉인 소프트웨어로 설계했습니다. 식품의약품안전처의 의료기기 해당 여부 판단은 아직 받지 않았습니다.</p></div>
         <div class="two-lists">
           <div>
-            <h3>Testied의 봉인 대상: 모든 의료기록</h3>
+            <h3>TESTIED의 봉인 대상: 모든 의료기록</h3>
             <p class="sub">병원 전체의 EMR, 진단·검사, 임상 AI, 병동·수술 시스템 기록을 발생 순서대로 봉인합니다.</p>
             <ul class="ticks yes">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>전자의무기록(EMR) 경과기록·처방·간호기록과 추가 전용 정정 이력<small>오입력 철회(Entered-in-Error) 시 현재 임상 화면에서는 철회하되, 역사적 증거 이력은 변조 없이 온전히 보존합니다.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>진단검사·병리·영상 및 FHIR R4 출처 기록<small>파트너 키 기반 HMAC 커밋먼트는 병원 내부망에 머물고 외부로는 집계 트리 루트만 송출하며, 민감 Track-C 기록은 원천 차단합니다.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>임상 AI·의사결정지원 감사 로그 및 평가 영수증<small>실패·보류(HOLD/FAIL) 판정 보존, 봉인 홀드아웃 재추론 차단, EU AI법 제12조·제26조 6항 역할 분리를 지원합니다.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>병동·중환자실·수술실·분만실 계측과 법정 신체보호대 기록<small><span class="gap-chip">서면 동의서: 누락 (누락 상태로 봉인)</span></small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>장기 보존 갱신(RFC 4998 §5.2 ERS, Ed25519 + ML-DSA-65 양자내성 서명)과 소송 보류(FRCP 37(e))</span></li>
+              <li><span>전자의무기록(EMR) 경과기록·처방·간호기록과 추가 전용 정정 이력<small>오입력 철회(Entered-in-Error) 시 현재 임상 화면에서는 철회하되, 역사적 증거 이력은 변조 없이 온전히 보존합니다.</small></span></li>
+              <li><span>진단검사·병리·영상 및 FHIR R4 출처 기록<small>파트너 키 기반 HMAC 커밋먼트는 병원 내부망에 머물고 외부로는 집계 트리 루트만 송출하며, 민감 Track-C 기록은 원천 차단합니다.</small></span></li>
+              <li><span>임상 AI·의사결정지원 감사 로그 및 평가 영수증<small>실패·보류(HOLD/FAIL) 판정 보존, 봉인 홀드아웃 재추론 차단, EU AI법 제12조·제26조 6항 역할 분리를 지원합니다.</small></span></li>
+              <li><span>병동·중환자실·수술실·분만실 계측과 법정 신체보호대 기록<small><span class="gap-chip">서면 동의서: 누락 (누락 상태로 봉인)</span></small></span></li>
+              <li><span>장기 보존 갱신(RFC 4998 §5.2 ERS, Ed25519 + ML-DSA-65 양자내성 서명)과 소송 보류(FRCP 37(e))</span></li>
             </ul>
           </div>
           <div>
-            <h3>Testied가 하지 않는 일</h3>
+            <h3>TESTIED가 하지 않는 일</h3>
             <p class="sub">그래야 기록이 중립성을 유지하고, 법정에서 신뢰받습니다.</p>
             <ul class="ticks no">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>센서 데이터 해석, 낙상 예측, 섬망 감지</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>임상 경보나 진료 권고</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>누락 항목을 기본값으로 채우기<small>빈칸은 채우지 않고 빈칸 그대로 봉인합니다.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>자체 시계·키·저장소를 신뢰하기<small>시각·키·체크포인트는 원장 외부에서 받습니다.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>병실의 영상이나 음성 보관</span></li>
+              <li><span>센서 데이터 해석, 낙상 예측, 섬망 감지</span></li>
+              <li><span>임상 경보나 진료 권고</span></li>
+              <li><span>누락 항목을 기본값으로 채우기<small>빈칸은 채우지 않고 빈칸 그대로 봉인합니다.</small></span></li>
+              <li><span>자체 시계·키·저장소를 신뢰하기<small>시각·키·체크포인트는 원장 외부에서 받습니다.</small></span></li>
+              <li><span>병실의 영상이나 음성 보관</span></li>
             </ul>
           </div>
         </div>
@@ -365,164 +489,85 @@
       </div>
     </section>
 
-    <section class="section" id="delivery" aria-labelledby="delivery-title">
+    <section class="section" id="archive" aria-labelledby="archive-title">
       <div class="wrap">
-        <div class="ob-head">
-          <div>
-            <h2 id="delivery-title">분만 1건, 기록 27건을 발생 즉시 봉인했습니다.</h2>
-            <p class="intro">2026년 11월 9일, 합성 응급 제왕절개 1건을 실제 분만 모듈로 실시간 봉인했습니다. 33분 동안 기록 27건이며, 모든 기록에 FreeTSA 시점확인이 붙어 있습니다. 14건은 4 Hz 표본을 빠짐없이 담은 1분 구간 CTG 기록이고, 나머지는 별도 기록으로 봉인한 감시 공백, 제왕절개 결정, 동의, 마취 심도 뇌파 출력 9건, 분만입니다. 이 브라우저가 기록 27건을 모두 재검증합니다. 2027년 5월 27일부터 「의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률」 제56조(법률 제21694호로 신설)에 따라, 분만을 포함한 고위험 필수의료행위 사고는 손해배상금 전액이 지급되면 보건의료인에게 공소를 <span class="ko-keep">제기할 수 없습니다.</span> 다만 의학적으로 필요한 모니터링을 하지 않았거나, <span class="ko-keep">설명·동의</span> 없이 위험한 의료행위를 했거나, 사고 경위를 환자 측에 설명하지 않은 경우 등에는 적용되지 않습니다. 모두 기록으로 입증해야 하는 사항입니다.</p>
+        <div class="sec-head"><h2 id="archive-title">제때 갱신해야 수십 년 뒤에도 검증할 수 있습니다.</h2>
+        <p class="intro">알고리즘은 낡고 인증서는 만료됩니다. RFC 4998은 그 전에 아래층 전체를 덮는 새 시점확인을 얹어 증거를 갱신합니다. 아래는 위 병동 원장의 공개 갱신 기록입니다. 2026년 11월 9일에 처음 시점확인을 받고 12월 18일에 갱신했습니다.</p></div>
+        <div class="shells">
+          <div class="shells-stage" id="shells-stage" data-state="loading">
+            <canvas id="shells-canvas" role="img" aria-label="세 겹의 시점확인 안에 든 병동 원장. 옆의 목록에 같은 내용이 있습니다."></canvas>
+            <div class="gl-loader" role="status"><span>갱신 기록을 여는 중</span><span class="gl-bar" aria-hidden="true"><span></span></span></div>
+          </div>
+          <div class="shells-side">
+            <ol class="shells-list" id="shells-list"></ol>
+          </div>
+          <div class="shells-controls">
+            <label for="shells-pull">층 벌리기</label><input type="range" id="shells-pull" min="0" max="100" value="60" disabled>
+            <label for="shells-year">앞날 보기, 1월 1일 기준 <output id="shells-year-out" for="shells-year">2027</output></label><input type="range" id="shells-year" min="2027" max="2044" value="2027" step="1" disabled>
+            <p class="shells-note" id="shells-note" role="status"></p>
           </div>
         </div>
-        <article class="incident ob-card" aria-labelledby="ob-card-title">
-          <div class="incident-head">
-            <div>
-              <h3 class="incident-title" id="ob-card-title">분만 OB-SAMPLE-0001</h3>
-              <p class="incident-sub">LDR-2 분만실 · 응급 제왕절개 · 합성 데이터</p>
-            </div>
-            <span class="ledger-actions">
-              <span class="status" id="ob-status" role="status" tabindex="-1">확인 중…</span>
-              <span hidden><button class="btn btn-secondary btn-small" id="ob-retry" type="button" aria-describedby="ob-status">다시 불러오기</button></span>
-            </span>
+        <p class="note">보관하지 않은 자료는 갱신으로 되살릴 수 없습니다. FreeTSA는 2026년 12월 7일부터 접속되지 않으며, 폐기 정보도 보관하지 않았습니다. 세 기관 모두 공개 비적격 기관입니다. 실제 병원의 갱신 일정은 계획 단계입니다.</p>
+        <p class="file-links"><a href="/data/ers/sample-ledger-renewal.ers" download>갱신 기록 내려받기(.ers)</a> <a href="/data/ers/delivery-sample-renewal.ers" download>분만실 원장 갱신 기록(.ers)</a></p>
+        <div class="proof-row">
+          <div class="pqc">
+            <h3>루트 하나에 서명 세 개</h3>
+            <p>2026년 12월 18일의 임상 샌드박스 루트에 Ed25519로 한 번, 양자내성 알고리즘으로 두 번 시연용 키로 서명했습니다. 필수 알고리즘이 모두 검증돼야 통과합니다. 막대는 각 서명의 실제 크기입니다. 검증은 이 페이지가 아니라 OpenSSL 4.1.0으로 오프라인에서 했습니다.</p>
+            <ul class="pqc-bars" id="pqc-bars"></ul>
+            <p class="note">서명한 루트의 SHA-256 <code class="wrap-anywhere" id="pqc-root"></code></p>
+            <p class="file-links"><a href="/data/pqc/pqc-hybrid-demo-receipt.json" download>서명 영수증(JSON)</a></p>
           </div>
-          <figure class="scene">
-            <img src="/scene/delivery-room.webp" width="1600" height="582" loading="lazy" alt="야간의 빈 분만실을 생성한 이미지. 분만대 옆에 태아감시장치(CTG) 카트가 있다.">
-            <button class="scene-enter" type="button" data-open-room="delivery">분만실 안으로 들어가 보기 <span>3D · 약 2.5MB, 이어서 7.4MB 선명하게 <span class="pc-only">(최고 화질 28.3MB는 원할 때만)</span></span></button>
-            <figcaption>합성 분만실 · World Labs로 생성</figcaption>
-          </figure>
-          <figure class="ctg">
-            <div class="ctg-chart" id="ob-chart"></div>
-            <figcaption>봉인된 기록만으로 그렸습니다. 결측값은 선을 끊어 표시하고 보간하지 않습니다. 합성 사례입니다.</figcaption>
-          </figure>
-          <div class="ob-facts">
-            <div class="ob-fact" id="ob-ddi" data-state="pending"><h4>결정–분만 간격</h4><p class="v">…</p><p class="d"></p></div>
-            <div class="ob-fact" id="ob-gap" data-state="pending"><h4>태아감시 공백</h4><p class="v">…</p><p class="d"></p></div>
-            <div class="ob-fact" id="ob-consent" data-state="pending"><h4>동의서 서명</h4><p class="v">…</p><p class="d"></p></div>
+          <div class="z3">
+            <h3>모델로 검사한 규칙</h3>
+            <p>Z3는 각 규칙을 깨는 경우를 찾았고, 하나도 나오지 않았습니다. 안전장치를 빼면 깨지는 경우가 나옵니다. 추상 모델을 검사한 결과이며, 코드는 별도로 시험합니다.</p>
+            <p class="z3-count" id="z3-count" role="status"></p>
+            <div class="z3-grid" id="z3-grid" role="group" aria-label="안전 모델 INV-01부터 INV-28"></div>
+            <div class="z3-detail" id="z3-detail" aria-live="polite"></div>
+            <p class="file-links"><a href="/data/verification-corpus/z3-invariants-receipt.json" download>모델 검사 영수증(JSON)</a></p>
           </div>
-          <div class="ob-try">
-            <p><strong>직접 시험해 보세요:</strong> 사후 기재한 기록처럼 결정 시각을 5분 앞당겨 봅니다. 봉인된 해시가 일치하지 않게 되고, 결정–분만 간격(DDI)도 더는 <span class="ko-keep">신뢰할 수 없게</span> 됩니다.</p>
-            <div class="ledger-actions">
-              <button class="btn btn-secondary btn-small" id="ob-backdate" type="button" disabled>결정 시각 5분 앞당기기</button>
-              <button class="btn btn-secondary btn-small" id="ob-restore" type="button" disabled>복원</button>
-              <a class="ob-download" href="/data/delivery-sample.json" download="testied-delivery-sample.json">분만 원장 내려받기</a>
-            </div>
-          </div>
-        </article>
-        <details class="ob-eeg">
-          <summary>마취 심도 뇌파 지수, 장비 송신값 그대로 (9건)</summary>
-          <p><span id="ob-eeg-device"></span></p>
-          <table class="checks"><thead><tr><th scope="col">#</th><th scope="col">시각</th><th scope="col">장비 송신값</th><th scope="col">봉인</th></tr></thead><tbody id="ob-eeg-body"></tbody></table>
-        </details>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="rooms" aria-labelledby="rooms-title">
-      <div class="wrap">
-        <h2 id="rooms-title">현장 병실·수술실 봉인 시연 4곳.</h2>
-        <p class="intro">위 병원 전체 EMR·검사·AI 기록 체계에 더해, 요양병원 다인실·관찰실·수술실·정신과 격리실의 현장 봉인 시연 4곳을 3D로 확인하실 수 있습니다. 사례는 모두 합성 데이터이며 브라우저가 각 공간의 봉인 기록을 직접 검증합니다.</p>
-        <div class="rooms-grid">
-          <article class="incident room-card" aria-labelledby="rooms-ltc-title">
-            <div class="incident-head">
-              <div>
-                <h3 class="incident-title" id="rooms-ltc-title">405호 다인실</h3>
-                <p class="incident-sub">요양병원 · 야간 · 합성 데이터</p>
-              </div>
-              <span class="status" id="rooms-ltc-status" role="status">확인 중…</span>
-            </div>
-            <figure class="scene">
-              <img src="/scene/ltc-room.webp" width="1600" height="582" loading="lazy" alt="야간의 요양병원 다인실을 생성한 이미지. 커튼으로 구분된 병상 여러 개가 보인다.">
-              <button class="scene-enter" type="button" data-open-room="ltc">다인실 안으로 들어가 보기 <span>3D · 약 2.6MB, 이어서 7.5MB 선명하게 <span class="pc-only">(최고 화질 28.5MB는 원할 때만)</span></span></button>
-              <figcaption>합성 병실 · World Labs로 생성</figcaption>
-            </figure>
-            <p class="room-note">야간 인수인계, 침상 이탈 경보, 간병인 <span class="ko-keep">38초·간호사</span> 1분 42초 만에 병상 도착, 보호자 통보.</p>
-          </article>
-          <article class="incident room-card" aria-labelledby="rooms-restraint-title">
-            <div class="incident-head">
-              <div>
-                <h3 class="incident-title" id="rooms-restraint-title">관찰실 OBS-1</h3>
-                <p class="incident-sub">손목 신체보호대 · 31분 · 합성 데이터</p>
-              </div>
-              <span class="status" id="rooms-restraint-status" role="status">확인 중…</span>
-            </div>
-            <figure class="scene">
-              <img src="/scene/restraint-room.webp" width="1600" height="582" loading="lazy" alt="야간의 작은 관찰실을 생성한 이미지. 병상 하나와 시트 위의 손목 신체보호대가 보인다.">
-              <button class="scene-enter" type="button" data-open-room="restraint">관찰실 안으로 들어가 보기 <span>3D · 약 2.6MB, 이어서 7.6MB 선명하게 <span class="pc-only">(최고 화질 28.9MB는 원할 때만)</span></span></button>
-              <figcaption>합성 관찰실 · World Labs로 생성</figcaption>
-            </figure>
-            <p class="room-note">별표 7 기재 항목을 모두 갖춘 사용 처방, 보호자 동의, 15분 간격 관찰, 해제, 보호자 통보.</p>
-          </article>
-          <article class="incident room-card" aria-labelledby="rooms-or-title">
-            <div class="incident-head">
-              <div>
-                <h3 class="incident-title" id="rooms-or-title">수술실 OR-1</h3>
-                <p class="incident-sub">응급 제왕절개 · 합성 데이터</p>
-              </div>
-              <span class="status" id="rooms-or-status" role="status">확인 중…</span>
-            </div>
-            <figure class="scene">
-              <img src="/scene/or-room.webp" width="1600" height="582" loading="lazy" alt="빈 수술실을 생성한 이미지. 수술대, 마취기, 신생아 보온기가 보인다.">
-              <button class="scene-enter" type="button" data-open-room="or">수술실 안으로 들어가 보기 <span>3D · 약 2.6MB, 이어서 7.4MB 선명하게 <span class="pc-only">(최고 화질 28.3MB는 원할 때만)</span></span></button>
-              <figcaption>합성 수술실 · World Labs로 생성</figcaption>
-            </figure>
-            <p class="room-note">장비 송신값 그대로 봉인한 마취 심도 뇌파 출력, 결정부터 분만까지 12.8분. <a href="#cctv-sample">별도의 CCTV 파일 봉인 확인</a></p>
-          </article>
-          <article class="incident room-card" aria-labelledby="rooms-seclusion-title">
-            <div class="incident-head">
-              <div>
-                <h3 class="incident-title" id="rooms-seclusion-title">정신과 격리실</h3>
-                <p class="incident-sub">격리 기록 · 합성 데이터</p>
-              </div>
-              <span class="status" id="rooms-seclusion-status" role="status">확인 중…</span>
-            </div>
-            <figure class="scene">
-              <img src="/scene/seclusion-room.webp" width="1600" height="582" loading="lazy" alt="침대와 문이 보이는 빈 정신과 격리실의 생성 이미지.">
-              <button class="scene-enter" type="button" data-open-room="seclusion">격리실 안으로 들어가 보기 <span>3D 장면 · 약 1.1MB, 이어서 7.3MB 선명하게 <span class="pc-only">(최고 화질 27.7MB는 원할 때만)</span></span></button>
-              <figcaption>합성 격리실 · World Labs로 생성</figcaption>
-            </figure>
-            <p class="room-note">정신건강의학과 전문의 지시, 격리 <span class="ko-keep">개시·관찰·종료,</span> 보호자 통보. <a href="/data/seclusion-sample.json" download>봉인 표본 받기 (JSON)</a></p>
-          </article>
         </div>
-        <div class="cctv-sample" id="cctv-sample">
-          <div>
-            <h3 id="cctv-sample-title">수술실 CCTV 영상 파일 봉인</h3>
-            <p>가상 촬영의 <span class="ko-keep">시작·종료</span> 시각, MP4 파일의 SHA-256과 재생 길이, 보관 기록 개시를 합성 원장에 봉인했습니다. 파일 해시를 대조해 영상이 봉인 시점의 파일과 같은지 <span class="ko-keep">확인할 수 있습니다.</span></p>
-            <p>원본 영상은 병원에 두고, 해시는 무결성을 확인하는 보조 증거로 씁니다. 법정 보관과 안전조치는 병원이 이행합니다. 이 시연은 내보낸 영상 파일을 대상으로 합니다.</p>
-            <p>브라우저는 기록의 해시와 서명을 검사하고, 시점확인 토큰이 해당 해시를 가리키는지 확인합니다. 시점확인 기관의 서명은 <a href="#offline-verification">독립 검증 도구</a>로 <span class="ko-keep">확인할 수 있습니다.</span></p>
-          </div>
-          <div class="cctv-verification">
-            <span class="status" id="rooms-cctv-status" role="status">확인 중…</span>
-            <div class="cctv-actions">
-              <a href="/media/or-cctv-sample.mp4" download>합성 영상 받기 (MP4)</a>
-              <a href="/data/cctv-sample.json" download>봉인 원장 받기 (JSON)</a>
-              <button class="btn btn-secondary btn-small" id="cctv-check" type="button" hidden>사이트 표본 해시 확인</button>
-            </div>
-            <code id="cctv-sha256"></code>
-            <p id="cctv-check-result" role="status"></p>
-            <div class="cctv-file-check" id="cctv-file-check" hidden>
-              <label for="cctv-file">내려받은 표본 영상 대조</label>
-              <input type="file" id="cctv-file" accept="video/mp4,.mp4" aria-describedby="cctv-file-note">
-              <p id="cctv-file-note">내려받은 합성 MP4의 해시를 봉인 기록과 대조합니다. 선택한 파일은 전송되지 않습니다.</p>
-              <p id="cctv-file-result" role="status"></p>
-            </div>
-          </div>
+        <div class="corpus">
+          <div class="corpus-text"><h3>통과해야 하는 파일과 실패해야 하는 파일</h3>
+          <p>공개 검증 자료에는 정상 파일 세 개와 일부러 망가뜨린 파일 다섯 개가 있습니다. 망가진 파일을 받아들이는 검증기는 틀린 것입니다. 직접 만든 검증기를 시험하거나, 이 브라우저로 확인할 수 있는 부분을 돌려 보세요.</p>
+          <button type="button" class="btn btn-secondary btn-small" id="corpus-run" disabled>이 브라우저에서 파일 검사</button>
+          <p class="file-links"><a href="/data/verification-corpus/corpus-manifest.json" download>검증 자료 목록(JSON)</a></p></div>
+          <ul class="corpus-list" id="corpus-list"></ul>
         </div>
       </div>
     </section>
 
-    <section class="section" id="status" aria-labelledby="status-title">
+    <section class="section section-soft" id="status" aria-labelledby="status-title">
       <div class="wrap">
-        <h2 id="status-title">측정을 마친 항목과 계획 단계 항목.</h2>
-        <p class="intro">이 사이트의 <span class="ko-keep">모든 수</span>치는 날짜가 붙은 측정값이거나 '계획'으로 표시돼 있습니다. <span class="ko-keep">고객·인증·임상</span> 성과는 아직 없으므로 기재하지 않았습니다.</p>
-        <table class="ledger-table">
+        <div class="sec-head"><h2 id="status-title">측정을 마친 항목과 계획 단계 항목.</h2>
+        <p class="intro">이 사이트의 <span class="ko-keep">모든 수</span>치는 날짜가 붙은 측정값이거나 '계획'으로 표시돼 있습니다. <span class="ko-keep">고객·인증·임상</span> 성과는 아직 없으므로 기재하지 않았습니다.</p></div>
+        <div class="measured" role="group" aria-labelledby="measured-title">
+          <h3 id="measured-title">측정값 <span>2026년 11월 9일</span></h3>
+          <ul>
+            <li>무결성 시험 <strong>27종 모두 통과</strong>. 탈취한 키로 원장을 재서명하는 내부자 공격도 포함합니다.</li>
+            <li>기록마다 <strong>독립 기관의 시점확인</strong>을 받고, 그 기관의 루트 인증서까지 검증합니다.</li>
+            <li><strong>원장과 분리된 키로 서명</strong>합니다. 키 파일이 원장과 같은 폴더에 있으면 원장이 열리지 않습니다.</li>
+            <li><strong>신체보호대 사용 기록</strong>은 의료법 시행규칙 <span class="ko-keep">제39조의7·별표</span> 7의 기재 항목을 따르고, 누락 항목은 '누락'으로 봉인합니다.</li>
+          </ul>
+        </div>
+        <div class="not-yet"><h3>아직 없는 것</h3><p>TESTIED를 실제로 운영하는 병원은 없습니다(외부 배포 0건). 제3자의 암호 감사도 받지 않았습니다(0건). 의료기기가 아니며, 인허가를 신청한 적이 없습니다.</p></div>
+        <div class="status-filter" id="status-filter" role="group" aria-label="상태별로 보기" hidden>
+          <button type="button" data-kind="all" aria-pressed="true">전체 <span data-n></span></button>
+          <button type="button" data-kind="measured" aria-pressed="false">측정 <span data-n></span></button>
+          <button type="button" data-kind="review" aria-pressed="false">검토 중 <span data-n></span></button>
+          <button type="button" data-kind="planned" aria-pressed="false">계획 <span data-n></span></button>
+          <button type="button" data-kind="target" aria-pressed="false">목표 <span data-n></span></button>
+        </div>
+        <table class="ledger-table" id="status-table">
           <thead><tr><th scope="col">항목</th><th scope="col">상태</th><th scope="col">내용</th></tr></thead>
           <tbody>
-            <tr><td>무결성 시험</td><td class="state-measured">측정</td><td>2026년 11월 9일 핵심 봉인 27종 통과에 더해, Z3 형식 안전 모델 18종(INV-01..18)과 7필드 증거 잠금(71벡터 3회 결정론 및 이종 계열 감사, 2026년 12월 20일) 검증 완료<small>외부 수정, 내부자 재서명, 지연 재봉인, 체크포인트 이후 재작성, 삭제, 체크포인트 위조, 동시 쓰기, 시점확인 장애, 유니코드·민감 기록 우회 차단.</small></td></tr>
+            <tr><td>무결성 시험</td><td class="state-measured">측정</td><td>2026년 11월 9일 핵심 봉인 27종 통과에 더해, Z3 형식 안전 모델 28종(INV-01..28)과 7필드 증거 잠금(71벡터 3회 결정론 및 이종 계열 감사, 2026년 12월 20일) 검증 완료<small>외부 수정, 내부자 재서명, 지연 재봉인, 체크포인트 이후 재작성, 삭제, 체크포인트 위조, 동시 쓰기, 시점확인 장애, 유니코드·민감 기록 우회 차단.</small></td></tr>
             <tr><td>독립 시점확인</td><td class="state-measured">측정</td><td>2026년 11월 9일 표본 토큰은 보관된 FreeTSA 루트 인증서로 검증(freetsa.org는 2026년 12월 7일 이후 오프라인). 2026년 12월 18일 임상 샌드박스 루트(S-20261218-5671)는 DigiCert 및 Certum 이중 RFC 3161 기관으로 검증 완료</td></tr>
             <tr><td>이 페이지의 샘플</td><td class="state-measured">측정</td><td>실제 봉인 코드와 FreeTSA로 봉인한 기록 4건, 브라우저에서 재검증</td></tr>
             <tr><td>묶음 시점확인</td><td class="state-measured">측정</td><td>RFC 6962 SHA-256 머클 체크포인트 묶음(트리 크기 4 및 8, 포함과 일관성 증명, 영수증 S-20261218-5671)을 오프라인 임상 검증기에서 실측 검증. 병원 서버용 1분 주기 데몬 연동은 계획 단계</td></tr>
             <tr><td>국내 시점확인 기관</td><td class="state-review">검토 중</td><td>병원 운영에 쓸 국내의 공신력 있는 시점확인 기관. 과거 표본은 FreeTSA 토큰을 유지하고 현재 샌드박스 체크포인트는 DigiCert와 Certum을 씁니다</td></tr>
             <tr><td>복수 시점확인 기관</td><td class="state-measured">측정</td><td>독립된 두 RFC 3161 기관(DigiCert 및 Certum)과 OpenTimestamps 이중 시점확인을 임상 샌드박스 루트 S-20261218-5671에서 실측 검증(2026년 12월 18일)</td></tr>
             <tr><td>장기 재시점확인</td><td class="state-measured">측정</td><td>2026년 11월 9일 보관된 FreeTSA 토큰을 대상으로 RFC 4998 §5.2 장기 재시점확인(DigiCert)과 SHA-384 해시 트리 갱신(Certum)을 독립 교차 검증하고, Ed25519·ML-DSA-65(FIPS 204)·SLH-DSA(FIPS 205) 하이브리드 서명을 오프라인 검증함<small>실제 병원 운영 환경의 주기적 갱신 일정은 파트너 기관 도입 단계에서 설정합니다.</small></td></tr>
-            <tr><td>Testied 키 관리 서비스 원격 서명(병동·분만 원장)</td><td class="state-measured">측정</td><td>원장과 분리된 원격 서명 참조 서비스 구현 및 검증 완료(SQLite WAL 추가 전용 서명 로그, 분기·롤백 차단 단조 확장 검증, 로컬 HTTP 인터페이스, 오프라인 로그 검증기, Z3 INV-17·18 증명)<small>자동 시험은 비-HSM 소프트웨어 키 백엔드를 쓰며, 실제 병원용 FIPS 140-3 HSM·클라우드 KMS 운영 배치는 계획 단계이고 이 페이지 시연은 공개 시연용 키 파일로 서명합니다.</small></td></tr>
+            <tr><td>TESTIED 키 관리 서비스 원격 서명(병동·분만 원장)</td><td class="state-measured">측정</td><td>원장과 분리된 원격 서명 참조 서비스 구현 및 검증 완료(SQLite WAL 추가 전용 서명 로그, 분기·롤백 차단 단조 확장 검증, 로컬 HTTP 인터페이스, 오프라인 로그 검증기, Z3 INV-17·18 증명)<small>자동 시험은 비-HSM 소프트웨어 키 백엔드를 쓰며, 실제 병원용 FIPS 140-3 HSM·클라우드 KMS 운영 배치는 계획 단계이고 이 페이지 시연은 공개 시연용 키 파일로 서명합니다.</small></td></tr>
             <tr><td>분만기록</td><td class="state-measured">측정</td><td>합성 응급 제왕절개: 2026년 11월 9일 FreeTSA와 함께 실시간으로 봉인한 기록 27건, 브라우저에서 재검증<small>1분 구간 CTG 기록 14건, 봉인된 감시 공백, 제왕절개 결정, 동의, 장비 송신값 그대로의 마취 심도 뇌파 9건, 분만. 아직 병원 장비와 연동하지 않았습니다.</small></td></tr>
             <tr><td>CTG 파형 파일</td><td class="state-planned">계획</td><td>태아감시장치가 내보내는 구간별 원본 파일을 파일째 봉인하고, 그 해시를 원장에 기록<small>지금은 1분 구간마다 태아심박동·자궁수축 표본 240개(4 Hz)를 수신한 그대로 봉인합니다.</small></td></tr>
             <tr><td>정정 기록</td><td class="state-measured">측정</td><td>추가 전용 임상 정정 프로토콜 구현 및 검증 완료(원본·지연 입력·추기·정정·오입력 표시)와 역사적 증거 뷰·현재 임상 뷰 이중 재구성(Z3 INV-04)<small>실제 병원 전자의무기록 시스템 연동은 파트너 기관 영역입니다.</small></td></tr>
@@ -535,59 +580,35 @@
       </div>
     </section>
 
-    <section class="section section-soft" id="proves" aria-labelledby="proves-title">
+    <section class="section" id="proves" aria-labelledby="proves-title">
       <div class="wrap">
-        <h2 id="proves-title">봉인으로 증명되는 범위와 한계.</h2>
-        <p class="intro">봉인이 답하는 질문은 <span class="ko-keep">두 가지</span>입니다. <span class="ko-keep">이 기록이</span> <span class="ko-keep">작성된 뒤</span> 바뀌었는가, 그리고 언제 작성됐는가. 아래에 이 <span class="ko-keep">두 가지에</span>서 도출되는 사실과 도출되지 않는 사실을 정리했습니다.</p>
-        <div class="about faq">
-          <div>
-            <h3>봉인하면 차트 내용이 사실로 증명되나요?</h3>
-            <p>아닙니다. 봉인은 위변조 탐지 가능(tamper-evident) 상태를 제공합니다. 즉 기록이 봉인된 뒤 바뀌지 않았다는 사실과 해당 해시의 존재 시점을 입증하여 미국 연방증거규칙 FRE 902(13)과 902(14) 등 전자증거 진정성립 확인 절차를 뒷받침하지만, 법적 증거능력 채택 여부와 임상적 진실성은 전적으로 법원과 의료진이 판단하며 Testied는 내용을 해석하지 않습니다.</p>
-          </div>
-          <div>
-            <h3>봉인 전에 장비가 잘못된 값을 보냈다면요?</h3>
-            <p>장비 데이터는 받은 그대로, 수신 원본의 해시와 함께 봉인합니다. 그래서 센서 오류는 장비의 오류로 남고, 나중에 근무자가 고치면 고친 사실이 드러납니다. 태아감시가 끊긴 구간은 별도의 공백 기록으로, 빠진 필수 항목은 누락으로 봉인하며, 늦게 입력한 기록에는 실제 입력 시각이 남습니다.</p>
-          </div>
-          <div>
-            <h3>더 깔끔한 원장을 하나 더 만들어 두면요?</h3>
-            <p><span class="ko-keep">만들 수</span>는 있어도 맞아떨어지지 않습니다. 사건 당시 사슬의 끝을 <span class="ko-keep">서명·시점확인해</span> 보호자와 보험사 같은 병원 밖 제3자에게 전달하며, 이 <span class="ko-keep">사본 때</span>문에 이력은 하나로 고정됩니다. <span class="ko-keep">각 기록의</span> 시점확인도 <span class="ko-keep">그 기록의</span> 해시를 가리키므로, 다시 만든 원장은 <span class="ko-keep">두 가지</span> 모두에서 검증에 실패합니다.</p>
-          </div>
-          <div>
-            <h3>응급 상황에서 기록을 늦게 작성하면요?</h3>
-            <p>사건 시각과 입력 시각이 함께 봉인됩니다. 정직하게 늦게 쓴 기록은 '23시 10분에 작성됐고 <span class="ko-keep">그 뒤</span> 바뀌지 않았음'으로 증명되며, 검증 결과에는 숨겨지지 않고 지연 입력으로 표시됩니다. 정정은 새 기록으로 덧붙이고 원래 기록은 사슬에 그대로 남습니다. 정정 전용 기록 형식은 계획 단계입니다.</p>
-          </div>
-          <div>
-            <h3>EMR 감사 로그로 충분하지 않나요?</h3>
-            <p>EMR의 변경 이력은 병원과, 병원이 비용을 내는 EMR 업체가 관리합니다. Testied 기록은 그 어느 쪽도 거치지 않고 <span class="ko-keep">검증할 수 있습니다.</span> 파일, 공개키, 표준 도구면 됩니다. 또 센서, 너스콜, 출입 배지, EMR 이벤트를 하나의 시간선에 묶습니다. 이 시스템들과의 연동은 계획 단계입니다.</p>
-          </div>
-          <div>
-            <h3>서명 키는 누가 보관하나요?</h3>
-            <p>병동 원장과 분만 원장은 병원 서버에서 운영하므로 전체 기록이 병원 밖으로 나가지 않습니다. 구현된 분리 원격 서명 참조 서비스는 원장과 분리된 별도 서비스에서 추가 전용 서명 로그를 유지하며 분기·롤백 시도를 차단합니다(오프라인 검증기 및 Z3 INV-17·18 확인). <span class="ko-keep">보호자·보험사</span> 등 병원 밖 제3자가 별도로 보관한 체크포인트에 포함된 선행 기록은 서명 키를 가진 쪽이라도 들키지 않고 고쳐 <span class="ko-keep">쓸 수 없습니다.</span> 1,000병상 이상 상급병원에서는 키를 병원의 <span class="ko-keep">HSM·클라우드</span> KMS에 분리 <span class="ko-keep">보관할 수 있습니다.</span> 시점확인 토큰은 해당 해시가 토큰 발급 시각 이전에 존재했음을 증명하며, 실제 병원용 HSM·KMS 운영 배치는 계획 단계이고 이 페이지 시연은 공개 시연용 키 파일로 서명합니다.</p>
-          </div>
-          <div>
-            <h3>봉인할 때 외부로 보내는 것은 무엇인가요?</h3>
-            <p>계획된 원격 서명 구조에서도 해시만 전송하며, 오프라인 검증기는 외부로 0바이트를 보냅니다. 미국 HIPAA 45 CFR §164.514(c) 기준에 따라 환자 기록에서 파생된 해시 역시 기관 승인 전에는 보호 대상 재식별 코드(PHI)로 보수적 취급하므로, 외부 연구진과의 2단계 드라이랩 검증은 100% 비환자 합성 픽스처만 사용합니다. 암호학적 무결성 검증과 실제 의무기록 제출은 엄격히 분리되며, 실제 기록 제출은 45 CFR §164.512 및 국내 의료법에 따른 병원 의무기록팀과 법무팀의 승인 절차를 따릅니다. ISMS-P와 SOC 2 인증은 계획 단계이며 아직 보유하지 않았습니다.</p>
-          </div>
-          <div>
-            <h3>시점확인 기관은 어디인가요?</h3>
-            <p>2026년 11월 9일에 봉인한 병동과 분만 표본은 보관된 FreeTSA 루트 인증서로 검증하는 역사적 FreeTSA 토큰을 유지합니다(freetsa.org는 2026년 12월 7일 이후 오프라인). 현재 체크포인트와 2026년 12월 18일 임상 샌드박스 묶음(S-20261218-5671)은 독립된 두 RFC 3161 기관(DigiCert 및 Certum)과 OpenTimestamps 이중 시점확인을 사용합니다. 모든 공개 시연 키에는 DEMO-KEY-NOT-FOR-PRODUCTION 도메인 분리 표지가 붙어 있으며, 실제 병원 운영 키는 분리된 KMS 또는 병원 자체 HSM에 보관합니다.</p>
-          </div>
+        <div class="sec-head"><h2 id="proves-title">봉인으로 증명되는 범위와 한계.</h2>
+        <p class="intro">봉인이 답하는 질문은 <span class="ko-keep">두 가지</span>입니다. <span class="ko-keep">이 기록이</span> <span class="ko-keep">작성된 뒤</span> 바뀌었는가, 그리고 언제 작성됐는가. 아래에 이 <span class="ko-keep">두 가지에</span>서 도출되는 사실과 도출되지 않는 사실을 정리했습니다.</p></div>
+        <div class="faq">
+          <details open><summary><h3>봉인하면 차트 내용이 사실로 증명되나요?</h3></summary><p>아닙니다. 봉인은 위변조 탐지 가능(tamper-evident) 상태를 제공합니다. 즉 기록이 봉인된 뒤 바뀌지 않았다는 사실과 해당 해시의 존재 시점을 입증하여 미국 연방증거규칙 FRE 902(13)과 902(14) 등 전자증거 진정성립 확인 절차를 뒷받침하지만, 법적 증거능력 채택 여부와 임상적 진실성은 전적으로 법원과 의료진이 판단하며 TESTIED는 내용을 해석하지 않습니다.</p></details>
+          <details><summary><h3>봉인 전에 장비가 잘못된 값을 보냈다면요?</h3></summary><p>장비 데이터는 받은 그대로, 수신 원본의 해시와 함께 봉인합니다. 그래서 센서 오류는 장비의 오류로 남고, 나중에 근무자가 고치면 고친 사실이 드러납니다. 태아감시가 끊긴 구간은 별도의 공백 기록으로, 빠진 필수 항목은 누락으로 봉인하며, 늦게 입력한 기록에는 실제 입력 시각이 남습니다.</p></details>
+          <details><summary><h3>더 깔끔한 원장을 하나 더 만들어 두면요?</h3></summary><p><span class="ko-keep">만들 수</span>는 있어도 맞아떨어지지 않습니다. 사건 당시 사슬의 끝을 <span class="ko-keep">서명·시점확인해</span> 보호자와 보험사 같은 병원 밖 제3자에게 전달하며, 이 <span class="ko-keep">사본 때</span>문에 이력은 하나로 고정됩니다. <span class="ko-keep">각 기록의</span> 시점확인도 <span class="ko-keep">그 기록의</span> 해시를 가리키므로, 다시 만든 원장은 <span class="ko-keep">두 가지</span> 모두에서 검증에 실패합니다.</p></details>
+          <details><summary><h3>응급 상황에서 기록을 늦게 작성하면요?</h3></summary><p>사건 시각과 입력 시각이 함께 봉인됩니다. 정직하게 늦게 쓴 기록은 '23시 10분에 작성됐고 <span class="ko-keep">그 뒤</span> 바뀌지 않았음'으로 증명되며, 검증 결과에는 숨겨지지 않고 지연 입력으로 표시됩니다. 정정은 새 기록으로 덧붙이고 원래 기록은 사슬에 그대로 남습니다. 정정 전용 기록 형식은 계획 단계입니다.</p></details>
+          <details><summary><h3>EMR 감사 로그로 충분하지 않나요?</h3></summary><p>EMR의 변경 이력은 병원과, 병원이 비용을 내는 EMR 업체가 관리합니다. TESTIED 기록은 그 어느 쪽도 거치지 않고 <span class="ko-keep">검증할 수 있습니다.</span> 파일, 공개키, 표준 도구면 됩니다. 또 센서, 너스콜, 출입 배지, EMR 이벤트를 하나의 시간선에 묶습니다. 이 시스템들과의 연동은 계획 단계입니다.</p></details>
+          <details><summary><h3>서명 키는 누가 보관하나요?</h3></summary><p>병동 원장과 분만 원장은 병원 서버에서 운영하므로 전체 기록이 병원 밖으로 나가지 않습니다. 구현된 분리 원격 서명 참조 서비스는 원장과 분리된 별도 서비스에서 추가 전용 서명 로그를 유지하며 분기·롤백 시도를 차단합니다(오프라인 검증기 및 Z3 INV-17·18 확인). <span class="ko-keep">보호자·보험사</span> 등 병원 밖 제3자가 별도로 보관한 체크포인트에 포함된 선행 기록은 서명 키를 가진 쪽이라도 들키지 않고 고쳐 <span class="ko-keep">쓸 수 없습니다.</span> 1,000병상 이상 상급병원에서는 키를 병원의 <span class="ko-keep">HSM·클라우드</span> KMS에 분리 <span class="ko-keep">보관할 수 있습니다.</span> 시점확인 토큰은 해당 해시가 토큰 발급 시각 이전에 존재했음을 증명하며, 실제 병원용 HSM·KMS 운영 배치는 계획 단계이고 이 페이지 시연은 공개 시연용 키 파일로 서명합니다.</p></details>
+          <details><summary><h3>봉인할 때 외부로 보내는 것은 무엇인가요?</h3></summary><p>계획된 원격 서명 구조에서도 해시만 전송하며, 오프라인 검증기는 외부로 0바이트를 보냅니다. 미국 HIPAA 45 CFR §164.514(c) 기준에 따라 환자 기록에서 파생된 해시 역시 기관 승인 전에는 보호 대상 재식별 코드(PHI)로 보수적 취급하므로, 외부 연구진과의 2단계 드라이랩 검증은 100% 비환자 합성 픽스처만 사용합니다. 암호학적 무결성 검증과 실제 의무기록 제출은 엄격히 분리되며, 실제 기록 제출은 45 CFR §164.512 및 국내 의료법에 따른 병원 의무기록팀과 법무팀의 승인 절차를 따릅니다. ISMS-P와 SOC 2 인증은 계획 단계이며 아직 보유하지 않았습니다.</p></details>
+          <details><summary><h3>시점확인 기관은 어디인가요?</h3></summary><p>2026년 11월 9일에 봉인한 병동과 분만 표본은 보관된 FreeTSA 루트 인증서로 검증하는 역사적 FreeTSA 토큰을 유지합니다(freetsa.org는 2026년 12월 7일 이후 오프라인). 현재 체크포인트와 2026년 12월 18일 임상 샌드박스 묶음(S-20261218-5671)은 독립된 두 RFC 3161 기관(DigiCert 및 Certum)과 OpenTimestamps 이중 시점확인을 사용합니다. 모든 공개 시연 키에는 DEMO-KEY-NOT-FOR-PRODUCTION 도메인 분리 표지가 붙어 있으며, 실제 병원 운영 키는 분리된 KMS 또는 병원 자체 HSM에 보관합니다.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="section" id="drylab-eval" aria-labelledby="drylab-eval-title">
+    <section class="section section-soft" id="drylab-eval" aria-labelledby="drylab-eval-title">
       <div class="wrap">
-        <h2 id="drylab-eval-title">무료 드라이랩 프로토콜 평가 (병원 후원약정과 분리).</h2>
-        <p class="intro">학술 연구진, 임상 감사자, 기관 IT·법무 검토자는 아래 병원 병상 후원약정 폼을 작성하지 않고도 비용 0원, 환자 개인정보(PHI) 0바이트, 병원 EHR 미연결 상태에서 Testied 규격을 오프라인으로 직접 검증할 수 있습니다.</p>
+        <div class="sec-head"><h2 id="drylab-eval-title">무료 드라이랩 프로토콜 평가 (병원 후원약정과 분리).</h2>
+        <p class="intro">학술 연구진, 임상 감사자, 기관 IT·법무 검토자는 아래 병원 병상 후원약정 폼을 작성하지 않고도 비용 0원, 환자 개인정보(PHI) 0바이트, 병원 EHR 미연결 상태에서 TESTIED 규격을 오프라인으로 직접 검증할 수 있습니다.</p></div>
         <ol class="loop-rail" aria-label="드라이랩 평가 절차">
           <li><span class="loop-step-num">01 오프라인 검증</span><span class="loop-step-title">브라우저 검증기 실행</span><span class="loop-step-desc">외부 전송 차단(connect-src 'none') 상태에서 RFC 6962 증명·반례 확인</span></li>
           <li><span class="loop-step-num">02 로컬 재현</span><span class="loop-step-title">CLI·이탈 번들 대조</span><span class="loop-step-desc">합성 데이터와 testied_verify.py·Apache-2.0 이탈 번들을 로컬에서 검산</span></li>
           <li><span class="loop-step-num">03 무PHI 회신</span><span class="loop-step-title">서면 비평·의견 전달</span><span class="loop-step-desc">hello@risconlabs.com ([TESTIED review] 역할 / 주제) · 환자 파일 첨부 금지</span></li>
         </ol>
-        <div class="hero-actions" style="margin: 20px 0 28px;">
+        <div class="actions">
           <a class="btn btn-primary" href="/ko/verifier/">오프라인 임상 검증기 열기</a>
-          <a class="btn btn-secondary" href="/ko/partner-charter/">Testied 파트너 헌장 읽기</a>
+          <a class="btn btn-secondary" href="/ko/partner-charter/">TESTIED 파트너 헌장 읽기</a>
           <a class="btn btn-secondary" href="mailto:hello@risconlabs.com?subject=%5BTESTIED%20review%5D%20role%20%2F%20topic">무PHI 프로토콜 의견 보내기</a>
         </div>
         <table class="ledger-table" aria-label="운영 모드별 구현 상태와 반출 경계">
@@ -603,8 +624,8 @@
 
     <section class="section" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="pricing-title">병상당 실비 컴퓨팅 후원약정으로 구축합니다.</h2>
-        <p class="intro">Testied는 사적 배당이나 사적 청구를 하지 않습니다. AI 오케스트레이션 실비와 컴퓨팅 실비만으로 구축하며, 병원은 병상 또는 분만실 단위로 실비 컴퓨팅 후원약정을 맺습니다. 300병상 이하 규모가 작은 병원은 직접 약정 대신 상급병원에 대한 후원요청 및 추천서로 갈음합니다. 실록 봉인을 마친 건은 RISCON Labs 자체 스테이크 컴퓨팅 풀에 여유가 있으면 즉시 지급하고, 부족하면 대기열에 올려 컴퓨팅 기관 지원 요청까지 자동으로 이어집니다.</p>
+        <div class="sec-head"><h2 id="pricing-title">병상당 실비 컴퓨팅 후원약정으로 구축합니다.</h2>
+        <p class="intro">TESTIED는 사적 배당이나 사적 청구를 하지 않습니다. AI 오케스트레이션 실비와 컴퓨팅 실비만으로 구축하며, 병원은 병상 또는 분만실 단위로 실비 컴퓨팅 후원약정을 맺습니다. 300병상 이하 규모가 작은 병원은 직접 약정 대신 상급병원에 대한 후원요청 및 추천서로 갈음합니다. 실록 봉인을 마친 건은 RISCON Labs 자체 스테이크 컴퓨팅 풀에 여유가 있으면 즉시 지급하고, 부족하면 대기열에 올려 컴퓨팅 기관 지원 요청까지 자동으로 이어집니다.</p></div>
         <div class="plans">
           <article class="plan" aria-labelledby="plan-care">
             <h3 id="plan-care">병원 전체 의료기록 원장</h3>
@@ -612,12 +633,12 @@
             <p class="price"><span class="amount">실비</span><span class="per">병상당 · AI 오케스트레이션 + 컴퓨팅</span></p>
             <p class="price-local">사적 배당 0% · 사적 청구 없음 (1병상 = 1 컴퓨팅 유닛)</p>
             <ul class="ticks yes">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EMR 차트·정정 이력·FHIR R4 검사·임상 AI 로그 및 병동 이벤트를 수신 원본 그대로 봉인<small>시스템별 연동 역시 AI 오케스트레이션 실비와 컴퓨팅 실비만으로 범위를 산정합니다.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>신체보호대 사용 처방·동의·관찰·해제, 별표 7 항목별</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>보호자 통보·수신 확인 및 병원 외부 제3자 체크포인트</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>원장은 병원 서버에서 운영, 서명 키는 원장과 분리된 별도 키 관리 서비스에 보관<small>서명을 위해 밖으로 나가는 것은 기록의 해시뿐입니다. 분리 원격 서명 참조 서비스는 구현 완료되었고 실제 병원용 HSM·KMS 운영 배치는 계획 단계이며, 시연은 공개 시연용 키 파일로 서명합니다.</small></span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>자동화 폐루프: AI 즉시 답변, 실록 봉인, 자체 스테이크 풀 지급 또는 선입선출 대기열</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>의료분쟁·감사 대응 기록 묶음 <small>장기 보존을 위한 주기적 재시점확인은 계획 단계입니다.</small></span></li>
+              <li><span>EMR 차트·정정 이력·FHIR R4 검사·임상 AI 로그 및 병동 이벤트를 수신 원본 그대로 봉인<small>시스템별 연동 역시 AI 오케스트레이션 실비와 컴퓨팅 실비만으로 범위를 산정합니다.</small></span></li>
+              <li><span>신체보호대 사용 처방·동의·관찰·해제, 별표 7 항목별</span></li>
+              <li><span>보호자 통보·수신 확인 및 병원 외부 제3자 체크포인트</span></li>
+              <li><span>원장은 병원 서버에서 운영, 서명 키는 원장과 분리된 별도 키 관리 서비스에 보관<small>서명을 위해 밖으로 나가는 것은 기록의 해시뿐입니다. 분리 원격 서명 참조 서비스는 구현 완료되었고 실제 병원용 HSM·KMS 운영 배치는 계획 단계이며, 시연은 공개 시연용 키 파일로 서명합니다.</small></span></li>
+              <li><span>자동화 폐루프: AI 즉시 답변, 실록 봉인, 자체 스테이크 풀 지급 또는 선입선출 대기열</span></li>
+              <li><span>의료분쟁·감사 대응 기록 묶음 <small>장기 보존을 위한 주기적 재시점확인은 계획 단계입니다.</small></span></li>
             </ul>
             <a class="btn btn-primary" href="#intake" data-intake-track="ward_pledge">병상 실비 후원약정 접수</a>
           </article>
@@ -627,12 +648,12 @@
             <p class="price"><span class="amount">실비</span><span class="per">분만실당 · AI 오케스트레이션 + 컴퓨팅</span></p>
             <p class="price-local">사적 배당 0% · 사적 청구 없음 (1분만실 = 10 컴퓨팅 유닛)</p>
             <ul class="ticks yes">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>태아심박동 감시(CTG) 기록을 실시간 봉인</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>태아감시 공백 구간을 별도 기록으로 봉인</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>결정–분만 간격(DDI), 시각을 기록한 시스템에서 직접</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>설명·동의 기록, 누락 항목은 누락으로 봉인</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>마취 심도 뇌파 출력을 장비 송신값 그대로 봉인</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>원장은 병원 서버에서 운영, 서명 키는 원장과 분리된 별도 키 관리 서비스에 보관<small>서명을 위해 밖으로 나가는 것은 기록의 해시뿐입니다. 분리 원격 서명 참조 서비스는 구현 완료되었고 실제 병원용 HSM·KMS 운영 배치는 계획 단계이며, 시연은 공개 시연용 키 파일로 서명합니다.</small></span></li>
+              <li><span>태아심박동 감시(CTG) 기록을 실시간 봉인</span></li>
+              <li><span>태아감시 공백 구간을 별도 기록으로 봉인</span></li>
+              <li><span>결정–분만 간격(DDI), 시각을 기록한 시스템에서 직접</span></li>
+              <li><span>설명·동의 기록, 누락 항목은 누락으로 봉인</span></li>
+              <li><span>마취 심도 뇌파 출력을 장비 송신값 그대로 봉인</span></li>
+              <li><span>원장은 병원 서버에서 운영, 서명 키는 원장과 분리된 별도 키 관리 서비스에 보관<small>서명을 위해 밖으로 나가는 것은 기록의 해시뿐입니다. 분리 원격 서명 참조 서비스는 구현 완료되었고 실제 병원용 HSM·KMS 운영 배치는 계획 단계이며, 시연은 공개 시연용 키 파일로 서명합니다.</small></span></li>
             </ul>
             <a class="btn btn-primary" href="#intake" data-intake-track="delivery_pledge">분만실 후원약정 접수</a>
           </article>
@@ -642,27 +663,25 @@
             <p class="price"><span class="amount">추천서</span><span class="per">상급병원 후원요청 및 추천서로 갈음</span></p>
             <p class="price-local">직접 실비 약정 대체 · 자체 풀 지급 또는 컴퓨팅 기관 연계</p>
             <ul class="ticks yes">
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>규모가 작은 병원은 직접 병상 실비 약정 대신 상급병원에 대한 후원요청 및 추천서로 갈음합니다</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>상급병원 담당자가 공식 병원 이메일(DKIM/DMARC)과 선택 PDF 로컬 SHA-256 해시로 추천을 확인하며, PDF 원본은 병원 내부에 남습니다</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>실록 봉인과 추천서 수집이 끝나면 RISCON 자체 스테이크 풀에서 즉시 지급하거나, 부족 시 대기열 등록 후 컴퓨팅 기관에 지원 요청을 자동 발행합니다</span></li>
-              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1,000병상 이상 상급병원은 자체 HSM·클라우드 KMS 분리 보관, 1분 묶음 시점확인(계획), 지역 병원 매칭 후원에도 참여할 수 있습니다</span></li>
+              <li><span>규모가 작은 병원은 직접 병상 실비 약정 대신 상급병원에 대한 후원요청 및 추천서로 갈음합니다</span></li>
+              <li><span>상급병원 담당자가 공식 병원 이메일(DKIM/DMARC)과 선택 PDF 로컬 SHA-256 해시로 추천을 확인하며, PDF 원본은 병원 내부에 남습니다</span></li>
+              <li><span>실록 봉인과 추천서 수집이 끝나면 RISCON 자체 스테이크 풀에서 즉시 지급하거나, 부족 시 대기열 등록 후 컴퓨팅 기관에 지원 요청을 자동 발행합니다</span></li>
+              <li><span>1,000병상 이상 상급병원은 자체 HSM·클라우드 KMS 분리 보관, 1분 묶음 시점확인(계획), 지역 병원 매칭 후원에도 참여할 수 있습니다</span></li>
             </ul>
             <a class="btn btn-secondary" href="#intake" data-intake-track="small_hospital_referral">후원요청·추천서 접수</a>
           </article>
         </div>
-        <p class="hero-note">2026년 12월 9일 개편 취지: 사적 배당 0%, 사적 청구 없음. AI 오케스트레이션 실비와 컴퓨팅 실비만 실사용 영수증 기준으로 정산하며, 자체 스테이크 컴퓨팅 풀 또는 승인된 컴퓨팅 기관 지원분은 별도 청구하지 않습니다.</p>
-        <p class="hero-note">계약 주체: 주식회사 리스콘 (RISCON Co., Ltd. · 사업자등록번호 578-88-03643 · 대표이사 강윤정 (Yoon Jeong (Claire) Kang) · 대한민국 부산). 후원약정, 데이터 처리 조건, Testied가 보관하는 서명 키는 이 회사가 책임지며, 기록 검증에는 어느 회사도 필요하지 않습니다.</p>
+        <div class="two-notes"><p class="note">2026년 12월 9일 개편 취지: 사적 배당 0%, 사적 청구 없음. AI 오케스트레이션 실비와 컴퓨팅 실비만 실사용 영수증 기준으로 정산하며, 자체 스테이크 컴퓨팅 풀 또는 승인된 컴퓨팅 기관 지원분은 별도 청구하지 않습니다.</p><p class="note">계약 주체: 주식회사 리스콘 (RISCON Co., Ltd. · 사업자등록번호 578-88-03643 · 대표이사 강윤정 (Yoon Jeong (Claire) Kang) · 대한민국 부산). 후원약정, 데이터 처리 조건, TESTIED가 보관하는 서명 키는 이 회사가 책임지며, 기록 검증에는 어느 회사도 필요하지 않습니다.</p></div>
       </div>
     </section>
 
     <section class="section section-soft" id="intake" aria-labelledby="intake-title">
       <div class="wrap">
-        <h2 id="intake-title">무개입 후원약정 · 추천서 자동화 폐루프.</h2>
-        <p class="intro">접수부터 AI 자동 답변, 개인정보 제외 해시의 실록(Sillok) 봉인, 후원약정 수렴 및 상급병원 추천서 수집, 자체 스테이크 컴퓨팅 풀 지급·대기 판정, 컴퓨팅 기관 지원 요청 패킷 발행까지 사람 개입 없이 자동으로 돌아갑니다. 설립자는 해시 체인 원장과 실록 영수증만 감사합니다.</p>
+        <div class="sec-head"><h2 id="intake-title">무개입 후원약정 · 추천서 자동화 폐루프.</h2>
+        <p class="intro">접수부터 AI 자동 답변, 개인정보 제외 해시의 실록(Sillok) 봉인, 후원약정 수렴 및 상급병원 추천서 수집, 자체 스테이크 컴퓨팅 풀 지급·대기 판정, 컴퓨팅 기관 지원 요청 패킷 발행까지 사람 개입 없이 자동으로 돌아갑니다. 설립자는 해시 체인 원장과 실록 영수증만 감사합니다.</p></div>
         <div class="intake-drylab-callout" id="intake-drylab-note">
-          <strong>외부 연구기관 드라이랩 프로토콜 검증 안내(1단계 및 2단계):</strong> 알고리즘·암호학 규격이나 합성 번들을 검토하는 국내외 연구진은 아래 병원 병상 후원약정 폼을 작성하실 필요가 없습니다(개인정보 수집 0건, 비용 없음, 의무기록 수탁 0건). 드라이랩 책임 경계에 따라 RISCON은 Apache-2.0 공개 검증 규격, 오프라인 도구, 독립 이탈 번들을 제공하며 현지 법규·IRB·서명 키 관리·병원 자체 정책 수치는 각 파트너 기관이 직접 관할합니다. <a href="/ko/verifier/">오프라인 임상 검증기</a>와 <a href="/ko/partner-charter/">Testied 파트너 헌장</a>을 열거나 <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">공개 Apache-2.0 저장소</a> 및 <a href="https://galenos.risconlabs.com/kr/partner-charter/" target="_blank" rel="noopener noreferrer">GALENOS 파트너 헌장</a>을 확인해 주십시오.
+          <strong>외부 연구기관 드라이랩 프로토콜 검증 안내(1단계 및 2단계):</strong> 알고리즘·암호학 규격이나 합성 번들을 검토하는 국내외 연구진은 아래 병원 병상 후원약정 폼을 작성하실 필요가 없습니다(개인정보 수집 0건, 비용 없음, 의무기록 수탁 0건). 드라이랩 책임 경계에 따라 RISCON은 Apache-2.0 공개 검증 규격, 오프라인 도구, 독립 이탈 번들을 제공하며 현지 법규·IRB·서명 키 관리·병원 자체 정책 수치는 각 파트너 기관이 직접 관할합니다. <a href="/ko/verifier/">오프라인 임상 검증기</a>와 <a href="/ko/partner-charter/">TESTIED 파트너 헌장</a>을 열거나 <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">공개 Apache-2.0 저장소</a> 및 <a href="https://galenos.risconlabs.com/kr/partner-charter/" target="_blank" rel="noopener noreferrer">GALENOS 파트너 헌장</a>을 확인해 주십시오.
         </div>
-
         <ol class="loop-rail" aria-label="자동화 폐루프 단계">
           <li><span class="loop-step-num">01 접수·답변</span><span class="loop-step-title">기관 접수 · AI 회신</span><span class="loop-step-desc">병원 공식 이메일 약정 또는 소규모 병원 추천 요청</span></li>
           <li><span class="loop-step-num">02 이메일 검증</span><span class="loop-step-title">DKIM/DMARC 확인</span><span class="loop-step-desc">72시간 1회용 챌린지 및 2단 기관 도메인 게이트</span></li>
@@ -671,7 +690,6 @@
           <li><span class="loop-step-num">05 풀 판정</span><span class="loop-step-title">스테이크 풀 지급·대기</span><span class="loop-step-desc">안전 상한 내 즉시 지급, 초과·부족 시 선입선출 대기</span></li>
           <li><span class="loop-step-num">06 기관 요청</span><span class="loop-step-title">컴퓨팅 기관 지원 요청</span><span class="loop-step-desc">실록 영수증 기반 대기 수요를 컴퓨팅 기관에 자동 요청</span></li>
         </ol>
-
         <div class="pool-bar" id="intake-pool-bar" aria-live="polite">
           <div class="pool-bar-grid">
             <div class="pool-metric">
@@ -697,7 +715,6 @@
           </div>
           <p class="pool-bar-note" id="intake-pool-note">자체 스테이크 컴퓨팅 풀 상태를 확인하는 중…</p>
         </div>
-
         <div class="intake-card">
           <div class="intake-tabs" role="tablist" aria-label="접수창구 유형">
             <button type="button" class="intake-tab is-active" id="tab-pledge" role="tab" aria-selected="true" aria-controls="panel-pledge" data-intake-tab="pledge">실비 후원약정 접수</button>
@@ -880,7 +897,7 @@
                 </div>
                 <div class="intake-field is-full">
                   <label for="endorse-text">추천 사유 (20자 이상)</label>
-                  <textarea id="endorse-text" name="recommendation_text" required maxlength="2000" placeholder="협력 의료기관 관계와 Testied 실비 컴퓨팅 후원 대상 추천 사유를 적어 주세요"></textarea>
+                  <textarea id="endorse-text" name="recommendation_text" required maxlength="2000" placeholder="협력 의료기관 관계와 TESTIED 실비 컴퓨팅 후원 대상 추천 사유를 적어 주세요"></textarea>
                 </div>
                 <div class="intake-field is-full">
                   <label for="endorse-letter-file">서명된 추천서 PDF 해시 결합 (선택 · 기기 내 계산)</label>
@@ -930,13 +947,13 @@
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
-        <h2 id="about-title">Testied 소개</h2>
-        <div class="about">
+        <div class="sec-head"><h2 id="about-title">TESTIED 소개</h2></div>
+        <div class="faq">
           <div>
             <h3>SIMUL이 만든 회사</h3>
             <div class="about-copy" data-galenos-copy>
-              <p>Testied는 <a href="https://simul.risconlabs.com" target="_blank" rel="noopener noreferrer">SIMUL</a>의 22번째 판으로, simul.risconlabs.com이 만든 무인 풀오케스트레이션 회사입니다. 구성원과 사무실은 합성입니다. 제품 코드, 시험, 이 페이지의 원장은 실제입니다. Testied 기록을 검증<span class="ko-keep">하는 데는</span> Testied도, 다른 어떤 회사도 필요하지 않습니다. 파일과 표준 도구면 되며, 페이지 끝에서 설명하는 <a href="/verify/testied_verify.py" download>독립 검증 스크립트</a>가 그 방법입니다.</p>
-              <p data-galenos-affiliation>Testied는 RISCON Labs 계열의 의료기록 증거 회사입니다. 같은 계열의 <a href="https://galenos.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer">GALENOS 의료연구그룹</a>은 질병 연구와 계산 도구를 개발합니다. Testied는 별도 회사로서 기록의 봉인과 검증을 다룹니다.</p>
+              <p>TESTIED는 <a href="https://simul.risconlabs.com" target="_blank" rel="noopener noreferrer">SIMUL</a>의 22번째 판으로, simul.risconlabs.com이 만든 무인 풀오케스트레이션 회사입니다. 구성원과 사무실은 합성입니다. 제품 코드, 시험, 이 페이지의 원장은 실제입니다. TESTIED 기록을 검증<span class="ko-keep">하는 데는</span> TESTIED도, 다른 어떤 회사도 필요하지 않습니다. 파일과 표준 도구면 되며, 페이지 끝에서 설명하는 <a href="/verify/testied_verify.py" download>독립 검증 스크립트</a>가 그 방법입니다.</p>
+              <p data-galenos-affiliation>TESTIED는 RISCON Labs 계열의 의료기록 증거 회사입니다. 같은 계열의 <a href="https://galenos.risconlabs.com/kr/" target="_blank" rel="noopener noreferrer">GALENOS 의료연구그룹</a>은 질병 연구와 계산 도구를 개발합니다. TESTIED는 별도 회사로서 기록의 봉인과 검증을 다룹니다.</p>
             </div>
           </div>
           <div>
@@ -955,9 +972,9 @@
       <div class="wrap">
         <h2 id="close-title">샘플을 내려받아 직접 검증해 보세요.</h2>
         <p>샘플 원장에는 기록과 서명, 시점확인 토큰이 들어 있습니다. 독립 검증에는 별도로 신뢰한 서명 공개키와 시점확인 기관의 루트 인증서가 필요합니다.</p>
-        <div class="hero-actions">
-          <a class="btn btn-on-dark" href="/data/sample-ledger.json" download="testied-sample-ledger.json">샘플 원장 내려받기</a>
-          <a class="btn btn-ghost-dark" href="#intake" data-intake-track="ward_pledge">실비 후원약정·추천서 접수창구 열기</a>
+        <div class="actions">
+          <a class="btn btn-primary" href="/data/sample-ledger.json" download="testied-sample-ledger.json">샘플 원장 내려받기</a>
+          <a class="btn btn-secondary" href="#intake" data-intake-track="ward_pledge">실비 후원약정·추천서 접수창구 열기</a>
         </div>
         <details id="offline-verification">
           <summary>이 사이트 없이 검증하는 방법</summary>
@@ -977,7 +994,10 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© 2026 Testied · SIMUL 22번째 판 · 작성일 2026-11-25 · 평가 기준일 2026-12-19 · 갱신일 2026-12-21 · 샘플 데이터는 합성입니다</span>
+      <p class="foot-brand">TESTIED</p>
+      <p>운영 주식회사 리스콘 · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">오픈소스, Apache-2.0</a></p>
+      <p>TESTIED를 실제로 운영하는 병원은 없습니다(외부 배포 0건). 제3자의 암호 감사도 받지 않았습니다(0건). 의료기기가 아니며, 인허가를 신청한 적이 없습니다.</p>
+      <span>© 2026 TESTIED · SIMUL 22번째 판 · 작성일 2026-11-25 · 평가 기준일 2026-12-19 · 갱신일 2026-12-21 · 샘플 데이터는 합성입니다</span>
       <span data-notr><a href="/" hreflang="en" lang="en">EN</a> / <a href="/fr/" hreflang="fr" lang="fr">FR</a> / <a href="/es/" hreflang="es" lang="es">ES</a> / <a href="/de/" hreflang="de" lang="de">DE</a> / <a href="/ko/" hreflang="ko" lang="ko">KO</a> / <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">ZH</a> / <a href="/ja/" hreflang="ja" lang="ja">JA</a> · <a href="https://risconlabs.com/ko/systems" target="_blank" rel="noopener noreferrer">RISCON Labs 계열 디렉터리</a> · <a href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">RISCON Labs</a></span>
     </div>
   </footer>
@@ -1006,7 +1026,7 @@
  "sealBroken": "검증 실패",
  "checking": "확인 중…",
  "footOk": "브라우저 검증: 해시 {n}개, 연결 {n}개, 서명 {s}개, 내장 체크포인트 (TSA 서명은 오프라인 검증기에서 확인)",
- "footFail": "이 기록은 봉인된 내용과 다릅니다. 아래 위변조 시험에서 원본으로 복원하세요.",
+ "footFail": "이 기록은 봉인 당시와 더는 일치하지 않습니다. 위의 변조 시험에서 복원할 수 있습니다.",
  "keyLabel": "키",
  "verdictOk": "기록 {n}건 브라우저 검증 완료: 내용 해시, 사슬 연결, Ed25519 서명, 토큰 해시 일치, 내장 시연 체크포인트 확인. TSA CMS 서명과 인증서 체인은 아래 오프라인 검증기(testied_verify.py)로 검증하세요.",
  "verdictNoEd25519": "해시와 사슬 연결은 검증됐습니다. 이 브라우저는 Ed25519 서명을 확인하지 못합니다. 최신 브라우저로 열어 보세요.",
@@ -1040,7 +1060,46 @@
  "noToken": "시점확인 없음",
  "tokenLate": "FreeTSA {time}",
  "keyMismatch": "이 페이지의 공개키가 지문과 일치하지 않습니다.",
- "keyholderLoading": "재작성된 원장을 불러오는 중…"
+ "keyholderLoading": "재작성된 원장을 불러오는 중…",
+ "verdictMoved": "기록이 빠졌거나 순서가 바뀌었습니다. {seq}번 기록은 다른 기록에 맞춰 깎였으므로 이음매가 닫히지 않습니다.",
+ "verdictTruncated": "마지막 기록을 떼어 냈습니다. 남은 이음매는 모두 맞습니다. 무언가 빠졌다는 사실은 병원 밖에 보관한 체크포인트에서만 드러납니다.",
+ "bench": {
+  "out": "빠져 있음",
+  "takeOut": "빼기",
+  "putBack": "다시 넣기",
+  "record": "{seq}번 기록",
+  "notUsed": "미사용",
+  "foil": "병원 밖에서 보호자와 보험사가 보관",
+  "soundOn": "소리 켬",
+  "soundOff": "소리 끔"
+ },
+ "home": {
+  "cutOff": "맞지 않습니다. 64자리 중 {n}자리가 달라졌습니다.",
+  "cutFits": "맞습니다. 봉인한 문장 그대로입니다."
+ },
+ "archive": {
+  "core": "병동 원장",
+  "coreNote": "봉인된 파일 자체입니다. 갱신해도 바뀌지 않습니다.",
+  "coversInitial": "4번 기록까지의 체크포인트를 가리킵니다.",
+  "coversRenewal": "첫 시점확인과 관련 증거 {n}건을 덮습니다.",
+  "coversRehash": "더 긴 해시로 보존 자료 {n}건을 다시 계산합니다.",
+  "rootPast": "루트 인증서 {d} 만료",
+  "rootUntil": "루트 인증서 유효기간 {d}까지",
+  "tooLate": "{y}년 1월 1일이면 가장 바깥층의 루트가 이미 만료된 뒤입니다({d}). 그 전에 다시 갱신하지 않으면 아래층을 더는 보증하지 못합니다.",
+  "renewBefore": "가장 바깥층의 루트 인증서는 {d}까지 유효합니다. 다음 갱신은 그 전에 해야 합니다.",
+  "assumes": "전제:",
+  "z3Count": "안전 모델 {n}개 성립 (Z3 {v})",
+  "notRun": "아직 검사 전",
+  "mustPass": "통과해야 함",
+  "mustFail": "실패해야 함",
+  "matches": "SHA-256이 목록과 일치",
+  "differs": "구별됨: 정상 파일의 SHA-256과 다름",
+  "differsBad": "예상과 다른 결과",
+  "rejected": "거부됨: {seq}번 기록이 해시와 불일치",
+  "offlineOnly": "OpenSSL이 필요해 오프라인에서 검사",
+  "loadFailed": "파일을 불러오지 못했습니다. 페이지를 새로 고쳐 다시 시도해 주세요.",
+  "running": "확인 중…"
+ }
 }
   </script>
   <script type="application/json" id="tw-trust">
@@ -1073,7 +1132,7 @@
   "동의서 해시 누락": "동의서 해시",
   "보호자 서명 사유 누락": "보호자 서명 사유"
  },
- "eegDevice": "{vendor}. 장비가 보낸 값 그대로이며, Testied는 해석하지 않습니다.",
+ "eegDevice": "{vendor}. 장비가 보낸 값 그대로이며, TESTIED는 해석하지 않습니다.",
  "sealed": "봉인됨",
  "partial": "미확인",
  "statusOk": "검증됨 · {n}건",
@@ -1081,11 +1140,13 @@
  "statusInvalid": "원장 검증 실패",
  "statusWarn": "일부만 검증",
  "loading": "원장 불러오는 중…",
- "loadFailed": "원장을 불러오지 못함"
+ "loadFailed": "원장을 불러오지 못함",
+ "probe": "{t} · {seq}번 기록 · {v} bpm · {hash}…",
+ "probeNone": "{t} · {seq}번 기록 · 이 지점은 측정값 없음 · {hash}…",
+ "probeGap": "{t} · {seq}번 기록 · 감시 없음, 공백으로 봉인 · {hash}…",
+ "probeOff": "{t} · 태아 파형 없음"
 }
   </script>
-  <script type="module" src="/scripts/verifier.js"></script>
-  <script type="module" src="/scripts/delivery.js"></script>
   <script type="application/json" id="rooms-strings">
 {
  "statusChecking": "확인 중…",
@@ -1105,7 +1166,6 @@
  "fileFailed": "선택한 파일을 확인하지 못했습니다. 파일을 다시 선택하세요."
 }
   </script>
-  <script type="module" src="/scripts/rooms.js"></script>
   <dialog class="room" id="room-dialog" aria-labelledby="room-title">
     <div class="room-head">
       <div>
@@ -1326,8 +1386,13 @@
   "sealSillokSavedOffline": "개인정보가 제외된 SILLOK-GATE-BUNDLE-V1 사본 JSON을 저장했습니다. 브라우저 양자내성 금고 직결 보관은 Sillok 지갑(wallet.vericullx.com)에서 지원합니다."
 }
   </script>
+  <script type="module" src="/scripts/home.js"></script>
+  <script type="module" src="/scripts/verifier.js"></script>
+  <script type="module" src="/scripts/delivery.js"></script>
+  <script type="module" src="/scripts/rooms.js"></script>
+  <script type="module" src="/scripts/bench3d.js"></script>
+  <script type="module" src="/scripts/archive.js"></script>
   <script type="module" src="/scripts/room-dialog.js"></script>
   <script type="module" src="/scripts/intake.js"></script>
-
 </body>
 </html>

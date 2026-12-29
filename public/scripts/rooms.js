@@ -35,8 +35,13 @@ function readVideoEvidence(rows) {
   return payload;
 }
 
+// The joint drawing shows both hashes; the answer below it comes from the full comparison.
+const showHashes = (computed) => document.dispatchEvent(new CustomEvent("tw:cctv", { detail: { sealed: sealedVideo.file_sha256, computed } }));
+
 async function matchesVideo(bytes) {
-  return bytes.byteLength === sealedVideo.file_bytes && hex(await sha256(bytes)) === sealedVideo.file_sha256;
+  const computed = hex(await sha256(bytes));
+  showHashes(computed);
+  return bytes.byteLength === sealedVideo.file_bytes && computed === sealedVideo.file_sha256;
 }
 
 mediaCheck?.addEventListener("click", async () => {
@@ -73,14 +78,34 @@ fileInput?.addEventListener("change", async () => {
   fileResult.textContent = S.fileChecking;
   let message;
   try {
-    // Size comes from the verified record. Do not read a file of another size.
-    const matches = file.size === sealedVideo.file_bytes && await matchesVideo(await file.arrayBuffer());
+    // A file of another size cannot match. It is still hashed, to show the difference, up to 25 MiB.
+    const matches = file.size <= 25 * 2 ** 20 ? await matchesVideo(await file.arrayBuffer()) : false;
     message = matches ? S.fileMatch : S.fileMismatch;
   } catch {
     message = S.fileFailed;
   }
   if (attempt === fileAttempt) fileResult.textContent = message;
 });
+
+// Dropping a file on the joint is the same as choosing it.
+const dropZone = document.getElementById("cctv-drop");
+if (dropZone && fileInput) {
+  const over = (e) => {
+    if (!sealedVideo || !e.dataTransfer?.types?.includes("Files")) return;
+    e.preventDefault();
+    dropZone.dataset.over = "true";
+  };
+  dropZone.addEventListener("dragenter", over);
+  dropZone.addEventListener("dragover", over);
+  dropZone.addEventListener("dragleave", () => delete dropZone.dataset.over);
+  dropZone.addEventListener("drop", (e) => {
+    delete dropZone.dataset.over;
+    if (!sealedVideo || !e.dataTransfer?.files?.length) return;
+    e.preventDefault();
+    fileInput.files = e.dataTransfer.files;
+    fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
 
 const loading = new Map();
 
@@ -131,9 +156,10 @@ async function loadSample(id) {
       mediaCheck.disabled = false;
     }
     if (fileCheck) fileCheck.hidden = false;
+    showHashes(null);
   }
   showReport(id, "ok", fill(S.statusOk, { n: result.rows.length }), result.rows.map((r) => ({
-    seq: r.seq, ok: true, genTimeMs: r.token.genTimeMs, hash: r.r.record_hash,
+    seq: r.seq, ok: true, genTimeMs: r.token.genTimeMs, hash: r.r.record_hash, prev: r.r.prev_hash, digest: r.digestHex,
   })));
 }
 

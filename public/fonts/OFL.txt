@@ -1,4 +1,4 @@
-Testied Webfont License Notice (SIL Open Font License 1.1)
+TESTIED Webfont License Notice (SIL Open Font License 1.1)
 ==========================================================
 
 All bundled web fonts in this directory are licensed under the SIL Open Font License, Version 1.1.
@@ -8,6 +8,10 @@ Reserved Font Name in their font metadata, filenames, or CSS font-family declara
 Bundled Fonts:
 - IBM Plex Sans (ibm-plex-sans-latin.woff2, ibm-plex-sans-latin-ext.woff2, ibm-plex-sans-greek.woff2): Unmodified upstream variable webfont release v23 (Copyright © 2017 IBM Corp. with Reserved Font Name 'Plex').
 - Marcellus (marcellus-latin.woff2, marcellus-latin-ext.woff2): Unmodified upstream release v14 (Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI), with Reserved Font Names "Marcellus").
+- Testied KO Serif (testied-ko-serif-520-*.woff2): Korean subset modified from Noto Serif KR 2.003, weight fixed at 520 (Copyright 2012 Google Inc.; (c) 2017-2024 Adobe; https://github.com/google/fonts/tree/main/ofl/notoserifkr). The Google Fonts release declares no Reserved Font Name; the related Source Han Serif family reserves 'Source', which is not used here. Renamed per OFL 1.1 Section 3.
+- Commissioner (commissioner-latin.woff2, commissioner-latin-ext.woff2): Subsets modified from Commissioner 1.012, axes fixed at FLAR 100, VOLM 0, slnt 0, weight range 400-700 (Copyright 2019 The Commissioner Project Authors, https://github.com/kosbarts/Commissioner). No Reserved Font Name.
+- Martian Mono (martian-mono-latin.woff2): Subset modified from Martian Mono 1.000, weight range 400-600 (Copyright 2021 The Martian Mono Project Authors, https://github.com/evilmartians/mono). No Reserved Font Name.
+- Wanted Sans KO (wanted-sans-ko-*.woff2): Korean subset modified from Wanted Sans 1.003, weight range 400-700 (Copyright 2024 The Wanted Sans Project Authors, https://github.com/wanteddev/wanted-sans). No Reserved Font Name.
 - Red Hat Mono (red-hat-mono-latin-400-normal.woff2, red-hat-mono-latin-500-normal.woff2): Unmodified upstream release (Copyright 2020 The Red Hat Project Authors).
 - Pretendard Korean subset (pretendard-ko-979bcf1142.woff2): Subset from Pretendard (Copyright 2021-2023 Kil Hyung-jin; RFN 'Pretendard').
 - Testied JP Sans (testied-jp-sans-400.woff2, testied-jp-sans-500.woff2): Japanese subsets modified from IBM Plex Sans JP (Copyright © 2017 IBM Corp. with Reserved Font Name 'Plex'). Renamed per OFL 1.1 Section 3.

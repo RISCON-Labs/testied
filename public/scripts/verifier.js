@@ -32,10 +32,12 @@ let ledger = null; // the ward sample as published
 let original = [];
 let working = [];
 let checkpoint = null;
+let rail = [0, 1, 2, 3]; // which records are in the chain, and in what order
 let mode = "original"; // original | edited | insider | keyholder
 let keyholder = null;
 let firstRun = true;
 let generation = 0;
+let slow = 0;
 let pinnedFingerprintOk = true;
 
 function subline(r) {
@@ -83,26 +85,34 @@ function render(result) {
   const cp = result.checkpoint;
   const state = pinnedFingerprintOk ? browserLedgerState(result) : "fail";
   const partial = S.verdictPartial;
-  const t0 = working[0].event_time_ms;
+  const t0 = original[0].event_time_ms;
+  const inPlace = rail.length === original.length && rail.every((id, i) => id === i);
+  const rowOf = new Map(rail.map((id, i) => [id, rows[i]]));
 
   // Hero card
   const status = $("#hero-status");
   status.dataset.state = state;
   const badge = state === "fail" ? (mode === "original" ? S.sealBroken : S.statusFail) : state === "ok" ? S.statusOk : S.statusWarn;
   setHtml(status, (state === "ok" ? ICON_STATUS_OK : ICON_STATUS_NO) + esc(badge));
-  setHtml($("#hero-timeline"), rows
-    .map((x) => {
-      const r = x.r;
-      const rowState = browserRecordState(x);
-      const chip = rowState === "fail"
-        ? `<span class="seal" data-state="fail">${ICON_NO}${esc(S.sealBroken)}</span>`
-        : rowState === "warn" || state !== "ok"
-          ? `<span class="seal" data-state="pending">${esc(S.notChecked)}</span>`
-          : `<span class="seal"${firstRun ? " data-just-checked" : ""}>${ICON_OK}TSA ${esc(t(x.token.genTimeMs))} · ${esc(r.record_hash.slice(0, 6))}</span>`;
-      return `<li><span class="t">${esc(t(r.event_time_ms))}<small>+${secs(r.event_time_ms - t0)} s</small></span>` +
-        `<span class="what">${esc(S.types[r.record_type] || r.record_type)}<small>${esc(subline(r))}</small></span>${chip}</li>`;
+  const row = document.activeElement?.closest?.("#hero-timeline [data-rail]")?.dataset.rail;
+  setHtml($("#hero-timeline"), working
+    .map((r, id) => {
+      const x = rowOf.get(id);
+      const rowState = x ? browserRecordState(x) : "out";
+      const chip = !x
+        ? `<span class="seal" data-state="out">${esc(S.bench.out)}</span>`
+        : rowState === "fail"
+          ? `<span class="seal" data-state="fail">${ICON_NO}${esc(S.sealBroken)}</span>`
+          : rowState === "warn" || (state !== "ok" && !x.ok)
+            ? `<span class="seal" data-state="pending">${esc(S.notChecked)}</span>`
+            : `<span class="seal"${firstRun ? " data-just-checked" : ""}>${ICON_OK}TSA ${esc(t(x.token.genTimeMs))} · ${esc(r.record_hash.slice(0, 6))}</span>`;
+      const last = rail.length === 1 && x;
+      return `<li data-out="${!x}"><span class="t">${esc(t(r.event_time_ms))}<small>+${secs(r.event_time_ms - t0)} s</small></span>` +
+        `<span class="what">${esc(S.types[r.record_type] || r.record_type)}<small>${esc(subline(r))}</small></span>${chip}` +
+        `<button type="button" class="btn-text" data-rail="${id}" aria-label="${esc(`${x ? S.bench.takeOut : S.bench.putBack}, ${fmt(S.bench.record, { seq: original[id].seq })}`)}"${last ? " disabled" : ""}>${esc(x ? S.bench.takeOut : S.bench.putBack)}</button></li>`;
     })
     .join(""));
+  if (row !== undefined) document.querySelector(`#hero-timeline [data-rail="${row}"]`)?.focus({ preventScroll: true });
   const sigsChecked = rows.filter((x) => x.sigOk === true).length;
   const foot = !pinnedFingerprintOk ? S.keyMismatch : mode === "original" ? S.sealBroken : S.footFail;
   setHtml($("#hero-foot"), state === "ok"
@@ -123,6 +133,9 @@ function render(result) {
     else if (!pinnedFingerprintOk) msg = S.keyMismatch;
     else if (allCryptoPass && (lateStamps.length > 0 || cp?.match === false) && mode === "keyholder" && lateStamps.length > 0) {
       msg = fmt(S.verdictKeyholder, { m: minutes(Math.min(...lateStamps.map((x) => x.token.stampLagMs))) });
+    } else if (!inPlace && rows.every((x) => x.hashOk && x.sigOk === true)) {
+      const stray = rows.find((x) => !x.linkOk || x.seqOk === false);
+      msg = stray ? fmt(S.verdictMoved, { seq: stray.r.seq }) : S.verdictTruncated;
     } else if (rows.every((x) => x.hashOk && x.linkOk) && rows.some((x) => x.sigOk === false)) {
       msg = S.verdictInsider;
     } else if (integrityBroken.length) {
@@ -154,7 +167,7 @@ function render(result) {
     const cpRow = `<tr><td class="n">CP</td><td>${esc(S.checkpoint)}</td><td colspan="3">${cpCell}</td><td class="cp-note"><span class="note">${esc(S.cpHanded)}</span></td></tr>`;
     setHtml($("#checks-body"), body + cpRow);
     // Column names ride on each cell so the narrow layout can stack rows as labelled cards.
-    const heads = Array.from(document.querySelectorAll(".checks thead th"), (th) => th.textContent);
+    const heads = Array.from(document.querySelectorAll("#ward-checks thead th"), (th) => th.textContent);
     document.querySelectorAll("#checks-body tr").forEach((tr) => {
       let col = 0;
       Array.from(tr.cells).forEach((td) => {
@@ -169,29 +182,52 @@ function render(result) {
   // Share the result with the 3D room so each pin shows its record's state.
   const shared = rows.map((x) => ({ seq: x.seq, ok: x.ok, integrityOk: x.integrityOk, timingOk: x.timingOk, genTimeMs: x.token.genTimeMs, hash: x.r.record_hash }));
   publishRoomLedger("ward", state === "fail" && mode === "original" ? [] : shared, state);
+  publishBench(result, rowOf, t0, state);
   firstRun = false;
 }
 
+// Everything the 3D bench draws: digests as computed now, digests as stored, and which checks failed.
+function publishBench(result, rowOf, t0, state) {
+  const blocks = working.map((r, id) => {
+    const x = rowOf.get(id);
+    const p = JSON.parse(r.payload_json);
+    const tok = x?.token;
+    const failure = tok ? tokenFailure(tok) : null;
+    return {
+      id, seq: r.seq, title: S.types[r.record_type] || r.record_type, sub: subline(r), time: t(r.event_time_ms), offset: `+${secs(r.event_time_ms - t0)} s`,
+      value: [p.event_type, p.response_latency_sec, p.restraint_applied ? S.sub.restraintUsed : S.bench.notUsed, p.message_summary][id],
+      flag: p.restraint_applied === true,
+      prev: r.prev_hash, digest: x ? x.digestHex : digestOf[id] || r.record_hash, stored: r.record_hash, sig: r.signature_hex,
+      hashOk: x ? x.hashOk : true, sigOk: x ? x.sigOk : null,
+      tab: `FreeTSA ${t(tok?.genTimeMs ?? r.tsa_gen_time_ms)}`, tokenBad: Boolean(failure),
+    };
+  });
+  for (const b of blocks) digestOf[b.id] = b.digest;
+  const detail = { blocks, rail: rail.slice(), checkpoint: { head: checkpoint.head_hash, ok: result.checkpoint.match === true }, mode, state };
+  window.__twBench = detail;
+  document.dispatchEvent(new CustomEvent("tw:bench", { detail }));
+}
+const digestOf = [];
+
 async function recheck() {
   const gen = ++generation;
-  const statusEl = $("#hero-status");
-  if (statusEl) {
-    statusEl.dataset.state = "pending";
-    setHtml(statusEl, esc(S.checking || "Checking…"));
-  }
-  const verdictEl = $("#verdict");
-  if (verdictEl) {
-    verdictEl.dataset.state = "pending";
-    setHtml(verdictEl, `<span>${esc(S.checking || "Checking…")}</span>`);
-  }
+  // Turning the dial re-checks many times a second. Say "checking" only when a check takes a moment.
+  clearTimeout(slow);
+  slow = setTimeout(() => {
+    for (const el of [$("#hero-status"), $("#verdict")]) {
+      el.dataset.state = "pending";
+      setHtml(el, `<span>${esc(S.checking)}</span>`);
+    }
+  }, 220);
   publishRoomLedger("ward", [], "pending");
-  const result = await verifyChain({ records: working, checkpoint, pinnedKeyHex: TRUST.keyHex, fileKeyHex: ledger?.trusted_public_key_hex });
+  const result = await verifyChain({ records: rail.map((id) => working[id]), checkpoint, pinnedKeyHex: TRUST.keyHex, fileKeyHex: ledger?.trusted_public_key_hex });
   if (gen !== generation) return; // a newer edit is already being checked
+  clearTimeout(slow);
   render(result);
 }
 
 function isEdited() {
-  return working.some((r, i) => r.payload_json !== original[i].payload_json || r.event_time_ms !== original[i].event_time_ms);
+  return rail.length !== original.length || rail.some((id, i) => id !== i) || working.some((r, i) => r.payload_json !== original[i].payload_json || r.event_time_ms !== original[i].event_time_ms);
 }
 
 async function readWardSample(path) {
@@ -275,9 +311,9 @@ function wireControls() {
   $("#btn-insider").addEventListener("click", async () => {
     // Without the signing key, an insider can only recompute every hash and link.
     const gen = ++generation;
-    const records = await resealAsInsider(working);
+    const records = await resealAsInsider(rail.map((id) => working[id]));
     if (gen !== generation) return;
-    working = records;
+    rail.forEach((id, i) => { working[id] = records[i]; });
     mode = "insider";
     recheck();
   });
@@ -302,16 +338,43 @@ function wireControls() {
     if (gen !== generation) return;
     working = keyholder.records.map((r) => ({ ...r }));
     checkpoint = keyholder.checkpoint; // the checkpoint handed out on the night
+    rail = [0, 1, 2, 3];
     mode = "keyholder";
     showValues(working);
     recheck();
   });
   restore.addEventListener("click", () => {
+    rail = [0, 1, 2, 3];
     working = original.map((r) => ({ ...r }));
     checkpoint = ledger.checkpoint;
     mode = "original";
     showValues(original);
     recheck();
+  });
+
+  // Taking a record out of the chain, putting it back, or putting it somewhere else.
+  function moveRecord({ type, id, index }) {
+    if (!Number.isInteger(id) || !working[id]) return;
+    const rest = rail.filter((x) => x !== id);
+    if (type === "remove") {
+      if (!rest.length) return;
+    } else if (type === "place") {
+      const home = rest.filter((x) => x < id).length;
+      rest.splice(Number.isInteger(index) ? Math.min(index, rest.length) : home, 0, id);
+    } else return;
+    if (mode === "insider" || mode === "keyholder") {
+      working = original.map((r) => ({ ...r }));
+      checkpoint = ledger.checkpoint;
+      showValues(working);
+    }
+    rail = rest;
+    mode = isEdited() ? "edited" : "original";
+    recheck();
+  }
+  document.addEventListener("tw:bench-command", (e) => moveRecord(e.detail));
+  $("#hero-timeline").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rail]");
+    if (b) moveRecord({ type: rail.includes(Number(b.dataset.rail)) ? "remove" : "place", id: Number(b.dataset.rail) });
   });
 
   document.addEventListener("click", (e) => {
@@ -358,6 +421,7 @@ function main() {
   };
   if (!window.crypto?.subtle) {
     showStatus("warn", S.noCrypto);
+    document.dispatchEvent(new CustomEvent("tw:bench-unavailable"));
     publishRoomLedger("ward", [], "warn");
     return;
   }
@@ -383,6 +447,7 @@ function main() {
     } catch {
       ledger = null;
       showStatus("warn", S.loadFailed);
+      document.dispatchEvent(new CustomEvent("tw:bench-unavailable"));
       retrySlot.hidden = false;
       publishRoomLedger("ward", [], "unavailable");
     } finally {

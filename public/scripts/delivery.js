@@ -26,6 +26,7 @@ let original = [];
 let working = [];
 let checkpoint = null;
 let generation = 0;
+let range = null; // the time span the chart shows
 
 const payload = (r) => JSON.parse(r.payload_json);
 const ofType = (records, type) => records.filter((r) => r.record_type === type);
@@ -121,19 +122,27 @@ function drawChart(records, stateOf, t0, t1) {
     ["OB3_CONSENT", S.markConsent],
     ["OB5_DELIVERY", S.markDelivery],
   ];
+  const names = []; // drawn after every line, so no line crosses a name
   let lane = 0;
   for (const [type, label] of marks) {
     for (const r of ofType(records, type)) {
       const state = stateOf(r);
       const mx = x(r.event_time_ms);
-      const g = el("g", { class: "ctg-mark", "data-state": state });
+      const movable = type === "OB2_CLINICAL_DECISION";
+      const g = el("g", { class: movable ? "ctg-mark is-movable" : "ctg-mark", "data-state": state });
       g.append(el("line", { x1: mx, x2: mx, y1: FHR.top - 4, y2: EEG.top + EEG.h }));
       const anchor = mx > W - 150 ? "end" : "start";
-      g.append(el("text", { x: mx + (anchor === "end" ? -6 : 6), y: FHR.top + 58 + lane * 18, "text-anchor": anchor }, `${label} ${t(r.event_time_ms)}${state === "ok" ? "" : " · " + recordLabel(state)}`));
+      const name = el("g", { class: "ctg-mark", "data-state": state });
+      name.append(el("text", { x: mx + (anchor === "end" ? -6 : 6), y: FHR.top + 58 + lane * 18, "text-anchor": anchor }, `${label} ${t(r.event_time_ms)}${state === "ok" ? "" : " · " + recordLabel(state)}`));
+      // The decision can be dragged along the time axis; the grip shows where to take hold.
+      if (movable) g.append(el("path", { d: `M${mx - 9} ${FHR.top - 20}h18v12l-9 8l-9 -8z`, class: "ctg-grip" }));
       svg.append(g);
+      names.push(name);
       lane = (lane + 1) % 3;
     }
   }
+  svg.append(...names);
+  svg.append(el("line", { class: "ctg-probe", x1: -9, x2: -9, y1: FHR.top, y2: EEG.top + EEG.h }));
   return svg;
 }
 
@@ -194,7 +203,12 @@ function renderFacts(records, stateOf) {
     tdTime.textContent = t(r.event_time_ms);
     const tdSent = document.createElement("td");
     tdSent.className = "mono";
-    tdSent.textContent = Object.entries(p.output || {}).map(([k, v]) => `${k} ${JSON.stringify(v)}`).join(" · ");
+    // One span per reading, so a narrow screen breaks between readings and never inside one.
+    tdSent.append(...Object.entries(p.output || {}).map(([k, v], i, all) => {
+      const reading = document.createElement("span");
+      reading.textContent = `${k} ${JSON.stringify(v)}${i < all.length - 1 ? " · " : ""}`;
+      return reading;
+    }));
     const tdState = document.createElement("td");
     const span = document.createElement("span");
     span.className = state === "fail" ? "no" : state === "delayed" ? "warn" : state;
@@ -226,9 +240,11 @@ async function recheck() {
     if (record === "fail") return "fail";
     return state === "ok" && record === "ok" ? "ok" : "warn";
   };
-  const t0 = Math.min(...working.map((r) => r.event_time_ms));
-  const t1 = Math.max(...working.map((r) => r.event_time_ms)) + 60_000;
+  // A CTG record is timed at the end of its minute, so the chart starts where the first minute starts.
+  const t0 = Math.min(...original.map((r) => payload(r).segment_start_ms ?? r.event_time_ms));
+  const t1 = Math.max(...original.map((r) => r.event_time_ms)) + 60_000;
   const holder = $("ob-chart");
+  range = { t0, t1 };
   holder.replaceChildren(drawChart(working, stateOf, t0, t1));
   renderFacts(working, stateOf);
 
@@ -237,7 +253,7 @@ async function recheck() {
     state === "fail" ? (broken.length ? fill(S.statusFail, { n: broken.length }) : S.statusInvalid) :
       state === "ok" ? fill(S.statusOk, { n: result.rows.length }) : S.statusWarn;
 
-  const rows = result.rows.map((r) => ({ seq: r.seq, ok: r.ok, integrityOk: r.integrityOk, timingOk: r.timingOk, genTimeMs: r.token.genTimeMs, hash: r.r.record_hash }));
+  const rows = result.rows.map((r) => ({ seq: r.seq, ok: r.ok, integrityOk: r.integrityOk, timingOk: r.timingOk, genTimeMs: r.token.genTimeMs, hash: r.r.record_hash, prev: r.r.prev_hash, digest: r.digestHex }));
   publishRoomLedger("delivery", rows, state);
 }
 
@@ -259,6 +275,63 @@ function wire() {
     recheck();
   });
   backdate.disabled = false;
+
+  // Dragging the decision mark is the same edit as the button, by any amount of time.
+  const holder = $("ob-chart");
+  const decision = original.find((r) => r.record_type === "OB2_CLINICAL_DECISION");
+  const delivery = original.find((r) => r.record_type === "OB5_DELIVERY");
+  const line = () => holder.querySelector(".ctg-probe");
+  const at = (e) => {
+    const box = holder.querySelector("svg").getBoundingClientRect();
+    const x = ((e.clientX - box.left) / box.width) * W;
+    const y = ((e.clientY - box.top) / box.height) * H;
+    return { x, y, ms: range.t0 + ((x - PAD_L) / (W - PAD_L - PAD_R)) * (range.t1 - range.t0) };
+  };
+  const xOf = (ms) => PAD_L + ((ms - range.t0) / (range.t1 - range.t0)) * (W - PAD_L - PAD_R);
+  const current = () => working.find((r) => r.seq === decision.seq).event_time_ms;
+  const near = (p) => Math.abs(p.x - xOf(current())) < 14 && p.y < FHR.top + FHR.h;
+  let dragging = false;
+  function moveDecision(ms) {
+    let next = Math.round(Math.max(range.t0, Math.min(delivery.event_time_ms, ms)) / 1000) * 1000 + (decision.event_time_ms % 1000);
+    if (Math.abs(next - decision.event_time_ms) < 9_000) next = decision.event_time_ms;
+    if (next === current()) return;
+    working = working.map((r) => (r.seq === decision.seq ? { ...r, event_time_ms: next } : r));
+    const moved = next !== decision.event_time_ms;
+    backdate.disabled = moved;
+    restore.disabled = !moved;
+    recheck();
+  }
+  // What the sealed records hold at the pointer. Nothing is interpolated between samples.
+  function read(ms) {
+    const seg = working.find((r) => r.record_type === "OB1_CTG_SEGMENT" && ms >= payload(r).segment_start_ms && ms < payload(r).segment_start_ms + 60_000);
+    const gap = working.find((r) => r.record_type === "OB0_MONITORING_GAP" && ms >= payload(r).gap_start_ms && ms < payload(r).gap_end_ms);
+    const out = $("ob-probe");
+    if (seg) {
+      const p = payload(seg);
+      const v = p.fhr_bpm[Math.floor(((ms - p.segment_start_ms) / 1000) * p.sample_rate_hz)];
+      out.textContent = fill(v ? S.probe : S.probeNone, { t: t(ms), seq: seg.seq, v, hash: seg.record_hash.slice(0, 12) });
+    } else if (gap) out.textContent = fill(S.probeGap, { t: t(ms), seq: gap.seq, hash: gap.record_hash.slice(0, 12) });
+    else out.textContent = fill(S.probeOff, { t: t(ms) });
+  }
+  holder.addEventListener("pointerdown", (e) => {
+    const p = at(e);
+    if (!near(p)) return;
+    dragging = true;
+    holder.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  holder.addEventListener("pointermove", (e) => {
+    const p = at(e);
+    holder.dataset.cursor = dragging || near(p) ? "drag" : "";
+    if (dragging) moveDecision(p.ms);
+    if (p.ms < range.t0 || p.ms > range.t1) return;
+    line()?.setAttribute("x1", p.x);
+    line()?.setAttribute("x2", p.x);
+    read(p.ms);
+  });
+  const stop = () => { dragging = false; };
+  holder.addEventListener("pointerup", stop);
+  holder.addEventListener("pointercancel", stop);
 }
 
 let loading = false;
