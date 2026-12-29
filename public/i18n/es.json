@@ -1,6 +1,6 @@
 {
   "lang": "es",
-  "count": 860,
+  "count": 865,
   "strings": {
     "Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.": "Registros sellados, firmados y con marca de tiempo independiente de caídas, uso de sujeciones físicas y partos. Intente alterar uno en su navegador.",
     "Skip to content": "Ir al contenido",
@@ -861,6 +861,11 @@
     "{t} · record {seq} · {v} bpm · {hash}…": "{t} · registro {seq} · {v} lpm · {hash}…",
     "{t} · record {seq} · no sample here · {hash}…": "{t} · registro {seq} · sin muestra aquí · {hash}…",
     "{t} · record {seq} · no monitoring, sealed as a gap · {hash}…": "{t} · registro {seq} · sin monitorización, sellado como laguna · {hash}…",
-    "{t} · no fetal trace": "{t} · sin trazado fetal"
+    "{t} · no fetal trace": "{t} · sin trazado fetal",
+    "Load scanned textures ({size})": "Cargar texturas escaneadas ({size})",
+    "Retry textures ({size})": "Reintentar la carga ({size})",
+    "Loading scanned textures ({size})…": "Cargando texturas escaneadas ({size})…",
+    "Scanned textures are on.": "Las texturas escaneadas están activas.",
+    "The scanned textures did not load.": "No se pudieron cargar las texturas escaneadas."
   }
 }

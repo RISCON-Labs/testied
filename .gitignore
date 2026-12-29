@@ -24,3 +24,6 @@ tools/provision_closed_loop.sh
 public/scene/*.spz
 # Compiled native SOTA benchmark binaries (rebuilt deterministically from source)
 tools/sota/bin/
+# Scanned surfaces: raw scans and Fab / Megascans files, raw or packed, never enter the repository
+pbr-source/
+public/assets/pbr/fab/

@@ -1,6 +1,6 @@
 {
   "lang": "ja",
-  "count": 860,
+  "count": 865,
   "strings": {
     "Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.": "転倒、身体拘束、分娩の記録を封緘・署名し、独立したタイムスタンプを付与します。ブラウザ上で改ざんを試してみてください。",
     "Skip to content": "本文へスキップ",
@@ -861,6 +861,11 @@
     "{t} · record {seq} · {v} bpm · {hash}…": "{t} · 記録{seq} · {v} bpm · {hash}…",
     "{t} · record {seq} · no sample here · {hash}…": "{t} · 記録{seq} · この点の測定値なし · {hash}…",
     "{t} · record {seq} · no monitoring, sealed as a gap · {hash}…": "{t} · 記録{seq} · 監視なし、空白として封緘 · {hash}…",
-    "{t} · no fetal trace": "{t} · 胎児波形なし"
+    "{t} · no fetal trace": "{t} · 胎児波形なし",
+    "Load scanned textures ({size})": "スキャンしたテクスチャを読み込む（{size}）",
+    "Retry textures ({size})": "再読み込み（{size}）",
+    "Loading scanned textures ({size})…": "スキャンしたテクスチャを読み込み中（{size}）…",
+    "Scanned textures are on.": "スキャンしたテクスチャで表示しています。",
+    "The scanned textures did not load.": "スキャンしたテクスチャを読み込めませんでした。"
   }
 }

@@ -31,7 +31,7 @@ const RESERVED_EXACT = new Set([
   "/favicon.svg", "/robots.txt", "/sitemap.xml", "/404.html",
   "/verifier", "/ko", "/fr", "/es", "/de", "/zh", "/ja",
 ]);
-const STATIC_ARTIFACT_EXT_RE = /\.(?:json|jsonl|tar|gz|tgz|zip|sha256|sha512|sig|asc|py|csv|tsv|pdf|txt|png|jpe?g|webp|svg|ico|woff2?|ttf|otf|css|m?js|map|xml|bin|wasm|ply|splat|glb|gltf)$/i;
+const STATIC_ARTIFACT_EXT_RE = /\.(?:json|jsonl|tar|gz|tgz|zip|sha256|sha512|sig|asc|py|csv|tsv|pdf|txt|png|jpe?g|webp|svg|ico|woff2?|ttf|otf|css|m?js|map|xml|bin|wasm|ply|splat|glb|gltf|ktx2)$/i;
 
 export function isStaticArtifactPath(pathOnly) {
   if (!pathOnly) return false;
@@ -81,6 +81,12 @@ const SECURITY_HEADERS = Object.freeze({
   "strict-transport-security": "max-age=31536000",
   "cross-origin-opener-policy": "same-origin",
 });
+
+// The home page alone may compile WebAssembly and start a blob worker: its 3D bench unpacks the scanned
+// textures that way. Same policy as the home page rules in public/_headers.
+const HOME_CSP = SECURITY_HEADERS["content-security-policy"]
+  .replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
+  .replace("worker-src 'none'", "worker-src 'self' blob:");
 
 const JSON_STRING_BLOCKS = new Set(["tw-strings", "ob-strings", "rooms-strings", "intake-strings"]);
 const DICT_CACHE = new Map();
@@ -646,6 +652,7 @@ export async function handleLocalizedRequest(request, env) {
 
   const localized = dict ? localizeHtml(html, lang, dict, canonicalEnPath) : html;
   const headers = new Headers(SECURITY_HEADERS);
+  if (canonicalEnPath === "/" || canonicalEnPath === "/index.html") headers.set("content-security-policy", HOME_CSP);
   headers.set("content-type", "text/html; charset=utf-8");
   headers.set("content-language", lang);
   headers.set("cache-control", status === 200 ? "public, max-age=300" : "no-store");

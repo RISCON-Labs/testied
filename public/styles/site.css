@@ -294,6 +294,10 @@ canvas[data-cursor="orbit"] { cursor: move; }
 .gl-bar > span { display: block; width: 40%; height: 100%; background: var(--brass); animation: gl-load 1.25s var(--ease) infinite alternate; }
 @keyframes gl-load { from { transform: translateX(-20%); } to { transform: translateX(170%); } }
 .bench-console { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 24rem); gap: 12px clamp(20px, 3vw, 48px); align-items: center; padding-block: 12px 14px; }
+/* As high as its button whatever it holds, so nothing moves when the text or the button changes. */
+.bench-scans { grid-area: 1 / 3; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 44px; font-size: .875rem; color: var(--ink-2); }
+.bench-console > :is(.bench-tools, .bench-readout) { grid-row: 1 / span 2; }
+.bench-console > .bench-hint { grid-area: 2 / 3; align-self: start; }
 .bench-tools { display: flex; align-items: center; gap: 6px; }
 .bench-readout { display: grid; gap: 2px; font-size: .8125rem; }
 .bench-readout > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
@@ -738,7 +742,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 30px; border: 1px s
 }
 @media (max-width: 1100px) {
   .bench-console { grid-template-columns: auto minmax(0, 1fr); }
-  .bench-hint { grid-column: 1 / -1; }
+  .bench-console > :is(.bench-scans, .bench-hint) { grid-area: auto / 1 / auto / -1; }
+  .bench-console > :is(.bench-tools, .bench-readout) { grid-row: auto; }
   .deck { grid-template-columns: minmax(0, 1fr); }
   .deck-head { grid-row: auto; }
   .verdict { min-height: 6.4em; }
@@ -790,6 +795,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 30px; border: 1px s
   .bench-console { grid-template-columns: minmax(0, 1fr); }
   .bench-readout dt { flex-basis: 100%; }
   .bench-tools { justify-content: space-between; }
+  .bench-scans .btn { width: 100%; }
   .edit { grid-template-columns: minmax(0, 1fr); }
   .edit > :last-child { grid-column: 1; grid-row: auto; margin-top: 8px; }
   .deck-actions .btn { width: 100%; }
@@ -841,7 +847,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 30px; border: 1px s
   .status-filter button[aria-pressed="true"], .intake-tab.is-active, .z3-key[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
 }
 @media print {
-  .site-header, .bench-tools, .bench-hint, .scene-enter, .deck-actions, .gl-loader, canvas { display: none !important; }
+  .site-header, .bench-scans, .bench-tools, .bench-hint, .scene-enter, .deck-actions, .gl-loader, canvas { display: none !important; }
   .bench-stage { height: auto; }
   .ward-strip { display: block; }
   body { background: #fff; color: #000; }

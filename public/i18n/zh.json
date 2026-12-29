@@ -1,6 +1,6 @@
 {
   "lang": "zh",
-  "count": 860,
+  "count": 865,
   "strings": {
     "Sealed, signed and independently time-stamped records of falls, restraint use and deliveries. Try altering one in your browser.": "对跌倒、身体约束及分娩记录进行封存、签名并加盖独立时间戳。欢迎在浏览器中尝试篡改其中一条记录。",
     "Skip to content": "跳至正文",
@@ -861,6 +861,11 @@
     "{t} · record {seq} · {v} bpm · {hash}…": "{t} · 记录 {seq} · {v} bpm · {hash}…",
     "{t} · record {seq} · no sample here · {hash}…": "{t} · 记录 {seq} · 此处无采样 · {hash}…",
     "{t} · record {seq} · no monitoring, sealed as a gap · {hash}…": "{t} · 记录 {seq} · 无监护，作为空白封存 · {hash}…",
-    "{t} · no fetal trace": "{t} · 无胎儿曲线"
+    "{t} · no fetal trace": "{t} · 无胎儿曲线",
+    "Load scanned textures ({size})": "加载真实表面纹理（{size}）",
+    "Retry textures ({size})": "重新加载（{size}）",
+    "Loading scanned textures ({size})…": "正在加载真实表面纹理（{size}）…",
+    "Scanned textures are on.": "已显示真实表面纹理。",
+    "The scanned textures did not load.": "未能加载真实表面纹理。"
   }
 }

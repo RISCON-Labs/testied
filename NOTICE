@@ -6,3 +6,15 @@ Founder: Byung Chul (Alex) Lee (ORCID: 0009-0009-6157-1839).
 
 Third-party bundled static assets under `public/vendor/` are enumerated with exact SHA-256 digests
 and upstream licenses in `public/vendor/manifest.json` and `SBOM.spdx.json`.
+
+Scanned surfaces of the 3D bench (`public/assets/pbr/`), cut, resized and packed by `tools/pbr/`; all CC0 1.0,
+credited here although the licence does not ask for it:
+- Poly Haven (https://polyhaven.com): Metal Plate 02, Blue Metal Plate, Monochrome Studio 02
+- ambientCG (https://ambientcg.com): Painted Plaster 017, Rock 041
+Exact files, sizes and SHA-256 digests are listed in `public/assets/pbr/manifest.json`.
+
+`public/assets/pbr/basis/` holds the Basis Universal transcoder, Copyright Binomial LLC, Apache License 2.0
+(https://github.com/BinomialLLC/basis_universal), as distributed with three.js 0.187.0. Its JavaScript wrapper is
+modified by `tools/pbr/build.mjs` to run without dynamic code evaluation; the WebAssembly file is unchanged.
+`public/scripts/bench-stage.js` bundles three.js 0.187.0 (MIT, Copyright 2010-2026 Three.js Authors) and its
+bundled Meshopt decoder (MIT, Copyright Arseny Kapoulkine).

@@ -1,0 +1,168 @@
+{
+  "note": "One entry per material slot. pack.mjs uses pbr-source/fab/<slot>/ when it holds maps, otherwise pbr-source/cc0/<slot>/. 'look' is the material setting the browser reads; 'cc0.look' or 'fab.look' overrides it for that source. crop is a fraction of the source image [x, y, width, height].",
+  "size": 1024,
+  "slots": {
+    "glaze": {
+      "part": "record block faces",
+      "metal": false,
+      "look": {
+        "repeat": 0.62,
+        "normalScale": 0.42,
+        "roughness": [
+          0.4,
+          0.55
+        ],
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.07,
+        "color": [
+          1.52,
+          1.55,
+          1.58
+        ],
+        "scanColor": 1,
+        "occlusion": 0.25,
+        "saturation": 0.4
+      },
+      "cc0": {
+        "library": "ambientCG",
+        "asset": "PaintedPlaster017",
+        "title": "Painted Plaster 017",
+        "capture": "photogrammetry",
+        "url": "https://ambientcg.com/view?id=PaintedPlaster017",
+        "license": "CC0 1.0",
+        "fetch": "4k",
+        "crop": [
+          0.02,
+          0.1,
+          0.36,
+          0.72
+        ]
+      }
+    },
+    "brass": {
+      "part": "hash teeth, signature seal, dial, lever and end stop",
+      "metal": true,
+      "look": {
+        "repeat": 1.1,
+        "normalScale": 1,
+        "roughness": [
+          0.18,
+          0.44
+        ],
+        "color": [
+          0.72,
+          0.49,
+          0.21
+        ],
+        "scanColor": 1,
+        "variation": [
+          0.6,
+          1.08
+        ]
+      },
+      "cc0": {
+        "library": "Poly Haven",
+        "asset": "metal_plate_02",
+        "title": "Metal Plate 02",
+        "capture": "photoscan",
+        "url": "https://polyhaven.com/a/metal_plate_02",
+        "license": "CC0 1.0",
+        "fetch": "8k",
+        "crop": [
+          0.362,
+          0.175,
+          0.138,
+          0.138
+        ],
+        "look": {
+          "scanColor": 0
+        }
+      }
+    },
+    "steel": {
+      "part": "rail, lever plate and time stamp tabs",
+      "metal": true,
+      "look": {
+        "repeat": 0.5,
+        "normalScale": 1,
+        "roughness": [
+          0.17,
+          0.42
+        ],
+        "color": [
+          0.42,
+          0.455,
+          0.48
+        ],
+        "scanColor": 1,
+        "variation": [
+          0.88,
+          1.08
+        ]
+      },
+      "cc0": {
+        "library": "Poly Haven",
+        "asset": "blue_metal_plate",
+        "title": "Blue Metal Plate",
+        "capture": "photoscan",
+        "url": "https://polyhaven.com/a/blue_metal_plate",
+        "license": "CC0 1.0",
+        "fetch": "4k",
+        "crop": [
+          0.305,
+          0.12,
+          0.4,
+          0.4
+        ],
+        "look": {
+          "scanColor": 0
+        }
+      }
+    },
+    "slate": {
+      "part": "checkpoint piece kept outside the hospital",
+      "metal": false,
+      "look": {
+        "repeat": 0.5,
+        "normalScale": 1.1,
+        "roughness": [
+          0.5,
+          0.85
+        ],
+        "color": [
+          0.62,
+          0.74,
+          0.84
+        ],
+        "scanColor": 1,
+        "saturation": 0.3
+      },
+      "cc0": {
+        "library": "ambientCG",
+        "asset": "Rock041",
+        "title": "Rock 041",
+        "capture": "photogrammetry",
+        "url": "https://ambientcg.com/view?id=Rock041",
+        "license": "CC0 1.0",
+        "fetch": "4k",
+        "crop": [
+          0.02,
+          0.02,
+          0.4,
+          0.8
+        ]
+      }
+    }
+  },
+  "environment": {
+    "yaw": 1.45,
+    "cc0": {
+      "library": "Poly Haven",
+      "asset": "monochrome_studio_02",
+      "title": "Monochrome Studio 02",
+      "capture": "multi-exposure 360° photograph",
+      "url": "https://polyhaven.com/a/monochrome_studio_02",
+      "license": "CC0 1.0"
+    }
+  }
+}

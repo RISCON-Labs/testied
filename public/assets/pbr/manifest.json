@@ -1,0 +1,321 @@
+{
+ "environment": {
+  "yaw": 1.45,
+  "whiteBalance": [
+   0.907,
+   1,
+   1.02
+  ],
+  "source": {
+   "library": "Poly Haven",
+   "title": "Monochrome Studio 02",
+   "capture": "multi-exposure 360° photograph",
+   "license": "CC0 1.0",
+   "url": "https://polyhaven.com/a/monochrome_studio_02"
+  },
+  "files": {
+   "map": {
+    "url": "cc0/studio/studio.326f54f577.ktx2",
+    "bytes": 452942,
+    "sha256": "326f54f577bf310520a89dcc6d92a85fe7a30ba82a70dcfbcf019a120c647a3c"
+   }
+  }
+ },
+ "slots": {
+  "glaze": {
+   "id": "glaze",
+   "provider": "cc0",
+   "part": "record block faces",
+   "metal": false,
+   "size": 1024,
+   "look": {
+    "repeat": 0.62,
+    "normalScale": 0.42,
+    "roughness": [
+     0.4,
+     0.55
+    ],
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.07,
+    "color": [
+     1.52,
+     1.55,
+     1.58
+    ],
+    "scanColor": 1,
+    "occlusion": 0.25,
+    "saturation": 0.4
+   },
+   "source": {
+    "library": "ambientCG",
+    "title": "Painted Plaster 017",
+    "capture": "photogrammetry",
+    "license": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=PaintedPlaster017",
+    "pixels": [
+     4096,
+     2048
+    ],
+    "cut": 1475
+   },
+   "channels": {
+    "albedo": "scan",
+    "normal": "scan",
+    "roughness": "scan",
+    "metalness": "constant 0",
+    "ao": "computed from the scanned relief"
+   },
+   "normalConvention": {
+    "read": "OpenGL",
+    "from": "file name",
+    "relief": 0.8
+   },
+   "stats": {
+    "luminance": 0.5174,
+    "roughness": [
+     0.459,
+     0.565
+    ]
+   },
+   "files": {
+    "albedo": {
+     "url": "cc0/glaze/albedo.c777ee7917.ktx2",
+     "bytes": 204157,
+     "sha256": "c777ee7917216c0a6598638d0f713cd26c923148d5aa88f6706273c03ec867d2"
+    },
+    "normal": {
+     "url": "cc0/glaze/normal.6c11a32e93.ktx2",
+     "bytes": 1194558,
+     "sha256": "6c11a32e939f0394c60273194cfe07627dd65ddb86c52671ee2cc316e41b3144"
+    },
+    "orm": {
+     "url": "cc0/glaze/orm.5732eb5476.ktx2",
+     "bytes": 228779,
+     "sha256": "5732eb54761592db522d96a8e415266d59d6c085cbee5e3b14ad5f4c230f1845"
+    }
+   }
+  },
+  "brass": {
+   "id": "brass",
+   "provider": "cc0",
+   "part": "hash teeth, signature seal, dial, lever and end stop",
+   "metal": true,
+   "size": 1024,
+   "look": {
+    "repeat": 1.1,
+    "normalScale": 1,
+    "roughness": [
+     0.18,
+     0.44
+    ],
+    "color": [
+     0.72,
+     0.49,
+     0.21
+    ],
+    "scanColor": 0,
+    "variation": [
+     0.6,
+     1.08
+    ]
+   },
+   "source": {
+    "library": "Poly Haven",
+    "title": "Metal Plate 02",
+    "capture": "photoscan",
+    "license": "CC0 1.0",
+    "url": "https://polyhaven.com/a/metal_plate_02",
+    "pixels": [
+     8192,
+     8192
+    ],
+    "cut": 1130
+   },
+   "channels": {
+    "albedo": "scan",
+    "normal": "scan",
+    "roughness": "scan",
+    "metalness": "scan",
+    "ao": "scan"
+   },
+   "normalConvention": {
+    "read": "OpenGL",
+    "from": "file name",
+    "relief": 0.03
+   },
+   "stats": {
+    "luminance": 0.0741,
+    "roughness": [
+     0.263,
+     0.92
+    ]
+   },
+   "files": {
+    "albedo": {
+     "url": "cc0/brass/albedo.d49c2b6f2c.ktx2",
+     "bytes": 220534,
+     "sha256": "d49c2b6f2ce611633d7ff9e0268d57bb003d3aeaaba9efa022fcd85b457a620e"
+    },
+    "normal": {
+     "url": "cc0/brass/normal.cb008e924f.ktx2",
+     "bytes": 133168,
+     "sha256": "cb008e924f19a013c58c3956ec98f880adec1630786f4bdc31608a20d6f19cca"
+    },
+    "orm": {
+     "url": "cc0/brass/orm.01a6a30e8b.ktx2",
+     "bytes": 252268,
+     "sha256": "01a6a30e8b3fcdb5d9c238ddf892ee32a3f72cf68a95bd7d31b74699029c365c"
+    }
+   }
+  },
+  "steel": {
+   "id": "steel",
+   "provider": "cc0",
+   "part": "rail, lever plate and time stamp tabs",
+   "metal": true,
+   "size": 1024,
+   "look": {
+    "repeat": 0.5,
+    "normalScale": 1,
+    "roughness": [
+     0.17,
+     0.42
+    ],
+    "color": [
+     0.42,
+     0.455,
+     0.48
+    ],
+    "scanColor": 0,
+    "variation": [
+     0.88,
+     1.08
+    ]
+   },
+   "source": {
+    "library": "Poly Haven",
+    "title": "Blue Metal Plate",
+    "capture": "photoscan",
+    "license": "CC0 1.0",
+    "url": "https://polyhaven.com/a/blue_metal_plate",
+    "pixels": [
+     4096,
+     4096
+    ],
+    "cut": 1638
+   },
+   "channels": {
+    "albedo": "scan",
+    "normal": "scan",
+    "roughness": "scan",
+    "metalness": "constant 1",
+    "ao": "scan"
+   },
+   "normalConvention": {
+    "read": "OpenGL",
+    "from": "file name",
+    "relief": -0.24
+   },
+   "stats": {
+    "luminance": 0.0368,
+    "roughness": [
+     0.192,
+     0.294
+    ]
+   },
+   "files": {
+    "albedo": {
+     "url": "cc0/steel/albedo.3e915f7fbb.ktx2",
+     "bytes": 106575,
+     "sha256": "3e915f7fbbba6bb112b89ce2e83c0b43cc92b15f9283b4bc233f02911dbf0479"
+    },
+    "normal": {
+     "url": "cc0/steel/normal.feb894357c.ktx2",
+     "bytes": 485079,
+     "sha256": "feb894357c99c777164b5199c9b21322cc5c7f6adebb46474cb21dbe249903da"
+    },
+    "orm": {
+     "url": "cc0/steel/orm.c9afda599b.ktx2",
+     "bytes": 75149,
+     "sha256": "c9afda599b59fa88bcfb0aecb2890e89140b0fbe7d60ffafc40f138512ddf4d1"
+    }
+   }
+  },
+  "slate": {
+   "id": "slate",
+   "provider": "cc0",
+   "part": "checkpoint piece kept outside the hospital",
+   "metal": false,
+   "size": 1024,
+   "look": {
+    "repeat": 0.5,
+    "normalScale": 1.1,
+    "roughness": [
+     0.5,
+     0.85
+    ],
+    "color": [
+     0.62,
+     0.74,
+     0.84
+    ],
+    "scanColor": 1,
+    "saturation": 0.3
+   },
+   "source": {
+    "library": "ambientCG",
+    "title": "Rock 041",
+    "capture": "photogrammetry",
+    "license": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Rock041",
+    "pixels": [
+     4096,
+     2048
+    ],
+    "cut": 1638
+   },
+   "channels": {
+    "albedo": "scan",
+    "normal": "scan",
+    "roughness": "scan",
+    "metalness": "constant 0",
+    "ao": "scan"
+   },
+   "normalConvention": {
+    "read": "OpenGL",
+    "from": "file name",
+    "relief": 0.84
+   },
+   "stats": {
+    "luminance": 0.1437,
+    "roughness": [
+     0.443,
+     0.776
+    ]
+   },
+   "files": {
+    "albedo": {
+     "url": "cc0/slate/albedo.ef1750a2a6.ktx2",
+     "bytes": 246996,
+     "sha256": "ef1750a2a619774ed6083426c9c8f35be7634833ab1ccd8b0bf2dab2aba22436"
+    },
+    "normal": {
+     "url": "cc0/slate/normal.560705dd5a.ktx2",
+     "bytes": 1142673,
+     "sha256": "560705dd5a141b1dce1cb3cd82c9796d5ad9c70d870aefaf03fdedf69379d632"
+    },
+    "orm": {
+     "url": "cc0/slate/orm.075401c7cf.ktx2",
+     "bytes": 225177,
+     "sha256": "075401c7cf9a772cc246109462548ddc7436e51b46eaa79ae05a735d71b83ee1"
+    }
+   }
+  }
+ },
+ "textureBytes": 4968055,
+ "hardware": {
+  "url": "bench-hardware.glb?v=ef45f607fb",
+  "bytes": 116180,
+  "sha256": "ef45f607fb4403ed9f00f218b21f11dbfb18a28bef4c7baa8c227bb88ba8b054"
+ }
+}

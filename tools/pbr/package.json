@@ -1,0 +1,21 @@
+{
+  "name": "testied-pbr-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build tools for the scanned textures and the renderer of the 3D bench. Nothing here is deployed.",
+  "scripts": {
+    "pack": "node pack.mjs",
+    "build": "node build.mjs",
+    "guard": "node guard.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.28.2",
+    "ktx2-encoder": "0.6.0",
+    "meshoptimizer": "1.3.0",
+    "sharp": "0.35.6",
+    "three": "0.187.0"
+  }
+}

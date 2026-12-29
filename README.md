@@ -69,6 +69,7 @@ uv run --offline --python 3.11 --with cryptography --with asn1crypto --with z3-s
 | `tools/verify_invariants_z3.py` | Z3 SMT formal safety verification suite (`INV-01..18`) |
 | `tools/remote_kms_signer.py` | Separated remote key-custody signing service (SQLite WAL append-only log, fork/rollback guard, HSM/Cloud KMS adapters, offline verifier) |
 | `tools/evidence_lock_v1.py` | Fail-closed 7-field Evidence Lock v1 & strict JSON/Track-C verifier |
+| `tools/pbr/` | Packs the CC0 surface scans, the fixed metal parts and the renderer of the home page's 3D bench; licence guard for raw and Fab files |
 | `tools/sota/` | High-throughput C11 ZIP-215 / RFC 6962 verifier & external strong-baseline benchmark harness |
 | `tools/tlog_witness_protocol.py` | C2SP `tlog-witness` 3-of-4 cosigner & `<=60s` micro-batch protocol |
 | `tools/clinical_protocol_v1.py` & `tools/fhir_r4_adapter.py` | Enclave HMAC commitments, dual-view clinical amendments, FRCP 37(e) legal hold gate, FHIR R4 adapter |

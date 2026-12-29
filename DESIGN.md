@@ -133,6 +133,8 @@ One 1440px column with a fluid gutter. The bench comes first, at full width, bec
 - The render loop stops when nothing moves, when the tab is hidden and when the scene is off screen. Pixel ratio is capped at 2.
 - Reduced motion settles every part at once. Software renderers get fewer samples and no shadows.
 - Without WebGL the ledger controls, tables and text do the same job.
+- The bench is drawn untextured first. Scanned textures (`public/assets/pbr/`) follow in the background on desktops and on Android over Wi-Fi or Ethernet; every other phone or tablet shows a button that states the size, read from the manifest. The rules are in `public/scripts/bench-policy.js`, the renderer sources in `tools/pbr/src/`.
+- Only the home page may compile WebAssembly and start blob workers (`public/_headers`, `worker/i18n.mjs`). Nothing else gets a wider policy.
 - Sound is off until the reader turns it on. Each sound belongs to a contact: seat, jam, lift, cut, lever, tick.
 
 ## Code rules
