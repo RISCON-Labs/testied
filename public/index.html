@@ -84,7 +84,7 @@
   <main id="main">
     <section class="synth-banner" id="synthetic-boundary-banner" aria-label="Synthetic data and dry-lab evaluation boundary">
       <div class="wrap">
-        <p><strong>SYNTHETIC DEMO DATA — ZERO REAL PATIENT PHI</strong> Every incident, waveform, 3D room, and SIMUL staff profile on this site is 100% synthetic (0 custodial hospital records). Stage-2 dry-lab protocol evaluation requires no fee, zero medical-record custody, and zero network egress. <a class="synth-link" href="#drylab-eval">Free dry-lab evaluation</a></p>
+        <p><strong>SYNTHETIC DEMO DATA: ZERO REAL PATIENT PHI.</strong> Every incident, waveform, 3D room, and SIMUL staff profile on this site is 100% synthetic (0 custodial hospital records). Stage-2 dry-lab protocol evaluation requires no fee, zero medical-record custody, and zero network egress. <a class="synth-link" href="#drylab-eval">Free dry-lab evaluation</a></p>
       </div>
     </section>
 
@@ -172,23 +172,23 @@
                 <thead><tr><th scope="col">#</th><th scope="col">Record</th><th scope="col">Content hash</th><th scope="col">Link to previous</th><th scope="col">Signature</th><th scope="col">Time stamp</th></tr></thead>
                 <tbody id="checks-body"></tbody>
               </table></div>
-        <div class="two-notes"><p class="note">Your browser checks every hash, link and Ed25519 signature, that each FreeTSA token names its record, and when it was issued. The authority's own signature on a token is checked with OpenSSL: download one and follow the steps at the end of the page. The authority gives its time to the whole second, and its clock and the hospital's are not exactly in step, so a stamp can read a fraction of a second before its entry, as record 3 does (−0.2 s). The page shows the values exactly as recorded.</p><p class="note">The sample incident on this page is synthetic, and the time between its steps was shortened for the demo: it was sealed in real time over 60.8 seconds. Its hashes, signatures and FreeTSA time stamps are real. Your browser re-checks every hash and signature, and that each time stamp names its record; the time-stamp authority's own signature is checked offline, as shown at the end of the page.</p></div>
+        <div class="two-notes"><p class="note">Your browser checks every hash, link and Ed25519 signature. It also checks that each FreeTSA token names its record, and when the token was issued. The authority's own signature on a token is checked with OpenSSL: download one and follow the steps at the end of the page. The authority gives its time to the whole second, and its clock and the hospital's are not exactly in step, so a stamp can read a fraction of a second before its entry, as record 3 does (−0.2 s). The page shows the values exactly as recorded.</p><p class="note">The sample incident on this page is synthetic, and the time between its steps was shortened for the demo: it was sealed in real time over 60.8 seconds. Its hashes, signatures and FreeTSA time stamps are real. Your browser re-checks every hash and signature, and that each time stamp names its record; the time-stamp authority's own signature is checked offline, as shown at the end of the page.</p></div>
       </div>
       <div class="wrap statement">
         <h2>What TESTIED does</h2>
-        <p class="statement-text">TESTIED is designed to seal each chart entry at creation and verify it against its sealed reference — covering EHR orders, clinical notes and amendments, lab, pathology and imaging provenance, clinical AI audit logs, and ward, OR and delivery-room events, unfavourable entries included. Any post-seal edit breaks offline verification; detecting omitted, truncated or re-signed entries requires an independent reference checkpoint. In our synthetic demo chart, a fetal monitoring gap remains fixed at its sealed span of exactly 6 minutes. Clinical meaning belongs to clinicians, and legal admissibility belongs to the courts. No hospital EHR is connected today; every screen on this site runs on synthetic data.</p>
+        <p class="statement-text">TESTIED is designed to seal each chart entry at creation and verify it against its sealed reference. The design covers EHR orders, clinical notes and amendments, lab, pathology and imaging provenance, clinical AI audit logs, and ward, OR and delivery-room events, unfavourable entries included. Any post-seal edit breaks offline verification; detecting omitted, truncated or re-signed entries requires an independent reference checkpoint. In our synthetic demo chart, a fetal monitoring gap remains fixed at its sealed span of exactly 6 minutes. Clinical meaning belongs to clinicians, and legal admissibility belongs to the courts. No hospital EHR is connected today; every screen on this site runs on synthetic data.</p>
       </div>
     </section>
 
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="sec-head"><h2 id="how-title">Designed to seal at creation. Verified from outside the hospital.</h2>
-        <p class="intro">TESTIED makes no sensors and interprets no clinical data. It takes events from the systems already at the bedside and seals them in the order they occurred. The values below are from the sample incident.</p></div>
+        <div class="sec-head"><h2 id="how-title">Designed to seal at creation and to be verified from outside the hospital.</h2>
+        <p class="intro">TESTIED makes no sensors and interprets no clinical data. It is designed to take events from the systems already at the bedside and seal them in the order they occurred. The values below are from the sample incident.</p></div>
         <div class="how-grid">
           <ol class="steps">
             <li>
               <div class="step-text"><h3>Capture</h3>
-              <p>Bed-exit radar, nurse call, badge readers and the EMR send events as they happen. Each is kept exactly as the vendor sent it.</p></div>
+              <p>By design, bed-exit radar, nurse call, badge readers and the EMR send events as they happen, and each event is kept exactly as the vendor sent it.</p></div>
               <pre class="snippet"><span class="k">event</span>  <span class="v">BED_EXIT_DETECTED</span>
 <span class="k">source</span> bed-exit radar
 <span class="k">time</span>   <span class="v">21:34:52</span></pre>
@@ -202,7 +202,7 @@
             </li>
             <li>
               <div class="step-text"><h3>Stamp</h3>
-              <p>An independent RFC 3161 authority signs each record's hash. A record altered later gets a late stamp, and verification reports it.</p></div>
+              <p>An independent RFC 3161 authority signs each record's hash. If a record is altered later, its new stamp carries the later time, and verification reports it.</p></div>
               <pre class="snippet"><span class="k">tsa</span>     FreeTSA
 <span class="k">genTime</span> <span class="v">21:35:13</span>
 <span class="k">lag</span>     +0.3 s</pre>

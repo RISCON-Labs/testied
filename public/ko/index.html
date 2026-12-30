@@ -93,7 +93,7 @@
     <section class="bench" id="tamper" aria-labelledby="hero-title">
       <div class="wrap bench-head">
         <h1 id="hero-title">봉인한 의료기록이 나중에 바뀌면 드러납니다.</h1>
-        <p class="bench-lead">병동의 하룻밤 기록 네 건을 블록 네 개로 봉인했습니다. 블록 사이의 이빨은 각 기록의 SHA‑256 앞 열두 자리를 깎아 만든 것입니다. 기록을 고치면 이빨도 다시 깎입니다.</p>
+        <p class="bench-lead">병동의 하룻밤 기록 네 건을 블록 네 개로 봉인했습니다. 블록 사이의 톱니는 각 기록의 SHA‑256 앞 열두 자리에 따라 깎은 것입니다. 기록을 고치면 톱니도 다시 깎입니다.</p>
       </div>
       <div class="bench-stage" id="bench-stage" data-state="loading">
         <canvas id="bench-canvas" tabindex="0" role="application" aria-label="레일 위의 봉인 기록 네 개와 체크포인트 조각 하나. 화살표 키로 기록을 고르고, Enter로 가까이 보고, Space로 빼거나 다시 넣습니다."></canvas>
@@ -178,14 +178,14 @@
       </div>
       <div class="wrap statement">
         <h2>TESTIED가 하는 일</h2>
-        <p class="statement-text">TESTIED는 전자의무기록(EMR) 처방과 경과기록·정정 이력, 진단검사·병리·영상 출처, 임상 AI 감사 로그, 병동·수술실·분만실 기록까지 불리한 항목을 포함해 작성 시점에 봉인하고 기준 봉인과 대조해 오프라인으로 검증하도록 설계되었습니다. 봉인 뒤에 내용을 고치면 검증이 깨지며, 항목 누락·삭제·재서명을 식별하려면 독립적인 기준 체크포인트가 필요합니다. 합성 시연 차트에서 태아감시 공백은 봉인된 정확히 6분 그대로 남습니다. 기록의 임상적 의미는 의료진이, 증거 채택 여부는 법원이 판단합니다. 현재 연결된 병원 EHR은 없으며 이 사이트의 모든 화면은 합성 데이터로 동작합니다.</p>
+        <p class="statement-text">TESTIED는 전자의무기록(EMR) 처방과 경과기록·정정 이력, 진단검사·병리·영상 출처, 임상 AI 감사 로그, 병동·수술실·분만실 기록까지 불리한 항목을 포함해 작성 시점에 봉인하고 기준 봉인과 대조해 오프라인으로 검증하도록 설계되었습니다. 봉인 뒤에 내용을 고치면 검증에 실패하며, 항목 누락·삭제·재서명을 식별하려면 독립적인 기준 체크포인트가 필요합니다. 합성 시연 차트에서 태아 감시 공백은 봉인된 대로 정확히 6분으로 남습니다. 기록의 임상적 의미는 의료진이, 증거 채택 여부는 법원이 판단합니다. 현재 연결된 병원 EHR은 없으며 이 사이트의 모든 화면은 합성 데이터로 동작합니다.</p>
       </div>
     </section>
 
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="how-title">작성 시점에 봉인하도록 설계했고, 병원 밖에서 검증합니다.</h2>
-        <p class="intro">TESTIED는 센서를 만들지 않고 임상 정보를 해석하지 않습니다. 병실에 이미 설치된 시스템에서 이벤트를 받아 발생 순서대로 봉인합니다. 아래 값은 샘플 사건의 실제 값입니다.</p></div>
+        <p class="intro">TESTIED는 센서를 만들지 않고 임상 정보를 해석하지 않습니다. 병실에 이미 설치된 시스템에서 이벤트를 받아 발생 순서대로 봉인하도록 설계했습니다. 아래 값은 합성 데이터로 만든 샘플 사건의 실제 값입니다.</p></div>
         <div class="how-grid">
           <ol class="steps">
             <li>
@@ -197,7 +197,7 @@
             </li>
             <li>
               <div class="step-text"><h3>봉인</h3>
-              <p>기록마다 직전 기록과 해시로 사슬을 잇고, 원장과 분리된 Ed25519 키로 서명합니다.</p></div>
+              <p>각 기록을 직전 기록과 해시 사슬로 연결하고, 기록 원장과 분리된 Ed25519 키로 서명합니다.</p></div>
               <pre class="snippet"><span class="k">prev</span> cdc44d…
 <span class="k">hash</span> <span class="v">7b451a…</span>
 <span class="k">sig</span>  ed25519 715e85f8…</pre>
@@ -211,7 +211,7 @@
             </li>
             <li>
               <div class="step-text"><h3>체크포인트</h3>
-              <p>서명과 시점확인을 받은 사슬의 끝을 병원 밖 제3자에게 전달합니다. 체크포인트 이전 <span class="ko-keep">기록을 수</span>정하면 서명 키 보유자라도 검증에서 드러납니다.</p></div>
+              <p>서명과 시점확인을 받은 사슬의 끝을 병원 밖 제3자에게 전달합니다. 체크포인트 이전 기록은 서명 키 보유자가 수정하더라도 그 사실이 검증에서 드러납니다.</p></div>
               <pre class="snippet"><span class="k">head</span> seq 4 · <span class="v">baf6e0…</span>
 <span class="k">sent</span> 보호자, 보험사
 <span class="k">tsa</span>  21:35:54</pre>

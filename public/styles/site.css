@@ -168,6 +168,7 @@ html:lang(zh) { --display: "Marcellus", "Testied ZH Serif", serif; --sans: "Comm
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; scrollbar-color: var(--line-2) var(--ground); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+main[id], section[id], article[id], div[id], h1[id], h2[id], h3[id], h4[id], details[id], figure[id] { scroll-margin-top: 88px; }
 body {
   margin: 0;
   background: var(--ground);
@@ -267,7 +268,7 @@ button:disabled { cursor: not-allowed; }
 
 /* ---------- synthetic data notice ---------- */
 .synth-banner { border-bottom: 1px solid var(--line); font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
-.synth-banner .wrap { padding-block: 9px; }
+.synth-banner .wrap { padding-block: 12px; }
 .synth-banner strong { color: var(--ink); font-weight: 600; }
 .synth-banner p { max-width: 168ch; }
 .synth-link { color: var(--ink); font-weight: 500; white-space: nowrap; }

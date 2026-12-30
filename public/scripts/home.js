@@ -7,6 +7,37 @@ const S = JSON.parse(document.getElementById("tw-strings").textContent).home;
 const $ = (id) => document.getElementById(id);
 const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
 
+// Re-align initial #anchor target after dynamic ledger/bench SVGs settle above it (stops on user input).
+if (location.hash.length > 1) {
+  let userMoved = false;
+  const stop = () => { userMoved = true; };
+  for (const ev of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    window.addEventListener(ev, stop, { once: true, passive: true });
+  }
+  const realign = () => {
+    if (userMoved) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
+  };
+  document.addEventListener("tw:ledger", () => requestAnimationFrame(realign));
+  document.addEventListener("tw:bench", () => requestAnimationFrame(realign));
+  const mainEl = document.querySelector("main");
+  if (mainEl && typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(() => requestAnimationFrame(realign));
+    ro.observe(mainEl);
+    setTimeout(() => ro.disconnect(), 2500);
+    for (const ev of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(ev, () => ro.disconnect(), { once: true, passive: true });
+    }
+  }
+  window.addEventListener("load", () => {
+    realign();
+    setTimeout(realign, 250);
+    setTimeout(realign, 700);
+  }, { once: true });
+}
+
 // ---------- strips: each ledger as a run of joined records ----------
 function drawStrip(report) {
   const hosts = document.querySelectorAll(`[data-strip="${report.ledger}"]`);
