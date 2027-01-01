@@ -362,10 +362,11 @@ def cmd_run(args) -> int:
         return 0
 
     # Step 3: posedImages2Splats (draft first unless --refine explicitly passed)
-    s3_done_path = out_dir / "s3_splats-operation-done.json"
+    s3_tag = "s3_splats_refined" if args.refine else "s3_splats"
+    s3_done_path = out_dir / f"{s3_tag}-operation-done.json"
     if s3_done_path.exists() and not args.force:
         op3 = json.loads(s3_done_path.read_text(encoding="utf-8"))
-        print("[s3_splats] reusing completed output", s3_done_path, flush=True)
+        print(f"[{s3_tag}] reusing completed output", s3_done_path, flush=True)
     else:
         def slim_asset(a: dict) -> dict:
             return {"assetId": a["assetId"]} if a.get("assetId") else {"url": a["url"]}
@@ -388,7 +389,7 @@ def cmd_run(args) -> int:
         if len(kept) < 2:
             raise RuntimeError(f"Need >=2 posed frames in {allowed_dims}, got {len(kept)}")
         posed_frames = [slim_frame(f) for f in kept]
-        print(f"[s3_splats] submitting {len(posed_frames)} posedFrames (skipped {len(all_candidates) - len(kept)} unsupported-res seed frames), refine={args.refine}", flush=True)
+        print(f"[{s3_tag}] submitting {len(posed_frames)} posedFrames (skipped {len(all_candidates) - len(kept)} unsupported-res seed frames), refine={args.refine}", flush=True)
         payload3: dict = {
             "posedFrames": posed_frames,
             "prompt": op1["response"].get("promptUsed") or prompt,
@@ -397,21 +398,28 @@ def cmd_run(args) -> int:
         }
         if not args.refine:
             payload3["targetSplatCounts"] = [args.draft_splats]
-        (out_dir / "s3_splats-request.json").write_text(json.dumps(payload3, indent=2), encoding="utf-8")
+        (out_dir / f"{s3_tag}-request.json").write_text(json.dumps(payload3, indent=2), encoding="utf-8")
         code, start3, hdrs3 = api_request("POST", "/api/v2/tasks:posedImages2Splats", key, payload3)
-        (out_dir / "s3_splats-operation-start.json").write_text(json.dumps(start3, indent=2), encoding="utf-8")
-        log_credit_event({"room": args.room, "step": "s3_splats", "op_id": start3.get("id"), "status": code, "refine": bool(args.refine), "headers": hdrs3})
-        op3 = wait_operation(key, start3["id"], out_dir, "s3_splats")
+        (out_dir / f"{s3_tag}-operation-start.json").write_text(json.dumps(start3, indent=2), encoding="utf-8")
+        log_credit_event({"room": args.room, "step": s3_tag, "op_id": start3.get("id"), "status": code, "refine": bool(args.refine), "headers": hdrs3})
+        op3 = wait_operation(key, start3["id"], out_dir, s3_tag)
 
     resp3 = op3["response"]
     splat_asset = resp3.get("draftSplat")
     if not splat_asset and resp3.get("refinedSplats"):
-        first_key = sorted(resp3["refinedSplats"].keys())[-1]
+        for k, a in resp3["refinedSplats"].items():
+            b = download_task_asset(key, a, out_dir / f"{args.room}-atlas-refined-{k}.spz")
+            print(f"DOWNLOADED {args.room}-atlas-refined-{k}.spz: {b} bytes", flush=True)
+        first_key = sorted(resp3["refinedSplats"].keys(), key=lambda s: int(s) if s.isdigit() else 0)[-1]
         splat_asset = resp3["refinedSplats"][first_key]
-    if not splat_asset:
-        raise RuntimeError(f"No splat returned in posedImages2Splats response: {list(resp3.keys())}")
-    tag = "refined" if args.refine else "draft"
-    splat_bytes = download_task_asset(key, splat_asset, out_dir / f"{args.room}-atlas-{tag}.spz")
+        tag = "refined"
+        splat_bytes = (out_dir / f"{args.room}-atlas-refined-{first_key}.spz").stat().st_size
+        (out_dir / f"{args.room}-atlas-refined.spz").write_bytes((out_dir / f"{args.room}-atlas-refined-{first_key}.spz").read_bytes())
+    else:
+        if not splat_asset:
+            raise RuntimeError(f"No splat returned in posedImages2Splats response: {list(resp3.keys())}")
+        tag = "refined" if args.refine else "draft"
+        splat_bytes = download_task_asset(key, splat_asset, out_dir / f"{args.room}-atlas-{tag}.spz")
     print(f"DOWNLOADED {args.room}-atlas-{tag}.spz: {splat_bytes} bytes", flush=True)
 
     # Optional Step 4: splats2Mesh geometry-only collider

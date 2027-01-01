@@ -9,9 +9,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPT = join(ROOT, "tools/check_spz_assets.mjs");
 
-test("check_spz_assets.mjs passes when all 12 Atlas room .spz files match", () => {
+test("check_spz_assets.mjs passes when all 14 Atlas room .spz files match", () => {
   const out = execFileSync(process.execPath, [SCRIPT], { cwd: ROOT, encoding: "utf8" });
-  assert.match(out, /ok: 12 3D room \.spz assets verified/);
+  assert.match(out, /ok: 14 3D room \.spz assets verified/);
 });
 
 test("check_spz_assets.mjs fails closed when .spz binaries are missing", () => {

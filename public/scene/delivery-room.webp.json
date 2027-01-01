@@ -1,4 +1,5 @@
 {
   "prompt": "Synthetic clinical room generated with World Labs Atlas Developer API v2 (2027-01-01, private). Cropped from generated interior view frame_01. Not a real hospital; illustration only, never used in verification.\nText prompt: A modern hospital labour and delivery room at night, seen from the doorway. An adjustable delivery bed with stirrups folded away and white linen, a fetal heart monitor on a cart beside the bed with a paper strip tray, an infant warmer with an overhead heater, an anaesthesia cart, an IV pole, a wall clock, a nurse-call panel, ceiling surgical lights switched off, a sliding door to the operating corridor. Soft cool lighting with one warm lamp. Clean, empty, no people, no text or logos.\n",
-  "createdAt": "2027-01-01T03:32:00Z"
+  "createdAt": "2027-01-01T04:10:00Z",
+  "capture": "World Labs Atlas v2 3D render (3200x1164 2x supersampled GPU capture)"
 }

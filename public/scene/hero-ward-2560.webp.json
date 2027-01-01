@@ -1,4 +1,4 @@
 {
-  "prompt": "Synthetic hospital ward room generated with World Labs Atlas Developer API v2 (2027-01-01, private), 2560x1440. Not a real hospital; used as illustration only, never in any check.",
-  "createdAt": "2027-01-01T03:32:00Z"
+  "prompt": "Synthetic hospital ward room generated with World Labs Atlas Developer API v2 (refine=True, 2,000,000 splats, 2027-01-01). Rendered in the site 3D viewer at 2560x1440 with HUD hidden. Illustration only, never used in verification.",
+  "createdAt": "2027-01-01T04:10:00Z"
 }

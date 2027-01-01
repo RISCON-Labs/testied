@@ -302,10 +302,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(3);
   const pinsJsonIdx = args.indexOf("--pins-json");
   const install = args.includes("--install");
-  const spzPath = join(ATLAS_ROOT, room, `${room}-atlas-draft.spz`);
+  const useRefined = args.includes("--refined");
+  const spzPath = join(ATLAS_ROOT, room, `${room}-atlas-${useRefined ? "refined" : "draft"}.spz`);
   const s2Path = join(ATLAS_ROOT, room, "s2_gen-operation-done.json");
   if (!existsSync(spzPath) || !existsSync(s2Path)) {
-    console.error(`Missing Atlas outputs for ${room} under ${join(ATLAS_ROOT, room)}`);
+    console.error(`Missing Atlas outputs for ${room} under ${spzPath}`);
     process.exit(1);
   }
   const pinSpecAll = pinsJsonIdx >= 0 ? JSON.parse(readFileSync(args[pinsJsonIdx + 1], "utf8")) : {};
@@ -318,24 +319,40 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const fullBuf = readFileSync(spzPath);
   const spz = parseSpz(fullBuf);
   const fastBuf = subsampleSpz(spz, 100000);
+  const hdBuf = useRefined && spz.numPoints > 600000 ? subsampleSpz(spz, 500000) : fullBuf;
   const s2 = JSON.parse(readFileSync(s2Path, "utf8"));
   const refFrame = s2.response.frames[roomSpec.refFrameIndex ?? 0];
   const geo = buildGeometry(spz, refFrame.camera, roomSpec.pins, roomSpec.startPos || refFrame.camera.extrinsics.position);
 
-  const outDir = join(ATLAS_ROOT, room, "built");
+  const outDir = join(ATLAS_ROOT, room, useRefined ? "built-refined" : "built");
   mkdirSync(outDir, { recursive: true });
   const fastPath = join(outDir, `${room}-room-100k.spz`);
   const hdPath = join(outDir, `${room}-room-500k.spz`);
   const geoPath = join(outDir, `${room}.geometry.json`);
   writeFileSync(fastPath, fastBuf);
-  writeFileSync(hdPath, fullBuf);
+  writeFileSync(hdPath, hdBuf);
   writeFileSync(geoPath, JSON.stringify(geo, null, 1) + "\n");
+
+  const fullParts = [];
+  let fullSha256 = null;
+  if (useRefined && spz.numPoints > 600000) {
+    const mid = Math.ceil(fullBuf.length / 2);
+    const p0 = join(outDir, `${room}-room-full.0.spz`);
+    const p1 = join(outDir, `${room}-room-full.1.spz`);
+    writeFileSync(p0, fullBuf.subarray(0, mid));
+    writeFileSync(p1, fullBuf.subarray(mid));
+    fullParts.push(p0, p1);
+    fullSha256 = createHash("sha256").update(fullBuf).digest("hex");
+  }
 
   const summary = {
     room,
+    refined: useRefined,
+    sourceSplats: spz.numPoints,
     spz100kBytes: fastBuf.length,
-    spz500kBytes: fullBuf.length,
-    spz500kSha256: createHash("sha256").update(fullBuf).digest("hex"),
+    spz500kBytes: hdBuf.length,
+    spzFullBytes: fullParts.length ? fullBuf.length : null,
+    spzFullSha256: fullSha256,
     floorY: geo.floor_y,
     freeCells: geo.stats.freeCells,
     maxWalkRadiusM: geo.stats.maxWalkRadiusM,
@@ -355,14 +372,22 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     cfg.spz = `/scene/${room}-room-100k.spz`;
     cfg.spzBytes = fastBuf.length;
     cfg.spzHd = `/scene/${room}-room-500k.spz`;
-    cfg.spzHdBytes = fullBuf.length;
+    cfg.spzHdBytes = hdBuf.length;
     cfg.spzQuality = "quality100k";
-    delete cfg.spzFull;
-    delete cfg.spzFullBytes;
-    delete cfg.spzFullSha256;
+    if (fullParts.length) {
+      copyFileSync(fullParts[0], join(pubScene, `${room}-room-full.0.spz`));
+      copyFileSync(fullParts[1], join(pubScene, `${room}-room-full.1.spz`));
+      cfg.spzFull = [`/scene/${room}-room-full.0.spz`, `/scene/${room}-room-full.1.spz`];
+      cfg.spzFullBytes = fullBuf.length;
+      cfg.spzFullSha256 = fullSha256;
+    } else {
+      delete cfg.spzFull;
+      delete cfg.spzFullBytes;
+      delete cfg.spzFullSha256;
+    }
     cfg.maxWalkM = Math.max(3.5, Math.min(4.5, geo.stats.maxWalkRadiusM || 3.5));
     cfg.walkLimitM = Math.max(4.0, Math.min(4.8, (geo.stats.maxWalkRadiusM || 3.5) + 0.3));
     writeFileSync(cfgPath, JSON.stringify(cfg, null, 1) + "\n");
-    console.log(`INSTALLED ${room} into public/scene/`);
+    console.log(`INSTALLED ${room} (${useRefined ? "refined 2M" : "draft 524k"}) into public/scene/`);
   }
 }

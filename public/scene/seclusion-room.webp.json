@@ -1,6 +1,6 @@
 {
   "prompt": "Synthetic clinical room generated with World Labs Atlas Developer API v2 (2027-01-01, private). Cropped from generated interior view frame_01. Not a real hospital; illustration only, never used in verification.\nText prompt: The scene is a modern psychiatric seclusion room, rendered in a realistic style, conveying a calm, clean, and quiet atmosphere. The overall tone is one of sterile tranquility, designed to be safe and devoid of stimuli. The room features soft, padded light-grey walls that seamlessly curve into each other, eliminating any sharp corners or fixtures. A low bed is fixed to the floor, positioned centrally against one wall, and is topped with a plain grey mattress and a single white sheet. High on the wall, a wall clock with a clear protective cover is visible, ensuring time can be tracked without risk. A small, recessed ceiling light provides soft, even illumination throughout the space, preventing harsh shadows. A discreet ceiling camera dome is also present, offering unobtrusive monitoring. The heavy door, from just inside which the scene is viewed, contains a narrow observation window, allowing staff to check on the occupant without entering. The room is entirely empty, with no people, restraints, text, or logos, emphasizing its purpose as a secure and minimalist environment. The 360 scene is faultless.\n",
-  "createdAt": "2027-01-01T03:32:00Z",
+  "createdAt": "2027-01-01T04:10:00Z",
   "panoramaSha256": "6962bc25bb4230d662fae70f8fe74198d15286266a09e2981cdda3b2b475b88f",
   "projection": {
     "width": 1600,
@@ -8,5 +8,6 @@
     "horizontalFov": 108,
     "verticalFov": 53,
     "pitch": -12
-  }
+  },
+  "capture": "World Labs Atlas v2 3D render (3200x1164 2x supersampled GPU capture)"
 }

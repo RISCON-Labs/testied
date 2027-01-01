@@ -1,4 +1,5 @@
 {
   "prompt": "Synthetic clinical room generated with World Labs Atlas Developer API v2 (2027-01-01, private). Cropped from generated interior view frame_01. Not a real hospital; illustration only, never used in verification.\nText prompt: A quiet single-bed hospital ward room at night, seen from the doorway. An adjustable hospital bed with raised side rails and white linen, an overbed table, a bedside cabinet, a wall-mounted nurse-call panel and vital-signs monitor turned off, a window with closed blinds, a wall clock, a hand-sanitizer dispenser by the door. Soft cool night lighting with a warm reading lamp. Clean, modern, empty, no people, no text or logos.\n",
-  "createdAt": "2027-01-01T03:32:00Z"
+  "createdAt": "2027-01-01T04:10:00Z",
+  "capture": "2M refined World Labs Atlas v2 3D render (2560x1440 GPU capture)"
 }

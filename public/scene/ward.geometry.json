@@ -19,7 +19,7 @@
   "cell": 0.16,
   "w": 40,
   "h": 44,
-  "bits": "AAAAAAAADgAAAAA+AAAAAH8AAACA/wAAAID/AwAAwPwHAADA+AMIAMDwAxwAAPAHDgAA8P8PAAD4/wcAAPD/AwAA4P8DAACA/wEAAAD/AQAAAP8BAACA/wAAAMCIAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  "bits": "AAAAAAAADAAAAAAeAAAAAH4AAAAA/wAAAAD8AQAAAPgHAAAA8AMIAADwAxwAAPAHDgAA8P8HAADw/wMAAPD/AQAAwP8AAACA/wAAAAB/AAAAAH8AAACAfwAAAMB/AAAA4B8AAADgHwAAAPAPAAAA8A8AAAD4HwAAAPh/AAAA8P8AAADg/wEAAMD/BwAAgP8PAAAA/w8AAAD+BwAAAPwBAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
  },
  "pins": [
   {
@@ -27,40 +27,40 @@
    "nx": 0.46,
    "ny": 0.65,
    "hit": [
-    -0.1906,
-    -0.5436,
-    -4.0324
+    -0.1878,
+    -0.5354,
+    -3.9908
    ],
-   "dist": 2.8414,
-   "samples": 429
+   "dist": 2.7989,
+   "samples": 12144
   },
   {
    "id": "ward-2",
    "nx": 0.28,
    "ny": 0.64,
    "hit": [
-    -1.2659,
-    -0.6238,
-    -4.6109
+    -1.2615,
+    -0.6216,
+    -4.5991
    ],
-   "dist": 3.6451,
-   "samples": 276
+   "dist": 3.6324,
+   "samples": 3976
   },
   {
    "id": "ward-3",
    "nx": 0.67,
    "ny": 0.3,
    "hit": [
-    0.9225,
-    0.4526,
-    -4.4717
+    0.9257,
+    0.4542,
+    -4.4829
    ],
-   "dist": 3.3816,
-   "samples": 447
+   "dist": 3.3934,
+   "samples": 4378
   }
  ],
  "stats": {
-  "freeCells": 178,
-  "maxWalkRadiusM": 4.67
+  "freeCells": 290,
+  "maxWalkRadiusM": 4.62
  }
 }

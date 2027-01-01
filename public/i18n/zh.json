@@ -871,6 +871,8 @@
     "3D · about 1.5 MB, then 8.2 MB sharper": "3D · 约 1.5 MB，随后 8.2 MB 更清晰",
     "3D · about 1.5 MB, then 8.1 MB sharper": "3D · 约 1.5 MB，随后 8.1 MB 更清晰",
     "3D · about 1.6 MB, then 8.2 MB sharper": "3D · 约 1.6 MB，随后 8.2 MB 更清晰",
-    "3D scene · about 1.5 MB, then 7.9 MB sharper": "3D 场景 · 约 1.5 MB，随后 7.9 MB 更清晰"
+    "3D scene · about 1.5 MB, then 7.9 MB sharper": "3D 场景 · 约 1.5 MB，随后 7.9 MB 更清晰",
+    "3D · about 1.6 MB, then 7.8 MB sharper": "3D · 约 1.6 MB，随后 7.8 MB 更清晰",
+    "(highest detail, 31.4 MB, only if you ask)": "（最高画质 31.4 MB，仅在请求时加载）"
   }
 }

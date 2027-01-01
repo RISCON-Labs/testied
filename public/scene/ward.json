@@ -13,7 +13,7 @@
    ],
    "label": {
     "en": "Bed-exit alarm",
-    "ko": "침상 이탈 경보"
+    "ko": "\uce68\uc0c1 \uc774\ud0c8 \uacbd\ubcf4"
    }
   },
   {
@@ -23,7 +23,7 @@
    ],
    "label": {
     "en": "Nurse at bedside",
-    "ko": "간호사 병상 도착"
+    "ko": "\uac04\ud638\uc0ac \ubcd1\uc0c1 \ub3c4\ucc29"
    }
   },
   {
@@ -33,7 +33,7 @@
    ],
    "label": {
     "en": "Restraint decision",
-    "ko": "신체보호대 사용 여부"
+    "ko": "\uc2e0\uccb4\ubcf4\ud638\ub300 \uc0ac\uc6a9 \uc5ec\ubd80"
    }
   }
  ],
@@ -41,5 +41,11 @@
  "engine": "atlas",
  "flipX180": false,
  "spzQuality": "quality100k",
- "walkLimitM": 4.8
+ "walkLimitM": 4.8,
+ "spzFull": [
+  "/scene/ward-room-full.0.spz",
+  "/scene/ward-room-full.1.spz"
+ ],
+ "spzFullBytes": 31438866,
+ "spzFullSha256": "0a799b63bd13827d650539768ca3a2f05a5c48420ba7dad8e2736562338a692c"
 }
