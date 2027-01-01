@@ -25,6 +25,16 @@
      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
     },
     {
+     "path": "/vendor/three-0.187.0/build/three.tsl.js",
+     "bytes": 1065544,
+     "sha256": "d8f3cdb8b85b799a5631bd9a8d77e185d88ce1eb1bb051f48b332728a5423e3f"
+    },
+    {
+     "path": "/vendor/three-0.187.0/build/three.webgpu.js",
+     "bytes": 1350894,
+     "sha256": "eafead3154ec06093f3108bddceab360f048a6fcebd7c085d5aae0ab5404bd25"
+    },
+    {
      "path": "/vendor/three-0.187.0/examples/jsm/postprocessing/Pass.js",
      "bytes": 4218,
      "sha256": "444b409c235ead986893c472e720da1b779a56985c7d10b279c7944b52bd61c5"
@@ -32,22 +42,42 @@
    ]
   },
   {
-   "package": "@sparkjsdev/spark",
-   "version": "2.4.0",
-   "tarball": "https://registry.npmjs.org/@sparkjsdev/spark/-/spark-2.4.0.tgz",
-   "integrity": "sha512-aUjgBfhwDRcF3nUwiAD6Nh7IwvxEmW9liz2qrAXIm2BlPYBmn81QbXIpGFLBSr/o0TKGvEXbNIsKujgPGV/7QQ==",
+   "package": "@sparkjsdev/radix",
+   "version": "0.0.2",
+   "tarball": "https://registry.npmjs.org/@sparkjsdev/radix/-/radix-0.0.2.tgz",
+   "integrity": "sha512-R/VcNPOIom5fdkxPK6Pc9ae9mq6Ay7Eehty5Ysmf6jsjRNat3iQyUpLTwnfyPxWv8gQ3piR/rLNudmFt7KGDsg==",
    "license": "MIT",
-   "dir": "/vendor/spark-2.4.0",
+   "dir": "/vendor/radix-0.0.2",
    "files": [
     {
-     "path": "/vendor/spark-2.4.0/LICENSE",
+     "path": "/vendor/radix-0.0.2/LICENSE",
+     "bytes": 1088,
+     "sha256": "a43f71c4260b96d6ae73e29285fb8896cbe5c7e85996f7b5aa7cbb2a6dceaea2"
+    },
+    {
+     "path": "/vendor/radix-0.0.2/dist/radix.module.js",
+     "bytes": 562376,
+     "sha256": "c7db5911f8184e236e1ddfb1bded10d381b7f4a1249faa823d4f0d93819c06b7"
+    }
+   ]
+  },
+  {
+   "package": "@sparkjsdev/spark",
+   "version": "2.5.0",
+   "tarball": "https://registry.npmjs.org/@sparkjsdev/spark/-/spark-2.5.0.tgz",
+   "integrity": "sha512-7tQXSaJhwxNA1iblSUIrCaKzKfiUxLrp+nWigcIw92ftqr6JM85xzQxBhoLywQGI//PbboRIhxWC7smjLEvaOw==",
+   "license": "MIT",
+   "dir": "/vendor/spark-2.5.0",
+   "files": [
+    {
+     "path": "/vendor/spark-2.5.0/LICENSE",
      "bytes": 1088,
      "sha256": "51829693e5dccd9ca1daa093991faac3aaa93238eb8fd5f5cb4130af85791d64"
     },
     {
-     "path": "/vendor/spark-2.4.0/dist/spark.module.min.js",
-     "bytes": 2852378,
-     "sha256": "a2f01f68dbcd5e060d55348f803e509fc789b97904e01b98763fcf0314351aaf"
+     "path": "/vendor/spark-2.5.0/dist/spark.module.min.js",
+     "bytes": 2894058,
+     "sha256": "5e2d96e280455cec4480f025223d02db5bc1cc14062d8d7de97d908d153dc5b7"
     }
    ]
   }

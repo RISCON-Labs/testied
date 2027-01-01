@@ -41,6 +41,7 @@ for (const id of ROOMS) {
 
   checkFile(cfg.spz, cfg.spzBytes);
   if (cfg.spzHd) checkFile(cfg.spzHd, cfg.spzHdBytes);
+  if (cfg.rad) checkFile(cfg.rad, cfg.radBytes);
   if (Array.isArray(cfg.spzFull)) {
     let total = 0;
     for (const part of cfg.spzFull) total += checkFile(part);
