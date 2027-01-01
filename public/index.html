@@ -84,7 +84,7 @@
   <main id="main">
     <section class="synth-banner" id="synthetic-boundary-banner" aria-label="Synthetic data and dry-lab evaluation boundary">
       <div class="wrap">
-        <p><strong>SYNTHETIC DEMO DATA: ZERO REAL PATIENT PHI.</strong> Every incident, waveform, 3D room, and SIMUL staff profile on this site is 100% synthetic (0 custodial hospital records). Stage-2 dry-lab protocol evaluation involves zero fees, zero medical-record custody and zero network egress. <a class="synth-link" href="#drylab-eval">Free dry-lab evaluation</a></p>
+        <p><strong>Synthetic demo data.</strong> Every incident, waveform, 3D room and staff profile on this site is synthetic. Outside researchers can review the protocol in a free dry-lab evaluation. <a class="synth-link" href="#drylab-eval">Free dry-lab evaluation</a></p>
       </div>
     </section>
 
@@ -380,7 +380,7 @@
     <section class="section section-soft" id="scope" aria-labelledby="scope-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="scope-title">It records. It never interprets.</h2>
-        <p class="intro">Designed as record-sealing software. Its regulatory classification has not yet been confirmed by Korea's Ministry of Food and Drug Safety.</p></div>
+        <p class="intro">Designed as record-sealing software.</p></div>
         <div class="two-lists">
           <div>
             <h3>What TESTIED seals: all medical records</h3>
@@ -538,7 +538,7 @@
     <section class="section section-soft" id="status" aria-labelledby="status-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="status-title">What is measured, and what is still a plan.</h2>
-        <p class="intro">Every figure on this site is either measured, with its date, or marked as planned. No customers, certifications or clinical outcomes are shown, because none exist yet.</p></div>
+        <p class="intro">Every figure on this site is either measured, with its date, or marked as planned.</p></div>
         <div class="measured" role="group" aria-labelledby="measured-title">
           <h3 id="measured-title">Measured <span>9 November 2026</span></h3>
           <ul>
@@ -548,7 +548,7 @@
             <li><strong>Restraint documentation</strong> follows Article 39-7 and Annex 7 of the Enforcement Rule of Korea's Medical Service Act; missing required items are sealed as gaps.</li>
           </ul>
         </div>
-        <div class="not-yet"><h3>What does not exist yet</h3><p>No hospital runs TESTIED in production: 0 deployments. No third party has audited its cryptography: 0 external audits. It is not a medical device, and no regulatory clearance has been sought.</p></div>
+        <div class="not-yet"><h3>Status</h3><p>No hospital runs TESTIED yet. An outside cryptographic audit and a classification decision by Korea's Ministry of Food and Drug Safety have not been obtained. ISMS-P and SOC 2 certifications are planned. TESTIED is not a medical device, and no regulatory clearance has been sought.</p></div>
         <div class="status-filter" id="status-filter" role="group" aria-label="Filter by status" hidden>
           <button type="button" data-kind="all" aria-pressed="true">All <span data-n></span></button>
           <button type="button" data-kind="measured" aria-pressed="false">Measured <span data-n></span></button>
@@ -567,7 +567,7 @@
             <tr><td>More than one authority</td><td class="state-measured">Measured</td><td>Dual independent RFC 3161 authorities (DigiCert and Certum) plus OpenTimestamps verified on clinical sandbox root S-20261218-5671 (18 December 2026)</td></tr>
             <tr><td>Long-term re-stamping</td><td class="state-measured">Measured</td><td>IETF RFC 4998 §5.2 ERS Timestamp Renewal (DigiCert) and SHA-384 Hash-Tree Renewal (Certum) independently cross-verified on archived 9 November 2026 FreeTSA tokens, plus offline Ed25519 + ML-DSA-65 (FIPS 204) + SLH-DSA (FIPS 205) hybrid signing<small>Live hospital production renewal schedules remain part of partner deployment.</small></td></tr>
             <tr><td>Remote signing via TESTIED-held key service (ward and delivery tracks)</td><td class="state-measured">Measured</td><td>Separated remote signing reference service implemented and tested (SQLite WAL append-only signing log, monotonic hash-extension guard rejecting forks and rollbacks, loopback HTTP API, offline log verifier, Z3 INV-17/18)<small>Automated tests use a software key backend explicitly tagged non-HSM; live hospital FIPS 140-3 HSM/Cloud KMS deployment is planned, and the demo on this page signs with a public demo key file.</small></td></tr>
-            <tr><td>Delivery-room records</td><td class="state-measured">Measured</td><td>A synthetic emergency caesarean: 27 records sealed in real time with FreeTSA on 9 November 2026, re-checked in your browser<small>14 one-minute CTG segments, a sealed monitoring gap, caesarean decision, consent, 9 anaesthesia-depth EEG readings as sent, delivery. Not yet connected to hospital devices.</small></td></tr>
+            <tr><td>Delivery-room records</td><td class="state-measured">Measured</td><td>A synthetic emergency caesarean: 27 records sealed in real time with FreeTSA on 9 November 2026, re-checked in your browser<small>14 one-minute CTG segments, a sealed monitoring gap, caesarean decision, consent, 9 anaesthesia-depth EEG readings as sent, delivery.</small></td></tr>
             <tr><td>CTG waveform files</td><td class="state-planned">Planned</td><td>Sealing the fetal monitor's own export file for each segment, with its hash in the ledger<small>Today each one-minute segment seals its 240 fetal heart rate and contraction samples at 4 Hz, as received.</small></td></tr>
             <tr><td>Correction records</td><td class="state-measured">Measured</td><td>Append-only clinical amendment protocol implemented and tested (original, late entry, addendum, correction, entered-in-error) reconstructing both Historical Evidence View and Current Clinical View (Z3 INV-04)<small>Live EHR write-back integration remains partner-owned.</small></td></tr>
             <tr><td>Security certification</td><td class="state-planned">Planned</td><td>ISMS-P in Korea, SOC 2 in the United States</td></tr>
@@ -590,7 +590,7 @@
           <details><summary><h3>What about a note written late in an emergency?</h3></summary><p>The time of the event and the time of entry are both sealed. An honest late note is provable as “written at 23:10 and unchanged since”, and verification lists it as a late entry instead of hiding it. The append-only clinical amendment protocol links corrections and addenda to prior records while preserving both Historical Evidence View and Current Clinical View.</p></details>
           <details><summary><h3>Isn't the EMR's audit trail enough?</h3></summary><p>The EMR's change history is controlled by the hospital and the EMR vendor it pays. A TESTIED record can be checked without either: the file, a public key and standard tools are enough. It also puts sensor, nurse-call, badge and EMR events on one timeline; the connections to those systems are planned.</p></details>
           <details><summary><h3>Who holds the signing key?</h3></summary><p>On Care Ledger and Delivery Ledger the ledger runs on the hospital's own server, so the full records never leave the hospital. The separated remote signing reference service keeps the signing key apart from the ledger, persists an append-only signing log, and rejects forked or rolled-back chain heads (verified offline and in Z3 INV-17/18). Once an outside party such as a guardian or insurer retains an independent checkpoint, even a party holding the signing key cannot silently rewrite records covered by that checkpoint. For large tertiary hospitals (1,000+ beds), the key can sit in the hospital's own HSM or cloud KMS, kept apart from the ledger. A verified TSA token proves that a digest existed by the token's issuance time, not when an event occurred. Production hospital HSM/KMS deployment is planned; this page demo signs with a public demo key file.</p></details>
-          <details><summary><h3>What does sealing send outside?</h3></summary><p>Only hashes in the planned remote-signing architecture, and zero network bytes in offline verification. Under U.S. HIPAA 45 CFR §164.514(c), patient-derived hashes are treated as protected re-identification codes by default unless cleared by institutional governance; Stage-2 dry-lab evaluation therefore uses 100% synthetic non-patient fixtures. Cryptographic integrity verification is strictly separated from medical-record disclosure, which remains governed by hospital HIM and Legal authorization under 45 CFR §164.512 and national law. ISMS-P and SOC 2 certifications are planned and not yet held.</p></details>
+          <details><summary><h3>What does sealing send outside?</h3></summary><p>Only hashes in the planned remote-signing architecture, and zero network bytes in offline verification. Under U.S. HIPAA 45 CFR §164.514(c), patient-derived hashes are treated as protected re-identification codes by default unless cleared by institutional governance; Stage-2 dry-lab evaluation therefore uses 100% synthetic non-patient fixtures. Cryptographic integrity verification is strictly separated from medical-record disclosure, which remains governed by hospital HIM and Legal authorization under 45 CFR §164.512 and national law.</p></details>
           <details><summary><h3>Which time-stamp authority is used?</h3></summary><p>The 9 November 2026 ward and delivery samples retain historical FreeTSA tokens verified against the archived FreeTSA root certificate (freetsa.org has been offline since 7 December 2026). Current checkpoints and the 18 December 2026 clinical sandbox bundle (S-20261218-5671) use dual independent RFC 3161 authorities (DigiCert and Certum) plus OpenTimestamps. All browser demos use domain-separated public keys explicitly tagged DEMO-KEY-NOT-FOR-PRODUCTION; hospital production keys belong in a separate KMS or hospital HSM.</p></details>
         </div>
       </div>
@@ -995,7 +995,7 @@
     <div class="wrap">
       <p class="foot-brand">TESTIED</p>
       <p>Operated by RISCON Co., Ltd. · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">Open source, Apache-2.0</a></p>
-      <p>No hospital runs TESTIED in production: 0 deployments. No third party has audited its cryptography: 0 external audits. It is not a medical device, and no regulatory clearance has been sought.</p>
+      <p>Not a medical device.</p>
       <span>© 2026 TESTIED · SIMUL edition 22 · Authored 2026-11-25 · Evaluation as of 2026-12-19 · Updated 2026-12-21 · sample data is synthetic</span>
       <span data-notr><a href="/" hreflang="en" lang="en">EN</a> / <a href="/fr/" hreflang="fr" lang="fr">FR</a> / <a href="/es/" hreflang="es" lang="es">ES</a> / <a href="/de/" hreflang="de" lang="de">DE</a> / <a href="/ko/" hreflang="ko" lang="ko">KO</a> / <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">ZH</a> / <a href="/ja/" hreflang="ja" lang="ja">JA</a> · <a href="https://risconlabs.com/systems" target="_blank" rel="noopener noreferrer">RISCON Labs systems</a> · <a href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">RISCON Labs</a></span>
     </div>

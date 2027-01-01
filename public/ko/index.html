@@ -86,7 +86,7 @@
   <main id="main">
     <section class="synth-banner" id="synthetic-boundary-banner" aria-label="합성 데이터 및 드라이랩 검증 경계">
       <div class="wrap">
-        <p><strong>합성 시연 데이터 · 실제 환자 의료정보(PHI) 0건</strong> 이 사이트의 사건, 파형, 3D 병실, SIMUL 조직 구성원은 모두 합성 데이터이며, 실제 병원에서 수탁한 기록은 0건입니다. 외부 연구진의 2단계 드라이랩 프로토콜 검증은 무료이며, 의무기록 수탁 0건과 외부 네트워크 전송 0바이트를 조건으로 진행합니다. <a class="synth-link" href="#drylab-eval">무료 드라이랩 평가</a></p>
+        <p><strong>합성 시연 데이터</strong> 이 사이트의 사건, 파형, 3D 병실과 조직 구성원은 모두 합성 데이터입니다. 외부 연구진은 드라이랩에서 프로토콜을 무료로 검증할 수 있습니다. <a class="synth-link" href="#drylab-eval">무료 드라이랩 평가</a></p>
       </div>
     </section>
 
@@ -382,7 +382,7 @@
     <section class="section section-soft" id="scope" aria-labelledby="scope-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="scope-title">기록만 합니다. 해석하지 않습니다.</h2>
-        <p class="intro">기록 봉인 소프트웨어로 설계했습니다. 식품의약품안전처의 의료기기 해당 여부 판단은 아직 받지 않았습니다.</p></div>
+        <p class="intro">기록 봉인 소프트웨어로 설계했습니다.</p></div>
         <div class="two-lists">
           <div>
             <h3>TESTIED의 봉인 대상: 모든 의료기록</h3>
@@ -540,7 +540,7 @@
     <section class="section section-soft" id="status" aria-labelledby="status-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="status-title">측정을 마친 항목과 계획 단계 항목.</h2>
-        <p class="intro">이 사이트의 <span class="ko-keep">모든 수</span>치는 날짜가 붙은 측정값이거나 '계획'으로 표시돼 있습니다. <span class="ko-keep">고객·인증·임상</span> 성과는 아직 없으므로 기재하지 않았습니다.</p></div>
+        <p class="intro">이 사이트의 <span class="ko-keep">모든 수</span>치는 날짜가 붙은 측정값이거나 '계획'으로 표시돼 있습니다.</p></div>
         <div class="measured" role="group" aria-labelledby="measured-title">
           <h3 id="measured-title">측정값 <span>2026년 11월 9일</span></h3>
           <ul>
@@ -550,7 +550,7 @@
             <li><strong>신체보호대 사용 기록</strong>은 의료법 시행규칙 <span class="ko-keep">제39조의7·별표</span> 7의 기재 항목을 따르고, 누락 항목은 '누락'으로 봉인합니다.</li>
           </ul>
         </div>
-        <div class="not-yet"><h3>아직 없는 것</h3><p>TESTIED를 실제로 운영하는 병원은 없습니다(외부 배포 0건). 제3자의 암호 감사도 받지 않았습니다(0건). 의료기기가 아니며, 인허가를 신청한 적이 없습니다.</p></div>
+        <div class="not-yet"><h3>현황</h3><p>TESTIED를 운영하는 병원은 아직 없습니다. 외부 암호 감사와 식품의약품안전처의 의료기기 해당 여부 판단은 아직 받지 않았습니다. ISMS-P와 SOC 2 인증은 계획 단계입니다. 의료기기가 아니며, 인허가를 신청한 적이 없습니다.</p></div>
         <div class="status-filter" id="status-filter" role="group" aria-label="상태별로 보기" hidden>
           <button type="button" data-kind="all" aria-pressed="true">전체 <span data-n></span></button>
           <button type="button" data-kind="measured" aria-pressed="false">측정 <span data-n></span></button>
@@ -569,7 +569,7 @@
             <tr><td>복수 시점확인 기관</td><td class="state-measured">측정</td><td>독립된 두 RFC 3161 기관(DigiCert 및 Certum)과 OpenTimestamps 이중 시점확인을 임상 샌드박스 루트 S-20261218-5671에서 실측 검증(2026년 12월 18일)</td></tr>
             <tr><td>장기 재시점확인</td><td class="state-measured">측정</td><td>2026년 11월 9일 보관된 FreeTSA 토큰을 대상으로 RFC 4998 §5.2 장기 재시점확인(DigiCert)과 SHA-384 해시 트리 갱신(Certum)을 독립 교차 검증하고, Ed25519·ML-DSA-65(FIPS 204)·SLH-DSA(FIPS 205) 하이브리드 서명을 오프라인으로 검증 완료<small>실제 병원 운영 환경의 주기적 갱신 일정은 파트너 기관 도입 단계에서 설정합니다.</small></td></tr>
             <tr><td>TESTIED 키 관리 서비스 원격 서명(병동·분만 원장)</td><td class="state-measured">측정</td><td>원장과 분리된 원격 서명 참조 서비스 구현 및 검증 완료(SQLite WAL 추가 전용 서명 로그, 분기·롤백 차단 단조 확장 검증, 로컬 HTTP 인터페이스, 오프라인 로그 검증기, Z3 INV-17·18 증명)<small>자동 시험은 비-HSM 소프트웨어 키 백엔드를 쓰며, 실제 병원용 FIPS 140-3 HSM·클라우드 KMS 운영 배치는 계획 단계이고 이 페이지 시연은 공개 시연용 키 파일로 서명합니다.</small></td></tr>
-            <tr><td>분만기록</td><td class="state-measured">측정</td><td>합성 응급 제왕절개: 2026년 11월 9일 FreeTSA와 함께 실시간으로 봉인한 기록 27건, 브라우저에서 재검증<small>1분 구간 CTG 기록 14건, 봉인된 감시 공백, 제왕절개 결정, 동의, 장비 송신값 그대로의 마취 심도 뇌파 9건, 분만. 아직 병원 장비와 연동하지 않았습니다.</small></td></tr>
+            <tr><td>분만기록</td><td class="state-measured">측정</td><td>합성 응급 제왕절개: 2026년 11월 9일 FreeTSA와 함께 실시간으로 봉인한 기록 27건, 브라우저에서 재검증<small>1분 구간 CTG 기록 14건, 봉인된 감시 공백, 제왕절개 결정, 동의, 장비 송신값 그대로의 마취 심도 뇌파 9건, 분만.</small></td></tr>
             <tr><td>CTG 파형 파일</td><td class="state-planned">계획</td><td>태아감시장치가 내보내는 구간별 원본 파일을 파일째 봉인하고, 그 해시를 원장에 기록<small>지금은 1분 구간마다 태아심박동·자궁수축 표본 240개(4 Hz)를 수신한 그대로 봉인합니다.</small></td></tr>
             <tr><td>정정 기록</td><td class="state-measured">측정</td><td>추가 전용 임상 정정 프로토콜 구현 및 검증 완료(원본·지연 입력·추기·정정·오입력 표시)와 과거 증거 뷰·현재 임상 뷰 이중 재구성(Z3 INV-04)<small>실제 병원 전자의무기록 시스템 연동은 파트너 기관 영역입니다.</small></td></tr>
             <tr><td>보안 인증</td><td class="state-planned">계획</td><td>국내 ISMS-P, 미국 SOC 2</td></tr>
@@ -592,7 +592,7 @@
           <details><summary><h3>응급 상황에서 기록을 늦게 작성하면요?</h3></summary><p>사건 시각과 입력 시각이 함께 봉인됩니다. 정직하게 늦게 쓴 기록은 '23시 10분에 작성됐고 <span class="ko-keep">그 뒤</span> 바뀌지 않았음'으로 증명되며, 검증 결과에는 숨겨지지 않고 지연 입력으로 표시됩니다. 정정은 새 기록으로 덧붙이고 원래 기록은 사슬에 그대로 남습니다. 정정 전용 기록 형식은 계획 단계입니다.</p></details>
           <details><summary><h3>EMR 감사 로그로 충분하지 않나요?</h3></summary><p>EMR의 변경 이력은 병원과, 병원이 비용을 내는 EMR 업체가 관리합니다. TESTIED 기록은 그 어느 쪽도 거치지 않고 <span class="ko-keep">검증할 수 있습니다.</span> 파일, 공개키, 표준 도구면 됩니다. 또 센서, 너스콜, 출입 배지, EMR 이벤트를 하나의 시간선에 묶습니다. 이 시스템들과의 연동은 계획 단계입니다.</p></details>
           <details><summary><h3>서명 키는 누가 보관하나요?</h3></summary><p>병동 원장과 분만 원장은 병원 서버에서 운영하므로 전체 기록이 병원 밖으로 나가지 않습니다. 구현된 분리 원격 서명 참조 서비스는 원장과 분리된 별도 서비스에서 추가 전용 서명 로그를 유지하며 분기·롤백 시도를 차단합니다(오프라인 검증기 및 Z3 INV-17·18 확인). <span class="ko-keep">보호자·보험사</span> 등 병원 밖 제3자가 별도로 보관한 체크포인트에 포함된 선행 기록은 서명 키를 가진 쪽이라도 들키지 않고 고쳐 <span class="ko-keep">쓸 수 없습니다.</span> 1,000병상 이상 상급병원에서는 키를 병원의 <span class="ko-keep">HSM·클라우드</span> KMS에 분리 <span class="ko-keep">보관할 수 있습니다.</span> 시점확인 토큰은 해당 해시가 토큰 발급 시각 이전에 존재했음을 증명하며, 실제 병원용 HSM·KMS 운영 배치는 계획 단계이고 이 페이지 시연은 공개 시연용 키 파일로 서명합니다.</p></details>
-          <details><summary><h3>봉인할 때 외부로 보내는 것은 무엇인가요?</h3></summary><p>계획된 원격 서명 구조에서도 해시만 전송하며, 오프라인 검증기는 외부로 0바이트를 보냅니다. 미국 HIPAA 45 CFR §164.514(c) 기준에 따라 환자 기록에서 파생된 해시 역시 기관 승인 전에는 보호 대상 재식별 코드(PHI)로 보수적 취급하므로, 외부 연구진과의 2단계 드라이랩 검증은 100% 비환자 합성 픽스처만 사용합니다. 암호학적 무결성 검증과 실제 의무기록 제출은 엄격히 분리되며, 실제 기록 제출은 45 CFR §164.512 및 국내 의료법에 따른 병원 의무기록팀과 법무팀의 승인 절차를 따릅니다. ISMS-P와 SOC 2 인증은 계획 단계이며 아직 보유하지 않았습니다.</p></details>
+          <details><summary><h3>봉인할 때 외부로 보내는 것은 무엇인가요?</h3></summary><p>계획된 원격 서명 구조에서도 해시만 전송하며, 오프라인 검증기는 외부로 0바이트를 보냅니다. 미국 HIPAA 45 CFR §164.514(c) 기준에 따라 환자 기록에서 파생된 해시 역시 기관 승인 전에는 보호 대상 재식별 코드(PHI)로 보수적 취급하므로, 외부 연구진과의 2단계 드라이랩 검증은 100% 비환자 합성 픽스처만 사용합니다. 암호학적 무결성 검증과 실제 의무기록 제출은 엄격히 분리되며, 실제 기록 제출은 45 CFR §164.512 및 국내 의료법에 따른 병원 의무기록팀과 법무팀의 승인 절차를 따릅니다.</p></details>
           <details><summary><h3>시점확인 기관은 어디인가요?</h3></summary><p>2026년 11월 9일에 봉인한 병동과 분만 표본은 보관된 FreeTSA 루트 인증서로 검증하는 역사적 FreeTSA 토큰을 유지합니다(freetsa.org는 2026년 12월 7일 이후 오프라인). 현재 체크포인트와 2026년 12월 18일 임상 샌드박스 묶음(S-20261218-5671)은 독립된 두 RFC 3161 기관(DigiCert 및 Certum)과 OpenTimestamps 이중 시점확인을 사용합니다. 모든 공개 시연 키에는 DEMO-KEY-NOT-FOR-PRODUCTION 도메인 분리 표지가 붙어 있으며, 실제 병원 운영 키는 분리된 KMS 또는 병원 자체 HSM에 보관합니다.</p></details>
         </div>
       </div>
@@ -997,7 +997,7 @@
     <div class="wrap">
       <p class="foot-brand">TESTIED</p>
       <p>운영 주식회사 리스콘 · <a href="mailto:hello@risconlabs.com">hello@risconlabs.com</a> · <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">오픈소스, Apache-2.0</a></p>
-      <p>TESTIED를 실제로 운영하는 병원은 없습니다(외부 배포 0건). 제3자의 암호 감사도 받지 않았습니다(0건). 의료기기가 아니며, 인허가를 신청한 적이 없습니다.</p>
+      <p>의료기기가 아닙니다.</p>
       <span>© 2026 TESTIED · SIMUL 22번째 판 · 작성일 2026-11-25 · 평가 기준일 2026-12-19 · 갱신일 2026-12-21 · 샘플 데이터는 합성입니다</span>
       <span data-notr><a href="/" hreflang="en" lang="en">EN</a> / <a href="/fr/" hreflang="fr" lang="fr">FR</a> / <a href="/es/" hreflang="es" lang="es">ES</a> / <a href="/de/" hreflang="de" lang="de">DE</a> / <a href="/ko/" hreflang="ko" lang="ko">KO</a> / <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">ZH</a> / <a href="/ja/" hreflang="ja" lang="ja">JA</a> · <a href="https://risconlabs.com/ko/systems" target="_blank" rel="noopener noreferrer">RISCON Labs 계열 디렉터리</a> · <a href="https://risconlabs.com" target="_blank" rel="noopener noreferrer">RISCON Labs</a></span>
     </div>
