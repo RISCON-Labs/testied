@@ -73,18 +73,18 @@
           <div class="scenarios" role="group" aria-label="Bundle to check">
             <button id="btnVerifyClean" class="scenario" type="button" aria-pressed="true"><strong>Verify the clean bundle</strong><span>Recompute everything as it was sealed.</span></button>
             <button id="btnTamperEcg" class="scenario" type="button" aria-pressed="false"><strong>Alter the ECG verdict</strong><span>Change record 5 from HOLD to PASS after sealing.</span></button>
-            <button id="btnTamperRollback" class="scenario" type="button" aria-pressed="false"><strong>Roll back a checkpoint</strong><span>Swap the size-4 checkpoint root so that the 4→8 history no longer agrees.</span></button>
+            <button id="btnTamperRollback" class="scenario" type="button" aria-pressed="false"><strong>Roll back a checkpoint</strong><span>Replace the size-4 checkpoint root so the 4→8 history is no longer consistent.</span></button>
           </div>
           <div class="file-row">
             <label for="cvFileInput">Verify your own JSON bundle</label>
             <input id="cvFileInput" type="file" accept=".json,application/json" aria-describedby="file-hint">
-            <p id="file-hint">Read in browser memory only. 0 bytes go to a server.</p>
+            <p id="file-hint">Read only in browser memory. 0 bytes are sent to a server.</p>
           </div>
           <div id="cvVerdictBanner" class="cv-verdict" role="status" aria-live="polite">
             <strong id="cvVerdictTitle">Computing in your browser…</strong>
             <p id="cvVerdictDetail">Comparing SHA-256 leaf hashes, RFC 6962 inclusion paths, the consistency proof and the Ed25519 checkpoint signatures.</p>
           </div>
-          <p class="stale-note" id="cvStale" hidden>The file could not be read. The verdicts, drawing and tables still show the previous check.</p>
+          <p class="stale-note" id="cvStale" hidden>The file could not be read. The verdicts, diagram and tables still show the previous check.</p>
           <dl class="tiers" aria-label="Four-tier verdict">
             <div><dt>Integrity</dt><dd class="cv-tier-val" id="cvTierIntegrity">Checking…</dd></div>
             <div><dt>Trust anchor</dt><dd class="cv-tier-val amber" id="cvTierTrust">PARTIAL (DEMO-KEY)</dd></div>
@@ -103,14 +103,14 @@
             <div class="stage-rows" id="cvStageRows" role="group" aria-label="Record whose path is shown"></div>
             <div class="stage-draw" id="cvStageDraw"></div>
           </div>
-          <p class="stage-key">Each tooth is one hexadecimal digit of a SHA-256. The block on the left is cut from the hash computed now, the socket on the right from the sealed hash. The two checkpoint signatures are checked together, and the brass dots fill only when both are valid.</p>
+          <p class="stage-key">Each tooth is one hexadecimal digit of a SHA-256 hash. The block on the left is cut from the hash computed now, the socket on the right from the sealed hash. The two checkpoint signatures are checked together, and the brass dots fill only when both are valid.</p>
           <div class="inspect" id="cvStageInspect" hidden></div>
         </figure>
       </div>
 
       <div class="wrap results">
         <dl class="facts" aria-label="Conditions of the check">
-          <div><dt>Sent out during the check</dt><dd class="fact-val" id="cvEgressVal">0 B</dd><dd>Blocked by CSP connect-src 'none'</dd></div>
+          <div><dt>Data sent during the check</dt><dd class="fact-val" id="cvEgressVal">0 B</dd><dd>Blocked by CSP connect-src 'none'</dd></div>
           <div><dt>Extensions and tokens</dt><dd class="fact-val" id="cvSurfaceVal">0</dd><dd>No wallet extension, ERC-20 or NFT</dd></div>
           <div><dt>Merkle inclusion proofs</dt><dd class="fact-val" id="cvMerkleVal">8 / 8</dd><dd>Records that pass / all records</dd></div>
           <div><dt>Time-stamp reference</dt><dd class="fact-val" id="cvAnchorVal">S-20261218-5671</dd><dd>Demo bundle: DigiCert · Certum · OpenTimestamps</dd></div>
@@ -133,7 +133,7 @@
             </li>
             <li>
               <h3>It detects tampering; courts decide admissibility</h3>
-              <p>The check shows whether an electronic record changed after sealing, and when it existed according to two independent RFC 3161 authorities (DigiCert and Certum). It supports authentication under FRE 902(13)/(14). Courts and clinicians decide admissibility and clinical truth.</p>
+              <p>The check shows whether an electronic record changed after sealing and, according to two independent RFC 3161 authorities (DigiCert and Certum), the time by which it existed. It supports authentication under FRE 902(13)/(14). Courts and clinicians decide admissibility and clinical truth.</p>
             </li>
             <li>
               <h3>Demo keys and hospital keys are separate</h3>
@@ -147,7 +147,7 @@
     <section class="section" id="events" aria-labelledby="events-title">
       <div class="wrap">
         <h2 id="events-title">Leaf hash and inclusion proof for each event</h2>
-        <p class="section-lead">Select a row to show that record’s path in the drawing above.</p>
+        <p class="section-lead">Select a row to show that record’s path in the diagram above.</p>
         <div class="table-scroll">
           <table class="ledger-table events-table">
             <thead>
@@ -168,7 +168,7 @@
     <section class="section" id="corpus" aria-labelledby="corpus-title">
       <div class="wrap">
         <h2 id="corpus-title">Files to verify yourself</h2>
-        <p class="section-lead">The RFC 6962 demo bundle and the GALENOS DSI files open directly in the file field above. The browser and the command line both pass <code>galenos-dsi-assurance-evidence-v1.json</code> and reject the counterexamples <code>neg04</code> and <code>neg05</code>. ASN.1 DER, CMS, X.509 and RFC 4998 ERS time stamps are checked in an offline terminal with these files, <code>testied_verify.py</code> and OpenSSL.</p>
+        <p class="section-lead">The RFC 6962 demo bundle and the GALENOS DSI files open directly in the file field above. The browser and the command line both pass <code>galenos-dsi-assurance-evidence-v1.json</code> and reject the counterexamples <code>neg04</code> and <code>neg05</code>. To check ASN.1 DER, CMS, X.509 and RFC 4998 ERS time stamps, use these files with <code>testied_verify.py</code> and OpenSSL in an offline terminal.</p>
         <div class="corpus">
           <section aria-labelledby="corpus-tool">
             <h3 id="corpus-tool">Tool and manifest</h3>
@@ -182,7 +182,7 @@
             <ul>
               <li><a class="cv-corpus-link" href="/data/verification-corpus/neg01-tampered-ward-ledger.json" download>neg01-tampered-ward-ledger.json</a><span>Tampered ward ledger</span></li>
               <li><a class="cv-corpus-link" href="/data/verification-corpus/neg02-truncated-chain1.ers" download>neg02-truncated-chain1.ers</a><span>ERS missing its first chain</span></li>
-              <li><a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>neg04-dsi-headline-upgrade.json</a><span>DSI with a raised verdict</span></li>
+              <li><a class="cv-corpus-link" href="/data/verification-corpus/neg04-dsi-headline-upgrade.json" download>neg04-dsi-headline-upgrade.json</a><span>DSI with an upgraded verdict</span></li>
               <li><a class="cv-corpus-link" href="/data/verification-corpus/neg05-dsi-burned-reinference.json" download>neg05-dsi-burned-reinference.json</a><span>DSI that reused a burned holdout</span></li>
             </ul>
           </section>
@@ -210,9 +210,9 @@
           <section aria-labelledby="corpus-btc">
             <h3 id="corpus-btc">Bitcoin time anchor</h3>
             <ul>
-              <li><a class="cv-corpus-link" href="/data/verification-corpus/bitcoin-anchor-headers.json" download>bitcoin-anchor-headers.json</a><span>Headers incl. block 981148</span></li>
+              <li><a class="cv-corpus-link" href="/data/verification-corpus/bitcoin-anchor-headers.json" download>bitcoin-anchor-headers.json</a><span>Block headers, including 981148</span></li>
               <li><a class="cv-corpus-link" href="/data/verification-corpus/s-20261222-6732-v0.2.0.0-btc981148.ots" download>s-20261222-6732-v0.2.0.0-btc981148.ots</a><span>OpenTimestamps proof</span></li>
-              <li><a class="cv-corpus-link" href="/data/verification-corpus/s-20261222-6732-target-hash.txt" download>s-20261222-6732-target-hash.txt</a><span>Hash being proved</span></li>
+              <li><a class="cv-corpus-link" href="/data/verification-corpus/s-20261222-6732-target-hash.txt" download>s-20261222-6732-target-hash.txt</a><span>Target hash</span></li>
             </ul>
           </section>
           <section aria-labelledby="corpus-cert">
@@ -231,7 +231,7 @@
     <section class="section" id="cli" aria-labelledby="cli-title">
       <div class="wrap">
         <h2 id="cli-title">Verify offline in a terminal</h2>
-        <p class="section-lead">Download the files into one folder, disconnect the network and run these. The first command also needs <a href="/data/sample-ledger.json" download>sample-ledger.json</a>.</p>
+        <p class="section-lead">Download the files into one folder, disconnect from the network and run these commands. The first command also needs <a href="/data/sample-ledger.json" download>sample-ledger.json</a>.</p>
         <ol class="cli">
           <li>
             <div><h3>RFC 4998 time-stamp renewal</h3><p>Checks the §5.2 time-stamp and SHA-384 hash-tree renewal against public, non-qualified TSAs.</p></div>
@@ -240,16 +240,16 @@
   --digicert-ca digicert_root_g4.pub.pem --certum-ca certum_trusted_network_ca.pub.pem --json</pre>
           </li>
           <li>
-            <div><h3>GALENOS DSI exemplar</h3><p>Checks the self-attested reference exemplar. With <code>neg04-dsi-headline-upgrade.json</code> or <code>neg05-dsi-burned-reinference.json</code> instead, it must fail.</p></div>
+            <div><h3>GALENOS DSI exemplar</h3><p>Checks the self-attested reference exemplar. The same check must fail for <code>neg04-dsi-headline-upgrade.json</code> and <code>neg05-dsi-burned-reinference.json</code>.</p></div>
             <pre class="cv-cli-pre" tabindex="0" aria-label="Command 2">python3 testied_verify.py galenos-dsi-assurance-evidence-v1.json --dsi --json</pre>
           </li>
           <li>
-            <div><h3>ETSI TS 119 512 blind custody envelope</h3><p>Checks that envelope and ciphertext agree, with no decryption key.</p></div>
+            <div><h3>ETSI TS 119 512 blind custody envelope</h3><p>Checks that the envelope and ciphertext match, without a decryption key.</p></div>
             <pre class="cv-cli-pre" tabindex="0" aria-label="Command 3">python3 testied_verify.py synthetic-blind-custody-envelope.json --custody-envelope \
   --ciphertext synthetic-blind-custody.enc --json</pre>
           </li>
           <li>
-            <div><h3>Bitcoin OpenTimestamps</h3><p>Checks proof of work finalized in mainnet block #981,148, with no network.</p></div>
+            <div><h3>Bitcoin OpenTimestamps</h3><p>Checks the proof of work of finalized mainnet block #981,148 without a network connection.</p></div>
             <pre class="cv-cli-pre" tabindex="0" aria-label="Command 4">python3 testied_verify.py s-20261222-6732-target-hash.txt \
   --ots s-20261222-6732-v0.2.0.0-btc981148.ots \
   --btc-headers bitcoin-anchor-headers.json --json</pre>
@@ -267,10 +267,10 @@
               <tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Scope and limits</th></tr>
             </thead>
             <tbody>
-              <tr><td>RFC 6962 Merkle and Ed25519</td><td><span class="cv-chip ok">Implemented</span></td><td>Verified in browser memory (<code>connect-src 'none'</code>) and in the CLI. The demo key scope is separate.</td></tr>
+              <tr><td>RFC 6962 Merkle and Ed25519</td><td><span class="cv-chip ok">Implemented</span></td><td>Verified in browser memory (<code>connect-src 'none'</code>) and in the CLI. Demo keys are scoped separately.</td></tr>
               <tr><td>RFC 4998 §5.2 ERS renewal</td><td><span class="cv-chip ok">Implemented</span></td><td>Renewed from FreeTSA to DigiCert and Certum with SHA-384 and cross-checked with <code>asn1crypto</code>. These are public, non-qualified TSAs, and no historical FreeTSA CRL/OCSP was archived.</td></tr>
-              <tr><td>Post-quantum hybrid signature (<code>ML-DSA-65</code> · <code>SLH-DSA</code>)</td><td><span class="cv-chip ok">Implemented</span></td><td>A dual-unforgeability engine using FIPS 204 <code>ML-DSA-65</code> and FIPS 205 <code>SLH-DSA-SHA2-128s</code> from OpenSSL 4.1.0 with <code>Ed25519</code>, verified along with its demo receipt.</td></tr>
-              <tr><td>Z3 SMT formal safety models</td><td><span class="cv-chip ok">Implemented (28/28)</span></td><td><code>INV-01..28</code> all proved UNSAT, with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>). They cover remote KMS, blind custody, WORM holds, read audit sealed before release, RFC 6962 witness consistency, SMART bulk export with no plaintext on disk, HSM key wrapping and Bitcoin proof of work.</td></tr>
+              <tr><td>Post-quantum hybrid signature (<code>ML-DSA-65</code> · <code>SLH-DSA</code>)</td><td><span class="cv-chip ok">Implemented</span></td><td>A dual-unforgeability engine that combines FIPS 204 <code>ML-DSA-65</code> and FIPS 205 <code>SLH-DSA-SHA2-128s</code> from OpenSSL 4.1.0 with <code>Ed25519</code>. Both the engine and its demo receipt are verified.</td></tr>
+              <tr><td>Z3 SMT formal safety models</td><td><span class="cv-chip ok">Implemented (28/28)</span></td><td><code>INV-01..28</code> all proved UNSAT, with non-vacuous counterexamples (<code>z3-invariants-receipt.json</code>). They cover remote KMS, blind custody, WORM holds, read audits sealed before release, RFC 6962 witness consistency, SMART bulk export with no plaintext on disk, HSM key wrapping and Bitcoin proof of work.</td></tr>
               <tr><td>ETSI TS 119 512 blind custody and BYOS WORM</td><td><span class="cv-chip ok">Implemented</span></td><td>Provides <code>X25519 + ML-KEM-768</code> (FIPS 203), <code>AES-256-GCM</code> in 4 MiB chunks, <code>2-of-3</code> Shamir shares wrapped by HSM under <code>RFC 5649</code> (0 custodian shares), an HL7 <code>SMART Backend Services</code> bulk export connector, a partner-owned WORM driver and a <code>NIST OSCAL v1.1.3</code> evidence bundle.</td></tr>
               <tr><td>Offline Bitcoin OTS anchor</td><td><span class="cv-chip ok">Implemented</span></td><td>Verifies OpenTimestamps v1 and the proof of work in 80-byte block headers using only the standard library (<code>--ots</code>). Ships headers for finalized blocks <code>#981,142</code> and <code>#981,148</code>, which do not depend on any X.509 authority.</td></tr>
               <tr><td>GALENOS DSI, FHIR R4 and rule packs</td><td><span class="cv-chip ok">Implemented</span></td><td>Includes a self-attested dry-lab exemplar (voluntary FAVES after HTI-5; EU AI Act Art. 12 kept apart from Art. 26(6)), a synthetic FHIR R4 adapter and a US/KR/EU/JP/SG rule-pack conformance kit.</td></tr>
@@ -291,7 +291,7 @@
               <tr><th scope="col">Scope</th><th scope="col">RISCON dry lab (producer)</th><th scope="col">Partner institution (jurisdiction)</th></tr>
             </thead>
             <tbody>
-              <tr><td>Data and PHI</td><td>Creates, receives, keeps and transmits no real patient PHI.</td><td>Runs the internal network and controls PHI and HSM/KMS keys. Only tree roots leave the institution.</td></tr>
+              <tr><td>Data and PHI</td><td>Does not create, receive, maintain or transmit real patient PHI.</td><td>Runs the internal network and controls PHI and HSM/KMS keys. Only tree roots leave the institution.</td></tr>
               <tr><td>Law and policy</td><td>Provides non-authoritative reference templates only. This is not legal advice.</td><td>Decides on HIPAA, GDPR, EU AI Act Art. 26(6), DCB0160, IRB, consent and its own policy values, such as 42 CFR §482.13(e)(8)(iii).</td></tr>
               <tr><td>Software hygiene</td><td>States that this is neither a medical device nor clinical decision support, and provides open test vectors, an independent Exit Bundle and a vulnerability disclosure policy.</td><td>Carries out its own security review (HECVAT/DPIA), EHR interface, wet-lab work and clinical deployment.</td></tr>
               <tr><td>Continuity</td><td>The offline verifiers and Exit Bundle work without RISCON servers.</td><td>Decides retention periods, legal holds under FRCP 37(e) and destruction.</td></tr>

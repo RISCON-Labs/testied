@@ -84,7 +84,7 @@
   <main id="main">
     <section class="synth-banner" id="synthetic-boundary-banner" aria-label="Synthetic data and dry-lab evaluation boundary">
       <div class="wrap">
-        <p><strong>SYNTHETIC DEMO DATA: ZERO REAL PATIENT PHI.</strong> Every incident, waveform, 3D room, and SIMUL staff profile on this site is 100% synthetic (0 custodial hospital records). Stage-2 dry-lab protocol evaluation requires no fee, zero medical-record custody, and zero network egress. <a class="synth-link" href="#drylab-eval">Free dry-lab evaluation</a></p>
+        <p><strong>SYNTHETIC DEMO DATA: ZERO REAL PATIENT PHI.</strong> Every incident, waveform, 3D room, and SIMUL staff profile on this site is 100% synthetic (0 custodial hospital records). Stage-2 dry-lab protocol evaluation involves zero fees, zero medical-record custody and zero network egress. <a class="synth-link" href="#drylab-eval">Free dry-lab evaluation</a></p>
       </div>
     </section>
 
@@ -209,7 +209,7 @@
             </li>
             <li>
               <div class="step-text"><h3>Checkpoint</h3>
-              <p>The head of the chain, signed and stamped, goes to parties outside the hospital. Any alteration before a checkpoint fails verification, even with the key.</p></div>
+              <p>The head of the chain, signed and stamped, goes to parties outside the hospital. Any later alteration to records covered by that checkpoint fails verification against it, even if the signing key is used.</p></div>
               <pre class="snippet"><span class="k">head</span> seq 4 · <span class="v">baf6e0…</span>
 <span class="k">sent</span> guardian, insurer
 <span class="k">tsa</span>  21:35:54</pre>
@@ -232,7 +232,7 @@
     <section class="section section-soft" id="why" aria-labelledby="why-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="why-title">The medical record is examined years after it was written.</h2>
-        <p class="intro">When a patient's family files a claim or an auditor asks, the question is rarely what happened in general. It is what was documented, when, and whether anyone altered it since. Courts weigh the gaps and the times of entry.</p></div>
+        <p class="intro">When a patient's family files a claim or an auditor asks, attention turns to what was documented, when, and whether anyone has altered it since. Courts weigh the gaps and the times of entry.</p></div>
         <ol class="cases">
           <li>
             <span class="court"><strong>Seoul High Court</strong>Reported December 2016</span>
@@ -251,14 +251,14 @@
           </li>
         </ol>
         <p class="note">Bars in minutes share one scale. The percentage bar is out of 100.</p>
-        <div class="two-notes"><p class="note">As reported in Korean medical and legal press. In the first case the missing record weighed against the hospital; in the last, the times were on record. Sealing puts every chart where the last one stood: each entry on record with its time, and provably unchanged since. TESTIED does not make a record complete. It makes a record provable, including what is missing from it.</p><p class="note">The caesarean claim is shown as an approximate U.S. dollar equivalent using the <a href="https://www.federalreserve.gov/releases/h10/hist/dat00_ko.htm" target="_blank" rel="noopener noreferrer">Federal Reserve exchange rate for 6 November 2026</a>.</p></div>
+        <div class="two-notes"><p class="note">As reported in Korean medical and legal press. In the first case the missing record weighed against the hospital; in the last, the times were on record. Sealing fixes each entry with its time and makes later changes detectable. TESTIED cannot make an incomplete record complete, but it can seal a known gap as a gap.</p><p class="note">The caesarean claim is shown as an approximate U.S. dollar equivalent using the <a href="https://www.federalreserve.gov/releases/h10/hist/dat00_ko.htm" target="_blank" rel="noopener noreferrer">Federal Reserve exchange rate for 6 November 2026</a>.</p></div>
       </div>
     </section>
 
     <section class="section" id="delivery" aria-labelledby="delivery-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="delivery-title">One delivery, 27 records, sealed as they happened.</h2>
-        <p class="intro">A synthetic emergency caesarean, sealed in real time on 9 November 2026 with the production delivery module: 27 records over 33 minutes, each with a FreeTSA time stamp. Fourteen are one-minute CTG segments holding every 4 Hz sample; the rest are a monitoring gap sealed as its own record, the caesarean decision, consent, nine anaesthesia-depth EEG readings and the delivery. Your browser re-checks all 27 records here. From 27 May 2027, Article 56 of Korea's Medical Dispute Act (added by Act No. 21694) bars prosecution of clinicians for accidents in high-risk essential care, childbirth included, once full damages are paid. It does not apply where, among other things, medically necessary monitoring was omitted, risks were not explained or consent not obtained, or the accident was not explained to the patient or family afterwards. Each of those has to be shown from the record.</p></div>
+        <p class="intro">A synthetic emergency caesarean, sealed in real time on 9 November 2026 with the production delivery module: 27 records over 33 minutes, each with a FreeTSA time stamp. Fourteen are one-minute CTG segments holding every 4 Hz sample; the rest are a monitoring gap sealed as its own record, the caesarean decision, consent, nine anaesthesia-depth EEG readings and the delivery. Your browser re-checks all 27 records here. From 27 May 2027, Article 56 of Korea's Medical Dispute Act (added by Act No. 21694) bars prosecution of clinicians for accidents in high-risk essential care, childbirth included, once full damages are paid. It does not apply where, among other things, medically necessary monitoring was omitted, risks were not explained or consent not obtained, or the accident was not explained to the patient or family afterwards. Records can help show whether each of those steps took place.</p></div>
         <div class="log-head">
           <div><h3 class="incident-title" id="ob-card-title">Delivery OB-SAMPLE-0001</h3><p class="incident-sub">LDR-2 · emergency caesarean · synthetic</p></div>
           <span class="ledger-actions">
@@ -386,7 +386,7 @@
             <h3>What TESTIED seals: all medical records</h3>
             <p class="sub">From EHR, diagnostics, clinical AI and bedside systems across the hospital, in order.</p>
             <ul class="ticks yes">
-              <li><span>EHR progress notes, orders, nursing charts and append-only clinical amendments<small>Preserves immutable Historical Evidence View alongside Current Clinical View, including entered-in-error retractions.</small></span></li>
+              <li><span>EHR progress notes, orders, nursing charts and append-only clinical amendments<small>Preserves an immutable Historical Evidence View alongside the Current Clinical View, including entered-in-error retractions.</small></span></li>
               <li><span>Diagnostics, laboratory, pathology, imaging and FHIR R4 provenance<small>Partner-keyed HMAC commitments stay inside the hospital enclave; only aggregate tree heads leave the enclave and restricted Track-C categories are blocked.</small></span></li>
               <li><span>Clinical AI and decision-support governance receipts<small>Machine-verifiable dry-lab evaluation trails, fail-closed HOLD/FAIL preservation, and EU AI Act Art. 12/26(6) role separation.</small></span></li>
               <li><span>Ward, ICU, OR, delivery-room telemetry and statutory restraint documentation<small><span class="gap-chip">consent document: missing — sealed as a gap</span></small></span></li>
@@ -395,7 +395,7 @@
           </div>
           <div>
             <h3>What it never does</h3>
-            <p class="sub">So the record stays neutral, and courts can trust it.</p>
+            <p class="sub">These limits keep the record neutral. Courts decide its admissibility and weight.</p>
             <ul class="ticks no">
               <li><span>Interpret sensor data, predict falls or detect delirium</span></li>
               <li><span>Raise clinical alerts or give treatment advice</span></li>
@@ -538,7 +538,7 @@
     <section class="section section-soft" id="status" aria-labelledby="status-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="status-title">What is measured, and what is still a plan.</h2>
-        <p class="intro">Every figure on this site is either measured, with its date, or marked as planned. Nothing here is a customer, a certification or a clinical outcome, because none exist yet.</p></div>
+        <p class="intro">Every figure on this site is either measured, with its date, or marked as planned. No customers, certifications or clinical outcomes are shown, because none exist yet.</p></div>
         <div class="measured" role="group" aria-labelledby="measured-title">
           <h3 id="measured-title">Measured <span>9 November 2026</span></h3>
           <ul>
@@ -566,7 +566,7 @@
             <tr><td>Korean time-stamp authority</td><td class="state-review">Under review</td><td>A recognised Korean authority for hospital use; historical demos retain FreeTSA tokens and active sandbox checkpoints use DigiCert and Certum</td></tr>
             <tr><td>More than one authority</td><td class="state-measured">Measured</td><td>Dual independent RFC 3161 authorities (DigiCert and Certum) plus OpenTimestamps verified on clinical sandbox root S-20261218-5671 (18 December 2026)</td></tr>
             <tr><td>Long-term re-stamping</td><td class="state-measured">Measured</td><td>IETF RFC 4998 §5.2 ERS Timestamp Renewal (DigiCert) and SHA-384 Hash-Tree Renewal (Certum) independently cross-verified on archived 9 November 2026 FreeTSA tokens, plus offline Ed25519 + ML-DSA-65 (FIPS 204) + SLH-DSA (FIPS 205) hybrid signing<small>Live hospital production renewal schedules remain part of partner deployment.</small></td></tr>
-            <tr><td>Remote signing via TESTIED-held key service (ward and delivery tracks)</td><td class="state-measured">Measured</td><td>Separated remote signing reference service implemented and tested (SQLite WAL append-only signing log, monotonic hash-extension guard rejecting forks and rollbacks, loopback HTTP API, offline log verifier, Z3 INV-17/18)<small>Automated tests use a software key backend explicitly tagged non-HSM; live hospital FIPS 140-3 HSM/Cloud KMS deployment is planned, and this page demo signs with a public demo key file.</small></td></tr>
+            <tr><td>Remote signing via TESTIED-held key service (ward and delivery tracks)</td><td class="state-measured">Measured</td><td>Separated remote signing reference service implemented and tested (SQLite WAL append-only signing log, monotonic hash-extension guard rejecting forks and rollbacks, loopback HTTP API, offline log verifier, Z3 INV-17/18)<small>Automated tests use a software key backend explicitly tagged non-HSM; live hospital FIPS 140-3 HSM/Cloud KMS deployment is planned, and the demo on this page signs with a public demo key file.</small></td></tr>
             <tr><td>Delivery-room records</td><td class="state-measured">Measured</td><td>A synthetic emergency caesarean: 27 records sealed in real time with FreeTSA on 9 November 2026, re-checked in your browser<small>14 one-minute CTG segments, a sealed monitoring gap, caesarean decision, consent, 9 anaesthesia-depth EEG readings as sent, delivery. Not yet connected to hospital devices.</small></td></tr>
             <tr><td>CTG waveform files</td><td class="state-planned">Planned</td><td>Sealing the fetal monitor's own export file for each segment, with its hash in the ledger<small>Today each one-minute segment seals its 240 fetal heart rate and contraction samples at 4 Hz, as received.</small></td></tr>
             <tr><td>Correction records</td><td class="state-measured">Measured</td><td>Append-only clinical amendment protocol implemented and tested (original, late entry, addendum, correction, entered-in-error) reconstructing both Historical Evidence View and Current Clinical View (Z3 INV-04)<small>Live EHR write-back integration remains partner-owned.</small></td></tr>
@@ -599,7 +599,7 @@
     <section class="section section-soft" id="drylab-eval" aria-labelledby="drylab-eval-title">
       <div class="wrap">
         <div class="sec-head"><h2 id="drylab-eval-title">Free dry-lab protocol evaluation (separate from hospital sponsorship).</h2>
-        <p class="intro">Academic researchers, clinical auditors, and institutional IT/legal reviewers can verify TESTIED offline at $0 without filling out the hospital bed-sponsorship form below, without sharing patient PHI, and without connecting a live EHR.</p></div>
+        <p class="intro">Academic researchers, clinical auditors, and institutional IT/legal reviewers can verify TESTIED offline at $0. There is no need to fill out the hospital bed-sponsorship form below, share patient PHI or connect a live EHR.</p></div>
         <ol class="loop-rail" aria-label="Dry-lab evaluation steps">
           <li><span class="loop-step-num">Step 01</span><span class="loop-step-title">Run offline verifier</span><span class="loop-step-desc">Inspect RFC 6962 proofs and negative vectors in browser (connect-src 'none')</span></li>
           <li><span class="loop-step-num">Step 02</span><span class="loop-step-title">Verify CLI &amp; bundle</span><span class="loop-step-desc">Check testied_verify.py and Apache-2.0 exit bundle locally on synthetic data</span></li>
@@ -623,8 +623,8 @@
 
     <section class="section" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <div class="sec-head"><h2 id="pricing-title">Per-bed at-cost compute sponsorship, zero private dividend.</h2>
-        <p class="intro">TESTIED takes no private dividend and issues no commercial license bill. Hospitals participate through a per-bed or per-delivery-room compute sponsorship pledge covering only actual AI orchestration cost and actual compute cost. Smaller hospitals (up to 300 beds) substitute a sponsorship request and recommendation letter from a tertiary hospital. Sealed requests draw first from RISCON Labs' self-staked compute pool; when that pool is full, they queue automatically for institutional compute grant requests.</p></div>
+        <div class="sec-head"><h2 id="pricing-title">Per-bed compute sponsorship at cost, with zero private dividend.</h2>
+        <p class="intro">TESTIED takes no private dividend and charges no commercial license fee. Hospitals participate through a per-bed or per-delivery-room compute sponsorship pledge covering only actual AI orchestration cost and actual compute cost. Smaller hospitals (up to 300 beds) substitute a sponsorship request and recommendation letter from a tertiary hospital. Sealed requests draw first from RISCON Labs' self-staked compute pool; when that pool is full, they queue automatically for institutional compute grant requests.</p></div>
         <div class="plans">
           <article class="plan" aria-labelledby="plan-care">
             <h3 id="plan-care">Hospital-Wide Medical Record Ledger</h3>
@@ -636,7 +636,7 @@
               <li><span>Restraint orders, consent, observations and release under Annex 7</span></li>
               <li><span>Guardian notifications with message receipts and outside checkpoints</span></li>
               <li><span>Ledger on your hospital server; signing key kept apart in a separate key service<small>Only record hashes go out to be signed. The reference remote-signing service is implemented; live hospital HSM/KMS deployment is planned, and this demo signs with a public demo key file.</small></span></li>
-              <li><span>Autonomous closed loop: instant AI reply, Sillok seal, staked-pool draw or FIFO waitlist</span></li>
+              <li><span>Automated workflow: instant AI reply, Sillok seal, then a staked-pool draw or FIFO waitlist</span></li>
               <li><span>Record bundles for litigation and audits <small>Periodic re-stamping for multi-year archival is planned.</small></span></li>
             </ul>
             <a class="btn btn-primary" href="#intake" data-intake-track="ward_pledge">Submit bed-unit pledge</a>
@@ -664,7 +664,7 @@
             <ul class="ticks yes">
               <li><span>Smaller hospitals replace direct bed pledges with a sponsorship request and recommendation letter from a tertiary hospital</span></li>
               <li><span>Tertiary hospitals verify their recommendation via institutional email (DKIM/DMARC) and optional local PDF SHA-256; the PDF stays on hospital systems</span></li>
-              <li><span>After Sillok sealing and endorsement collection, units draw automatically from RISCON's self-staked pool or queue for institutional compute grant requests</span></li>
+              <li><span>After Sillok sealing and endorsement collection, units are drawn automatically from RISCON's self-staked pool or queued for institutional compute grant requests</span></li>
               <li><span>Tertiary hospitals (1,000+ beds) may also keep signing keys in their own HSM or cloud KMS, use per-minute batch stamping (planned), and co-sponsor regional hospitals</span></li>
             </ul>
             <a class="btn btn-secondary" href="#intake" data-intake-track="small_hospital_referral">Request tertiary sponsorship</a>
@@ -676,17 +676,17 @@
 
     <section class="section section-soft" id="intake" aria-labelledby="intake-title">
       <div class="wrap">
-        <div class="sec-head"><h2 id="intake-title">Autonomous sponsorship and endorsement closed loop.</h2>
+        <div class="sec-head"><h2 id="intake-title">Automated sponsorship and endorsement workflow.</h2>
         <p class="intro">Every request runs end to end without manual mediation: intake, automated AI reply, PII-free SHA-256 sealing in Sillok, pledge convergence or tertiary recommendation collection, immediate draw from RISCON's self-staked compute pool when available, and automated institutional compute grant requests when the pool is full. The founder audits only the hash-chained ledger and Sillok receipts.</p></div>
         <div class="intake-drylab-callout" id="intake-drylab-note">
-          <strong>External dry-lab research evaluation (Stage 1 and Stage 2):</strong> International and domestic academic reviewers evaluating protocol math or air-gapped synthetic bundles do not submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open Apache-2.0 verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the <a href="/verifier/">Offline Clinical Verifier</a>, read the <a href="/partner-charter/">TESTIED Partner Charter</a>, inspect the <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">public Apache-2.0 repository</a>, or correspond via <a href="https://galenos.risconlabs.com/partner-charter/" target="_blank" rel="noopener noreferrer">GALENOS Partner Charter</a>.
+          <strong>External dry-lab research evaluation (Stage 1 and Stage 2):</strong> Academic reviewers in Korea and abroad who evaluate the protocol mathematics or air-gapped synthetic bundles do not need to submit this hospital bed-sponsorship form (zero personal data collected, zero fee, zero PHI custody). Under our dry-lab responsibility boundary, RISCON supplies open Apache-2.0 verification specs, offline tools, and independent exit bundles while each partner institution owns its local jurisdiction compliance, IRB, key custody, and hospital policy parameters. Open the <a href="/verifier/">Offline Clinical Verifier</a>, read the <a href="/partner-charter/">TESTIED Partner Charter</a>, inspect the <a href="https://github.com/RISCON-Labs/testied" target="_blank" rel="noopener noreferrer">public Apache-2.0 repository</a>, or correspond via <a href="https://galenos.risconlabs.com/partner-charter/" target="_blank" rel="noopener noreferrer">GALENOS Partner Charter</a>.
         </div>
         <ol class="loop-rail" aria-label="Closed-loop workflow">
           <li><span class="loop-step-num">Step 01</span><span class="loop-step-title">Intake &amp; AI reply</span><span class="loop-step-desc">Institutional email pledge or small-hospital referral</span></li>
           <li><span class="loop-step-num">Step 02</span><span class="loop-step-title">DKIM/DMARC verify</span><span class="loop-step-desc">72h single-use email challenge &amp; 2-tier domain gate</span></li>
           <li><span class="loop-step-num">Step 03</span><span class="loop-step-title">Sillok sealing</span><span class="loop-step-desc">Immutable PII-free SHA-256 manifest with RFC 3161 proof</span></li>
-          <li><span class="loop-step-num">Step 04</span><span class="loop-step-title">Pledge or letter</span><span class="loop-step-desc">Tier A verified pledge or tertiary endorsement converges</span></li>
-          <li><span class="loop-step-num">Step 05</span><span class="loop-step-title">Staked pool gate</span><span class="loop-step-desc">Safe-cap auto draw if pool fits; else strict FIFO waitlist</span></li>
+          <li><span class="loop-step-num">Step 04</span><span class="loop-step-title">Pledge or letter</span><span class="loop-step-desc">Tier A verified pledge or tertiary endorsement is confirmed</span></li>
+          <li><span class="loop-step-num">Step 05</span><span class="loop-step-title">Staked pool gate</span><span class="loop-step-desc">Automatic draw within the safe cap if the pool has room; otherwise strict FIFO waitlist</span></li>
           <li><span class="loop-step-num">Step 06</span><span class="loop-step-title">Compute grant request</span><span class="loop-step-desc">Sealed waitlist demand bundled for compute institutions</span></li>
         </ol>
         <div class="pool-bar" id="intake-pool-bar" aria-live="polite">
@@ -922,7 +922,7 @@
           </div>
 
           <div class="intake-panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" data-intake-panel="status" hidden>
-            <p class="intake-panel-lead">Inspect every closed-loop stage — automated AI reply, Sillok receipt ID, endorsement binding, self-staked pool draw or FIFO waitlist position, institutional compute grant batch, and hash-chained audit events.</p>
+            <p class="intake-panel-lead">Inspect every closed-loop stage: automated AI reply, Sillok receipt ID, endorsement binding, self-staked pool draw or FIFO waitlist position, institutional compute grant batch, and hash-chained audit events.</p>
             <form id="intake-status-form" novalidate>
               <div class="intake-grid">
                 <div class="intake-field">
@@ -961,7 +961,7 @@
           </div>
           <div>
             <h3>Who it is for</h3>
-            <p>Hospital CIOs, CMIOs, health-information (HIM) directors, pathology, laboratory and imaging leads, clinical AI governance committees, legal and risk-management counsel, and quality, nursing and obstetrics directors who need verifiable post-seal integrity across long-term archival review without adding clicks for clinicians.</p>
+            <p>Hospital CIOs, CMIOs, health-information (HIM) directors, pathology, laboratory and imaging leads, clinical AI governance committees, legal and risk-management counsel, and quality, nursing and obstetrics directors who need sealed records to stay verifiable through long-term archival review, with no extra clicks for clinicians.</p>
           </div>
         </div>
       </div>
