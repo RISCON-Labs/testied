@@ -2,6 +2,9 @@
   "name": "testied",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-11-01",
+  "build": {
+    "command": "node tools/check_spz_assets.mjs"
+  },
   "ai": {
     "binding": "AI"
   },
