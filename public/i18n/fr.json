@@ -867,6 +867,10 @@
     "Retry textures ({size})": "Réessayer ({size})",
     "Loading scanned textures ({size})…": "Chargement des textures numérisées ({size})…",
     "Scanned textures are on.": "Les textures numérisées sont affichées.",
-    "The scanned textures did not load.": "Les textures numérisées n’ont pas pu être chargées."
+    "The scanned textures did not load.": "Les textures numérisées n’ont pas pu être chargées.",
+    "3D · about 1.5 MB, then 8.2 MB sharper": "3D · environ 1,5 Mo, puis 8,2 Mo plus net",
+    "3D · about 1.5 MB, then 8.1 MB sharper": "3D · environ 1,5 Mo, puis 8,1 Mo plus net",
+    "3D · about 1.6 MB, then 8.2 MB sharper": "3D · environ 1,6 Mo, puis 8,2 Mo plus net",
+    "3D scene · about 1.5 MB, then 7.9 MB sharper": "Scène 3D · environ 1,5 Mo, puis 7,9 Mo plus net"
   }
 }

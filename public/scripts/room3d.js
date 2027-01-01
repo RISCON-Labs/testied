@@ -429,6 +429,10 @@ function mountController(THREE, { renderer, scene, camera, geo, onReady }) {
 
   // --- floor grid: where a person can stand ---
   const unit = 1 / geo.units_to_m;
+  const baseEyeY = geo.start_pos ? geo.start_pos[1] : (geo.eye_y || 0);
+  const startOrigin = geo.start_pos
+    ? new THREE.Vector3(geo.start_pos[0], geo.start_pos[1], geo.start_pos[2])
+    : new THREE.Vector3(0, baseEyeY, 0);
   const grid = geo.grid;
   const bits = Uint8Array.from(atob(grid.bits), (c) => c.charCodeAt(0));
   const cellOf = (x, z) => [Math.floor((x - grid.x0) / grid.cell), Math.floor((z - grid.z0) / grid.cell)];
@@ -471,11 +475,12 @@ function mountController(THREE, { renderer, scene, camera, geo, onReady }) {
   const softWalkRadius = config.walkLimitM
     ? config.walkLimitM * unit
     : Math.max((config.maxWalkM || 2.5) * unit, gridMaxR + 0.15 * unit);
-  const canMoveTo = (from, x, z) => Math.hypot(x, z) <= softWalkRadius && (free(x, z) || sameCell(from, { x, z }));
+  const distFromStart = (x, z) => Math.hypot(x - startOrigin.x, z - startOrigin.z);
+  const canMoveTo = (from, x, z) => distFromStart(x, z) <= softWalkRadius && (free(x, z) || sameCell(from, { x, z }));
 
   // Snap near-edge floor clicks to the closest free cell within maxDistM (e.g. clicking near a bed).
   const snapToFloor = (tx, tz, maxDistM = 0.48) => {
-    if (free(tx, tz) && Math.hypot(tx, tz) <= softWalkRadius) return { x: tx, z: tz };
+    if (free(tx, tz) && distFromStart(tx, tz) <= softWalkRadius) return { x: tx, z: tz };
     const maxCells = Math.ceil((maxDistM * unit) / grid.cell);
     const [ci, cj] = cellOf(tx, tz);
     let best = null;
@@ -487,7 +492,7 @@ function mountController(THREE, { renderer, scene, camera, geo, onReady }) {
         if (!freeCell(i, j)) continue;
         const cx = grid.x0 + (i + 0.5) * grid.cell;
         const cz = grid.z0 + (j + 0.5) * grid.cell;
-        if (Math.hypot(cx, cz) > softWalkRadius) continue;
+        if (distFromStart(cx, cz) > softWalkRadius) continue;
         const d2 = (cx - tx) ** 2 + (cz - tz) ** 2;
         if (d2 < bestD2) {
           bestD2 = d2;
@@ -508,9 +513,8 @@ function mountController(THREE, { renderer, scene, camera, geo, onReady }) {
     yaw: Math.atan2(-d.x, -d.z),
     pitch: Math.asin(Math.max(-1, Math.min(1, d.y / Math.max(d.length(), 1e-6)))),
   });
-  const baseEyeY = geo.eye_y || 0;
   const startView = yawPitchOf(dirOf(geo.start.u, geo.start.v));
-  const pos = new THREE.Vector3(0, baseEyeY, 0);
+  const pos = startOrigin.clone();
   let yaw = startView.yaw;
   let pitch = startView.pitch;
   let fov = FOV.start;
@@ -640,7 +644,7 @@ function mountController(THREE, { renderer, scene, camera, geo, onReady }) {
     if (name === "entrance") {
       activePinIndex = -1;
       for (const el of pinLayer.children) el.classList.remove("is-active");
-      glideTo({ pos: new THREE.Vector3(0, baseEyeY, 0), yaw: startView.yaw, pitch: startView.pitch, fov: FOV.start, dur: 0.85, arc: true, preset: "entrance" });
+      glideTo({ pos: startOrigin.clone(), yaw: startView.yaw, pitch: startView.pitch, fov: FOV.start, dur: 0.85, arc: true, preset: "entrance" });
     } else if (name === "bedside") {
       focusPin(0, "bedside");
     } else if (name === "overview") {

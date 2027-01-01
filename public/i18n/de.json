@@ -867,6 +867,10 @@
     "Retry textures ({size})": "Erneut laden ({size})",
     "Loading scanned textures ({size})…": "Gescannte Texturen werden geladen ({size})…",
     "Scanned textures are on.": "Die gescannten Texturen sind aktiv.",
-    "The scanned textures did not load.": "Die gescannten Texturen konnten nicht geladen werden."
+    "The scanned textures did not load.": "Die gescannten Texturen konnten nicht geladen werden.",
+    "3D · about 1.5 MB, then 8.2 MB sharper": "3D · etwa 1,5 MB, danach 8,2 MB schärfer",
+    "3D · about 1.5 MB, then 8.1 MB sharper": "3D · etwa 1,5 MB, danach 8,1 MB schärfer",
+    "3D · about 1.6 MB, then 8.2 MB sharper": "3D · etwa 1,6 MB, danach 8,2 MB schärfer",
+    "3D scene · about 1.5 MB, then 7.9 MB sharper": "3D-Szene · etwa 1,5 MB, danach 7,9 MB schärfer"
   }
 }

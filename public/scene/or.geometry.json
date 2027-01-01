@@ -1,67 +1,66 @@
 {
- "frame": "display (raw splat rotated 180° about X)",
- "glb_transform": "GLB vertices are already in the raw splat frame (identity): median splat-to-mesh distance 0.0129 units vs 0.0433 for the next candidate (mirrorX (-x,y,z)); display = (x, -y, -z) of the GLB vertices, the same 180-degree turn about X as the splats",
- "units_to_m": 1.5719,
- "floor_y": -1.0478,
+ "frame": "display (World Labs Atlas v2 metric RUB, +Y up, flipX180=false)",
+ "units_to_m": 1,
+ "floor_y": -1.04,
  "eye_y": 0,
- "eye_height_m": 1.647,
+ "eye_height_m": 1.04,
+ "start_pos": [
+  0,
+  0,
+  -0.85
+ ],
+ "start": {
+  "u": 0.5,
+  "v": 0.52
+ },
  "grid": {
-  "x0": -1.5264,
-  "z0": -3.4344,
-  "cell": 0.0636,
-  "w": 47,
-  "h": 93,
-  "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAGAAAAAMADAAAAAP8BAAAAgP8AAAAAwAMAAAAAwAAAAQEAcACAwAEAGADA8AEADADg/wAABgDwfwDAAwA4PgD4AQAAPgDgAAAAHgBgAAAAAwAwAAAAAQA4AADAAAA+AADAAMA/AADwAeA/AADwAPgfAAD4APwDAAB8AP4BAAB+gP8AAAB//38AAID//z8AAMD//x8AAOD//w8AAPD//wcAAPz//wMAAP///wEA/v///wAA/////wCA/////w/A/////wfg/////wPw/////wH4/////wD8////fwD+////PwD/////H4D/////A4D/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  "x0": -3.2,
+  "z0": -4.6,
+  "cell": 0.16,
+  "w": 40,
+  "h": 44,
+  "bits": "AAAAAADwBwAAAPAHAAAA+AcAAAD4DwAAAPw/AAAA/j8AAAD+PwAAAH5/AAAAPv4AAAAe/AEAAA7wAwAAHOAHAAA44A8AAGDgHwAAwPA/AACA+X8AAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
  },
  "pins": [
   {
    "id": "eeg",
-   "u": 0.548,
-   "v": 0.52,
+   "nx": 0.46,
+   "ny": 0.32,
    "hit": [
-    0.6663,
-    -0.1411,
-    -2.142
+    -0.2276,
+    0.3925,
+    -4.5804
    ],
-   "dist": 2.2477
+   "dist": 3.7579,
+   "samples": 437
   },
   {
    "id": "delivery",
-   "u": 0.5,
-   "v": 0.585,
+   "nx": 0.54,
+   "ny": 0.58,
    "hit": [
-    0.0,
-    -0.3828,
-    -1.3994
+    0.124,
+    -0.2409,
+    -2.8607
    ],
-   "dist": 1.4508
+   "dist": 2.0288,
+   "samples": 667
   },
   {
    "id": "cctv",
-   "u": 0.436,
-   "v": 0.402,
+   "nx": 0.72,
+   "ny": 0.08,
    "hit": [
-    -1.1216,
-    0.9113,
-    -2.6371
+    1.4377,
+    1.3357,
+    -5.1796
    ],
-   "dist": 3.0071
+   "dist": 4.7535,
+   "samples": 204
   }
  ],
- "start": {
-  "u": 0.5,
-  "v": 0.56
- },
- "bounds": {
-  "min": [
-   -1.4098,
-   -1.0687,
-   -3.3171
-  ],
-  "max": [
-   1.3529,
-   0.957,
-   2.3935
-  ]
+ "stats": {
+  "freeCells": 175,
+  "maxWalkRadiusM": 5.02
  }
 }

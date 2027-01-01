@@ -867,6 +867,10 @@
     "Retry textures ({size})": "再読み込み（{size}）",
     "Loading scanned textures ({size})…": "スキャンしたテクスチャを読み込み中（{size}）…",
     "Scanned textures are on.": "スキャンしたテクスチャで表示しています。",
-    "The scanned textures did not load.": "スキャンしたテクスチャを読み込めませんでした。"
+    "The scanned textures did not load.": "スキャンしたテクスチャを読み込めませんでした。",
+    "3D · about 1.5 MB, then 8.2 MB sharper": "3D · 約 1.5 MB、続けて 8.2 MB 高精細化",
+    "3D · about 1.5 MB, then 8.1 MB sharper": "3D · 約 1.5 MB、続けて 8.1 MB 高精細化",
+    "3D · about 1.6 MB, then 8.2 MB sharper": "3D · 約 1.6 MB、続けて 8.2 MB 高精細化",
+    "3D scene · about 1.5 MB, then 7.9 MB sharper": "3D シーン · 約 1.5 MB、続けて 7.9 MB 高精細化"
   }
 }

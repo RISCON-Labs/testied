@@ -2,15 +2,9 @@
  "id": "delivery",
  "ledger": "delivery",
  "spz": "/scene/delivery-room-100k.spz",
- "spzBytes": 1178453,
+ "spzBytes": 1536405,
  "spzHd": "/scene/delivery-room-500k.spz",
- "spzHdBytes": 7431925,
- "spzFull": [
-  "/scene/delivery-room-full.0.spz",
-  "/scene/delivery-room-full.1.spz"
- ],
- "spzFullBytes": 28342797,
- "spzFullSha256": "3264fea3b26cbe5e83a9d9d7792036bcf436f4b327caad50e2b7b787d30e8249",
+ "spzHdBytes": 8138430,
  "pins": [
   {
    "id": "monitor",
@@ -57,5 +51,9 @@
    }
   }
  ],
- "maxWalkM": 2.5
+ "maxWalkM": 4.5,
+ "engine": "atlas",
+ "flipX180": false,
+ "spzQuality": "quality100k",
+ "walkLimitM": 4.8
 }

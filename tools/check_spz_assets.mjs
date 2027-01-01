@@ -54,7 +54,7 @@ for (const id of ROOMS) {
 if (errors.length) {
   console.error("FAIL: 3D room .spz pre-deploy guard blocked deploy.");
   for (const e of errors) console.error("  - " + e);
-  console.error("Copy all 24 .spz binaries into public/scene/ before deploying.");
+  console.error("Copy all required 3D room .spz binaries into public/scene/ before deploying.");
   process.exit(1);
 }
 

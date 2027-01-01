@@ -2,15 +2,9 @@
  "id": "restraint",
  "ledger": "restraint",
  "spz": "/scene/restraint-room-100k.spz",
- "spzBytes": 1252410,
+ "spzBytes": 1565899,
  "spzHd": "/scene/restraint-room-500k.spz",
- "spzHdBytes": 7568238,
- "spzFull": [
-  "/scene/restraint-room-full.0.spz",
-  "/scene/restraint-room-full.1.spz"
- ],
- "spzFullBytes": 28863104,
- "spzFullSha256": "11f77b8f58faccf51df01388c2cc0d099d281c269a732a359395b3408249a57a",
+ "spzHdBytes": 8221100,
  "pins": [
   {
    "id": "order",
@@ -35,5 +29,9 @@
    }
   }
  ],
- "maxWalkM": 2.0
+ "maxWalkM": 3.5,
+ "engine": "atlas",
+ "flipX180": false,
+ "spzQuality": "quality100k",
+ "walkLimitM": 4
 }

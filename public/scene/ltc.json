@@ -2,15 +2,9 @@
  "id": "ltc",
  "ledger": "ltc",
  "spz": "/scene/ltc-room-100k.spz",
- "spzBytes": 1207630,
+ "spzBytes": 1547046,
  "spzHd": "/scene/ltc-room-500k.spz",
- "spzHdBytes": 7459943,
- "spzFull": [
-  "/scene/ltc-room-full.0.spz",
-  "/scene/ltc-room-full.1.spz"
- ],
- "spzFullBytes": 28500467,
- "spzFullSha256": "b11ebd6b8312f547e2d60cbc0929a8c97a3dcd15a2b345b8304ffd91e80034a1",
+ "spzHdBytes": 8167550,
  "pins": [
   {
    "id": "handover",
@@ -44,5 +38,9 @@
    }
   }
  ],
- "maxWalkM": 3.0
+ "maxWalkM": 4.38,
+ "engine": "atlas",
+ "flipX180": false,
+ "spzQuality": "quality100k",
+ "walkLimitM": 4.68
 }

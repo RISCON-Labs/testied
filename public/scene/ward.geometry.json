@@ -1,67 +1,66 @@
 {
- "frame": "display (raw splat rotated 180° about X)",
- "glb_transform": "GLB vertices are already in the raw splat frame (identity): median splat-to-mesh distance 0.0154 units vs 0.0888 for the next candidate (mirrorY (x,-y,z)); display = (x, -y, -z) of the GLB vertices, the same 180-degree turn about X as the splats",
- "units_to_m": 0.6881,
- "floor_y": -2.3247,
+ "frame": "display (World Labs Atlas v2 metric RUB, +Y up, flipX180=false)",
+ "units_to_m": 1,
+ "floor_y": -1.28,
  "eye_y": 0,
- "eye_height_m": 1.5996,
+ "eye_height_m": 1.28,
+ "start_pos": [
+  0,
+  0,
+  -1.25
+ ],
+ "start": {
+  "u": 0.5,
+  "v": 0.52
+ },
  "grid": {
-  "x0": -4.0684,
-  "z0": -5.9573,
-  "cell": 0.1453,
-  "w": 47,
-  "h": 58,
-  "bits": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAgAMAMAAAwA8AHAAA8D8ABgAA+H+AAwAA/v+BAQDw//9hAAD8//85AAD+//8PAAD4//8HAADw//8DAADA//8AAAAA/38AAAAA/wcAAACA/wEAAADAfwAAAADgPwAAAADwDwAAAAD8BwAAAAD+AwAAAID/AAAAAIB/AAAAAAAeAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  "x0": -3.2,
+  "z0": -4.6,
+  "cell": 0.16,
+  "w": 40,
+  "h": 44,
+  "bits": "AAAAAAAADgAAAAA+AAAAAH8AAACA/wAAAID/AwAAwPwHAADA+AMIAMDwAxwAAPAHDgAA8P8PAAD4/wcAAPD/AwAA4P8DAACA/wEAAAD/AQAAAP8BAACA/wAAAMCIAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
  },
  "pins": [
   {
    "id": "ward-1",
-   "u": 0.406,
-   "v": 0.68,
+   "nx": 0.46,
+   "ny": 0.65,
    "hit": [
-    -1.1749,
-    -1.3389,
-    -1.7524
+    -0.1906,
+    -0.5436,
+    -4.0324
    ],
-   "dist": 2.4988
+   "dist": 2.8414,
+   "samples": 429
   },
   {
    "id": "ward-2",
-   "u": 0.103,
-   "v": 0.56,
+   "nx": 0.28,
+   "ny": 0.64,
    "hit": [
-    -1.3842,
-    -0.438,
-    1.8316
+    -1.2659,
+    -0.6238,
+    -4.6109
    ],
-   "dist": 2.3373
+   "dist": 3.6451,
+   "samples": 276
   },
   {
    "id": "ward-3",
-   "u": 0.531,
-   "v": 0.61,
+   "nx": 0.67,
+   "ny": 0.3,
    "hit": [
-    0.3751,
-    -0.6978,
-    -1.9015
+    0.9225,
+    0.4526,
+    -4.4717
    ],
-   "dist": 2.06
+   "dist": 3.3816,
+   "samples": 447
   }
  ],
- "start": {
-  "u": 0.45,
-  "v": 0.6
- },
- "bounds": {
-  "min": [
-   -3.8726,
-   -2.3397,
-   -5.6953
-  ],
-  "max": [
-   2.4914,
-   1.6,
-   2.2281
-  ]
+ "stats": {
+  "freeCells": 178,
+  "maxWalkRadiusM": 4.67
  }
 }

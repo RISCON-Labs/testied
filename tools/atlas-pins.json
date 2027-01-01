@@ -1,0 +1,55 @@
+{
+  "ward": {
+    "refFrameIndex": 0,
+    "startPos": [0, 0, -1.25],
+    "pins": [
+      { "id": "ward-1", "nx": 0.46, "ny": 0.65 },
+      { "id": "ward-2", "nx": 0.28, "ny": 0.64 },
+      { "id": "ward-3", "nx": 0.67, "ny": 0.30 }
+    ]
+  },
+  "delivery": {
+    "refFrameIndex": 0,
+    "startPos": [0, 0, -0.85],
+    "pins": [
+      { "id": "monitor", "nx": 0.35, "ny": 0.54 },
+      { "id": "door", "nx": 0.22, "ny": 0.44 },
+      { "id": "bed", "nx": 0.56, "ny": 0.60 }
+    ]
+  },
+  "ltc": {
+    "refFrameIndex": 0,
+    "startPos": [0, 0, -0.85],
+    "pins": [
+      { "id": "handover", "nx": 0.22, "ny": 0.58 },
+      { "id": "bedexit", "nx": 0.24, "ny": 0.80 },
+      { "id": "response", "nx": 0.48, "ny": 0.78 }
+    ]
+  },
+  "restraint": {
+    "refFrameIndex": 0,
+    "startPos": [0, 0, -0.85],
+    "pins": [
+      { "id": "order", "nx": 0.43, "ny": 0.84 },
+      { "id": "observe", "nx": 0.44, "ny": 0.18 }
+    ]
+  },
+  "or": {
+    "refFrameIndex": 0,
+    "startPos": [0, 0, -0.85],
+    "pins": [
+      { "id": "eeg", "nx": 0.46, "ny": 0.32 },
+      { "id": "delivery", "nx": 0.54, "ny": 0.58 },
+      { "id": "cctv", "nx": 0.72, "ny": 0.08 }
+    ]
+  },
+  "seclusion": {
+    "refFrameIndex": 0,
+    "startPos": [0, 0, -0.85],
+    "pins": [
+      { "id": "order", "nx": 0.55, "ny": 0.17 },
+      { "id": "observe", "nx": 0.50, "ny": 0.82 },
+      { "id": "end", "nx": 0.26, "ny": 0.55 }
+    ]
+  }
+}

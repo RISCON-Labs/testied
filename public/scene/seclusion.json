@@ -2,15 +2,9 @@
  "id": "seclusion",
  "ledger": "seclusion",
  "spz": "/scene/seclusion-room-100k.spz",
- "spzBytes": 1069027,
+ "spzBytes": 1496691,
  "spzHd": "/scene/seclusion-room-500k.spz",
- "spzHdBytes": 7280449,
- "spzFull": [
-  "/scene/seclusion-room-full.0.spz",
-  "/scene/seclusion-room-full.1.spz"
- ],
- "spzFullBytes": 27681236,
- "spzFullSha256": "b74cfbb40284d7ba8a3e86358fd6e82e446c3b610401918acea9ea684d73a4aa",
+ "spzHdBytes": 7941812,
  "pins": [
   {
    "id": "order",
@@ -44,5 +38,9 @@
    }
   }
  ],
- "maxWalkM": 2.0
+ "maxWalkM": 3.5,
+ "engine": "atlas",
+ "flipX180": false,
+ "spzQuality": "quality100k",
+ "walkLimitM": 4
 }

@@ -867,6 +867,10 @@
     "Retry textures ({size})": "重新加载（{size}）",
     "Loading scanned textures ({size})…": "正在加载真实表面纹理（{size}）…",
     "Scanned textures are on.": "已显示真实表面纹理。",
-    "The scanned textures did not load.": "未能加载真实表面纹理。"
+    "The scanned textures did not load.": "未能加载真实表面纹理。",
+    "3D · about 1.5 MB, then 8.2 MB sharper": "3D · 约 1.5 MB，随后 8.2 MB 更清晰",
+    "3D · about 1.5 MB, then 8.1 MB sharper": "3D · 约 1.5 MB，随后 8.1 MB 更清晰",
+    "3D · about 1.6 MB, then 8.2 MB sharper": "3D · 约 1.6 MB，随后 8.2 MB 更清晰",
+    "3D scene · about 1.5 MB, then 7.9 MB sharper": "3D 场景 · 约 1.5 MB，随后 7.9 MB 更清晰"
   }
 }

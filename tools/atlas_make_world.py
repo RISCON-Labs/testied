@@ -139,16 +139,17 @@ def build_indoor_rig(base_camera: dict, num_views: int = 6) -> list[dict]:
     cs = base_camera["extrinsics"].get("coordinateSystem", "rub")
 
     # RUB axes: +X right, +Y up, -Z forward. +yaw turns left, -yaw turns right.
-    # Offsets step past the foreground doorframe (approx 0.9m ahead) into the open ward floor.
+    # Balanced indoor rig covering entry, left/right flanks, close focal point, elevated corner,
+    # and reverse doorway/rear wall views so 360-degree turning stays sharp across all room types.
     presets = [
-        ("entry_clear",    ( 0.00,  0.00, -1.25),  0.00, -0.05),
-        ("floor_left",     (-0.82,  0.00, -1.55), -0.22, -0.06),
-        ("floor_right",    ( 0.58,  0.00, -1.50),  0.26, -0.05),
-        ("bed_close",      (-0.28, -0.08, -2.05), -0.06, -0.10),
-        ("corner_high",    (-0.92,  0.24, -1.45), -0.34, -0.15),
-        ("look_back_door", (-0.75,  0.04, -2.10), -2.72, -0.04),
-        ("bed_head_angle", (-1.15,  0.02, -2.25), -0.58, -0.06),
-        ("monitor_up",     ( 0.35, -0.02, -2.05),  0.18,  0.12),
+        ("entry_clear",    ( 0.00,  0.00, -0.85),  0.00, -0.05),
+        ("floor_left",     (-0.78,  0.00, -1.25), -0.26, -0.06),
+        ("floor_right",    ( 0.72,  0.00, -1.25),  0.26, -0.05),
+        ("focal_close",    (-0.18, -0.06, -1.75), -0.05, -0.10),
+        ("corner_high",    (-0.90,  0.24, -1.15), -0.36, -0.15),
+        ("look_back_door", (-0.65,  0.04, -1.85), -2.75, -0.04),
+        ("side_left_360",  (-0.35,  0.02, -1.45),  1.35, -0.05),
+        ("side_right_360", ( 0.35,  0.02, -1.45), -1.35, -0.05),
     ]
     cams: list[dict] = []
     for _, (dx, dy, dz), yaw, pitch in presets[:max(1, min(num_views, len(presets)))]:
@@ -226,8 +227,9 @@ def default_prompt_from_scene(room: str) -> str:
     if p.exists():
         raw = json.loads(p.read_text(encoding="utf-8")).get("prompt", "")
         if "Text prompt:" in raw:
-            return raw.split("Text prompt:", 1)[1].strip()
-        return raw.strip()
+            raw = raw.split("Text prompt:", 1)[1].strip()
+        raw = raw.replace("The 360 scene is faultless.", "").strip()
+        return raw
     return f"A clean, quiet modern hospital {room} room, realistic lighting, empty, no people, no text or logos."
 
 
