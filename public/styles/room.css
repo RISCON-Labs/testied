@@ -13,16 +13,16 @@
 
 :root {
   color-scheme: dark;
-  --ink: #222f30;
-  --ink-3: #5b6565;
-  --deep: #222f30;
-  --glass: rgba(24, 34, 35, 0.72);
-  --glass-strong: rgba(24, 34, 35, 0.88);
+  --ink: #111c33;
+  --ink-3: #4b5670;
+  --deep: #0c1b2d;
+  --glass: rgba(12, 27, 45, 0.72);
+  --glass-strong: rgba(12, 27, 45, 0.88);
   --line: rgba(255, 255, 255, 0.2);
-  --teal: #0a6660;
-  --teal-strong: #084f4b;
-  --red: #b42318;
-  --lime: #cef79e;
+  --teal: #1b524b;
+  --teal-strong: #0d5432;
+  --red: #861d47;
+  --lime: #91c0b5;
   --sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --mono: "Red Hat Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -103,7 +103,7 @@ body {
 }
 .pin:hover .pin-dot,
 .pin.is-active .pin-dot {
-  box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(206, 247, 158, 0.45);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(145, 192, 181, 0.45);
 }
 .pin:focus-visible .pin-dot {
   outline: 3px solid #fff;
@@ -169,6 +169,14 @@ body {
 }
 .pin[data-state="fail"] .pin-state {
   color: var(--red);
+}
+.pin[data-state="fail"] .pin-state::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  background: currentColor;
 }
 .pin[data-state="pending"] .pin-dot,
 .pin[data-state="warn"] .pin-dot {
@@ -272,7 +280,7 @@ body {
   background: var(--glass);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(206, 247, 158, 0.28);
+  border: 1px solid rgba(145, 192, 181, 0.28);
   color: var(--lime);
   font-family: var(--mono);
   font-size: 12px;
@@ -311,7 +319,7 @@ body {
   cursor: pointer;
 }
 .detail-btn:hover:not(:disabled) {
-  background: rgba(10, 102, 96, 0.92);
+  background: rgba(27, 82, 75, 0.92);
   border-color: var(--lime);
 }
 .detail-btn:focus-visible {
@@ -388,7 +396,7 @@ body {
   white-space: nowrap;
 }
 .ctl-preset.is-active {
-  background: rgba(206, 247, 158, 0.18);
+  background: rgba(145, 192, 181, 0.18);
   color: var(--lime);
 }
 .ctl:hover,
@@ -410,7 +418,7 @@ body {
   font-weight: 400;
 }
 .ctl-text:hover {
-  background: #eeeeee;
+  background: #e6e1d5;
 }
 
 .overlay {
@@ -422,7 +430,7 @@ body {
   justify-items: center;
   gap: 14px;
   padding: 24px;
-  background: rgba(24, 34, 35, 0.78);
+  background: rgba(12, 27, 45, 0.78);
   text-align: center;
 }
 .overlay[hidden] {

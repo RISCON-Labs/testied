@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Rebuild Testied KO Serif, the Hangul face for headings, from Noto Serif KR at weight 520.
+"""Rebuild Testied KO Serif, the Hangul face for headings, from Geist Serif KR at weight 400.
 
-Usage: python3 tools/subset_ko_serif.py <NotoSerifKR[wght].ttf>
+Usage: python3 tools/subset_ko_serif.py <GeistSerifKR-VF.ttf>
 Needs fontTools and brotli. Run it after the Korean copy changes; the file name carries
 the content hash because /fonts/* is served as immutable. The same source and copy give
 the same bytes.
-Upstream: https://github.com/google/fonts/tree/main/ofl/notoserifkr (SIL OFL 1.1)
+Upstream: https://github.com/cmg8431/geist-serif-kr v0.100 (SIL OFL 1.1, no Reserved Font Name)
 The subset is a modified version, so it carries its own name.
 """
 import glob
@@ -21,10 +21,10 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 PUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
 FONTS = os.path.join(PUB, "fonts")
-WEIGHT = 520
+WEIGHT = 400
 FAMILY = "Testied KO Serif"
 PS_NAME = "TestiedKOSerif-Regular"
-PATTERN = "testied-ko-serif-520-*.woff2"
+PATTERN = "testied-ko-serif-[0-9]*-*.woff2"
 TEXTS = ("ko/index.html", "ko/verifier/index.html", "ko/partner-charter/index.html", "404.html", "scripts/*.js", "data/*sample*.json")
 REFERENCES = ("styles/site.css", "styles/verifier.css", "ko/index.html", "ko/verifier/index.html", "ko/partner-charter/index.html")
 
@@ -32,6 +32,10 @@ REFERENCES = ("styles/site.css", "styles/verifier.css", "ko/index.html", "ko/ver
 def read(path):
     with open(path, encoding="utf-8") as f:
         return f.read()
+
+
+# The language menu names each language in its own script and sets it in the body face, not in this one.
+LANGUAGE_NAME = re.compile(r'<span class="lang-option-name">[^<]*</span>')
 
 
 def is_cjk(c):
@@ -55,7 +59,7 @@ def rename(font):
 
 def build(source, chars):
     font = TTFont(source, recalcTimestamp=False)
-    font = instantiateVariableFont(font, {"wght": WEIGHT})
+    font = instantiateVariableFont(font, {axis.axisTag: axis.defaultValue for axis in font["fvar"].axes})
     options = subset.Options()
     options.layout_features = ["ccmp", "kern", "liga", "locl"]
     options.name_IDs = ["*"]
@@ -73,12 +77,12 @@ def build(source, chars):
 
 def main(source):
     paths = sorted(p for pattern in TEXTS for p in glob.glob(os.path.join(PUB, pattern)))
-    chars = {c for p in paths for c in read(p) if is_cjk(c)} | set("·…→←↑↓±×÷°%")
+    chars = {c for p in paths for c in LANGUAGE_NAME.sub("", read(p)) if is_cjk(c)} | set("·…→←↑↓×÷°%")
     missing = sorted(chars - {chr(o) for o in TTFont(source).getBestCmap()})
     if missing:
         sys.exit(f"the source has no glyph for: {''.join(missing)}")
     data = build(source, chars)
-    name = f"testied-ko-serif-520-{hashlib.sha256(data).hexdigest()[:10]}.woff2"
+    name = f"testied-ko-serif-{WEIGHT}-{hashlib.sha256(data).hexdigest()[:10]}.woff2"
     current = glob.glob(os.path.join(FONTS, PATTERN))
     if len(current) > 1:
         sys.exit(f"expected at most one {PATTERN}, found {len(current)}")
@@ -90,9 +94,9 @@ def main(source):
     for rel in REFERENCES:
         path = os.path.join(PUB, rel)
         old = read(path)
-        new = re.sub(r"testied-ko-serif-520-[0-9a-f]{10}\.woff2", name, old)
+        new = re.sub(r"testied-ko-serif-\d+-[0-9a-f]{10}\.woff2", name, old)
         if name not in new:
-            sys.exit(f"{rel} does not reference testied-ko-serif-520-<hash>.woff2")
+            sys.exit(f"{rel} does not reference testied-ko-serif-<weight>-<hash>.woff2")
         if new != old:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(new)

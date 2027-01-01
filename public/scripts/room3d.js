@@ -727,7 +727,7 @@ function mountController(THREE, { renderer, scene, camera, geo, onReady }) {
     if (!mctx || !mapOpen || minimapWrap.hidden) return;
     mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     mctx.clearRect(0, 0, MAP_CSS, MAP_CSS);
-    mctx.fillStyle = "rgba(15, 22, 23, 0.65)";
+    mctx.fillStyle = "rgba(7, 17, 32, 0.65)";
     mctx.fillRect(0, 0, MAP_CSS, MAP_CSS);
 
     // Draw walkable floor cells
@@ -752,7 +752,7 @@ function mountController(THREE, { renderer, scene, camera, geo, onReady }) {
     mctx.moveTo(cx, cz);
     mctx.arc(cx, cz, coneLen, heading - halfFov, heading + halfFov);
     mctx.closePath();
-    mctx.fillStyle = "rgba(206, 247, 158, 0.24)";
+    mctx.fillStyle = "rgba(145, 192, 181, 0.24)";
     mctx.fill();
 
     // Pins (live verification colours)
@@ -761,20 +761,20 @@ function mountController(THREE, { renderer, scene, camera, geo, onReady }) {
       const st = pinState(p).cls;
       mctx.beginPath();
       mctx.arc(px, pz, i === activePinIndex ? 6.5 : 5, 0, Math.PI * 2);
-      mctx.fillStyle = st === "fail" ? "#b42318" : st === "ok" ? "#0a6660" : "#5b6565";
+      mctx.fillStyle = st === "fail" ? "#861d47" : st === "ok" ? "#1b524b" : "#4b5670";
       mctx.fill();
       mctx.lineWidth = 1.5;
-      mctx.strokeStyle = i === activePinIndex ? "#cef79e" : "#ffffff";
+      mctx.strokeStyle = i === activePinIndex ? "#91c0b5" : "#ffffff";
       mctx.stroke();
     });
 
     // Camera position
     mctx.beginPath();
     mctx.arc(cx, cz, 3.6, 0, Math.PI * 2);
-    mctx.fillStyle = "#cef79e";
+    mctx.fillStyle = "#91c0b5";
     mctx.fill();
     mctx.lineWidth = 1.5;
-    mctx.strokeStyle = "#182223";
+    mctx.strokeStyle = "#0c1b2d";
     mctx.stroke();
   };
   drawMinimapNow = drawMinimap;

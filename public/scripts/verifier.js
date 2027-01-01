@@ -10,9 +10,11 @@ const TRUST = JSON.parse(document.getElementById("tw-trust").textContent);
 const $ = (sel) => document.querySelector(sel);
 
 const ICON_OK = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const ICON_NO = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+// A square for every failed state, a dash for one still to be settled.
+const ICON_NO = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" fill="currentColor"/></svg>';
 const ICON_STATUS_OK = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".16"/><path d="M4.8 8.3l2.2 2.2 4.2-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const ICON_STATUS_NO = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".16"/><path d="M8 4.5v4.2M8 11.2v.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const ICON_STATUS_OPEN = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="6" width="10" height="4" rx="1" fill="currentColor"/></svg>';
+const statusIcon = (state) => state === "ok" ? ICON_STATUS_OK : state === "fail" ? ICON_NO : ICON_STATUS_OPEN;
 
 const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : ""));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -93,7 +95,7 @@ function render(result) {
   const status = $("#hero-status");
   status.dataset.state = state;
   const badge = state === "fail" ? (mode === "original" ? S.sealBroken : S.statusFail) : state === "ok" ? S.statusOk : S.statusWarn;
-  setHtml(status, (state === "ok" ? ICON_STATUS_OK : ICON_STATUS_NO) + esc(badge));
+  setHtml(status, statusIcon(state) + esc(badge));
   const row = document.activeElement?.closest?.("#hero-timeline [data-rail]")?.dataset.rail;
   setHtml($("#hero-timeline"), working
     .map((r, id) => {
@@ -144,7 +146,7 @@ function render(result) {
     } else if (delayedIngest.length || lateStamps.length) {
       msg = S.statusDelayed || S.sealBroken;
     } else msg = S.sealBroken;
-    setHtml(verdict, (state === "ok" ? ICON_STATUS_OK : ICON_STATUS_NO) + `<span>${esc(msg)}</span>`);
+    setHtml(verdict, statusIcon(state) + `<span>${esc(msg)}</span>`);
 
     const cell = (ok, why) =>
       ok === null
