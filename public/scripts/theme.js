@@ -48,3 +48,30 @@ document.addEventListener("DOMContentLoaded", () => {
   }).observe(main);
   addEventListener("scroll", queue, { passive: true });
 });
+
+// The header menu (details.menu), on every page that has one. Dismissed by a press outside, a link inside, or Escape; opening
+// it closes the group and language switchers beside it.
+document.addEventListener("DOMContentLoaded", () => {
+  const menus = [...document.querySelectorAll("details.menu")];
+  if (!menus.length) return;
+  const closeOutside = (e) => { for (const menu of menus) if (menu.open && !menu.contains(e.target)) menu.open = false; };
+  document.addEventListener("pointerdown", closeOutside);
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    for (const menu of menus) if (menu.open) { menu.open = false; menu.querySelector("summary")?.focus(); }
+  });
+  for (const menu of menus) {
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.open = false; });
+    menu.addEventListener("toggle", () => {
+      if (!menu.open) return;
+      for (const group of document.querySelectorAll("details[data-group-switcher][open]")) group.open = false;
+      for (const lang of document.querySelectorAll("[data-lang-switcher]")) {
+        const panel = lang.querySelector("[data-lang-menu]");
+        if (!panel || panel.hidden) continue;
+        panel.hidden = true;
+        lang.querySelector("[data-lang-trigger]")?.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+});

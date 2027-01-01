@@ -502,10 +502,6 @@
     });
     pre.previousElementSibling?.append(b);
   }
-  const menu = document.querySelector(".menu");
-  menu?.addEventListener("click", (e) => { if (e.target.closest("a")) menu.open = false; });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu?.open) { menu.open = false; menu.querySelector("summary").focus(); } });
-  addEventListener("pointerdown", (e) => { if (menu?.open && !menu.contains(e.target)) menu.open = false; });
 
   if (tbody.rows.length) refresh(); else label();
 })();
