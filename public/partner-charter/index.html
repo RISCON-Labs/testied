@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TESTIED Partner Charter &amp; Responsibility Boundary (v1.0)</title>
-  <meta name="description" content="Peer-to-peer dry-lab responsibility boundary for all medical records: Apache-2.0 open specs, institution-owned jurisdiction and PHI, zero commercial license billing, and independent exit bundles.">
+  <meta name="description" content="Peer-to-peer dry-lab responsibility boundary for all medical records: Apache-2.0 open specs, institution-owned jurisdiction and PHI, no commercial license billing, and independent exit bundles.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://testied.risconlabs.com/partner-charter/">
@@ -51,7 +51,7 @@
   <main id="main">
     <section class="synth-banner" aria-label="Charter legal boundary disclosure">
       <div class="wrap">
-        <p><strong>PEER-TO-PEER CO-PROTOCOL · FOUNDER APPROVED 2026-12-19</strong> This charter specifies an engineering and governance Responsibility Boundary between RISCON Labs (dry-lab protocol producer) and independent partner healthcare or research institutions. It is not a vendor SaaS contract, not a Business Associate Agreement, and not legal advice.</p>
+        <p><strong>PEER-TO-PEER CO-PROTOCOL · FOUNDER APPROVED 2026-12-19</strong> This charter sets the engineering and governance responsibility boundary between RISCON Labs (dry-lab protocol producer) and independent partner healthcare or research institutions. It is not a vendor SaaS contract, a Business Associate Agreement, or legal advice.</p>
       </div>
     </section>
 
@@ -62,14 +62,14 @@
           <p class="edition">RESPONSIBILITY BOUNDARY v1.0 · ALL MEDICAL RECORDS · APACHE-2.0</p>
         </div>
         <div class="console-lead">
-          <p>Equal partners · Institution-owned data and jurisdiction · Zero commercial license billing · No dependency on RISCON servers</p>
+          <p>Equal partners · Institution-owned data and jurisdiction · No commercial license billing · No dependency on RISCON servers</p>
           <a class="btn" href="/verifier/">Open Offline Verifier</a>
         </div>
       </div>
       <div class="wrap results">
         <dl class="facts" aria-label="Charter Key Commitments">
           <div><dt>Open-Source License</dt><dd class="fact-val">Apache-2.0</dd><dd>Explicit patent grant · SBOM · CVD</dd></div>
-          <div><dt>Patient PHI Handled by RISCON</dt><dd class="fact-val">0 records</dd><dd>Enclave-local hashing · tree head only</dd></div>
+          <div><dt>PHI Handled by RISCON</dt><dd class="fact-val">0 records</dd><dd>Enclave-local hashing · tree head only</dd></div>
           <div><dt>Formal Safety Models (Z3)</dt><dd class="fact-val">24 / 24</dd><dd>INV-01..24 UNSAT + non-vacuity checks</dd></div>
           <div><dt>Continuity Guarantee</dt><dd class="fact-val">Exit Bundle</dd><dd>Verifies offline without RISCON</dd></div>
         </dl>
@@ -79,7 +79,7 @@
     <section class="section" id="scope" aria-labelledby="all-records-title">
       <div class="wrap">
         <h2 id="all-records-title">1. Scope: All Medical Records Across the Hospital Lifecycle</h2>
-        <p class="section-lead">TESTIED is a universal cryptographic evidence and multi-decade archival protocol covering every medical record domain — not only ward or delivery sensors:</p>
+        <p class="section-lead">TESTIED is a general-purpose protocol for cryptographic evidence and multi-decade archiving. It covers every medical record domain, not only ward or delivery-room sensors.</p>
         <div class="table-scroll">
           <table class="ledger-table boundary-table">
             <thead>
@@ -115,7 +115,7 @@
     <section class="section" id="responsibilities" aria-labelledby="matrix-title">
       <div class="wrap">
         <h2 id="matrix-title">2. Three-Way Responsibility Matrix (Dry-Lab Producer vs. Partner Institution)</h2>
-        <p class="section-lead">Legal roles under HIPAA, GDPR, EU AI Act, UK NHS DCB0160, KR Medical Service Act, JP 3M2G, and SG HCSA belong by statute to the operating healthcare institution and cannot be transferred by vendor marketing. Conversely, software producer obligations remain strictly with RISCON Labs.</p>
+        <p class="section-lead">Legal roles under HIPAA, GDPR, the EU AI Act, UK NHS DCB0160, the Korean Medical Service Act and Personal Information Protection Act (PIPA), JP 3M2G, and SG HCSA belong by statute to the operating healthcare institution and cannot be transferred by vendor marketing. Software producer obligations remain with RISCON Labs.</p>
         <div class="table-scroll">
           <table class="ledger-table boundary-table">
             <thead>
@@ -125,7 +125,7 @@
               <tr>
                 <td data-label="Area">PHI &amp; Architectural Condition</td>
                 <td data-label="RISCON Labs (Dry-Lab Producer)">Does not create, receive, maintain, or transmit PHI. Workflows requiring RISCON to hold PHI are outside this co-protocol.</td>
-                <td data-label="Partner Institution (Jurisdiction Owner)">Hosts hospital enclave, owns all patient data and HSM/KMS keys, retains HMAC commitments internally, exports aggregate tree heads only.</td>
+                <td data-label="Partner Institution (Jurisdiction Owner)">Hosts the hospital enclave, owns all patient data and HSM/KMS keys, retains HMAC commitments internally, and exports only aggregate tree heads.</td>
               </tr>
               <tr>
                 <td data-label="Area">Intended-Use &amp; Safety Hygiene</td>
@@ -134,12 +134,12 @@
               </tr>
               <tr>
                 <td data-label="Area">Jurisdiction Rulepacks</td>
-                <td data-label="RISCON Labs (Dry-Lab Producer)">Supplies schema, conformance validator, and <code>NON_AUTHORITATIVE</code> reference skeletons only.</td>
-                <td data-label="Partner Institution (Jurisdiction Owner)">Directly authors, reviews with local counsel/HIM, signs, and owns hospital policy parameters (such as 42 CFR §482.13(e)(8)(iii) non-violent restraint renewal ceilings).</td>
+                <td data-label="RISCON Labs (Dry-Lab Producer)">Supplies only open schemas, a conformance validator, and <code>NON_AUTHORITATIVE</code> reference skeletons.</td>
+                <td data-label="Partner Institution (Jurisdiction Owner)">Authors, reviews with local counsel/HIM, signs, and owns its hospital policy parameters (such as 42 CFR §482.13(e)(8)(iii) non-violent restraint renewal ceilings).</td>
               </tr>
               <tr>
                 <td data-label="Area">Witnessing &amp; Continuity</td>
-                <td data-label="RISCON Labs (Dry-Lab Producer)">Provides C2SP <code>tlog-witness</code> 3-of-4 protocol, offline CLI/browser verifiers, and Independent Exit Bundle so evidence survives without RISCON servers.</td>
+                <td data-label="RISCON Labs (Dry-Lab Producer)">Provides the C2SP <code>tlog-witness</code> 3-of-4 protocol, offline CLI/browser verifiers, and an Independent Exit Bundle so evidence remains verifiable without RISCON servers.</td>
                 <td data-label="Partner Institution (Jurisdiction Owner)">May operate independent peer <code>tlog-witness</code> cosigner slots; governs long-term retention schedules, FRCP 37(e) legal holds, and judicial certifications (FRE 902(13)/(14)).</td>
               </tr>
             </tbody>
@@ -154,12 +154,12 @@
           <h2>3. Economic Neutrality &amp; Legal Entrenchment</h2>
           <ul class="notes">
             <li>
-              <h3>Zero Commercial License Billing</h3>
-              <p>Protocol code, schemas, offline verifiers, and Exit Bundles are released under <code>Apache-2.0</code>. Hospital infrastructure participation uses at-cost compute sponsorship or tertiary referral only.</p>
+              <h3>No Commercial License Billing</h3>
+              <p>Protocol code, schemas, offline verifiers, and Exit Bundles are released under <code>Apache-2.0</code>. Hospitals take part in infrastructure only through at-cost sponsorship of AI orchestration and computing or a letter of recommendation from a tertiary hospital.</p>
             </li>
             <li>
-              <h3>0% Private Dividend Status (Honest Disclosure)</h3>
-              <p>Founder-approved 0% private dividend commitment (2026-12-19). Corporate articles amendment and foundation/purpose-trust registration instruments are drafted and pending formal statutory registry filing in the Republic of Korea.</p>
+              <h3>Status of the 0% Private Dividend Commitment</h3>
+              <p>The founder approved the 0% private dividend commitment on 2026-12-19. The amendment to the corporate articles and the foundation/purpose-trust registration instruments have been drafted and await formal statutory registry filing in the Republic of Korea.</p>
             </li>
             <li>
               <h3>Entity &amp; Founder Identity</h3>
@@ -172,15 +172,15 @@
           <ul class="notes">
             <li>
               <h3>Four-Tier Verdict Separation</h3>
-              <p>All TESTIED verifiers report <code>INTEGRITY_VALID</code>, <code>TRUST_VALIDATED</code>, <code>POLICY_SATISFIED</code>, and <code>EVIDENCE_INCOMPLETE</code> separately so hash integrity is never confused with legal compliance or clinical approval.</p>
+              <p>All TESTIED verifiers report <code>INTEGRITY_VALID</code>, <code>TRUST_VALIDATED</code>, <code>POLICY_SATISFIED</code>, and <code>EVIDENCE_INCOMPLETE</code> separately so that hash integrity is not mistaken for legal compliance or clinical approval.</p>
             </li>
             <li>
               <h3>Partner-as-Witness Co-Protocol</h3>
-              <p>Peer institutions can cosign checkpoint tree heads via C2SP <code>tlog-cosignature/v1</code> (3-of-4 quorum proved safe under b ≤ 1 in Z3 INV-06), replacing vendor trust with peer protocol verification.</p>
+              <p>Peer institutions can cosign checkpoint tree heads via C2SP <code>tlog-cosignature/v1</code> (3-of-4 quorum proved safe under b ≤ 1 in Z3 INV-06), so verification rests with peers rather than a single vendor.</p>
             </li>
             <li>
               <h3>Open Scientific Attribution</h3>
-              <p>Joint dry-lab reproduction studies, negative-result disclosure, semantic schema versioning, and shared security contacts via <code>SECURITY.md</code>.</p>
+              <p>Our working principles are joint dry-lab reproduction studies, open disclosure of negative results, semantic schema versioning, and shared security contacts via <code>SECURITY.md</code>.</p>
             </li>
           </ul>
         </article>
